@@ -20,6 +20,10 @@ The script writes `build/<number>/<name>.pdf`, prints that path, and opens the
 PDF. Git ignores the `build` folder. Pass `--no-open` to skip opening it. Tell the
 user the path, and report any warnings about lines that are too wide.
 
+If the note's `metadata.toml` has `paper = true`, then the script also writes the PDF
+to `paper.pdf` in the note's folder. That copy is checked in, so tell the user if it
+changed.
+
 It needs `brew install pandoc tectonic librsvg`, and Google Chrome for notes with
 Mermaid diagrams. The first run downloads LaTeX packages. If a tool is missing,
 ask the user before installing it.
@@ -29,6 +33,9 @@ ask the user before installing it.
 - The `Lean formalization` section is left out. Keep it in the Markdown.
 - Below the title are the author and a line that says "AI assisted".
   They are the same for every note; see `pdf_note.py` and `style.tex`.
+- If the note's `metadata.toml` has a date, such as `date = 2026-01-31`, it is shown
+  there too. It stays the same when the note changes; do not update it unless the user
+  asks. The same note then always gives the same file, byte for byte.
 - The note's `abstract.md` is set as an abstract.
 - The list of links at the top is left out. The PDF has bookmarks instead.
 - Sections are numbered, except for `References`. If a note has only one other

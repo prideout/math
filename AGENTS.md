@@ -18,6 +18,8 @@ For example:
     /notes/0001/list-1-2-3.md
     /notes/0001/figure1.png
     /notes/0001/figure2.png
+    /notes/0001/metadata.toml
+    /notes/0001/paper.pdf
     /notes/0002/abstract.md
     /notes/0002/combinatorial-nullstellensatz.md
 
@@ -49,6 +51,16 @@ words, with no title, headings, links, figures, or numbered citations. It should
 make sense without the note, say what is proved and what is only surveyed, and
 name the main ideas of a proof. Keep it in sync when the results of the note
 change.
+
+A few notes also have a `metadata.toml`, with settings for the PDF that the
+`pdf-note` skill makes. Only add it, or change it, if the user asks. Both
+settings are optional:
+
+- `date = 2026-01-31` is the date shown in the PDF. It is pinned: it does not
+  change when the note does.
+- `paper = true` means that the PDF is checked in as `paper.pdf`, next to the
+  note. Run the `pdf-note` skill again after changing such a note, so that the
+  PDF stays in sync. Other notes have no PDF in the repo.
 
 Each note should first have an introduction section that makes the precise
 top-level mathematical statement, then perhaps restates it less formally.

@@ -28,13 +28,14 @@
   {\ttfamily\iffontchar\font#1 \else\global\XeTeXcharclass#1=\symbolclass\fi}}
 
 \makeatletter
-% Notes have no date, so leave no room for it. All of them are AI-assisted, so say so.
+% All notes are AI-assisted, so say so. Only some have a date; leave no room for it otherwise.
 \renewcommand{\@maketitle}{%
   \begin{center}
     {\LARGE\bfseries\@title\par}\vspace{1em}
     {\large\@author\par}\vspace{0.6em}
     {\footnotesize\scshape\addfontfeatures{LetterSpace=8}\color{MidnightBlue}%
       \rule[0.5ex]{1.5em}{0.4pt}\enspace AI assisted\enspace\rule[0.5ex]{1.5em}{0.4pt}\par}
+    \ifx\@date\@empty\else\vspace{0.6em}{\@date\par}\fi
   \end{center}\vspace{1em}}
 % Place a figure here if it fits, and let the text flow around it if not.
 \def\fps@figure{!htb}

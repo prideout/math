@@ -53,7 +53,7 @@ Theorem 1 is the case of Theorem 2 in which every offset is $`0`$. We therefore
 prove both by proving Theorem 2. The offsets do not make this any harder: the
 proof is about the terms of highest degree of a polynomial, and the offsets only
 change the other terms. At the end of the note, the same method gives a more
-general statement about linear forms (Theorem 3).
+general statement about claw-free graphs (Theorem 3).
 
 The hypotheses cannot be weakened much:
 
@@ -279,65 +279,85 @@ $`2k`$ vertices and $`|N(M)| + k < 2k`$ edges, so it is a tree.
 ## A generalization
 
 The proof above uses which variables occur in which differences, but not that
-their coefficients are $`1`$ and $`-1`$. The variables are described by the
-*line graph* of $`G`$. Its vertices are the edges of $`G`$, and two of them are
-adjacent if they share a vertex of $`G`$. So $`\Delta_e`$ involves the variables
-of the neighbors of $`e`$ in the line graph.
+their coefficients are $`1`$ and $`-1`$. The *line graph* of $`G`$ describes
+which variables occur. Its vertices are the edges of $`G`$, and two of them are
+adjacent if they share a vertex of $`G`$. So $`\Delta_e`$ is a signed sum over
+the neighbors of $`e`$ in the line graph.
 
-Only Lemma 3(a) uses a special property of line graphs: a vertex $`f`$ never has
-three pairwise nonadjacent neighbors, because two of them would contain the same
-end of $`f`$. Graphs with this property are called *claw-free*. The next theorem
-replaces the line graph by any graph, and bounds the exponents by the largest
-number of pairwise nonadjacent neighbors of a vertex.
+A graph is *claw-free* if no vertex has three pairwise nonadjacent neighbors.
+Line graphs are claw-free, because two of any three neighbors of $`f`$ contain
+the same end of $`f`$. This is the only special property of line graphs that the
+proof needs, for Lemma 3(a).
 
-**Theorem 3.** Let $`k \ge 2`$, and let $`H`$ be a finite simple graph without
-isolated vertices, in which no vertex has $`k + 1`$ pairwise nonadjacent
-neighbors. For every vertex $`i`$ of $`H`$, let $`\ell_i`$ be a real linear form
-that involves $`x_j`$ for every neighbor $`j`$ of $`i`$, possibly also $`x_i`$,
-and no other variables. Then $`\prod_i \ell_i`$ contains a monomial in which
-every exponent is at most $`k`$. Hence, if each vertex $`i`$ is assigned a real
-number $`c_i`$ and a list $`L(i)`$ of $`k + 1`$ distinct real numbers, then one
-can choose $`x_i \in L(i)`$ for every $`i`$ such that no $`\ell_i`$ has the
-value $`c_i`$.
+**Theorem 3.** Let $`H`$ be a finite simple claw-free graph without isolated
+vertices. Let each vertex $`v`$ be assigned a list $`L(v)`$ of three distinct
+real numbers, a real number $`c_v`$, and a nonzero real weight $`w_{vu}`$ for
+every neighbor $`u`$ of $`v`$, written $`u \sim v`$. Then one can choose a
+number $`x_v \in L(v)`$ for every vertex $`v`$ such that
 
-*Proof.* For a set $`F`$ of vertices, let $`N(F)`$ be the set of all $`j`$ for
-which $`x_j`$ occurs in some $`\ell_i`$ with $`i \in F`$. Note that $`x_j`$
-occurs in $`\ell_i`$ if and only if $`x_i`$ occurs in $`\ell_j`$. Choose $`F`$
+```math
+\sum_{u \sim v} w_{vu}\, x_u \neq c_v \quad \text{for every vertex } v.
+```
+
+Less formally: with three choices per vertex, every neighborhood sum can avoid a
+given value.
+
+Theorem 2 is the case in which $`H`$ is the line graph of $`G`$, the weights are
+the coefficients of the differences, and $`c_e = b_v - b_u`$ for an edge $`e`$
+that is oriented from $`u`$ to $`v`$. The line graph has no isolated vertices,
+because no component of $`G`$ is $`K_2`$.
+
+The proof uses a lemma that also covers larger stars than the claw. A graph is
+*$`K_{1,k+1}`$-free* if no vertex has $`k + 1`$ pairwise nonadjacent neighbors,
+so claw-free graphs are the case $`k = 2`$.
+
+**Lemma 4.** Let $`k \ge 2`$, and let $`H`$ be a finite simple
+$`K_{1,k+1}`$-free graph without isolated vertices. For every vertex $`v`$, let
+$`\ell_v`$ be a real linear form that involves $`x_u`$ for every neighbor $`u`$
+of $`v`$, possibly also $`x_v`$, and no other variables. Then
+$`\prod_v \ell_v`$ contains a monomial in which every exponent is at most $`k`$.
+
+*Proof.* For a set $`F`$ of vertices, let $`N(F)`$ be the set of all $`u`$ for
+which $`x_u`$ occurs in some $`\ell_v`$ with $`v \in F`$. Note that $`x_u`$
+occurs in $`\ell_v`$ if and only if $`x_v`$ occurs in $`\ell_u`$. Choose $`F`$
 such that $`|F| - |N(F)|`$ is as large as possible, and let
-$`M = F \setminus N(F)`$ and $`D = N(M)`$. If $`i \in M`$ and $`j \in F`$, then
-$`x_j`$ does not occur in $`\ell_i`$, since otherwise $`i \in N(F)`$. This has
+$`M = F \setminus N(F)`$ and $`D = N(M)`$. If $`v \in M`$ and $`u \in F`$, then
+$`x_u`$ does not occur in $`\ell_v`$, since otherwise $`v \in N(F)`$. This has
 two consequences:
 
-- The vertices in $`M`$ are pairwise nonadjacent, and $`x_i`$ does not occur in
-  $`\ell_i`$ for $`i \in M`$. So if $`x_j`$ occurs in $`\ell_i`$ with
-  $`i \in M`$, then $`i`$ is a neighbor of $`j`$. By assumption, there are at
-  most $`k`$ such $`i`$ for each $`j`$.
+- The vertices in $`M`$ are pairwise nonadjacent, and $`x_v`$ does not occur in
+  $`\ell_v`$ for $`v \in M`$. So if $`x_u`$ occurs in $`\ell_v`$ with
+  $`v \in M`$, then $`v`$ is a neighbor of $`u`$. As $`H`$ is
+  $`K_{1,k+1}`$-free, there are at most $`k`$ such $`v`$ for each $`u`$.
 - The sets $`F \setminus M`$ and $`D`$ are disjoint subsets of $`N(F)`$. As in
   Lemma 3, it follows that $`M`$ also attains the maximum, and that
   $`|N(S) \setminus D| \ge |S|`$ for every set $`S`$ of vertices outside $`M`$.
 
-Let $`A`$ be the product of the $`\ell_i`$ with $`i \in M`$, and let $`B`$ be
-the product of the others after setting $`x_j = 0`$ for every $`j \in D`$. No
-$`\ell_i`$ is zero, as $`H`$ has no isolated vertices. So $`A`$ contains a
+Let $`A`$ be the product of the $`\ell_v`$ with $`v \in M`$, and let $`B`$ be
+the product of the others after setting $`x_u = 0`$ for every $`u \in D`$. No
+$`\ell_v`$ is zero, as $`H`$ has no isolated vertices. So $`A`$ contains a
 monomial, and its exponents are at most $`k`$. By Lemma 2, $`B`$ contains a
-cube-free monomial. As before, the product of the two monomials has a nonzero
-coefficient in $`\prod_i \ell_i`$. The numbers $`c_i`$ do not change the terms
-of highest degree in $`\prod_i (\ell_i - c_i)`$, so the last claim follows from
-the Combinatorial Nullstellensatz, as in Lemma 1. $`\square`$
+cube-free monomial. As in the proof of Theorem 2, the product of the two
+monomials has a nonzero coefficient in $`\prod_v \ell_v`$. $`\square`$
 
-Theorem 2 is the case in which $`k = 2`$, $`H`$ is the line graph of $`G`$, and
-the linear forms are the differences $`\Delta_e`$. The line graph has no
-isolated vertices, because no component of $`G`$ is $`K_2`$.
+*Proof of Theorem 3.* Let $`\ell_v`$ be the weighted sum at $`v`$. By Lemma 4
+with $`k = 2`$, the product of all $`\ell_v`$ contains a cube-free monomial. The
+numbers $`c_v`$ do not change the terms of highest degree in
+$`\prod_v (\ell_v - c_v)`$. So the Combinatorial Nullstellensatz gives
+$`x_v \in L(v)`$ at which no factor is zero, as in Lemma 1. $`\square`$
 
-**The bound is sharp.** Let $`H`$ be the star with center $`0`$ and leaves
-$`1, \ldots, k`$. Put $`\ell_i = x_0`$ for every leaf $`i`$, and
-$`\ell_0 = x_1 + \cdots + x_k`$. Then every monomial of $`\prod_i \ell_i`$ is
-divisible by $`x_0^k`$. Moreover, a list of $`k`$ numbers for $`x_0`$ is not
-enough, since $`c_1, \ldots, c_k`$ can be these numbers. For $`k = 3`$, this
-shows that lists of three numbers are not enough for every graph $`H`$.
+**Larger stars.** By the same proof, Theorem 3 holds for $`K_{1,k+1}`$-free
+graphs if each list has $`k + 1`$ numbers. Lists of $`k`$ numbers are not
+enough. To see this, let $`H`$ be the star with $`k`$ leaves and all weights
+$`1`$. The sum at each leaf is the number chosen at the center. If the $`k`$
+numbers in the list of the center are the values $`c_v`$ of the $`k`$ leaves,
+then every choice fails at some leaf. For $`k = 3`$, this star is the claw, so
+Theorem 3 does not hold for all graphs.
 
-Since Theorem 3 allows any nonzero coefficients, an edge may also contribute
-different multiples of its label to the sums at its two ends.
+**Including the vertex itself.** Since $`\ell_v`$ may involve $`x_v`$ in Lemma
+4, Theorem 3 also holds if some of the sums include a multiple of $`x_v`$
+itself. For line graphs, this means that an edge may contribute different
+multiples of its label to the sums at its two ends.
 
 **Corollary.** Let $`G`$, $`L(e)`$, and $`b_v`$ be as in Theorem 2, and let
 $`a_{v,e}`$ be a nonzero real number for every edge $`e`$ and each end $`v`$ of
@@ -349,12 +369,12 @@ b_u + \sum_{e \ni u} a_{u,e}\, x_e \neq b_v + \sum_{e \ni v} a_{v,e}\, x_e
 \quad \text{for every edge } uv \in E.
 ```
 
-*Proof.* For an edge $`e = uv`$, let $`\ell_e`$ be the difference of the two
-sums. If $`f \neq e`$ shares a vertex with $`e`$, then $`f`$ contains exactly
-one of $`u`$ and $`v`$, so $`x_f`$ has the coefficient $`a_{u,f}`$ or
-$`-a_{v,f}`$ in $`\ell_e`$, which is not zero. The only other variable that may
-occur is $`x_e`$. So Theorem 3 applies to the line graph of $`G`$, with
-$`k = 2`$. $`\square`$
+*Proof.* Consider the difference of the two sums for an edge $`e = uv`$. If
+$`f \neq e`$ shares a vertex with $`e`$, then $`f`$ contains exactly one of
+$`u`$ and $`v`$, so $`x_f`$ has the coefficient $`a_{u,f}`$ or $`-a_{v,f}`$,
+which is not zero. The only other variable that may occur is $`x_e`$. So this is
+a weighted sum over the neighbors of $`e`$ in the line graph of $`G`$, which may
+include a multiple of $`x_e`$ itself. $`\square`$
 
 ## References
 
@@ -392,10 +412,10 @@ $`k = 2`$. $`\square`$
 
 Theorems 1 and 2 and their proofs are formalized in
 [`lean/List123.lean`](../../lean/List123.lean), as `list123` and
-`list123_with_offsets`. Theorem 3 and its corollary are not formalized, and
-neither is the section on when the matching is needed. The permanent theorem is
-not assumed: its proof by Davis [2] is included in
-[`lean/Saxton`](../../lean/Saxton). This is the statement of Theorem 2:
+`list123_with_offsets`. The sections on when the matching is needed and on the
+generalization are not formalized. The permanent theorem is not assumed: its
+proof by Davis [2] is included in [`lean/Saxton`](../../lean/Saxton). This is
+the statement of Theorem 2:
 
 ```lean
 /-- The **List 1-2-3 Conjecture** with offsets: if no component of a finite

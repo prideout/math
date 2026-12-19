@@ -15,11 +15,14 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
@@ -104,6 +107,22 @@ def github_url(path: Path) -> str | None:
     if not repo or not path.is_relative_to(ROOT):
         return None
     return f"{repo}/blob/HEAD/{quote(str(path.relative_to(ROOT)))}"
+
+
+def read_metadata(note: Path) -> dict:
+    """The settings in the metadata.toml next to a note. The file and each setting are optional."""
+    path = note.with_name("metadata.toml")
+    if note.name == "abstract.md" or not path.is_file():
+        return {}
+    try:
+        settings = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as error:
+        sys.exit(f"{path}: {error}")
+    types = {"date": date, "paper": bool}
+    for key, value in settings.items():
+        if type(value) is not types.get(key):
+            sys.exit(f"{path}: `{key}` is not a setting like `date = 2026-01-31` or `paper = true`.")
+    return settings
 
 
 def words(inlines: list[dict]) -> str:
@@ -391,18 +410,33 @@ def check_log(log: str) -> None:
             print(f"warning: {float(width):.0f}pt too wide: {where}", file=sys.stderr)
 
 
-def typeset(note: Path) -> Path:
-    """Write the PDF of a note to the build folder, and return its path."""
+def typeset(note: Path) -> list[Path]:
+    """Write the PDF of a note to the build folder, and to paper.pdf if its metadata says so."""
+    metadata = read_metadata(note)
+    environment = dict(os.environ)
     with tempfile.TemporaryDirectory() as folder:
         work_dir = Path(folder)
         source = work_dir / "note.tex"
-        source.write_text(Document(note, work_dir).latex(), encoding="utf-8")
-        run(["tectonic", "-X", "compile", "--keep-logs", source.name], package="tectonic", cwd=work_dir)
+        document = Document(note, work_dir)
+        if day := metadata.get("date"):
+            text = f"{day:%B} {day.day}, {day.year}"
+            document.ast["meta"]["date"] = {"t": "MetaInlines", "c": [{"t": "Str", "c": text}]}
+            # Also use this date inside the file, so that the same note gives the same PDF.
+            noon = datetime(day.year, day.month, day.day, 12, tzinfo=timezone.utc)
+            environment["SOURCE_DATE_EPOCH"] = str(int(noon.timestamp()))
+        source.write_text(document.latex(), encoding="utf-8")
+        run(
+            ["tectonic", "-X", "compile", "--keep-logs", source.name],
+            package="tectonic", cwd=work_dir, env=environment,
+        )
         check_log((work_dir / "note.log").read_text(encoding="utf-8", errors="replace"))
-        out = BUILD_DIR / note.parent.name / f"{note.stem}.pdf"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(work_dir / "note.pdf", out)
-    return out
+        paths = [BUILD_DIR / note.parent.name / f"{note.stem}.pdf"]
+        if metadata.get("paper"):
+            paths.append(note.with_name("paper.pdf"))
+        for path in paths:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(work_dir / "note.pdf", path)
+    return paths
 
 
 def main() -> None:
@@ -411,10 +445,10 @@ def main() -> None:
     parser.add_argument("--no-open", action="store_true", help="only write the PDF")
     args = parser.parse_args()
 
-    out = typeset(find_note(args.note))
-    print(out)
+    paths = typeset(find_note(args.note))
+    print(*paths, sep="\n")
     if not args.no_open:
-        subprocess.run(["open", out], check=True)
+        subprocess.run(["open", paths[0]], check=True)
 
 
 if __name__ == "__main__":
