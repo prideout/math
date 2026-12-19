@@ -6,8 +6,7 @@
 """Generate the SVG figures for Note 0003 (A Proof of the List 1-2-3 Conjecture).
 
 The sums in Figure 1 are computed from the chosen labels, and the matchings in
-Figure 3 are checked to have the largest deficiency of all sets of edges. Figure 2
-is a Mermaid diagram in the note itself.
+Figure 2 are checked to have the largest deficiency of all sets of edges.
 
 The figures have no background, and their colors are legible on both the light
 and the dark theme of GitHub.
@@ -15,7 +14,6 @@ and the dark theme of GitHub.
 
 from __future__ import annotations
 
-import math
 from itertools import combinations
 from pathlib import Path
 
@@ -79,12 +77,6 @@ class Figure:
         if label != "":
             self.text(*p, label, fill="#FFFFFF")
 
-    def block(self, x: float, y: float, width: float, height: float, color: str, opacity: float) -> None:
-        self.items.append(
-            f'<rect x="{x}" y="{y}" width="{width}" height="{height}" fill="{color}" '
-            f'fill-opacity="{opacity}" stroke="{GRAY}" stroke-width="1.5"/>'
-        )
-
     def save(self, name: str) -> None:
         path = OUT_DIR / name
         path.write_text(
@@ -132,7 +124,7 @@ def figure1() -> None:
     fig.save("figure1.svg")
 
 
-def figure3() -> None:
+def figure2() -> None:
     """The matching M and the set D = N(M) in two trees."""
     fig = Figure(170)
 
@@ -157,31 +149,9 @@ def figure3() -> None:
     draw(spine + teeth, [(i, i + 1) for i in range(4)] + sorted(pairs), pairs)
     fig.text(580, 154, "(b)")
 
-    fig.save("figure3.svg")
-
-
-def figure4() -> None:
-    """The blocks of the coefficient matrix of the differences."""
-    fig = Figure(235)
-    left, top, columns, rows = 290, 40, (110, 190), (65, 115)
-    fig.block(left, top, columns[0], rows[0], BLUE, 0.15)
-    fig.block(left + columns[0], top, columns[1], rows[0], GRAY, 0)
-    fig.block(left, top + rows[0], columns[0], rows[1], GRAY, 0.1)
-    fig.block(left + columns[0], top + rows[0], columns[1], rows[1], ORANGE, 0.15)
-
-    x = (left + columns[0] / 2, left + columns[0] + columns[1] / 2)
-    y = (top + rows[0] / 2, top + rows[0] + rows[1] / 2)
-    fig.italic(x[0], 22, "D")
-    fig.italic(x[1], 22, "E \\ D")
-    fig.italic(left - 18, y[0], "M")
-    fig.italic(left - 30, y[1], "E \\ M")
-    fig.italic(x[0], y[0], "A", fill=BLUE)
-    fig.text(x[1], y[0], 0)
-    fig.italic(x[1], y[1], "B", fill=ORANGE)
-    fig.save("figure4.svg")
+    fig.save("figure2.svg")
 
 
 if __name__ == "__main__":
     figure1()
-    figure3()
-    figure4()
+    figure2()

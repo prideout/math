@@ -1,15 +1,8 @@
-Let $`G`$ be a finite simple graph with no connected component isomorphic to
-$`K_2`$, and let every edge of $`G`$ be assigned a list of three distinct real
-numbers. We prove that one can choose a label for each edge from its list so
-that any two adjacent vertices have different sums of incident labels. This is
-the List 1-2-3 Conjecture of Bartnicki, Grytczuk, and Niwczyk. We also prove the
-stronger conjecture of Wong and Zhu, in which each sum has a fixed offset. By
-the Combinatorial Nullstellensatz, it is enough that a certain product of linear
-forms, one for each edge, contains a monomial in which every exponent is at most
-$`2`$. We deduce this from a theorem on permanents that was proved independently
-in recent manuscripts by Wu and Yang and by Davis. The factors to which that
-theorem does not apply belong to the edges of a matching, and are treated by an
-elementary argument. The same method proves a more general statement about
-claw-free graphs, in which the two conjectures are the case of line graphs. The
-proofs of both conjectures, and of the theorem on permanents, are formalized in
-Lean 4.
+We prove the List 1-2-3 Conjecture. In a finite simple graph without isolated
+edges, one can label each edge from its own list of three distinct real numbers
+so that adjacent vertices have different sums of incident labels. As Wong and
+Zhu conjectured, this remains true with a prescribed real offset added to each
+vertex sum. We satisfy the inequalities on a matching greedily. Wu and Yang's
+weighted permanent theorem and Alon's Combinatorial Nullstellensatz give the
+remaining labels. We also sketch an extension to weighted neighborhood sums
+on claw-free graphs.

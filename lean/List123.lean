@@ -45,9 +45,9 @@ variable {E : Type} {R D : Finset E} (A : E → E → ℝ)
 private def Certified (R D : Finset E) : Prop :=
   ∃ d : E → ℕ, (∀ j, d j ≤ 2) ∧ R.card = budget d D ∧ weight (flip A) d D R ≠ 0
 
-/-- Lemma 2 of the note. Double each column. Hall's inequality then gives the expansion needed
-for Davis's selection theorem. The multiplicity of each chosen column is
-at most two. Transposing converts the selected coefficient back to ours. -/
+/-- The coefficient bound used in the affine forms lemma. Doubling each column turns Hall's
+inequality into the expansion needed for Davis's selection theorem. Each column is chosen at
+most twice. Transposing converts the selected coefficient back to ours. -/
 private theorem hall_weight (hall : ∀ S ⊆ R, S.card ≤ (hits A D S).card) :
     Certified A R D := by
   classical
@@ -76,8 +76,8 @@ private theorem hall_weight (hall : ∀ S ⊆ R, S.card ≤ (hits A D S).card) :
   rw [weight, eq, squarefree_eq (flip A) (Subset.refl R) size] at hw
   exact right_ne_zero_of_mul hw
 
-/-- The factor `A` of the note. On an independent set of rows each variable occurs at most twice.
-Any nonzero term works. The expansion identifies the factors that use it. -/
+/-- For the rows of the matching, each variable occurs at most twice. Any monomial with
+nonzero coefficient works. The expansion identifies the factors that use it. -/
 private theorem sparse_weight (hne : ∀ i ∈ R, ∃ j ∈ D, A i j ≠ 0)
     (cap : ∀ j, (R.filter fun i ↦ A i j ≠ 0).card ≤ 2) :
     Certified A R D := by
@@ -118,7 +118,7 @@ private theorem sparse_weight (hne : ∀ i ∈ R, ∃ j ∈ D, A i j ≠ 0)
 
 variable [Fintype E] [DecidableEq E]
 
-/-- Lemma 3 of the note. Take the isolated members of a maximum-deficiency set of rows.
+/-- Take the isolated members of a maximum-deficiency set of rows.
 They still maximize deficiency, so the remaining rows satisfy Hall's
 condition after deleting the variables used by these members. -/
 private theorem split_rows (symm : ∀ i j, A i j ≠ 0 → A j i ≠ 0) :
@@ -223,7 +223,7 @@ theorem differenceCoeff_ne_zero (e f : G.edgeSet) :
     · simp [differenceCoeff, hf, show e.val.out.2 ∉ f.val from fun h ↦ hboth ⟨hf, h⟩]
     · simp [differenceCoeff, hf, show e.val.out.1 ∉ f.val from fun h ↦ hboth ⟨h, hf⟩]
 
-/-- Lemma 3(a) of the note: every variable occurs in at most two differences of a matching. -/
+/-- Every variable occurs in at most two differences of a matching. -/
 private theorem card_filter_le_two (m : Finset G.edgeSet)
     (hm : ∀ e ∈ m, ∀ f ∈ m, differenceCoeff e f = 0) (f : G.edgeSet) :
     #{e ∈ m | differenceCoeff e f ≠ 0} ≤ 2 := by
