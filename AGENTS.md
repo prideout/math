@@ -1,0 +1,104 @@
+This repo is a collection of math notes (theorems, conjectures, and proofs)
+written in Markdown that is wrapped to 80 columns and renders nicely with the
+GitHub Markdown Renderer. It also has accompanying scripts and Lean code.
+
+Top level structure of the rep:
+
+    README.md
+    AGENTS.md
+    /notes
+    /scripts
+    /lean
+    /references
+    /.agents/skills
+
+For example:
+
+    /notes/0001/list-1-2-3.md
+    /notes/0001/figure1.png
+    /notes/0001/figure2.png
+    /notes/0002/combinatorial-nullstellensatz.md
+
+The README.md at the root has a table that links to each to the md file in each
+note.
+
+In general when writing code, it is acceptable to assume it is only invoked on
+macOS (no need for cross platform considerations). However all Python scripts
+should use `uv`, not system Python.
+
+Agent skills live in `/.agents/skills/<name>`, where most agents look for them.
+Claude Code only looks in `/.claude/skills`, so give each skill a symlink there:
+`ln -s ../../.agents/skills/<name> .claude/skills/<name>`.
+
+# Notes
+
+Directly below its title, each note should have a table of contents: a bulleted
+list that links to every `##` section, e.g. `- [Introduction](#introduction)`.
+Keep it in sync when adding, renaming, or removing sections.
+
+Each note should first have an introduction section that makes the precise
+top-level mathematical statement, then perhaps restates it less formally.
+The introduction should break down the statement to explain it what it means,
+give examples, and show figures if appropriate (figures are especially important
+for graph theory notes).
+
+If the note is principally comprised of a proof, then the section after the
+introduction should be a high-level `Proof sketch`. This possibly includes a
+numbered list for the varous steps and lemmas, and maybe a DAG diagram of how
+the lemmas fit together.
+
+Proofs should not be as detailed as an ordinary academic whitepaper; this repo
+has a Lean folder to provide rigour. Proofs can and should leverage established
+theorems and lemmas without re-proving them on the way. 
+
+The last two sections of the markdown document should be `References` and
+`Lean formalization`; the latter should have only a snippet of lean
+code, e.g. a formalization of the original statement, not the entire
+proof. The purpose of this section is mostly to provide a link to the
+corresponding code in `<root>/lean/...`.
+
+# Markdown math
+
+GitHub renders `$…$`, `` $`…`$ ``, `$$…$$` and ```` ```math ```` blocks, but it
+parses the Markdown before MathJax sees the TeX.
+
+What goes wrong:
+
+- Inside `$…$` and `$$…$$`, `\{` loses its backslash, `\\` becomes `\`, `\,`
+  becomes `,`, and `_` or `*` can turn into emphasis. Any backslash before
+  punctuation is affected.
+- A line inside a `$$` block that starts with `- ` becomes a list item.
+- A ```` ```math ```` block renders at the top level and in block quotes, but
+  inside a list item it stays a code block.
+- In a ```` ```math ```` block, `\\` at the end of a line becomes `\\\`.
+- `\(…\)` and `\[…\]` are not math at all.
+- `` $`…`$ `` is the only form whose content GitHub passes to MathJax
+  untouched, wherever it appears.
+
+How to write math:
+
+- Inline: `` $`…`$ `` always works. Plain `$…$` is fine only when Markdown
+  leaves the formula alone: no backslash before punctuation (`\{`, `\}`, `\,`,
+  `\;`, `\!`, `\|`, `\\`), no `_`, `*`, `<` or `&`, no space just inside the
+  dollars, and no letter or digit just outside them.
+- Display math on lines of its own at the top level: a ```` ```math ````
+  block. Give any line that ends in `\\` a trailing space (TeX ignores it). A
+  one-line `$$…$$` is fine only if Markdown leaves its content alone.
+- Display math inside a list item, or after text on the same line: one line of
+  `` $`\displaystyle …`$ ``. Environments become their inline forms (`align`
+  → `aligned`, `alignat` → `alignedat`, `gather` and `multline` →
+  `gathered`); drop `\label` and `\nonumber`, and write `\tag{3}` as
+  `\qquad(3)`.
+- In a table cell, write `|` inside math as `\|`.
+- On a line that has math, write a literal dollar sign as `\$`.
+- Never use `\(…\)` or `\[…\]`.
+- Keep each inline formula on one line when wrapping to 80 columns; let the
+  line run long rather than break inside a formula.
+
+To check a file, render it with GitHub's renderer and read the TeX inside each
+`<math-renderer>` element: `gh api markdown -f mode=gfm -F text=@FILE`.
+
+# Lean
+
+Use mathlib to the fullest extent possible; don't re-define things if they are
+already in mathlib.
