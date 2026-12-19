@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="266" viewBox="0 0 800 266" fill="none" stroke-width="3.4" stroke-linecap="round" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle">
+<title>Three closures of a twisted loop clasping a Hopf link</title>
+<g transform="translate(132 158)">
+<g transform="matrix(0 1 1 0 0 0)">
+<g transform="translate(-114 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#697785"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#697785"/></g>
+<g transform="translate(-82 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#697785"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#697785"/></g>
+</g>
+<g transform="scale(-1 1)">
+<path d="M 16 -130 C 16 -161 111 -161 111 -104 V 46 C 111 79 72 79 72 46 V 32 M 72 -32 V -39 C 72 -59 16 -47 16 -66" stroke="#697785"/>
+<path transform="translate(72 -39) scale(1 -1)" d="M -5 -5 L 0 6 L 5 -5 Z" fill="#697785"/>
+<path d="M 72 -32 V -23 M 72 -9 V 32" stroke="#697785"/>
+<path d="M 48 -16 H 72" stroke="#306EC3"/>
+<path d="M 48 16 H 65" stroke="#306EC3"/>
+<path d="M 72 -16 C 92 -16 94 9 79 15" stroke="#306EC3"/>
+<path transform="translate(89 0) scale(1 1)" d="M -5 -5 L 0 6 L 5 -5 Z" fill="#306EC3"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M 16 -130 C 16 -161 111 -161 111 -104 V 46 C 111 79 72 79 72 46 V 32 M 72 -32 V -39 C 72 -59 16 -47 16 -66" stroke="#697785"/>
+<path transform="translate(72 -39) scale(1 -1)" d="M -5 -5 L 0 6 L 5 -5 Z" fill="#697785"/>
+<path d="M 72 -32 V 9 M 72 23 V 32" stroke="#697785"/>
+<path d="M 48 16 H 72" stroke="#306EC3"/>
+<path d="M 48 -16 H 65" stroke="#306EC3"/>
+<path d="M 72 16 C 92 16 94 -9 79 -15" stroke="#306EC3"/>
+<path transform="translate(89 0) scale(1 1)" d="M -5 -5 L 0 6 L 5 -5 Z" fill="#306EC3"/>
+</g>
+<g transform="translate(-32 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#306EC3"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#306EC3"/></g>
+<g transform="translate(0 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#306EC3"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#306EC3"/></g>
+<g transform="translate(32 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#306EC3"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#306EC3"/></g>
+<text y="99" fill="#697785">(a)</text>
+</g>
+<g transform="translate(400 158)">
+<g transform="matrix(0 1 1 0 0 0)">
+<g transform="translate(-114 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#697785"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#697785"/></g>
+<g transform="translate(-82 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#697785"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#697785"/></g>
+</g>
+<g transform="scale(-1 1)">
+<path d="M 16 -130 C 16 -161 111 -161 111 -104 V 46 C 111 79 72 79 72 46 V 32 M 72 -32 V -39 C 72 -59 16 -47 16 -66" stroke="#697785"/>
+<path transform="translate(72 -39) scale(1 -1)" d="M -5 -5 L 0 6 L 5 -5 Z" fill="#697785"/>
+<path d="M 72 -32 V 9 M 72 23 V 32" stroke="#697785"/>
+<path d="M 48 16 H 72" stroke="#306EC3"/>
+<path d="M 48 -16 H 65" stroke="#306EC3"/>
+<path d="M 72 16 C 92 16 94 -9 79 -15" stroke="#306EC3"/>
+<path transform="translate(89 0) scale(1 -1)" d="M -5 -5 L 0 6 L 5 -5 Z" fill="#306EC3"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M 16 -130 C 16 -161 111 -161 111 -104 V 46 C 111 79 72 79 72 46 V 32 M 72 -32 V -39 C 72 -59 16 -47 16 -66" stroke="#697785"/>
+<path transform="translate(72 -39) scale(1 -1)" d="M -5 -5 L 0 6 L 5 -5 Z" fill="#697785"/>
+<path d="M 72 -32 V -23 M 72 -9 V 32" stroke="#697785"/>
+<path d="M 48 -16 H 72" stroke="#306EC3"/>
+<path d="M 48 16 H 65" stroke="#306EC3"/>
+<path d="M 72 -16 C 92 -16 94 9 79 15" stroke="#306EC3"/>
+<path transform="translate(89 0) scale(1 -1)" d="M -5 -5 L 0 6 L 5 -5 Z" fill="#306EC3"/>
+</g>
+<g transform="translate(-32 0) scale(-1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#306EC3"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#306EC3"/></g>
+<g transform="translate(0 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#306EC3"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#306EC3"/></g>
+<g transform="translate(32 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#306EC3"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#306EC3"/></g>
+<text y="99" fill="#697785">(b)</text>
+</g>
+<g transform="translate(668 158)">
+<g transform="matrix(0 1 1 0 0 0)">
+<g transform="translate(-114 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#697785"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#697785"/></g>
+<g transform="translate(-82 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#697785"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#697785"/></g>
+</g>
+<g transform="scale(-1 1)">
+<path d="M 16 -130 C 16 -161 111 -161 111 -104 V 46 C 111 79 72 79 72 46 V 32 M 72 -32 V -39 C 72 -59 16 -47 16 -66" stroke="#697785"/>
+<path transform="translate(72 -39) scale(1 -1)" d="M -5 -5 L 0 6 L 5 -5 Z" fill="#697785"/>
+<path d="M 72 -32 V -23 M 72 -9 V 32" stroke="#697785"/>
+<path d="M 48 -16 H 72" stroke="#306EC3"/>
+<path d="M 48 16 H 65" stroke="#306EC3"/>
+<path d="M 72 -16 C 92 -16 94 9 79 15" stroke="#306EC3"/>
+<path transform="translate(89 0) scale(1 1)" d="M -5 -5 L 0 6 L 5 -5 Z" fill="#306EC3"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M 16 -130 C 16 -161 111 -161 111 -104 V 46 C 111 79 72 79 72 46 V 32 M 72 -32 V -39 C 72 -59 16 -47 16 -66" stroke="#697785"/>
+<path transform="translate(72 -39) scale(1 -1)" d="M -5 -5 L 0 6 L 5 -5 Z" fill="#697785"/>
+<path d="M 72 -32 V 9 M 72 23 V 32" stroke="#697785"/>
+<path d="M 48 16 H 72" stroke="#306EC3"/>
+<path d="M 48 -16 H 65" stroke="#306EC3"/>
+<path d="M 72 16 C 92 16 94 -9 79 -15" stroke="#306EC3"/>
+<path transform="translate(89 0) scale(1 1)" d="M -5 -5 L 0 6 L 5 -5 Z" fill="#306EC3"/>
+</g>
+<g transform="translate(-32 0) scale(-1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#306EC3"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#306EC3"/></g>
+<g transform="translate(0 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#306EC3"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#306EC3"/></g>
+<g transform="translate(32 0) scale(1 1)"><path d="M -16 -16 C -5 -16 5 16 16 16" stroke="#306EC3"/><path d="M -16 16 C -12 16 -8 11 -4 6 M 4 -6 C 8 -11 12 -16 16 -16" stroke="#306EC3"/></g>
+<text y="99" fill="#697785">(c)</text>
+</g>
+</svg>

@@ -18,6 +18,36 @@ $`s(v) = \sum_{e \ni v} x_e`$ for the sum of the labels at $`v`$.
 **Theorem 1** (List 1-2-3 Conjecture [1]). One can choose labels with
 $`s(u) \neq s(v)`$ for all $`uv \in E`$.
 
+Less formally, each edge has its own list of three real numbers (possibly zero
+or negative), and we must pick one label from each list so that adjacent
+vertices have different sums of incident labels. Non-adjacent vertices may
+share a sum. When every edge has the list $`\{1, 2, 3\}`$, we are simply
+choosing labels from $`1, 2, 3`$; Theorem 1 says that arbitrary three-element
+lists still suffice.
+
+Three small graphs illustrate these conditions (Figure 1):
+
+- On $`K_2`$ (an isolated edge), any label $`x`$ gives both endpoints sum $`x`$,
+  so isolated edges must be excluded.
+- On the two-edge path $`P_3`$, labeling both edges $`1`$ gives sums
+  $`1, 2, 1`$, which is valid since the tied vertices are not adjacent.
+- On the triangle $`K_3`$, each vertex sum is the total of all three labels
+  minus the opposite edge's label, so all three edges need distinct labels. A
+  common list $`\{1, 2\}`$ therefore fails.
+
+![Labelings of K2, P3, and K3](figure1.svg)
+
+*Figure 1. Any label $`x`$ fails on $`K_2`$; $`P_3`$ allows tied non-adjacent
+sums; a common list $`\{1, 2\}`$ fails on $`K_3`$.*
+
+Figure 2 shows a larger example in which every edge has a different list.
+
+![Two choices of labels from the same lists](figure2.svg)
+
+*Figure 2. The bold choices in (a) are invalid because both ends of the red
+edge have sum $`1`$. Changing the upper left label from $`1`$ to $`2`$ gives
+the valid labeling in (b).*
+
 **Theorem 2** (Wong–Zhu Conjecture [2]). Given a real offset $`b_v`$ at each
 vertex $`v`$, one can choose the labels so that $`b_u + s(u) \neq b_v + s(v)`$
 for every edge $`uv \in E`$.
@@ -27,40 +57,38 @@ has one prescribed value and each edge has three choices. Theorem 1 is the
 case of zero offsets. Viewing the edges of $`G`$ as vertices led us to a
 likely generalization to claw-free graphs (Theorem 3).
 
-![Two choices of labels from the same lists](figure1.svg)
-
-*Figure 1. The bold choices in (a) are invalid because both ends of the red
-edge have sum $`1`$. Changing the upper left label from $`1`$ to $`2`$ gives
-the valid labeling in (b).*
-
-With zero offsets, an isolated edge forces equal sums. A triangle needs three
-distinct labels since each sum is the total minus the opposite edge's label.
-Thus a common list $`\{1,2\}`$ fails.
-
 ## Proof sketch
 
-An edge's own label cancels from the difference at its ends. On the path in
-Figure 2(a), with offsets $`b_1,\ldots,b_4`$ from left to right, the outer
-edges require
+We prove Theorem 2 directly and recover Theorem 1 by setting all offsets to
+zero. On any edge $`uv`$, the edge's own label cancels from
+$`b_u + s(u) \neq b_v + s(v)`$, leaving a linear inequality in the labels of its
+neighboring edges.
 
-```math
-x_2 \neq b_1-b_2 \qquad \text{and} \qquad x_2 \neq b_4-b_3.
-```
+Our main tool (the lemma below) solves a system of such inequalities from
+three-element lists whenever every $`k`$ inequalities together involve at least
+$`k`$ variables. A graph can violate this condition, as Figure 3 shows:
 
-We can choose $`x_2`$ first since its list has three elements. For instance,
-with offsets $`1,0,0,2`$ and list $`\{1,2,3\}`$, we must take $`x_2=3`$. The
-middle edge then requires only $`b_2+x_1 \neq b_3+x_3`$.
+![A three-edge path P4 and a tree with five pendant edges](figure3.svg)
 
-![A three-edge path and a tree with five pendant edges](figure2.svg)
+*Figure 3. In both trees, the blue edges form a matching with more edges than
+orange neighbors.*
 
-*Figure 2. The orange labels determine the differences on the blue edges.*
+- On the three-edge path $`P_4`$ in (a), canceling $`x_1`$ on the left blue edge
+  gives $`x_2 \neq b_1 - b_2`$, and canceling $`x_3`$ on the right gives
+  $`x_2 \neq b_4 - b_3`$: two inequalities in one orange variable $`x_2`$.
+- On the tree in (b), the five blue pendant edges depend only on the four orange
+  spine edges: five inequalities in four variables.
 
-The lemma below applies if any $`k`$ inequalities together involve at least
-$`k`$ variables. The blue edges violate this condition in both examples. In
-(b) five inequalities involve only four variables. Yet the blue edges form
-a *matching*, a set of pairwise disjoint edges, so each orange label affects
-at most two of these inequalities. We will handle a matching greedily and
-apply the lemma to the rest.
+In both cases the blue edges form a *matching* (no two share a vertex), so each
+orange edge touches at most two of them. The proof splits any graph the same
+way:
+
+1. Find a matching of edges with the largest surplus of inequalities over
+   neighboring variables.
+2. Label its neighboring edges greedily: each affects at most two matching
+   inequalities, leaving at least one valid choice out of three.
+3. Apply the lemma to the remaining edges, which by step 1 now satisfy its
+   condition.
 
 ## A lemma on affine forms
 

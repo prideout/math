@@ -1,9 +1,8 @@
-The Jones Unknot Conjecture states that the unknot is the only knot whose Jones
-polynomial is equal to $`1`$. We state the conjecture and briefly describe its
-status. It holds for alternating knots, and has been verified by computer for
-all knots with at most $`24`$ crossings. The analogous statement for links is
-false, by a construction of Eliahou, Kauffman, and Thistlethwaite, whereas
-Khovanov homology, which refines the Jones polynomial, detects the unknot by a
-theorem of Kronheimer and Mrowka. A proof of the conjecture was announced in a
-2026 preprint, but has not been independently confirmed, so we treat the
-conjecture as open.
+The Jones Unknot Conjecture asks whether $`V_K(t)=1`$ forces a knot $`K`$ to
+be the unknot. We give a counterexample to a step in the proposed proof by
+Carmi and Cohen. At a crossing of the trefoil, their construction requires a
+degree bound of $`20`$ independent of the twist length $`L`$. The Jones skein
+relation gives degree $`2L+11`$ in their expansion for every odd $`L\ge5`$.
+We also adapt an argument of Ichihara and Kishimoto to show that whenever
+$`V_K\ne1`$, the order of vanishing of $`V_K(t)-1`$ at $`t=1`$ is strictly
+less than the span of $`V_K`$. The conjecture remains open.

@@ -17,4 +17,5 @@ uses, under its own license.
 | :----- | :--- |
 | [`Antimagic.lean`](Antimagic.lean) | [0001 — The Antimagic Graph Conjecture](../notes/0001/antimagic-graph-conjecture.md) |
 | [`List123.lean`](List123.lean) | [0003 — A Proof of the List 1-2-3 Conjecture](../notes/0003/list-1-2-3-conjecture.md) |
+| [`Jones.lean`](Jones.lean) | [0005 — The Jones Unknot Conjecture](../notes/0005/jones-unknot-conjecture.md) |
 | [`Ringel.lean`](Ringel.lean) | [0006 — Ringel's Conjecture for Large Trees](../notes/0006/ringels-conjecture-for-large-trees.md) |
