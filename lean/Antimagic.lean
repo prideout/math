@@ -36,7 +36,7 @@ several concrete graphs.
 
 open Finset SimpleGraph
 
-namespace PrideoutMath
+namespace LittleGrasshopper
 
 /-- The sum of edge labels incident to vertex `v` under an edge labeling `ℓ`. -/
 def vertexSum {V : Type*} (G : SimpleGraph V) [G.LocallyFinite] (ℓ : Sym2 V → ℕ) (v : V) : ℕ :=
@@ -272,4 +272,4 @@ theorem isAntimagic_petersenGraph : IsAntimagic petersenGraph := by
     (isAntimagicLabeling_iff_finset _ _).mpr ?_⟩
   decide
 
-end PrideoutMath
+end LittleGrasshopper

@@ -199,9 +199,8 @@ The graph $`K_2`$ is excluded throughout.
 A related problem drops the bijection onto $`\{1, \dots, m\}`$, and requires
 only that *adjacent* vertices have distinct sums under a labeling
 $`\ell : E \to \{1, 2, 3\}`$. This is the **1-2-3 Theorem**, conjectured by
-Karoński, Łuczak, and Thomason in 2004 and proved by Keusch in 2024. It and its
-list-coloring generalization, the **List 1-2-3 Conjecture**, are the subjects of
-the next two notes in this collection.
+Karoński, Łuczak, and Thomason in 2004 and proved by Keusch in 2024. Its
+list-coloring generalization is known as the **List 1-2-3 Conjecture**.
 
 ## References
 
@@ -236,7 +235,7 @@ $`K_2`$ obstruction, the vertex-sum handshaking identity
 $`\sum_v s_\ell(v) = m(m + 1)`$, and machine-checked antimagic labelings for
 $`K_1`$, $`P_3`$, $`P_4`$, $`C_3`$, $`C_4`$, $`K_4`$, and the Petersen graph
 from [Figure 2](figure2.svg), is formalized in
-[`lean/PrideoutMath/Antimagic.lean`](../../lean/PrideoutMath/Antimagic.lean):
+[`lean/Antimagic.lean`](../../lean/Antimagic.lean):
 
 ```lean
 /-- The sum of edge labels incident to vertex `v` under an edge labeling `ℓ`. -/

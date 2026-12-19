@@ -36,6 +36,10 @@ Directly below its title, each note should have a table of contents: a bulleted
 list that links to every `##` section, e.g. `- [Introduction](#introduction)`.
 Keep it in sync when adding, renaming, or removing sections.
 
+Notes should be independent of each other. Each one should define the terms it
+uses and make sense on its own, without linking to other notes, relying on their
+results, or mentioning their place in the collection (e.g. "the next note").
+
 Each note should first have an introduction section that makes the precise
 top-level mathematical statement, then perhaps restates it less formally.
 (although not "pop sci" informal, e.g. do NOT make silly analogies, or casually
