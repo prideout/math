@@ -23,7 +23,8 @@ Coding agents can use these skills. For example, ask for "a snapshot of note 6".
 ## Tooling
 
 - **Figures:** Regenerate figures for a note with `uv`, e.g.
-  `uv run scripts/0001/generate_figures.py`.
+  `uv run scripts/0001/generate_figures.py`. Note 0004 also needs Blender in
+  `/Applications`.
 - **Formalizations:** Build the Lean 4 library in [`lean/`](lean/) with
   `(cd lean && lake build)`.
 

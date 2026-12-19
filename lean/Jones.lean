@@ -6,7 +6,10 @@ module
 
 public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 public import Mathlib.Algebra.Polynomial.Laurent
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -22,7 +25,9 @@ crossing indistinguishable.
 
 The second part proves the span bounds in the note from the stated polynomial
 divisibilities, using the positive reciprocal argument of Ichihara and Kishimoto.
-Neither the topology nor the special values of the Jones polynomial are formalized.
+
+The final part proves the four-braid writhe bound from the unitary trace formula.
+The topology, special values, and braid representations are inputs to these arguments.
 -/
 
 @[expose] public section
@@ -218,5 +223,176 @@ theorem higher_order_bound {V : ℤ[X]} {u v n d : ℕ} (hd : 0 < d)
     degree_factor (n + 1) d hd, natDegree_add_eq_right_of_natDegree_lt (by simp),
     natDegree_X_pow] at bound
   omega
+
+section FourBraid
+
+open Real ComplexConjugate
+
+/-- The discriminant of the characteristic polynomial, divided by the square
+of the determinant. Here the determinant is exp(iπ/3) and the trace is x + iy. -/
+private noncomputable def disc (x y : ℝ) : ℝ :=
+  (x ^ 2 + y ^ 2) ^ 2 - 4 * x ^ 3 + 12 * x * y ^ 2 +
+    4 * √3 * y * (y ^ 2 - 3 * x ^ 2) + 18 * (x ^ 2 + y ^ 2) - 27
+
+private lemma unit_conj {a : ℂ} (ha : ‖a‖ = 1) : a * conj a = 1 := by
+  rw [Complex.mul_conj', ha, Complex.ofReal_one, one_pow]
+
+private lemma unit_diff {a b : ℂ} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) :
+    (a * b) * conj (a - b) = -(a - b) := by
+  rw [map_sub]
+  linear_combination b * unit_conj ha - a * unit_conj hb
+
+/-- For three roots on the unit circle, the scaled discriminant is the negative
+of the squared absolute value of the Vandermonde determinant. -/
+private lemma unit_disc {a b c z u : ℂ} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hc : ‖c‖ = 1)
+    (sum : a + b + c = z) (prod : a * b * c = u)
+    (ur : u.re = 1 / 2) (ui : u.im = √3 / 2) : disc z.re z.im ≤ 0 := by
+  let v := (a - b) * (b - c) * (c - a)
+  have hu : ‖u‖ = 1 := by simp [← prod, ha, hb, hc]
+  have h₁ : u * conj z = a * b + b * c + c * a := by
+    rw [← prod, ← sum, map_add, map_add]
+    linear_combination b * c * unit_conj ha + a * c * unit_conj hb + a * b * unit_conj hc
+  have h₂ : u ^ 2 * conj v = -v := by
+    calc
+      _ = (a * b * conj (a - b)) * (b * c * conj (b - c)) * (c * a * conj (c - a)) := by
+        simp only [v, ← prod, map_mul]
+        ring
+      _ = -v := by rw [unit_diff ha hb, unit_diff hb hc, unit_diff hc ha]; unfold v; ring
+  have e : (z * conj z) ^ 2 - 4 * (conj u * z ^ 3 + u * conj z ^ 3) +
+      18 * (z * conj z) - 27 = -(v * conj v) := by
+    apply mul_left_cancel₀ (pow_ne_zero 2 (show u ≠ 0 from norm_ne_zero_iff.mp (by simp [hu])))
+    calc
+      _ = z ^ 2 * (u * conj z) ^ 2 - 4 * (u * (u * conj u) * z ^ 3 + (u * conj z) ^ 3)
+          + 18 * u * z * (u * conj z) - 27 * u ^ 2 := by ring
+      _ = v ^ 2 := by rw [unit_conj hu, h₁, ← sum, ← prod]; unfold v; ring
+      _ = -v * (u ^ 2 * conj v) := by rw [h₂]; ring
+      _ = _ := by ring
+  rw [Complex.mul_conj v] at e
+  have h := congrArg Complex.re e
+  simp only [pow_succ, pow_zero, one_mul, Complex.mul_re, Complex.mul_im, Complex.add_re,
+    Complex.sub_re, Complex.neg_re, Complex.ofReal_re, Complex.re_ofNat, Complex.im_ofNat,
+    Complex.conj_re, Complex.conj_im, ur, ui] at h
+  unfold disc
+  linarith only [h, Complex.normSq_nonneg v]
+
+private lemma sqrt_three_lb : (433 : ℝ) / 250 ≤ √3 := by
+  nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg 3]
+
+/-- On this rectangle the discriminant increases in both coordinates.
+Use finite differences to keep the lower bound rational. -/
+private lemma disc_pos {x y : ℝ} (hx : 27 / 100 ≤ x) (hx' : x ≤ 1 / 2)
+    (hy : 969 / 1000 ≤ y) : 0 < disc x y := by
+  let a := (27 : ℝ) / 100
+  let b := (969 : ℝ) / 1000
+  have h₀ : 0 < disc a b := by
+    unfold disc a b
+    linarith only [sqrt_three_lb]
+  have ha : 0 ≤ a := by unfold a; norm_num
+  have hb : 0 ≤ b := by unfold b; norm_num
+  have xx : 0 ≤ x := ha.trans hx
+  have yy : 0 ≤ y := hb.trans hy
+  have h₁ : disc a b ≤ disc x b := by
+    have hpos : 0 ≤ 18 - 13 * (x + a) := by unfold a; linarith
+    have h : 0 ≤ (x - a) * ((x + a) * (x ^ 2 + a ^ 2 + 2 * b ^ 2) +
+        3 * (2 * b - √3 * (x + a)) ^ 2 + (x + a) * (18 - 13 * (x + a)) + 4 * x * a) :=
+      mul_nonneg (sub_nonneg.mpr hx) (by positivity)
+    unfold disc
+    linear_combination h + 3 * (x - a) * (x + a) ^ 2 *
+      Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)
+  have h₂ : disc x b ≤ disc x y := by
+    have hpos : 0 ≤ y ^ 2 + y * b + b ^ 2 - 3 * x ^ 2 := by
+      unfold b
+      nlinarith only [xx, hx', hy]
+    have h : 0 ≤ (y - b) * ((y + b) * (2 * x ^ 2 + y ^ 2 + b ^ 2 + 12 * x + 18) +
+        4 * √3 * (y ^ 2 + y * b + b ^ 2 - 3 * x ^ 2)) :=
+      mul_nonneg (sub_nonneg.mpr hy) (by positivity)
+    unfold disc
+    linear_combination h
+  exact lt_of_lt_of_le h₀ (h₁.trans h₂)
+
+/-- This is the only estimate on the dimension-two trace that is needed. -/
+private lemma pair_trace {r s : ℂ} (hr : ‖r‖ = 1) (hs : ‖s‖ = 1) (hrs : r * s = -1) :
+    (r + s).re = 0 ∧ (r + s).im ≤ 2 := by
+  have h : s = -conj r := by
+    linear_combination conj r * hrs - s * unit_conj hr
+  constructor
+  · simp [h]
+  · rw [Complex.add_im]
+    linarith [Complex.im_le_norm r, Complex.im_le_norm s]
+
+private lemma trace_bounds {d x y m : ℝ} (hd : 191 / 100 ≤ d) (hd' : d ≤ 2) (hm : m ≤ 2)
+    (hx : (d ^ 2 - 1) * x = (d ^ 4 - 3 * d ^ 2 + 1 - d) / 2)
+    (hy : (d ^ 2 - 1) * y + m = √3 * (d ^ 4 - 3 * d ^ 2 + 1 + d) / 2) :
+    0 < disc x y := by
+  have h : 0 ≤ d - 191 / 100 := by linarith
+  have hp : 0 < d ^ 2 - 1 := by nlinarith
+  have h₁ : 0 ≤ (d - 191 / 100) ^ 2 := sq_nonneg _
+  have h₂ := pow_nonneg h 3
+  have h₃ := pow_nonneg h 4
+  apply disc_pos
+  · apply le_of_mul_le_mul_left _ hp
+    linarith only [hx, h, h₁, h₂, h₃]
+  · apply le_of_mul_le_mul_left _ hp
+    have ht : 0 ≤ d ^ 3 + 2 * d ^ 2 - 1 := by linarith only [h, h₁, h₂]
+    linarith only [hx, mul_nonneg (sub_nonneg.mpr hd') ht]
+  · apply le_of_mul_le_mul_left _ hp
+    have ht : 0 ≤ d ^ 4 - 3 * d ^ 2 + 1 + d := by linarith only [h, h₁, h₂, h₃]
+    linarith only [hy, hm, h, h₁, h₂, h₃, mul_le_mul_of_nonneg_right sqrt_three_lb ht]
+
+/-- Necessary spectral data from the Jones trace of a closed four-braid with
+odd writhe w at t = exp(2iθ), if its Jones value there is 1. All eigenvalues
+are scaled by exp(-iwθ), and u is minus that phase. -/
+def FourTrace (w : ℕ) (θ : ℝ) : Prop :=
+  let d := 2 * cos θ
+  let u := Complex.exp (((π - w * θ : ℝ) : ℂ) * Complex.I)
+  ∃ a b c r s : ℂ, ‖a‖ = 1 ∧ ‖b‖ = 1 ∧ ‖c‖ = 1 ∧ ‖r‖ = 1 ∧ ‖s‖ = 1 ∧
+    a * b * c = u ∧ r * s = -1 ∧
+    ((d ^ 2 - 1 : ℝ) : ℂ) * (a + b + c) + (r + s) =
+      d * u ^ 2 + ((d ^ 4 - 3 * d ^ 2 + 1 : ℝ) : ℂ) * u
+
+/-- Under the four-braid trace formula and unitarity, Jones value 1 forces
+absolute writhe at most five. Apply this to the mirror if the writhe is negative. -/
+theorem four_braid_writhe (w : ℕ) (odd : Odd w)
+    (trace : ∀ θ : ℝ, 0 < θ → θ < π / 4 → FourTrace w θ) : w ≤ 5 := by
+  by_contra! h
+  have hw : (7 : ℝ) ≤ w := by
+    obtain ⟨n, hn⟩ := odd
+    exact_mod_cast (show 7 ≤ w by omega)
+  let θ := 2 * π / (3 * w)
+  have hp : 0 < θ := by
+    have : 0 < (w : ℝ) := by linarith
+    unfold θ
+    positivity
+  have ht : θ ≤ 3 / 10 := by
+    unfold θ
+    rw [div_le_iff₀ (by linarith : (0 : ℝ) < 3 * w)]
+    linarith [pi_lt_d2]
+  have angle : π - w * θ = π / 3 := by
+    have hn : (w : ℝ) ≠ 0 := by linarith
+    unfold θ
+    field_simp
+    ring
+  have hd : 191 / 100 ≤ 2 * cos θ := by
+    nlinarith only [hp, ht, one_sub_sq_div_two_le_cos (x := θ)]
+  obtain ⟨a, b, c, r, s, ha, hb, hc, hr, hs, abc, rs, eq⟩ :=
+    trace θ hp (by linarith [pi_gt_three])
+  set u := Complex.exp (((π - w * θ : ℝ) : ℂ) * Complex.I)
+  have ur : u.re = 1 / 2 := by rw [Complex.exp_ofReal_mul_I_re, angle, cos_pi_div_three]
+  have ui : u.im = √3 / 2 := by rw [Complex.exp_ofReal_mul_I_im, angle, sin_pi_div_three]
+  have hn := unit_disc ha hb hc rfl abc ur ui
+  obtain ⟨zero, bound⟩ := pair_trace hr hs rs
+  set z := a + b + c
+  have hx := congrArg Complex.re eq
+  have hy := congrArg Complex.im eq
+  simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, pow_two,
+    Complex.ofReal_re, Complex.ofReal_im, ur, ui, zero] at hx hy
+  rw [Complex.add_im] at bound
+  apply (not_lt_of_ge hn)
+  apply trace_bounds hd (by linarith [cos_le_one θ]) bound
+  · linarith only [hx, congrArg (fun v : ℝ ↦ (2 * cos θ) * v)
+      (Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3))]
+  · linarith only [hy]
+
+end FourBraid
 
 end LittleGrasshopper.Jones
