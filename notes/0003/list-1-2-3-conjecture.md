@@ -18,12 +18,17 @@ $`s(v) = \sum_{e \ni v} x_e`$ for the sum of the labels at $`v`$.
 **Theorem 1** (List 1-2-3 Conjecture [1]). One can choose labels with
 $`s(u) \neq s(v)`$ for all $`uv \in E`$.
 
-Less formally, each edge has its own list of three real numbers (possibly zero
-or negative), and we must pick one label from each list so that adjacent
-vertices have different sums of incident labels. Non-adjacent vertices may
-share a sum. When every edge has the list $`\{1, 2, 3\}`$, we are simply
-choosing labels from $`1, 2, 3`$; Theorem 1 says that arbitrary three-element
-lists still suffice.
+Less formally, Theorem 1 can be viewed as a two-step game:
+
+1. An adversary assigns each edge $`e`$ *any* three distinct real numbers as its
+   list $`L(e)`$—positive, negative, or zero, possibly different on every edge.
+2. After seeing the lists, we pick one label $`x_e \in L(e)`$ for each edge so
+   that adjacent vertices get different sums of incident labels (non-adjacent
+   vertices may tie).
+
+Theorem 1 says we can always win, no matter how the adversary chooses the lists.
+In particular, when every list is $`\{1, 2, 3\}`$, this reduces to choosing edge
+labels from $`1, 2, 3`$.
 
 Three small graphs illustrate these conditions (Figure 1):
 
