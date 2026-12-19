@@ -16,4 +16,4 @@ rev = "v4.37.0-rc2"
 
 [[lean_lib]]
 name = "Notes"
-roots = ["Antimagic"] # one module per note
+roots = ["Antimagic", "Ringel"] # one module per note

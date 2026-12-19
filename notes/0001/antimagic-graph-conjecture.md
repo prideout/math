@@ -227,6 +227,11 @@ list-coloring generalization is known as the **List 1-2-3 Conjecture**.
 10. Antoni Lozano, Mercè Mora, Carlos Seara, and Joaquín Tey, "Caterpillars are
     antimagic," *Mediterranean Journal of Mathematics* **18** (2021), Article
     39.
+11. Michał Karoński, Tomasz Łuczak, and Andrew Thomason, "Edge weights and
+    vertex colours," *Journal of Combinatorial Theory, Series B* **91**(1)
+    (2004), 151–157.
+12. Ralph Keusch, "A solution to the 1-2-3 conjecture," *Journal of
+    Combinatorial Theory, Series B* **166** (2024), 183–202.
 
 ## Lean formalization
 
