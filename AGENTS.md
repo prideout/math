@@ -38,9 +38,13 @@ Keep it in sync when adding, renaming, or removing sections.
 
 Each note should first have an introduction section that makes the precise
 top-level mathematical statement, then perhaps restates it less formally.
+(although not "pop sci" informal, e.g. do NOT make silly analogies, or casually
+replace terms like "graph" with "network" etc)
+
 The introduction should break down the statement to explain it what it means,
 give examples, and show figures if appropriate (figures are especially important
-for graph theory notes).
+for graph theory notes). Figures should not be too busy and should be spare with
+text. Figure captions should be very brief. Prefer SVG over PNG.
 
 If the note is principally comprised of a proof, then the section after the
 introduction should be a high-level `Proof sketch`. This possibly includes a
