@@ -15,8 +15,8 @@ edge shares a vertex with another edge. Give each edge $`e`$ a list $`L(e)`$ of
 three distinct real numbers. For a choice of labels $`x_e \in L(e)`$, write
 $`s(v) = \sum_{e \ni v} x_e`$ for the sum of the labels at $`v`$.
 
-**Theorem 1** (List 1-2-3 Conjecture [1]). One can choose the labels so that
-$`s(u) \neq s(v)`$ for every edge $`uv \in E`$.
+**Theorem 1** (List 1-2-3 Conjecture [1]). One can choose labels with
+$`s(u) \neq s(v)`$ for all $`uv \in E`$.
 
 **Theorem 2** (Wong–Zhu Conjecture [2]). Given a real offset $`b_v`$ at each
 vertex $`v`$, one can choose the labels so that $`b_u + s(u) \neq b_v + s(v)`$
@@ -24,7 +24,8 @@ for every edge $`uv \in E`$.
 
 Wong and Zhu call this property *$`(1,3)`$-choosability*, since each vertex
 has one prescribed value and each edge has three choices. Theorem 1 is the
-case of zero offsets.
+case of zero offsets. Viewing the edges of $`G`$ as vertices led us to a
+likely generalization to claw-free graphs (Theorem 3).
 
 ![Two choices of labels from the same lists](figure1.svg)
 
