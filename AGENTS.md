@@ -29,6 +29,7 @@ should use `uv`, not system Python.
 Agent skills live in `/.agents/skills/<name>`, where most agents look for them.
 Claude Code only looks in `/.claude/skills`, so give each skill a symlink there:
 `ln -s ../../.agents/skills/<name> .claude/skills/<name>`.
+List every skill in the table in `README.md`.
 
 # Notes
 

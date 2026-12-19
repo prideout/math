@@ -1,0 +1,41 @@
+% Added by pdf_note.py to the preamble of pandoc's LaTeX template.
+
+% New Computer Modern has more symbols than Latin Modern, the default.
+\setmainfont{NewCM10-Regular.otf}[
+  BoldFont = NewCM10-Bold.otf,
+  ItalicFont = NewCM10-Italic.otf,
+  BoldItalicFont = NewCM10-BoldItalic.otf,
+]
+\setmathfont{NewCMMath-Regular.otf}
+\setmonofont{DejaVuSansMono.ttf}[
+  Scale = 0.8,
+  BoldFont = DejaVuSansMono-Bold.ttf,
+  ItalicFont = DejaVuSansMono-Oblique.ttf,
+  BoldItalicFont = DejaVuSansMono-BoldOblique.ttf,
+]
+
+% Lean code has symbols that the monospace font lacks. pdf_note.py calls \codesymbol
+% for every non-ASCII character in the code. Those that are missing go in a character
+% class that XeTeX sets in another font. This does not affect formulas.
+\newfontface\symbolfont{STIXTwoMath-Regular.otf}[Scale = 0.8]
+\newXeTeXintercharclass\symbolclass
+\XeTeXinterchartokenstate=1
+\XeTeXinterchartoks 0 \symbolclass = {\begingroup\symbolfont}
+\XeTeXinterchartoks 4095 \symbolclass = {\begingroup\symbolfont}
+\XeTeXinterchartoks \symbolclass 0 = {\endgroup}
+\XeTeXinterchartoks \symbolclass 4095 = {\endgroup}
+\newcommand{\codesymbol}[1]{%
+  {\ttfamily\iffontchar\font#1 \else\global\XeTeXcharclass#1=\symbolclass\fi}}
+
+\makeatletter
+% Notes have no author or date, so leave no room for them.
+\renewcommand{\@maketitle}{%
+  \begin{center}{\LARGE\bfseries\@title\par}\end{center}\vspace{1em}}
+\renewcommand{\l@section}{\@dottedtocline{1}{0em}{1.5em}}
+% Place a figure here if it fits, and let the text flow around it if not.
+\def\fps@figure{!htb}
+\makeatother
+
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom

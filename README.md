@@ -1,8 +1,5 @@
-# Math Notes
-
-A collection of illustrated notes on theorems, conjectures, and proofs in
-combinatorics, graph theory, and knot theory, accompanied by `uv` figure scripts
-and Lean 4 formalizations using Mathlib.
+Some math notes written in GitHub-friendly markdown, plus accompanying Lean
+formalizations. I use various models (Claude, Gemini, OpenAI) for this.
 
 | # | Note | Status |
 | :- | :--- | :----- |
@@ -13,9 +10,25 @@ and Lean 4 formalizations using Mathlib.
 | 0005 | [The Jones Unknot Conjecture](notes/0005/jones-unknot-conjecture.md) | Open conjecture (Jones, 2000) |
 | 0006 | [Ringel's Conjecture for Large Trees](notes/0006/ringels-conjecture-for-large-trees.md) | Theorem (Montgomery–Pokrovskiy–Sudakov, 2021) |
 
+## Skills
+
+Coding agents can use these skills. For example, ask for "a snapshot of note 6".
+
+| Skill | Purpose |
+| :---- | :------ |
+| [`render-note`](.agents/skills/render-note/SKILL.md) | Open a note in the browser as GitHub renders it |
+| [`pdf-note`](.agents/skills/pdf-note/SKILL.md) | Typeset a note as a PDF with LaTeX |
+| [`snapshot-note`](.agents/skills/snapshot-note/SKILL.md) | Bundle a note's PDF and the Lean code it needs into a zip |
+
 ## Tooling
 
 - **Figures:** Regenerate figures for a note with `uv`, e.g.
   `uv run scripts/0001/generate_figures.py`.
 - **Formalizations:** Build the Lean 4 library in [`lean/`](lean/) with
   `(cd lean && lake build)`.
+
+## License
+
+The code in [`lean/`](lean/LICENSE), [`scripts/`](scripts/LICENSE), and
+[`.agents/`](.agents/LICENSE) is under the Apache 2.0 license. The license does
+not cover the notes or their figures.
