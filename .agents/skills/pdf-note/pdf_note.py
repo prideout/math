@@ -36,6 +36,8 @@ OMITTED_SECTIONS = {"lean-formalization"}
 
 PANDOC_OPTIONS = [
     "--standalone",
+    "--number-sections",
+    "--metadata=author:Philip Rideout",
     f"--include-in-header={SKILL_DIR / 'style.tex'}",
     "--variable=documentclass:article",
     "--variable=fontsize:11pt",
@@ -46,9 +48,13 @@ PANDOC_OPTIONS = [
     "--variable=urlcolor:MidnightBlue",
 ]
 
-# List the sections only, but keep the subsections in the bookmarks.
-CONTENTS = r"""{\hypersetup{linkcolor=black}\setcounter{tocdepth}{1}\tableofcontents}
-\setcounter{tocdepth}{3}"""
+# The notes cite their references as [1], so label the list in the same way.
+REFERENCE_LABELS = r"\begingroup\renewcommand{\labelenumi}{[\arabic{enumi}]}"
+
+# The bold text that begins a theorem, such as "Lemma 2." or "Permanent theorem".
+STATEMENT = re.compile(
+    r"(.* )?(theorem|lemma|proposition|corollary|conjecture|claim)( \d+)?\.?", flags=re.IGNORECASE
+)
 
 MERMAID_PAGE = """\
 <!DOCTYPE html>
@@ -114,15 +120,20 @@ class Document:
         self.figures: dict[Path, str] = {}  # The label of each figure, by its file.
         self.image_count = 0
         self.code = ""
-        # The title is the only level 1 heading, so the sections move up by one level.
-        self.ast = json.loads(
-            run(
-                ["pandoc", "--from=gfm+smart", "--to=json", "--shift-heading-level-by=-1", note],
-                package="pandoc",
-            )
-        )
-        self.ast["blocks"] = self.blocks(self.without_omitted(self.ast["blocks"]))
+        self.ast = self.parse(note)
+        self.ast["blocks"] = self.blocks(self.sections(self.ast["blocks"]))
         self.inlines(self.ast["blocks"])
+        abstract = note.with_name("abstract.md")
+        if abstract.is_file() and abstract != note:
+            blocks = self.parse(abstract)["blocks"]
+            self.inlines(blocks)
+            self.ast["meta"]["abstract"] = {"t": "MetaBlocks", "c": blocks}
+
+    @staticmethod
+    def parse(path: Path) -> dict:
+        # The title is the only level 1 heading, so the sections move up by one level.
+        command = ["pandoc", "--from=gfm+smart", "--to=json", "--shift-heading-level-by=-1", path]
+        return json.loads(run(command, package="pandoc"))
 
     def latex(self) -> str:
         symbols = sorted({ord(c) for c in self.code if ord(c) > 126})
@@ -143,16 +154,36 @@ class Document:
         path = unquote(parts.path)
         return (ROOT / path[1:] if path.startswith("/") else self.note.parent / path).resolve()
 
-    # Blocks: sections, the table of contents, figures, and diagrams.
+    # Blocks: sections, theorems, figures, and diagrams.
 
-    @staticmethod
-    def without_omitted(blocks: list[dict]) -> list[dict]:
-        kept, omitting = [], False
+    def sections(self, blocks: list[dict]) -> list[dict]:
+        """Arrange the sections as in a paper, and leave out the table of contents."""
+        kept: list[dict] = []
+        numbered: list[dict] = []
+        section = None
         for block in blocks:
-            if block["t"] == "Header" and block["c"][0] == 1:
-                omitting = block["c"][1][0] in OMITTED_SECTIONS
-            if not omitting:
-                kept.append(block)
+            kind, content = block["t"], block.get("c")
+            if kind == "Header" and content[0] == 1:
+                section, classes, _ = content[1]
+                if section == "references":
+                    classes.append("unnumbered")
+                elif section not in OMITTED_SECTIONS:
+                    numbered.append(block)
+            if section in OMITTED_SECTIONS:
+                continue
+            if section is None and kind == "BulletList" and self.is_contents(content):
+                continue
+            if section == "references" and kind == "OrderedList":
+                default = [content[0][0], {"t": "DefaultStyle"}, {"t": "DefaultDelim"}]
+                kept += [
+                    {"t": "RawBlock", "c": ["latex", REFERENCE_LABELS]},
+                    {"t": kind, "c": [default, content[1]]},
+                    {"t": "RawBlock", "c": ["latex", r"\endgroup"]},
+                ]
+                continue
+            kept.append(block)
+        if len(numbered) == 1:  # A heading is of no use if it covers the whole text.
+            kept = [block for block in kept if block is not numbered[0]]
         return kept
 
     def blocks(self, blocks: list[dict]) -> list[dict]:
@@ -161,23 +192,21 @@ class Document:
         while rest:
             block = rest.pop(0)
             kind, content = block["t"], block.get("c")
-            if kind == "BulletList" and not self.has_heading(result) and self.is_contents(content):
-                result.append({"t": "RawBlock", "c": ["latex", CONTENTS]})
-            elif kind == "Para" and [i["t"] for i in content] == ["Image"]:
-                caption = self.caption(rest[0]) if rest else None
-                if caption:
-                    rest.pop(0)
-                result += self.figure(content[0], caption)
+            if kind == "Para" and [i["t"] for i in content] == ["Image"]:
+                result += self.figure(content[0], self.take_caption(rest))
             elif self.is_display_math(block) and result and result[-1]["t"] == "Para":
                 # Part of the sentence before it, so do not let a page break separate them.
                 result[-1]["c"] += [{"t": "SoftBreak"}, *content]
             elif kind == "CodeBlock" and "mermaid" in content[0][1]:
                 image = {"t": "Image", "c": [["", [], []], [], [self.diagram(content[1]), ""]]}
-                result += [
+                caption = self.take_caption(rest)
+                result += self.captioned(image, caption, f"fig:diagram{self.image_count}") if caption else [
                     {"t": "RawBlock", "c": ["latex", r"\begin{figure}\centering"]},
                     {"t": "Plain", "c": [image]},
                     {"t": "RawBlock", "c": ["latex", r"\end{figure}"]},
                 ]
+            elif kind == "BlockQuote" and self.is_statement(content[0]):
+                rest[:0] = content  # The italics set it off from the text, as for other theorems.
             elif kind == "BlockQuote":
                 result.append({"t": kind, "c": self.blocks(content)})
             elif kind == "BulletList":
@@ -186,11 +215,44 @@ class Document:
                 result.append({"t": kind, "c": [content[0], [self.blocks(item) for item in content[1]]]})
             else:
                 result.append(block)
+        return self.statements(result)
+
+    @staticmethod
+    def is_statement(block: dict) -> bool:
+        if block["t"] != "Para" or block["c"][0]["t"] != "Strong":
+            return False
+        return STATEMENT.fullmatch(words(block["c"][0]["c"])) is not None
+
+    def statements(self, blocks: list[dict]) -> list[dict]:
+        """Set each theorem in italics, along with a list that comes right after it."""
+        result: list[dict] = []
+        rest = list(blocks)
+        while rest:
+            block = rest.pop(0)
+            if not self.is_statement(block):
+                result.append(block)
+                continue
+            result += [
+                {"t": "RawBlock", "c": ["latex", r"\begin{statement}"]},
+                {"t": "Para", "c": self.statement(block["c"])},
+            ]
+            while rest and rest[0]["t"] in ("BulletList", "OrderedList"):
+                result.append(rest.pop(0))
+            result.append({"t": "RawBlock", "c": ["latex", r"\end{statement}"]})
         return result
 
     @staticmethod
-    def has_heading(blocks: list[dict]) -> bool:
-        return any(b["t"] == "Header" for b in blocks)
+    def statement(inlines: list[dict]) -> list[dict]:
+        """Keep the source of a theorem, which is in parentheses after its name, upright."""
+        name, text = inlines[:1], inlines[1:]
+        if words(text[:2]).startswith(" ("):
+            end = next((i for i, t in enumerate(text, 1) if ")" in words([t])), 0)
+            upright = [{"t": "RawInline", "c": ["latex", tex]} for tex in (r"{\upshape ", "}")]
+            name += [text[0], upright[0], *text[1:end], upright[1]]
+            text = text[end:]
+        if [t["t"] for t in text] == ["Space", "Emph"]:  # Already in italics in the note.
+            text = [text[0], *text[1]["c"]]
+        return name + text
 
     @staticmethod
     def is_display_math(block: dict) -> bool:
@@ -210,6 +272,13 @@ class Document:
             for item in items
         )
 
+    def take_caption(self, rest: list[dict]) -> tuple[int, list[dict]] | None:
+        """Remove the caption of a figure from the blocks that follow it, if it has one."""
+        caption = self.caption(rest[0]) if rest else None
+        if caption:
+            rest.pop(0)
+        return caption
+
     @staticmethod
     def caption(block: dict) -> tuple[int, list[dict]] | None:
         """The number and text of a caption such as `*Figure 2: A graph.*`."""
@@ -227,8 +296,12 @@ class Document:
         image["c"][2][0] = self.image(path)
         if not caption:
             return [{"t": "Para", "c": [image]}]
+        self.figures[path] = f"fig:{path.stem}"
+        return self.captioned(image, caption, self.figures[path])
+
+    @staticmethod
+    def captioned(image: dict, caption: tuple[int, list[dict]], label: str) -> list[dict]:
         number, text = caption
-        self.figures[path] = label = f"fig:{path.stem}"
         return [
             {"t": "RawBlock", "c": ["latex", rf"\setcounter{{figure}}{{{number - 1}}}"]},
             {
@@ -270,7 +343,7 @@ class Document:
         path.write_text(svg[1].replace("<text ", '<text xml:space="preserve" '), encoding="utf-8")
         return self.image(path)
 
-    # Inlines, at any depth: links, and the symbols used in code.
+    # Inlines, at any depth: links, formulas, and the symbols used in code.
 
     def inlines(self, node: object) -> None:
         if isinstance(node, list):
@@ -282,7 +355,17 @@ class Document:
                 self.code += content[1]
             elif kind == "Link":
                 content[2][0] = self.link(content[2][0])
+            elif kind == "Math" and content[0]["t"] == "DisplayMath":
+                content[1] = self.display_math(content[1])
+            elif kind == "Math" and content[1].strip() in (r"\square", r"\blacksquare"):
+                node.update(t="RawInline", c=["latex", rf"\proofend{{{content[1].strip()}}}"])
             self.inlines(content)
+
+    @staticmethod
+    def display_math(tex: str) -> str:
+        """Move an equation number or the end of a proof to the right margin."""
+        tex = re.sub(r"\\qquad\s*\((\d+)\)\s*$", r"\\tag{\1}", tex)
+        return re.sub(r"\\qquad\s*(\\(?:black)?square)\s*$", r"\\tag*{$\1$}", tex)
 
     def link(self, url: str) -> str:
         """Point a link within the repo at a figure in the PDF, or at GitHub."""

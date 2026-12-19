@@ -79,6 +79,8 @@ The proof follows the strategy of [1]. It finds a rainbow copy of $`T`$.
    outside $`F`$ and all but $`b`$ colors of $`F`$. The switchers absorb those
    $`b`$.
 
+Figure 2 shows how the lemmas are used.
+
 ```mermaid
 flowchart TD
     L2[Lemma 2: case split] --> L3[Lemma 3: small cores]
@@ -100,6 +102,8 @@ flowchart TD
     R --> T[Theorem]
     L1[Lemma 1: translates] --> T
 ```
+
+*Figure 2: The structure of the proof.*
 
 ## Rainbow copies
 
@@ -475,9 +479,9 @@ $`\Omega(n)`$ choices by Lemma 6. To absorb $`c_j`$, serve $`x_j`$ with $`c_j`$,
 serve $`x_i`$ with $`e_i`$ for $`i < j`$, and serve $`x_{i+1}`$ with $`e_i`$ for
 $`i \ge j`$.
 
-![A switcher for three colors](figure2.svg)
+![A switcher for three colors](figure3.svg)
 
-*Figure 2: A switcher that absorbs (a) $`c_1`$ or (b) $`c_3`$.*
+*Figure 3: A switcher that absorbs (a) $`c_1`$ or (b) $`c_3`$.*
 
 *Case (B).* A single request $`(x, y)`$ is enough. Describe a path from $`x`$ to
 $`y`$ by its steps in $`\mathbb{Z}_N`$. For $`2 \le i \le d`$, let

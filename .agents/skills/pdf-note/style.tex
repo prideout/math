@@ -28,13 +28,26 @@
   {\ttfamily\iffontchar\font#1 \else\global\XeTeXcharclass#1=\symbolclass\fi}}
 
 \makeatletter
-% Notes have no author or date, so leave no room for them.
+% Notes have no date, so leave no room for it. All of them are AI-assisted, so say so.
 \renewcommand{\@maketitle}{%
-  \begin{center}{\LARGE\bfseries\@title\par}\end{center}\vspace{1em}}
-\renewcommand{\l@section}{\@dottedtocline{1}{0em}{1.5em}}
+  \begin{center}
+    {\LARGE\bfseries\@title\par}\vspace{1em}
+    {\large\@author\par}\vspace{0.6em}
+    {\footnotesize\scshape\addfontfeatures{LetterSpace=8}\color{MidnightBlue}%
+      \rule[0.5ex]{1.5em}{0.4pt}\enspace AI assisted\enspace\rule[0.5ex]{1.5em}{0.4pt}\par}
+  \end{center}\vspace{1em}}
 % Place a figure here if it fits, and let the text flow around it if not.
 \def\fps@figure{!htb}
 \makeatother
+
+% Theorems are in italics, except for names and labels, which are in bold, and
+% emphasized terms.
+\newenvironment{statement}
+  {\par\itshape\let\emph\textup\renewcommand{\textbf}[1]{{\upshape\bfseries ##1}}}
+  {\par}
+% The square at the end of a proof, on the right. If it does not fit, it goes on a new line.
+\newcommand{\proofend}[1]{%
+  \leavevmode\unskip\penalty9999 \hbox{}\nobreak\hfill\quad\hbox{$#1$}}
 
 \widowpenalty=10000
 \clubpenalty=10000

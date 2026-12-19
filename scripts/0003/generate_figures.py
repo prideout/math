@@ -3,10 +3,11 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Generate the SVG figures for Note 0003 (The List 1-2-3 Conjecture).
+"""Generate the SVG figures for Note 0003 (A Proof of the List 1-2-3 Conjecture).
 
 The sums in Figure 1 are computed from the chosen labels, and the matchings in
-Figure 2 are checked to have the largest deficiency of all sets of edges.
+Figure 3 are checked to have the largest deficiency of all sets of edges. Figure 2
+is a Mermaid diagram in the note itself.
 
 The figures have no background, and their colors are legible on both the light
 and the dark theme of GitHub.
@@ -131,7 +132,7 @@ def figure1() -> None:
     fig.save("figure1.svg")
 
 
-def figure2() -> None:
+def figure3() -> None:
     """The matching M and the set D = N(M) in two trees."""
     fig = Figure(170)
 
@@ -156,10 +157,10 @@ def figure2() -> None:
     draw(spine + teeth, [(i, i + 1) for i in range(4)] + sorted(pairs), pairs)
     fig.text(580, 154, "(b)")
 
-    fig.save("figure2.svg")
+    fig.save("figure3.svg")
 
 
-def figure3() -> None:
+def figure4() -> None:
     """The blocks of the coefficient matrix of the differences."""
     fig = Figure(235)
     left, top, columns, rows = 290, 40, (110, 190), (65, 115)
@@ -177,10 +178,10 @@ def figure3() -> None:
     fig.italic(x[0], y[0], "A", fill=BLUE)
     fig.text(x[1], y[0], 0)
     fig.italic(x[1], y[1], "B", fill=ORANGE)
-    fig.save("figure3.svg")
+    fig.save("figure4.svg")
 
 
 if __name__ == "__main__":
     figure1()
-    figure2()
     figure3()
+    figure4()

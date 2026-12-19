@@ -14,13 +14,15 @@ Top level structure of the rep:
 
 For example:
 
+    /notes/0001/abstract.md
     /notes/0001/list-1-2-3.md
     /notes/0001/figure1.png
     /notes/0001/figure2.png
+    /notes/0002/abstract.md
     /notes/0002/combinatorial-nullstellensatz.md
 
 The README.md at the root has a table that links to each to the md file in each
-note.
+note (not to its `abstract.md`).
 
 In general when writing code, it is acceptable to assume it is only invoked on
 macOS (no need for cross platform considerations). However all Python scripts
@@ -40,6 +42,13 @@ Keep it in sync when adding, renaming, or removing sections.
 Notes should be independent of each other. Each one should define the terms it
 uses and make sense on its own, without linking to other notes, relying on their
 results, or mentioning their place in the collection (e.g. "the next note").
+
+Next to each note, there should be an `abstract.md` with an abstract in the
+style of a typical academic paper: a single paragraph of at most about 200
+words, with no title, headings, links, figures, or numbered citations. It should
+make sense without the note, say what is proved and what is only surveyed, and
+name the main ideas of a proof. Keep it in sync when the results of the note
+change.
 
 Each note should first have an introduction section that makes the precise
 top-level mathematical statement, then perhaps restates it less formally.

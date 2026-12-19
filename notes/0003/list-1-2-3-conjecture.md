@@ -1,4 +1,4 @@
-# The List 1-2-3 Conjecture
+# A Proof of the List 1-2-3 Conjecture
 
 - [Introduction](#introduction)
 - [Proof sketch](#proof-sketch)
@@ -6,59 +6,85 @@
 - [Products of linear forms](#products-of-linear-forms)
 - [Choosing the matching](#choosing-the-matching)
 - [Combining the two parts](#combining-the-two-parts)
-- [Remarks](#remarks)
+- [When the matching is needed](#when-the-matching-is-needed)
+- [A generalization](#a-generalization)
 - [References](#references)
+- [Lean formalization](#lean-formalization)
 
 ## Introduction
 
-**Theorem.** Let $`G = (V, E)`$ be a finite simple graph with no connected
-component isomorphic to $`K_2`$. Let each edge $`e`$ be assigned a list
-$`L(e)`$ of three distinct real numbers, and each vertex $`v`$ a real number
-$`b_v`$. Then one can choose a label $`x_e \in L(e)`$ for every edge $`e`$ such
-that
+Let $`G = (V, E)`$ be a finite simple graph. If every edge $`e`$ has a real
+number $`x_e`$ as its *label*, let
 
 ```math
-b_u + s(u) \neq b_v + s(v) \quad \text{for every edge } uv \in E,
-\qquad \text{where } s(v) = \sum_{e \ni v} x_e.
+s(v) = \sum_{e \ni v} x_e
 ```
 
-The **List 1-2-3 Conjecture** of Bartnicki, Grytczuk, and Niwczyk [3] is the
-case in which every *offset* $`b_v`$ is $`0`$: adjacent vertices can be given
-different sums of labels, even when every edge has its own three permitted
-labels. The version with offsets was conjectured by Wong and Zhu [4].
+be the sum of the labels of the edges incident to a vertex $`v`$. This note
+proves two conjectures, which say that the labels can be chosen from given lists
+so that adjacent vertices have different sums.
+
+**Theorem 1** (List 1-2-3 Conjecture). Suppose that no connected component of
+$`G`$ is isomorphic to $`K_2`$, and let each edge $`e`$ be assigned a list
+$`L(e)`$ of three distinct real numbers. Then one can choose a label
+$`x_e \in L(e)`$ for every edge $`e`$ such that $`s(u) \neq s(v)`$ for every
+edge $`uv \in E`$.
+
+This was conjectured by Bartnicki, Grytczuk, and Niwczyk [3]. Each edge may have
+its own list, with no numbers in common with the others. Figure 1 shows an
+example.
 
 ![Two choices of labels from the same lists](figure1.svg)
 
 *Figure 1: Each edge has a list, with the chosen label in bold, and each vertex
 shows its sum. (a) Two adjacent sums are equal; (b) a valid choice.*
 
+Wong and Zhu [4] conjectured a stronger statement, in which every vertex $`v`$
+also has a fixed real number $`b_v`$, its *offset*, that is added to its sum. In
+their terminology, it says that every graph without a component $`K_2`$ is
+*(1,3)-choosable*.
+
+**Theorem 2** (Wong–Zhu Conjecture). Let $`G`$ and the lists $`L(e)`$ be as in
+Theorem 1, and let each vertex $`v`$ be assigned a real number $`b_v`$. Then one
+can choose a label $`x_e \in L(e)`$ for every edge $`e`$ such that
+$`b_u + s(u) \neq b_v + s(v)`$ for every edge $`uv \in E`$.
+
+Theorem 1 is the case of Theorem 2 in which every offset is $`0`$. We therefore
+prove both by proving Theorem 2. The offsets do not make this any harder: the
+proof is about the terms of highest degree of a polynomial, and the offsets only
+change the other terms. At the end of the note, the same method gives a more
+general statement about linear forms (Theorem 3).
+
 The hypotheses cannot be weakened much:
 
 - **The graph $`K_2`$.** Its two vertices have the same sum for every label, so
-  it has to be excluded if there are no offsets.
+  Theorem 1 does not hold for it.
 - **Lists of two numbers.** In a triangle $`uvw`$ we have
-  $`s(u) - s(v) = x_{uw} - x_{vw}`$, so a choice is valid without offsets if and
-  only if the three labels are distinct. This is impossible if every list is
-  $`\{1, 2\}`$.
+  $`s(u) - s(v) = x_{uw} - x_{vw}`$, so the sums are different if and only if
+  the three labels are. This is impossible if every list is $`\{1, 2\}`$.
 
-The special case in which every list is $`\{1, 2, 3\}`$ and there are no offsets
-is a theorem of Keusch [6]. For arbitrary lists, Cao [7] proved the statement
-with 17 numbers per edge instead of three, and Zhu [8] with five. Lists of three
-were known to be enough for some classes of graphs, such as large Eulerian
-graphs of high minimum degree [9], and regular graphs whose edges all have the
-same list [10]. See [11] for a survey, and [12] for a variant in which the edges
-and the vertices have lists of two numbers.
+The special case of Theorem 1 in which every list is $`\{1, 2, 3\}`$ is a
+theorem of Keusch [6]. Cao [7] proved Theorem 2 with 17 numbers per edge instead
+of three, and Zhu [8] with five. Lists of three were known to be enough for some
+classes of graphs: Theorem 2 for large Eulerian graphs of high minimum degree
+[9], and Theorem 1 for regular graphs whose edges all have the same list [10].
+See [11] for a survey, and [12] for a variant in which the edges and the
+vertices have lists of two numbers.
 
 The proof below is short because it relies on a recent theorem about permanents.
 That theorem has two independent proofs from December 2026: a preprint of Wu and
-Yang [1], and a proof by Davis [2] that has been formalized in Lean.
+Yang [1], and a proof by Davis [2] that has been formalized in Lean. The proof
+of Theorems 1 and 2 below has been formalized too, on top of the formalization
+by Davis.
 
 ## Proof sketch
+
+We prove Theorem 2, which contains Theorem 1, in four steps.
 
 1. **Polynomial.** Treat the labels as variables, and let $`P`$ be the product
    of $`s(u) - s(v)`$ over all edges $`uv`$. By the Combinatorial
    Nullstellensatz, it is enough that $`P`$ contains a monomial in which every
-   exponent is at most 2 (Lemma 1).
+   exponent is at most 2, whatever the lists and the offsets are (Lemma 1).
 2. **Linear forms.** A product of linear forms contains such a monomial if any
    $`k`$ of the forms together involve at least $`k`$ variables (Lemma 2). This
    step uses the theorem about permanents.
@@ -70,6 +96,9 @@ Yang [1], and a proof by Davis [2] that has been formalized in Lean.
 4. **Combination.** Any monomial from the factors in $`M`$, times a monomial
    that Lemma 2 finds in the other factors, is the required monomial of $`P`$.
 
+Figure 2 shows how the lemmas are used. The permanent theorem and the
+Combinatorial Nullstellensatz are known results that we do not prove here.
+
 ```mermaid
 flowchart TD
     N[Combinatorial Nullstellensatz] --> L1[Lemma 1: a monomial is enough]
@@ -79,9 +108,12 @@ flowchart TD
     L2 --> B
     A --> C[Monomial of P]
     B --> C
-    C --> T[Theorem]
-    L1 --> T
+    C --> T2[Theorem 2]
+    L1 --> T2
+    T2 --> T1[Theorem 1]
 ```
+
+*Figure 2: The structure of the proof.*
 
 ## From labels to a polynomial
 
@@ -101,8 +133,8 @@ The variable $`x_e`$ cancels in $`\Delta_e`$. Every other edge $`f`$ that shares
 a vertex with $`e`$ contains exactly one of $`u`$ and $`v`$, because $`G`$ is
 simple, so $`x_f`$ has coefficient $`1`$ or $`-1`$. No other variables occur.
 
-**Lemma 1.** If $`P`$ contains a cube-free monomial, then the Theorem holds for
-$`G`$.
+**Lemma 1.** If $`P`$ contains a cube-free monomial, then Theorem 2 holds for
+$`G`$, with any lists and offsets.
 
 *Proof.* Let $`P_b`$ be the product of $`\Delta_e + b_u - b_v`$ over all edges
 $`e`$, oriented from $`u`$ to $`v`$. A choice of labels is valid if and only if
@@ -159,14 +191,14 @@ $`\Delta_e`$ with $`e \in F`$ together involve exactly the variables $`x_f`$
 with $`f \in N(F)`$.
 
 If $`|N(F)| \ge |F|`$ for every $`F`$, then Lemma 2 applies to $`P`$. But this
-may fail. For the path in Figure 2(a), we have $`P = -x_2^2 (x_1 - x_3)`$, and
+may fail. For the path in Figure 3(a), we have $`P = -x_2^2 (x_1 - x_3)`$, and
 the differences of the two outer edges only involve $`x_2`$. Still, $`P`$
 contains a cube-free monomial, because $`x_2`$ occurs in only two factors. The
 next lemma shows that this is typical.
 
-![A matching and its neighboring edges in two trees](figure2.svg)
+![A matching and its neighboring edges in two trees](figure3.svg)
 
-*Figure 2: A matching $`M`$ (blue) with $`|N(M)| < |M|`$, and the set $`N(M)`$
+*Figure 3: A matching $`M`$ (blue) with $`|N(M)| < |M|`$, and the set $`N(M)`$
 (orange).*
 
 **Lemma 3.** There is a matching $`M \subseteq E`$, possibly empty, with the
@@ -205,11 +237,11 @@ $`N(S) \setminus D`$. As $`M`$ attains the maximum,
 Let $`M`$ and $`D`$ be as in Lemma 3. Let $`A`$ be the product of the
 differences $`\Delta_e`$ with $`e \in M`$. Let $`B`$ be the product of the other
 differences after setting $`x_f = 0`$ for every $`f \in D`$. An empty product is
-$`1`$.
+$`1`$. Figure 4 shows which coefficients occur in $`A`$ and in $`B`$.
 
-![Blocks of the coefficient matrix of the differences](figure3.svg)
+![Blocks of the coefficient matrix of the differences](figure4.svg)
 
-*Figure 3: The coefficients of the differences, with a row for each edge $`e`$
+*Figure 4: The coefficients of the differences, with a row for each edge $`e`$
 and a column for each variable $`x_f`$.*
 
 - **Every monomial in $`A`$ is cube-free**, by Lemma 3(a). There is at least
@@ -220,21 +252,20 @@ and a column for each variable $`x_f`$.*
   $`N(S) \setminus D`$. By Lemma 3(b), there are at least $`|S|`$ of them, so
   Lemma 2 applies. No variable in $`B`$ belongs to $`D`$.
 
-*Proof of the Theorem.* Consider the terms of $`P`$ whose total degree in the
-variables from $`D`$ is $`|M|`$. The $`|M|`$ differences in $`A`$ only involve
-these variables, so they already contribute degree $`|M|`$, and the other
-differences must contribute none. Hence the sum of these terms is $`AB`$. Since
-$`A`$ and $`B`$ have no variable in common, the product of a monomial in $`A`$
-and a monomial in $`B`$ has a nonzero coefficient in $`AB`$, and therefore in
-$`P`$. So $`P`$ contains a cube-free monomial, and Lemma 1 completes the proof.
-$`\square`$
+*Proof of Theorems 1 and 2.* Consider the terms of $`P`$ whose total degree in
+the variables from $`D`$ is $`|M|`$. The $`|M|`$ differences in $`A`$ only
+involve these variables, so they already contribute degree $`|M|`$, and the
+other differences must contribute none. Hence the sum of these terms is $`AB`$.
+Since $`A`$ and $`B`$ have no variable in common, the product of a monomial in
+$`A`$ and a monomial in $`B`$ has a nonzero coefficient in $`AB`$, and therefore
+in $`P`$. So $`P`$ contains a cube-free monomial, and Lemma 1 proves Theorem 2.
+Theorem 1 is the case in which $`b_v = 0`$ for every vertex $`v`$. $`\square`$
 
-## Remarks
+## When the matching is needed
 
-**When the matching is needed.** In a connected graph with at least two edges,
-$`|N(F)| \ge |F|`$ for every $`F \subseteq E`$, unless the graph is a tree with
-a perfect matching. For all other connected graphs, Lemma 2 applies to $`P`$
-directly.
+In a connected graph with at least two edges, $`|N(F)| \ge |F|`$ for every
+$`F \subseteq E`$, unless the graph is a tree with a perfect matching. For all
+other connected graphs, Lemma 2 applies to $`P`$ directly.
 
 To see this, suppose that $`|N(F)| < |F|`$ for some $`F`$. By the proof of Lemma
 3, there is a nonempty matching $`M`$ with $`|N(M)| < |M| = k`$. Contract each
@@ -245,16 +276,85 @@ the further vertex exists, then there are $`k + 1`$ vertices, and so at least
 $`k`$ edges, a contradiction. Hence $`M`$ is a perfect matching. Then $`G`$ has
 $`2k`$ vertices and $`|N(M)| + k < 2k`$ edges, so it is a tree.
 
-**A generalization.** The proof only uses which variables occur in which forms,
-and not the values of the nonzero coefficients. Let $`H`$ be a finite simple
-graph without isolated vertices that is *claw-free*, i.e. no vertex has three
-pairwise nonadjacent neighbors. For every vertex $`i`$ of $`H`$, let
-$`\ell_i`$ be a real linear form that involves exactly the variables $`x_j`$
-with $`j`$ adjacent to $`i`$. Then $`\prod_i \ell_i`$ contains a cube-free
-monomial. The proof is the same, except that $`M`$ is now a set of pairwise
-nonadjacent vertices, and Lemma 3(a) holds because $`H`$ is claw-free. The
-Theorem uses the case in which $`H`$ is the line graph of $`G`$, whose vertices
-are the edges of $`G`$.
+## A generalization
+
+The proof above uses which variables occur in which differences, but not that
+their coefficients are $`1`$ and $`-1`$. The variables are described by the
+*line graph* of $`G`$. Its vertices are the edges of $`G`$, and two of them are
+adjacent if they share a vertex of $`G`$. So $`\Delta_e`$ involves the variables
+of the neighbors of $`e`$ in the line graph.
+
+Only Lemma 3(a) uses a special property of line graphs: a vertex $`f`$ never has
+three pairwise nonadjacent neighbors, because two of them would contain the same
+end of $`f`$. Graphs with this property are called *claw-free*. The next theorem
+replaces the line graph by any graph, and bounds the exponents by the largest
+number of pairwise nonadjacent neighbors of a vertex.
+
+**Theorem 3.** Let $`k \ge 2`$, and let $`H`$ be a finite simple graph without
+isolated vertices, in which no vertex has $`k + 1`$ pairwise nonadjacent
+neighbors. For every vertex $`i`$ of $`H`$, let $`\ell_i`$ be a real linear form
+that involves $`x_j`$ for every neighbor $`j`$ of $`i`$, possibly also $`x_i`$,
+and no other variables. Then $`\prod_i \ell_i`$ contains a monomial in which
+every exponent is at most $`k`$. Hence, if each vertex $`i`$ is assigned a real
+number $`c_i`$ and a list $`L(i)`$ of $`k + 1`$ distinct real numbers, then one
+can choose $`x_i \in L(i)`$ for every $`i`$ such that no $`\ell_i`$ has the
+value $`c_i`$.
+
+*Proof.* For a set $`F`$ of vertices, let $`N(F)`$ be the set of all $`j`$ for
+which $`x_j`$ occurs in some $`\ell_i`$ with $`i \in F`$. Note that $`x_j`$
+occurs in $`\ell_i`$ if and only if $`x_i`$ occurs in $`\ell_j`$. Choose $`F`$
+such that $`|F| - |N(F)|`$ is as large as possible, and let
+$`M = F \setminus N(F)`$ and $`D = N(M)`$. If $`i \in M`$ and $`j \in F`$, then
+$`x_j`$ does not occur in $`\ell_i`$, since otherwise $`i \in N(F)`$. This has
+two consequences:
+
+- The vertices in $`M`$ are pairwise nonadjacent, and $`x_i`$ does not occur in
+  $`\ell_i`$ for $`i \in M`$. So if $`x_j`$ occurs in $`\ell_i`$ with
+  $`i \in M`$, then $`i`$ is a neighbor of $`j`$. By assumption, there are at
+  most $`k`$ such $`i`$ for each $`j`$.
+- The sets $`F \setminus M`$ and $`D`$ are disjoint subsets of $`N(F)`$. As in
+  Lemma 3, it follows that $`M`$ also attains the maximum, and that
+  $`|N(S) \setminus D| \ge |S|`$ for every set $`S`$ of vertices outside $`M`$.
+
+Let $`A`$ be the product of the $`\ell_i`$ with $`i \in M`$, and let $`B`$ be
+the product of the others after setting $`x_j = 0`$ for every $`j \in D`$. No
+$`\ell_i`$ is zero, as $`H`$ has no isolated vertices. So $`A`$ contains a
+monomial, and its exponents are at most $`k`$. By Lemma 2, $`B`$ contains a
+cube-free monomial. As before, the product of the two monomials has a nonzero
+coefficient in $`\prod_i \ell_i`$. The numbers $`c_i`$ do not change the terms
+of highest degree in $`\prod_i (\ell_i - c_i)`$, so the last claim follows from
+the Combinatorial Nullstellensatz, as in Lemma 1. $`\square`$
+
+Theorem 2 is the case in which $`k = 2`$, $`H`$ is the line graph of $`G`$, and
+the linear forms are the differences $`\Delta_e`$. The line graph has no
+isolated vertices, because no component of $`G`$ is $`K_2`$.
+
+**The bound is sharp.** Let $`H`$ be the star with center $`0`$ and leaves
+$`1, \ldots, k`$. Put $`\ell_i = x_0`$ for every leaf $`i`$, and
+$`\ell_0 = x_1 + \cdots + x_k`$. Then every monomial of $`\prod_i \ell_i`$ is
+divisible by $`x_0^k`$. Moreover, a list of $`k`$ numbers for $`x_0`$ is not
+enough, since $`c_1, \ldots, c_k`$ can be these numbers. For $`k = 3`$, this
+shows that lists of three numbers are not enough for every graph $`H`$.
+
+Since Theorem 3 allows any nonzero coefficients, an edge may also contribute
+different multiples of its label to the sums at its two ends.
+
+**Corollary.** Let $`G`$, $`L(e)`$, and $`b_v`$ be as in Theorem 2, and let
+$`a_{v,e}`$ be a nonzero real number for every edge $`e`$ and each end $`v`$ of
+$`e`$. Then one can choose a label $`x_e \in L(e)`$ for every edge $`e`$ such
+that
+
+```math
+b_u + \sum_{e \ni u} a_{u,e}\, x_e \neq b_v + \sum_{e \ni v} a_{v,e}\, x_e
+\quad \text{for every edge } uv \in E.
+```
+
+*Proof.* For an edge $`e = uv`$, let $`\ell_e`$ be the difference of the two
+sums. If $`f \neq e`$ shares a vertex with $`e`$, then $`f`$ contains exactly
+one of $`u`$ and $`v`$, so $`x_f`$ has the coefficient $`a_{u,f}`$ or
+$`-a_{v,f}`$ in $`\ell_e`$, which is not zero. The only other variable that may
+occur is $`x_e`$. So Theorem 3 applies to the line graph of $`G`$, with
+$`k = 2`$. $`\square`$
 
 ## References
 
@@ -287,3 +387,27 @@ are the edges of $`G`$.
 12. Kecai Deng and Hongyuan Qiu, "Every graph is uniform-span (2,2)-choosable:
     Beyond the 1-2 conjecture," preprint (2025),
     [arXiv:2506.14253](https://arxiv.org/abs/2506.14253).
+
+## Lean formalization
+
+Theorems 1 and 2 and their proofs are formalized in
+[`lean/List123.lean`](../../lean/List123.lean), as `list123` and
+`list123_with_offsets`. Theorem 3 and its corollary are not formalized, and
+neither is the section on when the matching is needed. The permanent theorem is
+not assumed: its proof by Davis [2] is included in
+[`lean/Saxton`](../../lean/Saxton). This is the statement of Theorem 2:
+
+```lean
+/-- The **List 1-2-3 Conjecture** with offsets: if no component of a finite
+graph `G` is `K₂`, and every edge has a list of three real numbers, then one can
+choose a label from each list such that the sums `b v + ∑ x e` over the edges at
+`v` are different at any two adjacent vertices. -/
+theorem list123_with_offsets {V : Type} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj]
+    (hG : ∀ c : G.ConnectedComponent,
+      IsEmpty (c.toSimpleGraph ≃g completeGraph (Fin 2)))
+    (L : Sym2 V → Finset ℝ) (hL : ∀ e ∈ G.edgeSet, #(L e) = 3) (b : V → ℝ) :
+    ∃ x : Sym2 V → ℝ, (∀ e ∈ G.edgeSet, x e ∈ L e) ∧ ∀ u v, G.Adj u v →
+      b u + ∑ e ∈ G.incidenceFinset u, x e ≠
+        b v + ∑ e ∈ G.incidenceFinset v, x e
+```

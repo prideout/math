@@ -9,6 +9,8 @@ Every drawn copy is checked to be rainbow, its translates are checked to
 decompose the complete graph, and both matchings of the switcher are checked to
 use the same colors apart from the one that is switched.
 
+Figure 2 is a Mermaid diagram in the note itself.
+
 The figures have no background, and their colors are legible on both the light
 and the dark theme of GitHub.
 """
@@ -125,7 +127,7 @@ def figure1() -> None:
     fig.save("figure1.svg")
 
 
-def figure2() -> None:
+def figure3() -> None:
     """A switcher for three colors, in two of its three states."""
     d = 3
 
@@ -156,9 +158,9 @@ def figure2() -> None:
             fig.vertex((x, 140), radius=7)
             fig.variable(x, 166, "x", i)
         fig.text(left + 140, 200, name)
-    fig.save("figure2.svg")
+    fig.save("figure3.svg")
 
 
 if __name__ == "__main__":
     figure1()
-    figure2()
+    figure3()

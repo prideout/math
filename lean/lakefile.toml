@@ -1,6 +1,7 @@
 name = "PrideoutMath"
 version = "0.1.0"
 keywords = ["math"]
+allowNonModules = true # for code that does not use Lean's module system
 defaultTargets = ["Notes"]
 
 [leanOptions]
@@ -16,4 +17,11 @@ rev = "v4.37.0-rc2"
 
 [[lean_lib]]
 name = "Notes"
-roots = ["Antimagic", "Ringel"] # one module per note
+roots = ["Antimagic", "List123", "Ringel"] # one module per note
+
+[[lean_lib]]
+name = "Saxton" # by Cinna Davis, used by List123
+globs = ["Saxton.+"]
+
+[lean_lib.leanOptions]
+weak.linter.mathlibStandardSet = false # not written for Mathlib's linters

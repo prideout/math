@@ -82,7 +82,7 @@ def find_note(query: str | None) -> Path:
     """Resolve a path, note number, or filename fragment to one Markdown file."""
     if query and Path(query).is_file():
         return Path(query).resolve()
-    notes = sorted(NOTES_DIR.glob("*/*.md"))
+    notes = sorted(n for n in NOTES_DIR.glob("*/*.md") if n.name != "abstract.md")
     if not query:
         matches, problem = [], "No note given."
     else:
