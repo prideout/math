@@ -47,14 +47,20 @@ It also proves two list-antimagic theorems with arbitrary real vertex offsets:
   with `n ≥ 3` vertices and `m` edges, lists of `m + k` real numbers suffice whenever
   `k * m ≥ n * (n - 1)`, using Cinna Davis's formalization of the Saxton–Yu permanent conjecture
   in `Saxton`.
-- **Lemma 2, Theorem 3, and Lemma 4** (`exists_list_antimagic_of_treeCoeff`,
+- **Lemma 2, Theorem 3, Lemma 4, and Theorem 4** (`exists_list_antimagic_of_treeCoeff`,
   `mvPolynomial_coeff_eq_sum_eval`, `natAbs_treeCoeff_starGraph`, `exists_list_antimagic_universal`,
-  `exists_vertexSum_injective_universal`, `treeCoeff_eq_zero_of_edge_reversing_aut`): a spanning
-  tree `T` with `treeCoeff T ≠ 0` gives lists of size `m + 1`; evaluating `treeCoeff` on stars
-  `K_{1, m}` via Alon's multivariate coefficient formula on `(m + 1)`-st roots of unity gives
+  `exists_vertexSum_injective_universal`, `treeCoeff_eq_zero_of_edge_reversing_aut`,
+  `natAbs_treeCoeff_subdividedStarGraph`, `treeCoeff_subdividedStarGraph_ne_zero`,
+  `exists_list_antimagic_of_deg_ge_sub_two`, `exists_vertexSum_injective_of_deg_ge_sub_two`): a
+  spanning tree `T` with `treeCoeff T ≠ 0` gives lists of size `m + 1`; evaluating `treeCoeff` on
+  stars `K_{1, m}` via Alon's multivariate coefficient formula on `(m + 1)`-st roots of unity gives
   `|treeCoeff (starGraph m)| = m!` for even `m` and `0` for odd `m`, yielding `m + 1` labels for
-  all odd-order graphs with a universal vertex; and any tree with an edge-reversing automorphism
-  has `treeCoeff T = 0`.
+  all odd-order graphs with a universal vertex; any tree with an edge-reversing automorphism has
+  `treeCoeff T = 0`; and evaluating `treeCoeff` on subdivided stars `S(1, m - 2)` yields the exact
+  closed form `|treeCoeff (subdividedStarGraph m)| = (m - 2)! * |subdividedStarFactor (m + 1)|`,
+  which is nonzero for every `m ≥ 4` (both even and odd), proving `m + 1` labels suffice for all
+  connected graphs on `n ≥ 5` vertices with a vertex of degree at least `n - 2` other than
+  even-order stars `K_{1, n - 1}`.
 -/
 
 open Finset SimpleGraph
@@ -2500,6 +2506,2485 @@ theorem exists_vertexSum_injective_universal {V : Type*} [Fintype V] (G : Simple
       exact sum_congr rfl fun e he ↦
         (hcast e (G.incidenceSet_subset v (mem_incidenceFinset.1 he))).symm
     simp only [Pi.zero_apply, zero_add, cast, h]
+
+/-! ### Subdivided Stars and High Maximum Degree -/
+
+section SubdividedStar
+
+/-- The subdivided star `S(1, m - 2)` on `Fin (m + 1)` (for `m ≥ 2`): vertex `0` is adjacent to
+`1` and `2`, and vertex `1` is adjacent to `0` and every vertex `j` with `3 ≤ j.val`. -/
+def subdividedStarGraph (m : ℕ) : SimpleGraph (Fin (m + 1)) where
+  Adj u v :=
+    (u.val = 0 ∧ (v.val = 1 ∨ v.val = 2)) ∨
+    (v.val = 0 ∧ (u.val = 1 ∨ u.val = 2)) ∨
+    (u.val = 1 ∧ 3 ≤ v.val) ∨
+    (v.val = 1 ∧ 3 ≤ u.val)
+  symm := ⟨fun _ _ h ↦ by rcases h with h | h | h | h <;> omega⟩
+  loopless := ⟨fun _ h ↦ by rcases h with h | h | h | h <;> omega⟩
+
+instance (m : ℕ) : DecidableRel (subdividedStarGraph m).Adj := by
+  unfold subdividedStarGraph; infer_instance
+
+private def subdividedStarEdge (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    (subdividedStarGraph m).edgeSet :=
+  if h0 : i.val = 0 then
+    ⟨s(⟨0, by omega⟩, ⟨1, by omega⟩), by simp [subdividedStarGraph]⟩
+  else if h1 : i.val = 1 then
+    ⟨s(⟨0, by omega⟩, ⟨2, by omega⟩), by simp [subdividedStarGraph]⟩
+  else
+    ⟨s(⟨1, by omega⟩, i.succ),
+      Or.inr (Or.inr (Or.inl ⟨rfl, by simp [Fin.val_succ]; omega⟩))⟩
+
+private noncomputable def subdividedStarEdgeEquiv (m : ℕ) (hm : 2 ≤ m) :
+    Fin m ≃ (subdividedStarGraph m).edgeSet :=
+  Equiv.ofBijective (subdividedStarEdge m hm) ⟨fun i j h ↦ by
+      have h' := congrArg Subtype.val h
+      unfold subdividedStarEdge at h'
+      split_ifs at h' with hi0 hj0 hj1 hi1 hj0' hj1' hj0'' hj1'' <;>
+        simp only [Sym2.eq_iff, Fin.ext_iff, Fin.val_succ] at h' <;>
+        exact Fin.ext (by omega),
+    fun ⟨e, he⟩ ↦ by
+      induction e with | _ u v =>
+      have hu_lt : u.val < m + 1 := u.isLt
+      have hv_lt : v.val < m + 1 := v.isLt
+      rcases he with ⟨hu, hv | hv⟩ | ⟨hv, hu | hu⟩ | ⟨hu, hv⟩ | ⟨hv, hu⟩
+      · dsimp only at hu hv
+        refine ⟨⟨0, by omega⟩, Subtype.ext ?_⟩
+        simp [subdividedStarEdge, Fin.ext_iff, hu, hv]
+      · dsimp only at hu hv
+        refine ⟨⟨1, by omega⟩, Subtype.ext ?_⟩
+        simp [subdividedStarEdge, Fin.ext_iff, hu, hv]
+      · dsimp only at hu hv
+        refine ⟨⟨0, by omega⟩, Subtype.ext ?_⟩
+        simp [subdividedStarEdge, Fin.ext_iff, hu, hv]
+      · dsimp only at hu hv
+        refine ⟨⟨1, by omega⟩, Subtype.ext ?_⟩
+        simp [subdividedStarEdge, Fin.ext_iff, hu, hv]
+      · dsimp only at hu hv
+        refine ⟨⟨v.val - 1, by omega⟩, Subtype.ext ?_⟩
+        have h0 : v.val - 1 ≠ 0 := by omega
+        have h1 : v.val - 1 ≠ 1 := by omega
+        simp [subdividedStarEdge, h0, h1, Fin.ext_iff, hu]
+        omega
+      · dsimp only at hu hv
+        refine ⟨⟨u.val - 1, by omega⟩, Subtype.ext ?_⟩
+        have h0 : u.val - 1 ≠ 0 := by omega
+        have h1 : u.val - 1 ≠ 1 := by omega
+        simp [subdividedStarEdge, h0, h1, Fin.ext_iff, hv]
+        omega⟩
+
+private theorem subdividedStarEdgeEquiv_apply (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    subdividedStarEdgeEquiv m hm i = subdividedStarEdge m hm i := rfl
+
+private noncomputable def subdividedStarPoly (m : ℕ) (hm : 2 ≤ m) : MvPolynomial (Fin m) ℤ :=
+  let i0 : Fin m := ⟨0, by omega⟩
+  let i1 : Fin m := ⟨1, by omega⟩
+  let s0 : MvPolynomial (Fin m) ℤ := X i0 + X i1
+  let s1 : MvPolynomial (Fin m) ℤ := (∑ k : Fin m, X k) - X i1
+  (∏ i : Fin m, ∏ j ∈ Finset.Ioi i, (X i - X j)) *
+    ((s0 - s1) *
+      (∏ j ∈ Finset.Ioi i0, (s0 - X j)) *
+      (∏ j ∈ Finset.Ioi i0, (s1 - X j)) *
+      (∏ i ∈ Finset.Ioi i0, ∏ j ∈ Finset.Ioi i, (X i - X j)))
+
+/-- Geometric sum `Q_n(t) = ∑_{k = 0}^{n - 1} t^k`. -/
+private def geomSum (n : ℕ) (t : ℂ) : ℂ :=
+  ∑ k ∈ Finset.range n, t ^ k
+
+private theorem mul_geomSum (n : ℕ) (t : ℂ) : (t - 1) * geomSum n t = t ^ n - 1 := by
+  rw [geomSum, mul_comm]
+  exact geom_sum_mul t n
+
+private theorem geomSum_neg_one (n : ℕ) :
+    geomSum n (-1 : ℂ) = (1 - (-1 : ℂ) ^ n) / 2 := by
+  have h := mul_geomSum n (-1 : ℂ)
+  have h2 : (-1 : ℂ) - 1 ≠ 0 := by norm_num
+  linear_combination -h / 2
+
+private theorem geomSum_neg_two (n : ℕ) :
+    geomSum n (-2 : ℂ) = (1 - (-2 : ℂ) ^ n) / 3 := by
+  have h := mul_geomSum n (-2 : ℂ)
+  linear_combination -h / 3
+
+/-- Orthogonality of `n`-th roots of unity: `∑_{z ∈ Ω} z^k` equals `n` if `n ∣ k` and `0`
+otherwise. -/
+private theorem sum_roots_pow {n : ℕ} (_hn : 1 ≤ n) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ n) (k : ℕ) :
+    ∑ z ∈ (Finset.univ.image fun j : Fin n ↦ ζ ^ j.val), z ^ k =
+      if n ∣ k then (n : ℂ) else 0 := by
+  have hinj : Function.Injective (fun j : Fin n ↦ ζ ^ j.val) := by
+    intro a b h
+    exact Fin.ext (hζ.injOn_pow (Finset.mem_coe.mpr (Finset.mem_range.mpr a.isLt))
+      (Finset.mem_coe.mpr (Finset.mem_range.mpr b.isLt)) h)
+  rw [Finset.sum_image (fun a _ b _ h ↦ hinj h), Fin.sum_univ_eq_sum_range (fun j ↦ (ζ ^ j) ^ k) n]
+  have hpow : ∀ j, (ζ ^ j) ^ k = (ζ ^ k) ^ j := fun j ↦ by rw [← pow_mul, mul_comm, pow_mul]
+  simp_rw [hpow]
+  by_cases hdvd : n ∣ k
+  · rw [ite_eq_left hdvd]
+    obtain ⟨q, rfl⟩ := hdvd
+    have hzk : ζ ^ (n * q) = 1 := by rw [pow_mul, hζ.pow_eq_one, one_pow]
+    simp [hzk]
+  · rw [ite_eq_right hdvd]
+    have hne1 : ζ ^ k ≠ 1 := fun h ↦ hdvd (hζ.dvd_of_pow_eq_one k h)
+    have hmul : (∑ j ∈ Finset.range n, (ζ ^ k) ^ j) * (ζ ^ k - 1) = 0 := by
+      rw [geom_sum_mul, ← pow_mul, mul_comm k n, pow_mul, hζ.pow_eq_one, one_pow, sub_self]
+    exact (mul_eq_zero.mp hmul).resolve_right (sub_ne_zero.mpr hne1)
+
+/-- For every `x ∈ ℂ`, `∑_{z ∈ Ω} z (z - 1) Q_n(z + x) = n (n - 1) x`. -/
+private theorem sum_roots_A {m : ℕ} (hm : 1 ≤ m) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (m + 1)) (x : ℂ) :
+    let Ω : Finset ℂ := Finset.univ.image fun j : Fin (m + 1) ↦ ζ ^ j.val
+    ∑ z ∈ Ω, z * (z - 1) * geomSum (m + 1) (z + x) = ((m + 1 : ℕ) : ℂ) * (m : ℂ) * x := by
+  intro Ω
+  have hexp (z : ℂ) :
+      z * (z - 1) * geomSum (m + 1) (z + x) =
+        ∑ k ∈ Finset.range (m + 1), ∑ j ∈ Finset.range (k + 1),
+          ((k.choose j : ℂ) * x ^ (k - j)) * (z ^ (j + 2) - z ^ (j + 1)) := by
+    rw [geomSum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun k _ ↦ ?_
+    rw [add_pow, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    ring
+  simp_rw [hexp]
+  rw [Finset.sum_comm]
+  have hinner (k : ℕ) (hk : k ∈ Finset.range (m + 1)) :
+      ∑ z ∈ Ω, ∑ j ∈ Finset.range (k + 1),
+          ((k.choose j : ℂ) * x ^ (k - j)) * (z ^ (j + 2) - z ^ (j + 1)) =
+        if k = m - 1 then ((m + 1 : ℕ) : ℂ)
+        else if k = m then ((m + 1 : ℕ) : ℂ) * ((m : ℂ) * x - 1)
+        else 0 := by
+    have hk' : k ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+    rw [Finset.sum_comm]
+    have hterm (j : ℕ) (hj : j ∈ Finset.range (k + 1)) :
+        ∑ z ∈ Ω, ((k.choose j : ℂ) * x ^ (k - j)) * (z ^ (j + 2) - z ^ (j + 1)) =
+          ((k.choose j : ℂ) * x ^ (k - j)) *
+            ((if m + 1 ∣ j + 2 then ((m + 1 : ℕ) : ℂ) else 0) -
+              (if m + 1 ∣ j + 1 then ((m + 1 : ℕ) : ℂ) else 0)) := by
+      rw [← Finset.mul_sum, Finset.sum_sub_distrib,
+        sum_roots_pow (Nat.succ_pos m) hζ (j + 2),
+        sum_roots_pow (Nat.succ_pos m) hζ (j + 1)]
+    rw [Finset.sum_congr rfl hterm]
+    have hdvd2 (j : ℕ) (hj : j ≤ m) : m + 1 ∣ j + 2 ↔ j = m - 1 := by
+      constructor
+      · rintro ⟨q, hq⟩
+        have hq' : q = 0 ∨ q = 1 ∨ 2 ≤ q := by omega
+        rcases hq' with rfl | rfl | hq2
+        · omega
+        · omega
+        · nlinarith
+      · rintro rfl; exact ⟨1, by omega⟩
+    have hdvd1 (j : ℕ) (hj : j ≤ m) : m + 1 ∣ j + 1 ↔ j = m := by
+      constructor
+      · rintro ⟨q, hq⟩
+        have hq' : q = 0 ∨ q = 1 ∨ 2 ≤ q := by omega
+        rcases hq' with rfl | rfl | hq2
+        · omega
+        · omega
+        · nlinarith
+      · rintro rfl; exact ⟨1, by omega⟩
+    by_cases hkm1 : k = m - 1
+    · subst k
+      rw [ite_eq_left rfl, Finset.sum_eq_single (m - 1)]
+      · have h2 : m + 1 ∣ (m - 1) + 2 := (hdvd2 (m - 1) (by omega)).mpr rfl
+        have h1 : ¬(m + 1 ∣ (m - 1) + 1) := by rw [hdvd1 (m - 1) (by omega)]; omega
+        simp [h2, h1]
+      · intro j hj hne
+        have hj' : j ≤ m - 1 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+        have h2 : ¬(m + 1 ∣ j + 2) := by rw [hdvd2 j (by omega)]; omega
+        have h1 : ¬(m + 1 ∣ j + 1) := by rw [hdvd1 j (by omega)]; omega
+        simp [h2, h1]
+      · intro h; exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self _)) h
+    · by_cases hkm : k = m
+      · subst k
+        rw [ite_eq_right hkm1, ite_eq_left rfl]
+        have hm1_lt : m - 1 < m := by omega
+        rw [Finset.sum_range_succ, Finset.sum_eq_single (m - 1)]
+        · have h2a : m + 1 ∣ (m - 1) + 2 := (hdvd2 (m - 1) (by omega)).mpr rfl
+          have h1a : ¬(m + 1 ∣ (m - 1) + 1) := by rw [hdvd1 (m - 1) (by omega)]; omega
+          have h2b : ¬(m + 1 ∣ m + 2) := by rw [hdvd2 m le_rfl]; omega
+          have h1b : m + 1 ∣ m + 1 := dvd_refl _
+          have hch : m.choose (m - 1) = m := by
+            rw [← Nat.choose_symm (by omega : m - 1 ≤ m),
+              show m - (m - 1) = 1 by omega, Nat.choose_one_right]
+          have hsub : m - (m - 1) = 1 := by omega
+          simp only [h2a, h1a, h2b, h1b, ite_true, ite_false, hch, hsub, pow_one,
+            Nat.choose_self, Nat.sub_self, pow_zero]
+          ring
+        · intro j hj hne
+          have hj' : j < m := Finset.mem_range.mp hj
+          have h2 : ¬(m + 1 ∣ j + 2) := by rw [hdvd2 j (by omega)]; omega
+          have h1 : ¬(m + 1 ∣ j + 1) := by rw [hdvd1 j (by omega)]; omega
+          simp [h2, h1]
+        · intro h; exact absurd (Finset.mem_range.mpr hm1_lt) h
+      · rw [ite_eq_right hkm1, ite_eq_right hkm]
+        refine Finset.sum_eq_zero fun j hj ↦ ?_
+        have hj' : j ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+        have h2 : ¬(m + 1 ∣ j + 2) := by rw [hdvd2 j (by omega)]; omega
+        have h1 : ¬(m + 1 ∣ j + 1) := by rw [hdvd1 j (by omega)]; omega
+        simp [h2, h1]
+  rw [Finset.sum_congr rfl hinner, Finset.sum_range_succ]
+  have hm1_ne : m ≠ m - 1 := by omega
+  rw [ite_eq_right hm1_ne, ite_eq_left rfl, Finset.sum_eq_single (m - 1)]
+  · rw [ite_eq_left rfl]; ring
+  · intro k hk hne
+    have hk' : k < m := Finset.mem_range.mp hk
+    rw [ite_eq_right hne, ite_eq_right (ne_of_lt hk')]
+  · intro h; exact absurd (Finset.mem_range.mpr (by omega : m - 1 < m)) h
+
+/-- Polynomial evaluation identity on `Ω`: for any polynomial `R` of degree at most `n` with
+coefficient `r_n` at `X^n`, summing `z * R(z) * ∑_{j = 0}^{n - 1} s^{n - 1 - j} z^j` over
+`z ∈ Ω` gives `n * (R(s) - r_n * (s^n - 1))`. -/
+private theorem sum_roots_poly_mul_geom {m : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (m + 1))
+    (R : Polynomial ℂ) (hR : R.natDegree ≤ m + 1) (s : ℂ) :
+    let Ω : Finset ℂ := Finset.univ.image fun j : Fin (m + 1) ↦ ζ ^ j.val
+    ∑ z ∈ Ω, z * R.eval z * ∑ j ∈ Finset.range (m + 1), s ^ (m - j) * z ^ j =
+      ((m + 1 : ℕ) : ℂ) * (R.eval s - R.coeff (m + 1) * (s ^ (m + 1) - 1)) := by
+  intro Ω
+  have hRsum (t : ℂ) : R.eval t = ∑ d ∈ Finset.range (m + 2), R.coeff d * t ^ d := by
+    rw [Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le hR)]
+  have hexp (z : ℂ) :
+      z * R.eval z * ∑ j ∈ Finset.range (m + 1), s ^ (m - j) * z ^ j =
+        ∑ d ∈ Finset.range (m + 2), ∑ j ∈ Finset.range (m + 1),
+          (R.coeff d * s ^ (m - j)) * z ^ (d + 1 + j) := by
+    have hzR : z * R.eval z = ∑ d ∈ Finset.range (m + 2), z * (R.coeff d * z ^ d) := by
+      rw [hRsum z, Finset.mul_sum]
+    rw [hzR, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun d _ ↦ ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    ring
+  simp_rw [hexp]
+  rw [Finset.sum_comm]
+  have hd_inner (d : ℕ) (hd : d ∈ Finset.range (m + 2)) :
+      ∑ z ∈ Ω, ∑ j ∈ Finset.range (m + 1), (R.coeff d * s ^ (m - j)) * z ^ (d + 1 + j) =
+        ((m + 1 : ℕ) : ℂ) * (if d = m + 1 then R.coeff (m + 1) else R.coeff d * s ^ d) := by
+    have hd' : d ≤ m + 1 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hd)
+    rw [Finset.sum_comm]
+    have hterm (j : ℕ) :
+        ∑ z ∈ Ω, (R.coeff d * s ^ (m - j)) * z ^ (d + 1 + j) =
+          (R.coeff d * s ^ (m - j)) *
+            (if m + 1 ∣ d + 1 + j then ((m + 1 : ℕ) : ℂ) else 0) := by
+      rw [← Finset.mul_sum, sum_roots_pow (Nat.succ_pos m) hζ (d + 1 + j)]
+    simp_rw [hterm]
+    by_cases hdm1 : d = m + 1
+    · subst d
+      rw [ite_eq_left rfl, Finset.sum_eq_single m]
+      · have hdvd : m + 1 ∣ m + 1 + 1 + m := ⟨2, by omega⟩
+        simp only [hdvd, ite_true, Nat.sub_self, pow_zero, mul_one]
+        ring
+      · intro j hj hne
+        have hj' : j < m := by
+          have := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj); omega
+        have hndvd : ¬(m + 1 ∣ m + 1 + 1 + j) := by
+          rintro ⟨q, hq⟩
+          have : q = 0 ∨ q = 1 ∨ q = 2 ∨ 3 ≤ q := by omega
+          rcases this with rfl | rfl | rfl | h
+          · omega
+          · omega
+          · omega
+          · nlinarith
+        simp [hndvd]
+      · intro h; exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self m)) h
+    · by_cases hdm : d = m
+      · subst d
+        rw [ite_eq_right hdm1, Finset.sum_eq_single 0]
+        · have hdvd : m + 1 ∣ m + 1 + 0 := dvd_refl _
+          simp only [hdvd, ite_true, Nat.sub_zero]
+          ring
+        · intro j hj hne
+          have hj' : j ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+          have hndvd : ¬(m + 1 ∣ m + 1 + j) := by
+            rintro ⟨q, hq⟩
+            have : q = 0 ∨ q = 1 ∨ 2 ≤ q := by omega
+            rcases this with rfl | rfl | h
+            · omega
+            · omega
+            · nlinarith
+          simp [hndvd]
+        · intro h; exact absurd (Finset.mem_range.mpr (Nat.succ_pos m)) h
+      · rw [ite_eq_right hdm1, Finset.sum_eq_single (m - d)]
+        · have hdvd : m + 1 ∣ d + 1 + (m - d) := ⟨1, by omega⟩
+          have hsub : m - (m - d) = d := by omega
+          simp only [hdvd, ite_true, hsub]
+          ring
+        · intro j hj hne
+          have hj' : j ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+          have hd_lt : d < m := by omega
+          have hndvd : ¬(m + 1 ∣ d + 1 + j) := by
+            rintro ⟨q, hq⟩
+            have : q = 0 ∨ q = 1 ∨ 2 ≤ q := by omega
+            rcases this with rfl | rfl | h
+            · omega
+            · omega
+            · nlinarith
+          simp [hndvd]
+        · intro h; exact absurd (Finset.mem_range.mpr (by omega : m - d < m + 1)) h
+  rw [Finset.sum_congr rfl hd_inner, ← Finset.mul_sum, Finset.sum_range_succ, ite_eq_left rfl]
+  have hlt :
+      ∑ d ∈ Finset.range (m + 1), (if d = m + 1 then R.coeff (m + 1) else R.coeff d * s ^ d) =
+        ∑ d ∈ Finset.range (m + 1), R.coeff d * s ^ d :=
+    Finset.sum_congr rfl fun d hd ↦ ite_eq_right (ne_of_lt (Finset.mem_range.mp hd))
+  rw [hlt, hRsum s]
+  conv_rhs => rw [Finset.sum_range_succ]
+  ring
+
+/-- The inner `B(x)` sum over `z ∈ Ω` collapses to `n * (Q_n(-1) - Q_n(-1 - x))`. -/
+private theorem sum_roots_B {m : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (m + 1))
+    (x : ℂ) (hx : (-2 : ℂ) - x ≠ 0) :
+    let Ω : Finset ℂ := Finset.univ.image fun j : Fin (m + 1) ↦ ζ ^ j.val
+    let s : ℂ := -1 - x
+    ∑ z ∈ Ω, z * (z - 1) * geomSum (m + 1) (z + x) *
+        (∑ j ∈ Finset.range (m + 1), s ^ (m - j) * z ^ j) / (-2 - x) =
+      ((m + 1 : ℕ) : ℂ) * (geomSum (m + 1) (-1) - geomSum (m + 1) s) := by
+  intro Ω s
+  let R : Polynomial ℂ :=
+    (Polynomial.X - 1) * ∑ k ∈ Finset.range (m + 1), (Polynomial.X + Polynomial.C x) ^ k
+  have hQ_deg :
+      (∑ k ∈ Finset.range (m + 1), (Polynomial.X + Polynomial.C x) ^ k).natDegree ≤ m := by
+    refine (Polynomial.natDegree_sum_le _ _).trans ?_
+    rw [Finset.fold_max_le]
+    refine ⟨Nat.zero_le m, fun k hk ↦ ?_⟩
+    have hk' : k ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+    exact (Polynomial.natDegree_pow_le).trans
+      (by simpa [Polynomial.natDegree_X_add_C] using hk')
+  have hR_deg : R.natDegree ≤ m + 1 := by
+    refine (Polynomial.natDegree_mul_le).trans ?_
+    have h1 : (Polynomial.X - 1 : Polynomial ℂ).natDegree ≤ 1 := by
+      simpa [sub_eq_add_neg] using Polynomial.natDegree_X_add_C (-1 : ℂ) |>.le
+    omega
+  have hR_eval (z : ℂ) : R.eval z = (z - 1) * geomSum (m + 1) (z + x) := by
+    simp [R, geomSum, Polynomial.eval_finsetSum]
+  have hR_coeff : R.coeff (m + 1) = 1 := by
+    have hcoeff_sum :
+        (∑ k ∈ Finset.range (m + 1), (Polynomial.X + Polynomial.C x) ^ k).coeff m = 1 := by
+      rw [← Polynomial.lcoeff_apply, map_sum]
+      simp only [Polynomial.lcoeff_apply]
+      rw [Finset.sum_eq_single m]
+      · have hmon : ((Polynomial.X + Polynomial.C x) ^ m).Monic :=
+          (Polynomial.monic_X_add_C x).pow m
+        have hnd : ((Polynomial.X + Polynomial.C x) ^ m).natDegree = m := by
+          rw [Polynomial.natDegree_pow, Polynomial.natDegree_X_add_C, mul_one]
+        simpa [Polynomial.leadingCoeff, hnd] using hmon.leadingCoeff
+      · intro k hk hne
+        have hlt : ((Polynomial.X + Polynomial.C x) ^ k).natDegree < m := by
+          have hk' : k < m := by
+            have := Finset.mem_range.mp hk; omega
+          exact (Polynomial.natDegree_pow_le).trans_lt
+            (by simpa [Polynomial.natDegree_X_add_C] using hk')
+        exact Polynomial.coeff_eq_zero_of_natDegree_lt hlt
+      · intro h; exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self m)) h
+    have hcoeff_sum1 :
+        (∑ k ∈ Finset.range (m + 1), (Polynomial.X + Polynomial.C x) ^ k).coeff (m + 1) = 0 :=
+      Polynomial.coeff_eq_zero_of_natDegree_lt (Nat.lt_succ_of_le hQ_deg)
+    dsimp only [R]
+    rw [sub_mul, one_mul, Polynomial.coeff_sub, Polynomial.coeff_X_mul, hcoeff_sum, hcoeff_sum1,
+      sub_zero]
+  have hrew :
+      ∑ z ∈ Ω, z * (z - 1) * geomSum (m + 1) (z + x) *
+          (∑ j ∈ Finset.range (m + 1), s ^ (m - j) * z ^ j) / (-2 - x) =
+        (∑ z ∈ Ω, z * R.eval z * ∑ j ∈ Finset.range (m + 1), s ^ (m - j) * z ^ j) / (-2 - x) := by
+    simp_rw [div_eq_mul_inv]
+    rw [← Finset.sum_mul]
+    congr 1
+    refine Finset.sum_congr rfl fun z _ ↦ ?_
+    rw [hR_eval z]
+    ring
+  rw [hrew, sum_roots_poly_mul_geom hζ R hR_deg s, hR_coeff, hR_eval s, one_mul]
+  have hsx : s + x = -1 := by simp [s]
+  have hs1 : s - 1 = -2 - x := by simp [s]; ring
+  rw [hsx, ← mul_geomSum (m + 1) s, hs1]
+  field_simp [hx]
+
+/-- `∑_{x ∈ Ω} Q_n(-1 - x) = n * Q_n(-1)`. -/
+private theorem sum_roots_geomSum_neg_one_sub {m : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (m + 1)) :
+    let Ω : Finset ℂ := Finset.univ.image fun j : Fin (m + 1) ↦ ζ ^ j.val
+    ∑ x ∈ Ω, geomSum (m + 1) (-1 - x) = ((m + 1 : ℕ) : ℂ) * geomSum (m + 1) (-1) := by
+  intro Ω
+  have hexp (x : ℂ) :
+      geomSum (m + 1) (-1 - x) =
+        ∑ k ∈ Finset.range (m + 1), ∑ j ∈ Finset.range (k + 1),
+          ((k.choose j : ℂ) * (-1 : ℂ) ^ k) * x ^ j := by
+    refine Finset.sum_congr rfl fun k _ ↦ ?_
+    rw [show (-1 : ℂ) - x = (-1 : ℂ) * (x + 1) by ring, mul_pow, add_pow, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    simp only [one_pow, mul_one]
+    ring
+  simp_rw [hexp]
+  rw [Finset.sum_comm, geomSum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k hk ↦ ?_
+  have hk' : k ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+  rw [Finset.sum_comm]
+  have hterm (j : ℕ) :
+      ∑ x ∈ Ω, ((k.choose j : ℂ) * (-1 : ℂ) ^ k) * x ^ j =
+        ((k.choose j : ℂ) * (-1 : ℂ) ^ k) * (if m + 1 ∣ j then ((m + 1 : ℕ) : ℂ) else 0) := by
+    rw [← Finset.mul_sum, sum_roots_pow (Nat.succ_pos m) hζ j]
+  simp_rw [hterm]
+  rw [Finset.sum_eq_single 0]
+  · simp [mul_comm]
+  · intro j hj hne
+    have hj' : j ≤ m := (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)).trans hk'
+    have hndvd : ¬(m + 1 ∣ j) := by
+      intro hd
+      have := Nat.le_of_dvd (Nat.pos_of_ne_zero hne) hd
+      omega
+    simp [hndvd]
+  · intro h; exact absurd (Finset.mem_range.mpr (Nat.succ_pos k)) h
+
+/-- Partial-fraction root sum: for `α ≠ 0` with `α^n ≠ 1`,
+`∑_{x ∈ Ω} ((-1 - x)^n - 1) / (x - α) = n * (((-1 - α)^n - α^n) / (α * (1 - α^n)) - (-1)^n / α)`. -/
+private theorem sum_roots_inv_sub {m : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (m + 1))
+    {α : ℂ} (hα0 : α ≠ 0) (hαn : α ^ (m + 1) ≠ 1) :
+    let Ω : Finset ℂ := Finset.univ.image fun j : Fin (m + 1) ↦ ζ ^ j.val
+    ∑ x ∈ Ω, ((-1 - x) ^ (m + 1) - 1) / (x - α) =
+      ((m + 1 : ℕ) : ℂ) *
+        (((-1 - α) ^ (m + 1) - α ^ (m + 1)) / (α * (1 - α ^ (m + 1))) -
+          (-1 : ℂ) ^ (m + 1) / α) := by
+  intro Ω
+  have h1α : 1 - α ^ (m + 1) ≠ 0 := sub_ne_zero.mpr hαn.symm
+  have hpow (x : ℂ) (hx : x ∈ Ω) : x ^ (m + 1) = 1 := by
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hx
+    rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow]
+  have hinv (x : ℂ) (hx : x ∈ Ω) :
+      (x - α)⁻¹ = (∑ j ∈ Finset.range (m + 1), x ^ j * α ^ (m - j)) / (1 - α ^ (m + 1)) := by
+    have hne : x - α ≠ 0 := by
+      intro h0
+      have : x = α := sub_eq_zero.mp h0
+      rw [← this, hpow x hx] at hαn
+      exact hαn rfl
+    have hmul : (∑ j ∈ Finset.range (m + 1), x ^ j * α ^ (m - j)) * (x - α) =
+        1 - α ^ (m + 1) := by
+      have hg := geom_sum₂_mul x α (m + 1)
+      have hcongr :
+          ∑ j ∈ Finset.range (m + 1), x ^ j * α ^ (m + 1 - 1 - j) =
+            ∑ j ∈ Finset.range (m + 1), x ^ j * α ^ (m - j) :=
+        Finset.sum_congr rfl fun j _ ↦ by rw [Nat.add_sub_cancel]
+      rw [hcongr, hpow x hx] at hg
+      exact hg
+    rw [eq_div_iff h1α, ← hmul]
+    field_simp [hne]
+  have hexp (x : ℂ) (hx : x ∈ Ω) :
+      ((-1 - x) ^ (m + 1) - 1) / (x - α) =
+        (((-1 : ℂ) ^ (m + 1) * (∑ k ∈ Finset.range (m + 1), ((m + 1).choose k : ℂ) * x ^ k) +
+            ((-1 : ℂ) ^ (m + 1) - 1)) *
+          ∑ j ∈ Finset.range (m + 1), x ^ j * α ^ (m - j)) / (1 - α ^ (m + 1)) := by
+    rw [div_eq_mul_inv, hinv x hx, ← mul_div_assoc]
+    congr 2
+    rw [show (-1 : ℂ) - x = (-1 : ℂ) * (x + 1) by ring, mul_pow, add_pow,
+      Finset.sum_range_succ, Nat.choose_self, Nat.sub_self, pow_zero, mul_one,
+      hpow x hx]
+    have h1 : ∀ k ∈ Finset.range (m + 1),
+        x ^ k * (1 : ℂ) ^ (m + 1 - k) * ((m + 1).choose k : ℂ) =
+          ((m + 1).choose k : ℂ) * x ^ k := fun k _ ↦ by simp [mul_comm]
+    rw [Finset.sum_congr rfl h1]
+    push_cast
+    ring
+  rw [Finset.sum_congr rfl hexp]
+  simp_rw [div_eq_mul_inv]
+  rw [← Finset.sum_mul, ← div_eq_mul_inv]
+  have hconst_sum :
+      ∑ x ∈ Ω, ∑ j ∈ Finset.range (m + 1), x ^ j * α ^ (m - j) =
+        ((m + 1 : ℕ) : ℂ) * α ^ m := by
+    rw [Finset.sum_comm]
+    have hterm (j : ℕ) :
+        ∑ x ∈ Ω, x ^ j * α ^ (m - j) =
+          α ^ (m - j) * (if m + 1 ∣ j then ((m + 1 : ℕ) : ℂ) else 0) := by
+      have hcomm : ∑ x ∈ Ω, x ^ j * α ^ (m - j) = ∑ x ∈ Ω, α ^ (m - j) * x ^ j :=
+        Finset.sum_congr rfl fun x _ ↦ mul_comm _ _
+      rw [hcomm, ← Finset.mul_sum, sum_roots_pow (Nat.succ_pos m) hζ j]
+    simp_rw [hterm]
+    rw [Finset.sum_eq_single 0]
+    · rw [Nat.sub_zero, ite_eq_left (dvd_zero _), mul_comm]
+    · intro j hj hne
+      have hj' : j ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+      have hndvd : ¬(m + 1 ∣ j) := by
+        intro hd
+        have := Nat.le_of_dvd (Nat.pos_of_ne_zero hne) hd
+        omega
+      rw [ite_eq_right hndvd, mul_zero]
+    · intro h; exact absurd (Finset.mem_range.mpr (Nat.succ_pos m)) h
+  have hmain_sum :
+      ∑ x ∈ Ω, (∑ k ∈ Finset.range (m + 1), ((m + 1).choose k : ℂ) * x ^ k) *
+          (∑ j ∈ Finset.range (m + 1), x ^ j * α ^ (m - j)) =
+        ((m + 1 : ℕ) : ℂ) *
+          (α ^ m + ∑ k ∈ Finset.Ico 1 (m + 1), ((m + 1).choose k : ℂ) * α ^ (k - 1)) := by
+    have hmul (x : ℂ) :
+        (∑ k ∈ Finset.range (m + 1), ((m + 1).choose k : ℂ) * x ^ k) *
+            (∑ j ∈ Finset.range (m + 1), x ^ j * α ^ (m - j)) =
+          ∑ k ∈ Finset.range (m + 1), ∑ j ∈ Finset.range (m + 1),
+            (((m + 1).choose k : ℂ) * α ^ (m - j)) * x ^ (k + j) := by
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl fun k _ ↦ ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun j _ ↦ ?_
+      ring
+    simp_rw [hmul]
+    rw [Finset.sum_comm]
+    have hk_inner (k : ℕ) (hk : k ∈ Finset.range (m + 1)) :
+        ∑ x ∈ Ω, ∑ j ∈ Finset.range (m + 1),
+            (((m + 1).choose k : ℂ) * α ^ (m - j)) * x ^ (k + j) =
+          ((m + 1 : ℕ) : ℂ) *
+            (if k = 0 then α ^ m else ((m + 1).choose k : ℂ) * α ^ (k - 1)) := by
+      have hk' : k ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+      rw [Finset.sum_comm]
+      have hterm (j : ℕ) :
+          ∑ x ∈ Ω, (((m + 1).choose k : ℂ) * α ^ (m - j)) * x ^ (k + j) =
+            (((m + 1).choose k : ℂ) * α ^ (m - j)) *
+              (if m + 1 ∣ k + j then ((m + 1 : ℕ) : ℂ) else 0) := by
+        rw [← Finset.mul_sum, sum_roots_pow (Nat.succ_pos m) hζ (k + j)]
+      simp_rw [hterm]
+      by_cases hk0 : k = 0
+      · subst hk0
+        rw [ite_eq_left rfl, Finset.sum_eq_single 0]
+        · rw [Nat.choose_zero_right, Nat.cast_one, one_mul, Nat.sub_zero, add_zero,
+            ite_eq_left (dvd_zero _), mul_comm]
+        · intro j hj hne
+          have hj' : j ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+          have hndvd : ¬(m + 1 ∣ 0 + j) := by
+            intro hd
+            have := Nat.le_of_dvd (Nat.pos_of_ne_zero hne) (by simpa using hd)
+            omega
+          rw [ite_eq_right hndvd, mul_zero]
+        · intro h; exact absurd (Finset.mem_range.mpr (Nat.succ_pos m)) h
+      · rw [ite_eq_right hk0, Finset.sum_eq_single (m + 1 - k)]
+        · have hdvd : m + 1 ∣ k + (m + 1 - k) := ⟨1, by omega⟩
+          have hsub : m - (m + 1 - k) = k - 1 := by omega
+          rw [hsub, ite_eq_left hdvd]
+          ring
+        · intro j hj hne
+          have hj' : j ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+          have hndvd : ¬(m + 1 ∣ k + j) := by
+            rintro ⟨q, hq⟩
+            have : q = 0 ∨ q = 1 ∨ 2 ≤ q := by omega
+            rcases this with rfl | rfl | h
+            · omega
+            · omega
+            · nlinarith
+          simp [hndvd]
+        · intro h; exact absurd (Finset.mem_range.mpr (by omega : m + 1 - k < m + 1)) h
+    rw [Finset.sum_congr rfl hk_inner, ← Finset.mul_sum]
+    congr 1
+    rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos m), ite_eq_left rfl]
+    congr 1
+    refine Finset.sum_congr rfl fun k hk ↦ ?_
+    exact ite_eq_right (Nat.ne_of_gt (Finset.mem_Ico.mp hk).1)
+  have hsplit :
+      ∑ x ∈ Ω, (((-1 : ℂ) ^ (m + 1) * (∑ k ∈ Finset.range (m + 1), ((m + 1).choose k : ℂ) * x ^ k) +
+          ((-1 : ℂ) ^ (m + 1) - 1)) * ∑ j ∈ Finset.range (m + 1), x ^ j * α ^ (m - j)) =
+        (-1 : ℂ) ^ (m + 1) *
+          (∑ x ∈ Ω, (∑ k ∈ Finset.range (m + 1), ((m + 1).choose k : ℂ) * x ^ k) *
+            ∑ j ∈ Finset.range (m + 1), x ^ j * α ^ (m - j)) +
+        ((-1 : ℂ) ^ (m + 1) - 1) *
+          ∑ x ∈ Ω, ∑ j ∈ Finset.range (m + 1), x ^ j * α ^ (m - j) := by
+    simp_rw [add_mul, mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum]
+  rw [hsplit, hmain_sum, hconst_sum]
+  have hbinom :
+      α * ∑ k ∈ Finset.Ico 1 (m + 1), ((m + 1).choose k : ℂ) * α ^ (k - 1) =
+        (α + 1) ^ (m + 1) - 1 - α ^ (m + 1) := by
+    rw [Finset.mul_sum]
+    have hrew : ∀ k ∈ Finset.Ico 1 (m + 1),
+        α * (((m + 1).choose k : ℂ) * α ^ (k - 1)) = ((m + 1).choose k : ℂ) * α ^ k := by
+      intro k hk
+      have hk1 : 1 ≤ k := (Finset.mem_Ico.mp hk).1
+      rw [mul_left_comm, ← pow_succ', Nat.sub_add_cancel hk1]
+    rw [Finset.sum_congr rfl hrew]
+    have hfull : (α + 1) ^ (m + 1) =
+        1 + (∑ k ∈ Finset.Ico 1 (m + 1), ((m + 1).choose k : ℂ) * α ^ k) + α ^ (m + 1) := by
+      rw [add_pow, Finset.sum_range_succ, Finset.range_eq_Ico,
+        Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos m)]
+      have h1 : ∀ k ∈ Finset.Ico 1 (m + 1),
+          α ^ k * (1 : ℂ) ^ (m + 1 - k) * ((m + 1).choose k : ℂ) =
+            ((m + 1).choose k : ℂ) * α ^ k := fun k _ ↦ by simp [mul_comm]
+      rw [Finset.sum_congr rfl h1]
+      simp [add_assoc]
+    linear_combination -hfull
+  have hneg_pow : (-1 : ℂ) ^ (m + 1) * (α + 1) ^ (m + 1) = (-1 - α) ^ (m + 1) := by
+    rw [← mul_pow]; congr 1; ring
+  have hα_pow : α * α ^ m = α ^ (m + 1) := by rw [← pow_succ']
+  have hnum :
+      α * ((-1 : ℂ) ^ (m + 1) *
+          (((m + 1 : ℕ) : ℂ) *
+            (α ^ m + ∑ k ∈ Finset.Ico 1 (m + 1), ((m + 1).choose k : ℂ) * α ^ (k - 1))) +
+        ((-1 : ℂ) ^ (m + 1) - 1) * (((m + 1 : ℕ) : ℂ) * α ^ m)) =
+      ((m + 1 : ℕ) : ℂ) *
+        (((-1 - α) ^ (m + 1) - α ^ (m + 1)) - (-1 : ℂ) ^ (m + 1) * (1 - α ^ (m + 1))) := by
+    linear_combination ((m + 1 : ℕ) : ℂ) * (-1 : ℂ) ^ (m + 1) * hbinom +
+      ((m + 1 : ℕ) : ℂ) * hneg_pow +
+      ((m + 1 : ℕ) : ℂ) * (2 * (-1 : ℂ) ^ (m + 1) - 1) * hα_pow
+  rw [div_eq_iff h1α]
+  apply mul_left_cancel₀ hα0
+  have hright :
+      α * (((m + 1 : ℕ) : ℂ) *
+        (((-1 - α) ^ (m + 1) - α ^ (m + 1)) * (α * (1 - α ^ (m + 1)))⁻¹ -
+          (-1 : ℂ) ^ (m + 1) * α⁻¹) * (1 - α ^ (m + 1))) =
+      ((m + 1 : ℕ) : ℂ) *
+        (((-1 - α) ^ (m + 1) - α ^ (m + 1)) - (-1 : ℂ) ^ (m + 1) * (1 - α ^ (m + 1))) := by
+    field_simp [hα0, h1α]
+  rw [hright]
+  exact hnum
+
+/-- Closed-form evaluation of the diagonal sum `∑_{x ∈ Ω \ {1}} G(x, x) / n`. -/
+private theorem sum_roots_diag {m : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (m + 1)) :
+    let Ω : Finset ℂ := Finset.univ.image fun j : Fin (m + 1) ↦ ζ ^ j.val
+    (∑ x ∈ Ω.erase 1,
+        (3 * x + 1) * (x - 1) * geomSum (m + 1) (2 * x) *
+          (∑ j ∈ Finset.range (m + 1), (-1 - x) ^ (m - j) * x ^ j) / (-2 - x)) /
+        ((m + 1 : ℕ) : ℂ) =
+      (1 - (-3 : ℂ) ^ (m + 1)) / 4 -
+        ((2 : ℂ) ^ (m + 1) - 1) * (1 - (-1 : ℂ) ^ (m + 1)) / 2 := by
+  intro Ω
+  have hnorm1 (x : ℂ) (hx : x ∈ Ω) : ‖x‖ = 1 := by
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hx
+    rw [norm_pow, hζ.norm'_eq_one (Nat.succ_ne_zero m), one_pow]
+  have hpow1 (x : ℂ) (hx : x ∈ Ω) : x ^ (m + 1) = 1 := by
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hx
+    rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow]
+  have hne_2x1 (x : ℂ) (hx : x ∈ Ω) : (2 : ℂ) * x - 1 ≠ 0 := by
+    intro h0
+    have hx_eq : x = (1 : ℂ) / 2 := by linear_combination h0 / 2
+    have hn := hnorm1 x hx
+    rw [hx_eq] at hn
+    norm_num at hn
+  have hne_2x_add1 (x : ℂ) (hx : x ∈ Ω) : (-1 : ℂ) - 2 * x ≠ 0 := by
+    intro h0
+    have hx_eq : x = (-1 : ℂ) / 2 := by linear_combination -h0 / 2
+    have hn := hnorm1 x hx
+    rw [hx_eq] at hn
+    norm_num at hn
+  have hne_neg2 (x : ℂ) (hx : x ∈ Ω) : (-2 : ℂ) - x ≠ 0 := by
+    intro h0
+    have hx_eq : x = -2 := by linear_combination -h0
+    have hn := hnorm1 x hx
+    rw [hx_eq] at hn
+    norm_num at hn
+  have hterm (x : ℂ) (hx : x ∈ Ω) :
+      (3 * x + 1) * (x - 1) * geomSum (m + 1) (2 * x) *
+          (∑ j ∈ Finset.range (m + 1), (-1 - x) ^ (m - j) * x ^ j) / (-2 - x) =
+        ((2 : ℂ) ^ (m + 1) - 1) *
+          (((-1 : ℂ) / 8) * (((-1 - x) ^ (m + 1) - 1) / (x - 1 / 2)) +
+           ((-1 : ℂ) / 8) * (((-1 - x) ^ (m + 1) - 1) / (x - (-1 / 2))) +
+           (((-1 - x) ^ (m + 1) - 1) / (x - (-2)))) := by
+    have hQ2x : geomSum (m + 1) (2 * x) = ((2 : ℂ) ^ (m + 1) - 1) / (2 * x - 1) := by
+      have h := mul_geomSum (m + 1) (2 * x)
+      rw [mul_pow, hpow1 x hx, mul_one] at h
+      exact (eq_div_iff (hne_2x1 x hx)).mpr (by linear_combination h)
+    have hsum_j : ∑ j ∈ Finset.range (m + 1), (-1 - x) ^ (m - j) * x ^ j =
+        ((-1 - x) ^ (m + 1) - 1) / (-1 - 2 * x) := by
+      have hg := geom_sum₂_mul x (-1 - x) (m + 1)
+      have hcongr :
+          ∑ j ∈ Finset.range (m + 1), x ^ j * (-1 - x) ^ (m + 1 - 1 - j) =
+            ∑ j ∈ Finset.range (m + 1), (-1 - x) ^ (m - j) * x ^ j :=
+        Finset.sum_congr rfl fun j _ ↦ by rw [Nat.add_sub_cancel, mul_comm]
+      rw [hcongr, hpow1 x hx] at hg
+      have hmul : (∑ j ∈ Finset.range (m + 1), (-1 - x) ^ (m - j) * x ^ j) * (-1 - 2 * x) =
+          (-1 - x) ^ (m + 1) - 1 := by
+        have hx2 : -1 - 2 * x = -(x - (-1 - x)) := by ring
+        rw [hx2, mul_neg, hg]
+        ring
+      exact (eq_div_iff (hne_2x_add1 x hx)).mpr hmul
+    rw [hQ2x, hsum_j]
+    have h1 : x - (1 : ℂ) / 2 ≠ 0 := fun h ↦ hne_2x1 x hx (by linear_combination 2 * h)
+    have h2 : x - -((1 : ℂ) / 2) ≠ 0 := fun h ↦ hne_2x_add1 x hx (by linear_combination -2 * h)
+    have h3 : x - (-2 : ℂ) ≠ 0 := fun h ↦ hne_neg2 x hx (by linear_combination -h)
+    have h4 := hne_2x1 x hx
+    have h5 := hne_2x_add1 x hx
+    have h6 := hne_neg2 x hx
+    have hpf :
+        (3 * x + 1) * (x - 1) / ((2 * x - 1) * (-1 - 2 * x) * (-2 - x)) =
+          ((-1 : ℂ) / 8) / (x - 1 / 2) + ((-1 : ℂ) / 8) / (x - -((1 : ℂ) / 2)) +
+            1 / (x - (-2)) := by
+      have h1m : ((-1 : ℂ) / 8) / (x - 1 / 2) = (-1 : ℂ) / (4 * (2 * x - 1)) := by
+        rw [div_eq_div_iff h1 (mul_ne_zero (by norm_num) h4)]; ring
+      have h2m : ((-1 : ℂ) / 8) / (x - -((1 : ℂ) / 2)) = (1 : ℂ) / (4 * (-1 - 2 * x)) := by
+        rw [div_eq_div_iff h2 (mul_ne_zero (by norm_num) h5)]; ring
+      have h3m : (1 : ℂ) / (x - (-2)) = (-1 : ℂ) / (-2 - x) := by
+        rw [div_eq_div_iff h3 h6]; ring
+      rw [h1m, h2m, h3m]
+      have hden : 4 * (2 * x - 1) * (-1 - 2 * x) * (-2 - x) ≠ 0 :=
+        mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) h4) h5) h6
+      apply mul_right_cancel₀ hden
+      have hL : (3 * x + 1) * (x - 1) / ((2 * x - 1) * (-1 - 2 * x) * (-2 - x)) *
+          (4 * (2 * x - 1) * (-1 - 2 * x) * (-2 - x)) = 4 * (3 * x + 1) * (x - 1) := by
+        rw [show 4 * (2 * x - 1) * (-1 - 2 * x) * (-2 - x) =
+            ((2 * x - 1) * (-1 - 2 * x) * (-2 - x)) * 4 by ring,
+          ← mul_assoc, div_mul_cancel₀ _ (mul_ne_zero (mul_ne_zero h4 h5) h6)]
+        ring
+      have hR1 : (-1 : ℂ) / (4 * (2 * x - 1)) * (4 * (2 * x - 1) * (-1 - 2 * x) * (-2 - x)) =
+          -((-1 - 2 * x) * (-2 - x)) := by
+        rw [show 4 * (2 * x - 1) * (-1 - 2 * x) * (-2 - x) =
+            (4 * (2 * x - 1)) * ((-1 - 2 * x) * (-2 - x)) by ring,
+          ← mul_assoc, div_mul_cancel₀ _ (mul_ne_zero (by norm_num) h4)]
+        ring
+      have hR2 : (1 : ℂ) / (4 * (-1 - 2 * x)) * (4 * (2 * x - 1) * (-1 - 2 * x) * (-2 - x)) =
+          (2 * x - 1) * (-2 - x) := by
+        rw [show 4 * (2 * x - 1) * (-1 - 2 * x) * (-2 - x) =
+            (4 * (-1 - 2 * x)) * ((2 * x - 1) * (-2 - x)) by ring,
+          ← mul_assoc, div_mul_cancel₀ _ (mul_ne_zero (by norm_num) h5)]
+        ring
+      have hR3 : (-1 : ℂ) / (-2 - x) * (4 * (2 * x - 1) * (-1 - 2 * x) * (-2 - x)) =
+          -4 * (2 * x - 1) * (-1 - 2 * x) := by
+        rw [show 4 * (2 * x - 1) * (-1 - 2 * x) * (-2 - x) =
+            (-2 - x) * (4 * (2 * x - 1) * (-1 - 2 * x)) by ring,
+          ← mul_assoc, div_mul_cancel₀ _ h6]
+        ring
+      rw [hL, add_mul, add_mul, hR1, hR2, hR3]
+      ring
+    have hcomb :
+        (3 * x + 1) * (x - 1) * (((2 : ℂ) ^ (m + 1) - 1) / (2 * x - 1)) *
+            (((-1 - x) ^ (m + 1) - 1) / (-1 - 2 * x)) / (-2 - x) =
+          ((2 : ℂ) ^ (m + 1) - 1) * ((-1 - x) ^ (m + 1) - 1) *
+            ((3 * x + 1) * (x - 1) / ((2 * x - 1) * (-1 - 2 * x) * (-2 - x))) := by
+      field_simp [h4, h5, h6]
+    rw [hcomb, hpf]
+    ring
+  have h1Ω : (1 : ℂ) ∈ Ω := Finset.mem_image.mpr
+    ⟨⟨0, Nat.succ_pos m⟩, Finset.mem_univ _, by simp only [pow_zero]⟩
+  have hzero1 :
+      (3 * (1 : ℂ) + 1) * ((1 : ℂ) - 1) * geomSum (m + 1) (2 * 1) *
+        (∑ j ∈ Finset.range (m + 1), (-1 - (1 : ℂ)) ^ (m - j) * (1 : ℂ) ^ j) / (-2 - 1) = 0 := by
+    simp
+  have herase_eq :
+      ∑ x ∈ Ω.erase 1,
+          (3 * x + 1) * (x - 1) * geomSum (m + 1) (2 * x) *
+            (∑ j ∈ Finset.range (m + 1), (-1 - x) ^ (m - j) * x ^ j) / (-2 - x) =
+        ∑ x ∈ Ω,
+          (3 * x + 1) * (x - 1) * geomSum (m + 1) (2 * x) *
+            (∑ j ∈ Finset.range (m + 1), (-1 - x) ^ (m - j) * x ^ j) / (-2 - x) := by
+    rw [← Finset.add_sum_erase Ω _ h1Ω, hzero1, zero_add]
+  rw [herase_eq, Finset.sum_congr rfl hterm, ← Finset.mul_sum]
+  simp_rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+  have hhalf_ne : ((1 : ℂ) / 2) ^ (m + 1) ≠ 1 := by
+    intro h
+    have h1 := congrArg (fun z : ℂ ↦ ‖z‖) h
+    rw [norm_pow] at h1
+    have hlt : ‖(1 : ℂ) / 2‖ ^ (m + 1) < 1 := by
+      have hle : ‖(1 : ℂ) / 2‖ < 1 := by norm_num
+      exact pow_lt_one₀ (norm_nonneg _) hle (Nat.succ_ne_zero m)
+    linarith [show ‖(1 : ℂ)‖ = 1 by norm_num]
+  have hnhalf_ne : (-(1 : ℂ) / 2) ^ (m + 1) ≠ 1 := by
+    intro h
+    have h1 := congrArg (fun z : ℂ ↦ ‖z‖) h
+    rw [norm_pow] at h1
+    have hlt : ‖-(1 : ℂ) / 2‖ ^ (m + 1) < 1 := by
+      have hle : ‖-(1 : ℂ) / 2‖ < 1 := by norm_num
+      exact pow_lt_one₀ (norm_nonneg _) hle (Nat.succ_ne_zero m)
+    linarith [show ‖(1 : ℂ)‖ = 1 by norm_num]
+  have hn2_ne : (-2 : ℂ) ^ (m + 1) ≠ 1 := by
+    intro h
+    have h1 := congrArg (fun z : ℂ ↦ ‖z‖) h
+    rw [norm_pow] at h1
+    have hgt : 1 < ‖(-2 : ℂ)‖ ^ (m + 1) := by
+      have hge : (1 : ℝ) < ‖(-2 : ℂ)‖ := by norm_num
+      exact one_lt_pow₀ hge (Nat.succ_ne_zero m)
+    linarith [show ‖(1 : ℂ)‖ = 1 by norm_num]
+  rw [sum_roots_inv_sub hζ (by norm_num) hhalf_ne,
+    sum_roots_inv_sub hζ (by norm_num) hnhalf_ne,
+    sum_roots_inv_sub hζ (by norm_num) hn2_ne]
+  have hm1_ne : ((m + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
+  have h2pow_ne : (2 : ℂ) ^ (m + 1) ≠ 0 := pow_ne_zero (m + 1) (by norm_num)
+  have h1_half : 1 - ((1 : ℂ) / 2) ^ (m + 1) ≠ 0 := sub_ne_zero.mpr hhalf_ne.symm
+  have h1_nhalf : 1 - (-(1 : ℂ) / 2) ^ (m + 1) ≠ 0 := sub_ne_zero.mpr hnhalf_ne.symm
+  have h1_n2 : 1 - (-2 : ℂ) ^ (m + 1) ≠ 0 := sub_ne_zero.mpr hn2_ne.symm
+  have h_n3 : (-1 - (1 : ℂ) / 2) ^ (m + 1) = (-3 : ℂ) ^ (m + 1) / (2 : ℂ) ^ (m + 1) := by
+    rw [← div_pow]; congr 1; ring
+  have h_n1 : (-1 - (-(1 : ℂ) / 2)) ^ (m + 1) = (-(1 : ℂ) / 2) ^ (m + 1) := by
+    congr 1; ring
+  have h_p1 : (-1 - (-2 : ℂ)) ^ (m + 1) = 1 := by
+    have : (-1 - (-2 : ℂ)) = 1 := by ring
+    rw [this, one_pow]
+  have h_hpow : ((1 : ℂ) / 2) ^ (m + 1) = 1 / (2 : ℂ) ^ (m + 1) := by
+    rw [div_pow, one_pow]
+  have h2m1 : (2 : ℂ) ^ (m + 1) - 1 ≠ 0 := by
+    intro h0
+    apply hhalf_ne
+    rw [h_hpow, div_eq_one_iff_eq h2pow_ne]
+    linear_combination -h0
+  rw [h_n3, h_n1, h_p1, sub_self, zero_div, zero_sub]
+  rw [h_hpow] at h1_half ⊢
+  field_simp [hm1_ne, h2pow_ne, h1_half, h1_n2, h2m1]
+  ring
+
+/-- The integer factor `s_n` governing `|c(S(1, n - 3))| = (n - 3)! * |s_n|`. -/
+def subdividedStarFactor (n : ℕ) : ℤ :=
+  if Even n then
+    ((3 : ℤ) ^ n - 1) / 4 - (n : ℤ) * ((2 : ℤ) ^ n - 1) / 3
+  else
+    -((3 : ℤ) ^ n + 1) / 4 + (((n : ℤ) + 3) * (2 : ℤ) ^ n + (n : ℤ)) / 3 -
+      ((n : ℤ) ^ 2 - (n : ℤ) + 2)
+
+private theorem subdividedStarFactor_cast (n : ℕ) :
+    (subdividedStarFactor n : ℂ) =
+      (((n : ℂ) - 1) - (n : ℂ) ^ 2) * ((1 - (-1 : ℂ) ^ n) / 2) +
+        (n : ℂ) * ((1 - (-2 : ℂ) ^ n) / 3) -
+        ((1 - (-3 : ℂ) ^ n) / 4 - ((2 : ℂ) ^ n - 1) * (1 - (-1 : ℂ) ^ n) / 2) := by
+  unfold subdividedStarFactor
+  by_cases he : Even n
+  · rw [ite_eq_left he]
+    obtain ⟨k, rfl⟩ := he
+    have h4 : (4 : ℤ) ∣ (3 : ℤ) ^ (k + k) - 1 := by
+      have : (3 : ℤ) ^ (k + k) = (9 : ℤ) ^ k := by rw [← two_mul, pow_mul]; norm_num
+      rw [this]
+      exact ⟨∑ j ∈ Finset.range k, (9 : ℤ) ^ j * (2 : ℤ), by
+        have hg := geom_sum_mul (9 : ℤ) k
+        have h2 : ∑ j ∈ Finset.range k, (9 : ℤ) ^ j * (2 : ℤ) =
+            2 * ∑ j ∈ Finset.range k, (9 : ℤ) ^ j := by
+          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ ↦ by ring
+        rw [h2]
+        linarith⟩
+    have h3 : (3 : ℤ) ∣ ((k + k : ℕ) : ℤ) * ((2 : ℤ) ^ (k + k) - 1) := by
+      have : (2 : ℤ) ^ (k + k) = (4 : ℤ) ^ k := by rw [← two_mul, pow_mul]; norm_num
+      rw [this]
+      exact dvd_mul_of_dvd_right ⟨∑ j ∈ Finset.range k, (4 : ℤ) ^ j, by
+        have hg := geom_sum_mul (4 : ℤ) k
+        linarith⟩ _
+    have h4c : (((((3 : ℤ) ^ (k + k) - 1) / 4 : ℤ) : ℂ)) = ((3 : ℂ) ^ (k + k) - 1) / 4 := by
+      obtain ⟨q, hq⟩ := h4
+      rw [hq, Int.mul_ediv_cancel_left _ (by norm_num)]
+      have hq' := congrArg (Int.cast (R := ℂ)) hq
+      push_cast at hq' ⊢
+      linear_combination -hq' / 4
+    have h3c : (((((k + k : ℕ) : ℤ) * ((2 : ℤ) ^ (k + k) - 1) / 3 : ℤ) : ℂ)) =
+        ((k + k : ℕ) : ℂ) * ((2 : ℂ) ^ (k + k) - 1) / 3 := by
+      obtain ⟨q, hq⟩ := h3
+      rw [hq, Int.mul_ediv_cancel_left _ (by norm_num)]
+      have hq' := congrArg (Int.cast (R := ℂ)) hq
+      push_cast at hq' ⊢
+      linear_combination -hq' / 3
+    have hev : Even (k + k) := ⟨k, rfl⟩
+    have hm1 : (-1 : ℂ) ^ (k + k) = 1 := hev.neg_one_pow
+    have hm2 : (-2 : ℂ) ^ (k + k) = (2 : ℂ) ^ (k + k) := by
+      rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by ring, mul_pow, hm1, one_mul]
+    have hm3 : (-3 : ℂ) ^ (k + k) = (3 : ℂ) ^ (k + k) := by
+      rw [show (-3 : ℂ) = (-1 : ℂ) * 3 by ring, mul_pow, hm1, one_mul]
+    rw [Int.cast_sub, h4c, h3c, hm1, hm2, hm3]
+    ring
+  · rw [ite_eq_right he]
+    obtain ⟨k, rfl⟩ := Nat.not_even_iff_odd.mp he
+    have h4 : (4 : ℤ) ∣ -((3 : ℤ) ^ (2 * k + 1) + 1) := by
+      have : (3 : ℤ) ^ (2 * k + 1) + 1 = 3 * ((9 : ℤ) ^ k - 1) + 4 := by
+        rw [pow_succ, pow_mul]; norm_num; ring
+      rw [this]
+      refine dvd_neg.mpr (dvd_add (dvd_mul_of_dvd_right ?_ 3) (dvd_refl 4))
+      exact ⟨∑ j ∈ Finset.range k, (9 : ℤ) ^ j * (2 : ℤ), by
+        have hg := geom_sum_mul (9 : ℤ) k
+        have h2 : ∑ j ∈ Finset.range k, (9 : ℤ) ^ j * (2 : ℤ) =
+            2 * ∑ j ∈ Finset.range k, (9 : ℤ) ^ j := by
+          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ ↦ by ring
+        rw [h2]; linarith⟩
+    have h3 : (3 : ℤ) ∣ (((2 * k + 1 : ℕ) : ℤ) + 3) * (2 : ℤ) ^ (2 * k + 1) + (2 * k + 1 : ℕ) := by
+      have hpow2 : (2 : ℤ) ^ (2 * k + 1) = 2 * ((4 : ℤ) ^ k - 1) + 2 := by
+        rw [pow_succ, pow_mul]; norm_num; ring
+      have h4d : (3 : ℤ) ∣ (4 : ℤ) ^ k - 1 := ⟨∑ j ∈ Finset.range k, (4 : ℤ) ^ j, by
+        have hg := geom_sum_mul (4 : ℤ) k; linarith⟩
+      have hrew : (((2 * k + 1 : ℕ) : ℤ) + 3) * (2 : ℤ) ^ (2 * k + 1) + (2 * k + 1 : ℕ) =
+          2 * (((2 * k + 1 : ℕ) : ℤ) + 3) * ((4 : ℤ) ^ k - 1) + 3 * (2 * (k : ℤ) + 3) := by
+        rw [hpow2]; push_cast; ring
+      rw [hrew]
+      exact dvd_add (dvd_mul_of_dvd_right h4d _) (dvd_mul_right 3 _)
+    have h4c : (((-((3 : ℤ) ^ (2 * k + 1) + 1) / 4 : ℤ) : ℂ)) =
+        -((3 : ℂ) ^ (2 * k + 1) + 1) / 4 := by
+      obtain ⟨q, hq⟩ := h4
+      rw [hq, Int.mul_ediv_cancel_left _ (by norm_num)]
+      have hq' := congrArg (Int.cast (R := ℂ)) hq
+      push_cast at hq' ⊢
+      linear_combination -hq' / 4
+    have h3c : ((((((2 * k + 1 : ℕ) : ℤ) + 3) * (2 : ℤ) ^ (2 * k + 1) +
+        (2 * k + 1 : ℕ)) / 3 : ℤ) : ℂ) =
+        ((((2 * k + 1 : ℕ) : ℂ) + 3) * (2 : ℂ) ^ (2 * k + 1) + (2 * k + 1 : ℕ)) / 3 := by
+      obtain ⟨q, hq⟩ := h3
+      rw [hq, Int.mul_ediv_cancel_left _ (by norm_num)]
+      have hq' := congrArg (Int.cast (R := ℂ)) hq
+      push_cast at hq' ⊢
+      linear_combination -hq' / 3
+    have hodd : Odd (2 * k + 1) := ⟨k, rfl⟩
+    have hm1 : (-1 : ℂ) ^ (2 * k + 1) = -1 := hodd.neg_one_pow
+    have hm2 : (-2 : ℂ) ^ (2 * k + 1) = -(2 : ℂ) ^ (2 * k + 1) := by
+      rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by ring, mul_pow, hm1]; ring
+    have hm3 : (-3 : ℂ) ^ (2 * k + 1) = -(3 : ℂ) ^ (2 * k + 1) := by
+      rw [show (-3 : ℂ) = (-1 : ℂ) * 3 by ring, mul_pow, hm1]; ring
+    rw [Int.cast_sub, Int.cast_add, h4c, h3c, hm1, hm2, hm3]
+    push_cast
+    ring
+
+/-- The double sum over distinct non-identity `(m + 1)`-st roots of unity evaluates exactly to
+`subdividedStarFactor (m + 1)`. -/
+private theorem sum_roots_subdividedStar {m : ℕ} (hm : 1 ≤ m) {ζ : ℂ}
+    (hζ : IsPrimitiveRoot ζ (m + 1)) :
+    let Ω : Finset ℂ := Finset.univ.image fun j : Fin (m + 1) ↦ ζ ^ j.val
+    (∑ u ∈ Ω.erase 1, ∑ v ∈ (Ω.erase 1).erase u,
+        (u + 2 * v + 1) * u * (u - 1) * (geomSum (m + 1) (u + v) / v) *
+          ((∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) / (-2 - v))) /
+        ((m + 1 : ℕ) : ℂ) =
+      (subdividedStarFactor (m + 1) : ℂ) := by
+  intro Ω
+  have h1Ω : (1 : ℂ) ∈ Ω := Finset.mem_image.mpr
+    ⟨⟨0, Nat.succ_pos m⟩, Finset.mem_univ _, by simp only [pow_zero]⟩
+  have hinj_pow : Function.Injective (fun j : Fin (m + 1) ↦ ζ ^ j.val) := by
+    intro a b h
+    exact Fin.ext (hζ.injOn_pow (Finset.mem_coe.mpr (Finset.mem_range.mpr a.isLt))
+      (Finset.mem_coe.mpr (Finset.mem_range.mpr b.isLt)) h)
+  have hΩcard : #Ω = m + 1 := by
+    rw [Finset.card_image_of_injective _ hinj_pow, Finset.card_univ, Fintype.card_fin]
+  have hnorm1 (x : ℂ) (hx : x ∈ Ω) : ‖x‖ = 1 := by
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hx
+    rw [norm_pow, hζ.norm'_eq_one (Nat.succ_ne_zero m), one_pow]
+  have hpow1 (x : ℂ) (hx : x ∈ Ω) : x ^ (m + 1) = 1 := by
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hx
+    rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow]
+  have hne0 (x : ℂ) (hx : x ∈ Ω) : x ≠ 0 := by
+    intro h0; have := hnorm1 x hx; rw [h0, norm_zero] at this; norm_num at this
+  have hne_neg2 (x : ℂ) (hx : x ∈ Ω) : (-2 : ℂ) - x ≠ 0 := by
+    intro h0
+    have hx_eq : x = -2 := by linear_combination -h0
+    have hn := hnorm1 x hx; rw [hx_eq] at hn; norm_num at hn
+  -- Swap sums: sum over `v ∈ Ω \ {1}` outside, `u ∈ (Ω \ {1}) \ {v}` inside.
+  let F : ℂ → ℂ → ℂ := fun u v ↦
+    (u + 2 * v + 1) * u * (u - 1) * (geomSum (m + 1) (u + v) / v) *
+      ((∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) / (-2 - v))
+  have hswap :
+      ∑ u ∈ Ω.erase 1, ∑ v ∈ (Ω.erase 1).erase u, F u v =
+        ∑ v ∈ Ω.erase 1, ∑ u ∈ (Ω.erase 1).erase v, F u v := by
+    rw [Finset.sum_sigma', Finset.sum_sigma']
+    refine Finset.sum_bij (fun p _ ↦ ⟨p.2, p.1⟩) ?_ ?_ ?_ (fun _ _ ↦ rfl)
+    · rintro ⟨u, v⟩ hp
+      simp only [Finset.mem_sigma, Finset.mem_erase] at hp ⊢
+      exact ⟨hp.2.2, Ne.symm hp.2.1, hp.1⟩
+    · rintro ⟨u₁, v₁⟩ _ ⟨u₂, v₂⟩ _ h
+      cases h; rfl
+    · rintro ⟨v, u⟩ hp
+      simp only [Finset.mem_sigma, Finset.mem_erase] at hp ⊢
+      exact ⟨⟨u, v⟩, ⟨hp.2.2, Ne.symm hp.2.1, hp.1⟩, rfl⟩
+  change (∑ u ∈ Ω.erase 1, ∑ v ∈ (Ω.erase 1).erase u, F u v) / ((m + 1 : ℕ) : ℂ) = _
+  rw [hswap]
+  -- Evaluate the inner sum over `u ∈ Ω` for each fixed `v ∈ Ω \ {1}`.
+  have hinner_full (v : ℂ) (hv : v ∈ Ω.erase 1) :
+      ∑ u ∈ Ω, F u v =
+        ((m + 1 : ℕ) : ℂ) *
+          (geomSum (m + 1) (-1) - ((m + 1 : ℕ) : ℂ) * geomSum (m + 1) (-1 - v)) := by
+    have hvΩ : v ∈ Ω := Finset.mem_of_mem_erase hv
+    have hv0 : v ≠ 0 := hne0 v hvΩ
+    have hv2 : (-2 : ℂ) - v ≠ 0 := hne_neg2 v hvΩ
+    have hsplit (u : ℂ) (hu : u ∈ Ω) :
+        F u v =
+          (-(geomSum (m + 1) (-1 - v)) / v) * (u * (u - 1) * geomSum (m + 1) (u + v)) +
+            u * (u - 1) * geomSum (m + 1) (u + v) *
+              (∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) / (-2 - v) := by
+      have hg : (∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) * (-1 - v - u) =
+          (-1 - v) ^ (m + 1) - 1 := by
+        have h1 := geom_sum₂_mul (-1 - v) u (m + 1)
+        have hcongr :
+            ∑ j ∈ Finset.range (m + 1), (-1 - v) ^ j * u ^ (m + 1 - 1 - j) =
+              ∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j := by
+          rw [← Finset.sum_range_reflect]
+          refine Finset.sum_congr rfl fun j hj ↦ ?_
+          have hj' : j ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+          have h1' : m + 1 - 1 - (m + 1 - 1 - j) = j := by omega
+          have h2' : m + 1 - 1 - j = m - j := by omega
+          rw [h1', h2']
+        rw [hcongr, hpow1 u hu] at h1
+        exact h1
+      have hQsv : (-2 - v) * geomSum (m + 1) (-1 - v) = (-1 - v) ^ (m + 1) - 1 := by
+        have h := mul_geomSum (m + 1) (-1 - v)
+        simpa [show (-1 - v) - 1 = -2 - v by ring] using h
+      have hkey :
+          (u + 2 * v + 1) * (∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) =
+            -((-2 - v) * geomSum (m + 1) (-1 - v)) +
+              v * (∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) := by
+        have hdecom : u + 2 * v + 1 = -(-1 - v - u) + v := by ring
+        rw [hdecom, add_mul, neg_mul, mul_comm (-1 - v - u), hg, hQsv]
+      dsimp only [F]
+      field_simp [hv0, hv2]
+      linear_combination u * (u - 1) * geomSum (m + 1) (u + v) * hkey
+    rw [Finset.sum_congr rfl hsplit, Finset.sum_add_distrib, ← Finset.mul_sum,
+      sum_roots_A hm hζ v, sum_roots_B hζ v hv2]
+    field_simp [hv0]
+    push_cast
+    ring
+  have hinner (v : ℂ) (hv : v ∈ Ω.erase 1) :
+      ∑ u ∈ (Ω.erase 1).erase v, F u v =
+        ((m + 1 : ℕ) : ℂ) * (geomSum (m + 1) (-1) - ((m + 1 : ℕ) : ℂ) * geomSum (m + 1) (-1 - v)) -
+          F v v := by
+    have hF1 : F 1 v = 0 := by simp [F]
+    have h1 : F 1 v + ∑ u ∈ Ω.erase 1, F u v = ∑ u ∈ Ω, F u v :=
+      Finset.add_sum_erase Ω (fun u ↦ F u v) h1Ω
+    have h2 : F v v + ∑ u ∈ (Ω.erase 1).erase v, F u v = ∑ u ∈ Ω.erase 1, F u v :=
+      Finset.add_sum_erase (Ω.erase 1) (fun u ↦ F u v) hv
+    rw [hF1, zero_add] at h1
+    rw [← hinner_full v hv, ← h1, ← h2, add_sub_cancel_left]
+  rw [Finset.sum_congr rfl hinner, Finset.sum_sub_distrib, sub_div]
+  have hdiag_eq :
+      (∑ v ∈ Ω.erase 1, F v v) / ((m + 1 : ℕ) : ℂ) =
+        (1 - (-3 : ℂ) ^ (m + 1)) / 4 -
+          ((2 : ℂ) ^ (m + 1) - 1) * (1 - (-1 : ℂ) ^ (m + 1)) / 2 := by
+    rw [← sum_roots_diag hζ]
+    congr 1
+    refine Finset.sum_congr rfl fun v hv ↦ ?_
+    have hv0 : v ≠ 0 := hne0 v (Finset.mem_of_mem_erase hv)
+    have hv2 : (-2 : ℂ) - v ≠ 0 := hne_neg2 v (Finset.mem_of_mem_erase hv)
+    dsimp only [F]
+    have h1 : v + 2 * v + 1 = 3 * v + 1 := by ring
+    have h2 : v + v = 2 * v := by ring
+    rw [h1, h2]
+    field_simp [hv0, hv2]
+  rw [hdiag_eq]
+  have hmain_eq :
+      (∑ v ∈ Ω.erase 1,
+          ((m + 1 : ℕ) : ℂ) *
+            (geomSum (m + 1) (-1) - ((m + 1 : ℕ) : ℂ) * geomSum (m + 1) (-1 - v))) /
+          ((m + 1 : ℕ) : ℂ) =
+        (((m + 1 : ℕ) : ℂ) - 1 - ((m + 1 : ℕ) : ℂ) ^ 2) * geomSum (m + 1) (-1) +
+          ((m + 1 : ℕ) : ℂ) * geomSum (m + 1) (-2) := by
+    have hm1_ne : ((m + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
+    rw [← Finset.mul_sum, mul_div_cancel_left₀ _ hm1_ne, Finset.sum_sub_distrib,
+      Finset.sum_const, Finset.card_erase_of_mem h1Ω, hΩcard, Nat.add_sub_cancel, nsmul_eq_mul,
+      ← Finset.mul_sum]
+    have hQsum : ∑ v ∈ Ω.erase 1, geomSum (m + 1) (-1 - v) =
+        ((m + 1 : ℕ) : ℂ) * geomSum (m + 1) (-1) - geomSum (m + 1) (-2) := by
+      have h := Finset.add_sum_erase Ω (fun v ↦ geomSum (m + 1) (-1 - v)) h1Ω
+      rw [sum_roots_geomSum_neg_one_sub hζ, show (-1 : ℂ) - 1 = -2 by ring] at h
+      linear_combination h
+    rw [hQsum]
+    push_cast
+    ring
+  rw [hmain_eq, geomSum_neg_one, geomSum_neg_two, subdividedStarFactor_cast (m + 1)]
+
+private theorem prod_erase_roots_factor {m : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (m + 1))
+    {f : Fin m → ℂ} (hfΩ : ∀ i, f i ∈ Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val)
+    (hfinj : Function.Injective f) {y : ℂ}
+    (hyΩ : y ∈ Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val)
+    (hy_not : y ∉ Finset.univ.image f)
+    (hΩ_erase_y : (Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val).erase y =
+      Finset.univ.image f) :
+    let Ω : Finset ℂ := Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val
+    ∏ i : Fin m, ∏ a ∈ Ω.erase (f i), (f i - a) =
+      (-1 : ℂ) ^ m * (((m + 1 : ℕ) : ℂ) * y ^ m) *
+        ((-1 : ℂ) ^ (m * (m - 1) / 2) * (∏ i : Fin m, ∏ j ∈ Finset.Ioi i, (f i - f j)) ^ 2) := by
+  classical
+  intro Ω
+  let ΔE : ℂ := ∏ i : Fin m, ∏ j ∈ Finset.Ioi i, (f i - f j)
+  have hden_split : ∏ i : Fin m, ∏ a ∈ Ω.erase (f i), (f i - a) =
+      (∏ i : Fin m, (f i - y)) *
+        ∏ i : Fin m, ∏ j ∈ Finset.univ.erase i, (f i - f j) := by
+    rw [← Finset.prod_mul_distrib]
+    refine Finset.prod_congr rfl fun i _ ↦ ?_
+    have hy_mem : y ∈ Ω.erase (f i) :=
+      Finset.mem_erase.mpr ⟨fun h ↦ hy_not (h ▸ Finset.mem_image_of_mem f (Finset.mem_univ i)), hyΩ⟩
+    rw [← Finset.mul_prod_erase _ _ hy_mem]
+    congr 1
+    have herase : (Ω.erase (f i)).erase y = (Finset.univ.erase i).image f := by
+      ext a
+      constructor
+      · intro ha
+        obtain ⟨hay, ha1⟩ := Finset.mem_erase.mp ha
+        obtain ⟨haf, haΩ⟩ := Finset.mem_erase.mp ha1
+        have ha_img : a ∈ Finset.univ.image f := by
+          rw [← hΩ_erase_y]; exact Finset.mem_erase.mpr ⟨hay, haΩ⟩
+        obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp ha_img
+        exact Finset.mem_image.mpr
+          ⟨j, Finset.mem_erase.mpr ⟨fun h ↦ haf (h ▸ rfl), Finset.mem_univ j⟩, rfl⟩
+      · intro ha
+        obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp ha
+        obtain ⟨hji, -⟩ := Finset.mem_erase.mp hj
+        exact Finset.mem_erase.mpr
+          ⟨fun h ↦ hy_not (h ▸ Finset.mem_image_of_mem f (Finset.mem_univ j)),
+            Finset.mem_erase.mpr ⟨fun h ↦ hji (hfinj h), hfΩ j⟩⟩
+    rw [herase, Finset.prod_image (fun a _ b _ h ↦ hfinj h)]
+  have hden1 : ∏ i : Fin m, (f i - y) = (-1 : ℂ) ^ m * (((m + 1 : ℕ) : ℂ) * y ^ m) := by
+    have h1 : ∏ i : Fin m, (f i - y) = (-1 : ℂ) ^ m * ∏ i : Fin m, (y - f i) := by
+      have : ∀ i : Fin m, f i - y = (-1 : ℂ) * (y - f i) := fun i ↦ by ring
+      simp_rw [this, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ,
+        Fintype.card_fin]
+    have h2 : ∏ i : Fin m, (y - f i) = ∏ a ∈ Ω.erase y, (y - a) := by
+      rw [hΩ_erase_y, Finset.prod_image (fun a _ b _ h ↦ hfinj h)]
+    rw [h1, h2, prod_erase_root_sub hζ hyΩ y]
+    have ht : ∀ k ∈ Finset.range (m + 1), y ^ k * y ^ (m - k) = y ^ m := fun k hk ↦ by
+      rw [← pow_add, Nat.add_sub_cancel' (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))]
+    rw [Finset.sum_congr rfl ht, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+  have hden2 : ∏ i : Fin m, ∏ j ∈ Finset.univ.erase i, (f i - f j) =
+      (-1 : ℂ) ^ (m * (m - 1) / 2) * ΔE ^ 2 := by
+    have hsplit (i : Fin m) :
+        ∏ j ∈ Finset.univ.erase i, (f i - f j) =
+          (∏ j ∈ Finset.Ioi i, (f i - f j)) * ∏ j ∈ Finset.Iio i, (f i - f j) := by
+      rw [← Finset.prod_union]
+      · congr 1; ext j
+        simp only [Finset.mem_erase, Finset.mem_univ, and_true, Finset.mem_union,
+          Finset.mem_Ioi, Finset.mem_Iio]
+        exact ne_iff_lt_or_gt.trans or_comm
+      · rw [Finset.disjoint_left]
+        intro j hj1 hj2
+        simp only [Finset.mem_Ioi, Finset.mem_Iio] at hj1 hj2
+        exact lt_asymm hj1 hj2
+    simp_rw [hsplit, Finset.prod_mul_distrib]
+    have hcomm : ∏ i : Fin m, ∏ j ∈ Finset.Iio i, (f i - f j) =
+        (-1 : ℂ) ^ (m * (m - 1) / 2) * ΔE := by
+      have hswap : ∏ i : Fin m, ∏ j ∈ Finset.Iio i, (f i - f j) =
+          ∏ j : Fin m, ∏ i ∈ Finset.Ioi j, (f i - f j) := by
+        apply Finset.prod_comm'; simp
+      rw [hswap]
+      have hneg : ∀ j : Fin m, ∏ i ∈ Finset.Ioi j, (f i - f j) =
+          ∏ i ∈ Finset.Ioi j, ((-1 : ℂ) * (f j - f i)) := fun j ↦
+        Finset.prod_congr rfl fun i _ ↦ by ring
+      simp_rw [hneg]
+      rw [Finset.prod_sigma' Finset.univ (fun j : Fin m ↦ Finset.Ioi j)
+          (fun j i ↦ (-1 : ℂ) * (f j - f i)), Finset.prod_mul_distrib, Finset.prod_const,
+        ← Finset.prod_sigma' Finset.univ (fun j : Fin m ↦ Finset.Ioi j) (fun j i ↦ f j - f i)]
+      have hcard_half : #(Finset.univ.sigma fun i : Fin m ↦ Finset.Ioi i) = m * (m - 1) / 2 := by
+        have := card_sigma_Ioi_fin m; omega
+      rw [hcard_half]
+    rw [hcomm]; ring
+  rw [hden_split, hden1, hden2]
+
+private theorem prod_erase_two_roots {m : ℕ} (hm : 2 ≤ m) {ζ : ℂ}
+    (hζ : IsPrimitiveRoot ζ (m + 1)) {y z x : ℂ}
+    (hyΩ : y ∈ Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val)
+    (hzΩ : z ∈ Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val)
+    (hxΩ : x ∈ Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val)
+    (hzy : z ≠ y) :
+    let Ω : Finset ℂ := Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val
+    let u : ℂ := y⁻¹ * z
+    let v : ℂ := y⁻¹ * x
+    (∏ a ∈ (Ω.erase y).erase z, (z - a) = ((m + 1 : ℕ) : ℂ) * z ^ m / (z - y)) ∧
+    (∏ a ∈ (Ω.erase y).erase z, (z + x - a) = y ^ (m - 1) * geomSum (m + 1) (u + v) / v) ∧
+    (∏ a ∈ (Ω.erase y).erase z, (-y - x - a) =
+      y ^ (m - 1) * (∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) / (-2 - v)) := by
+  intro Ω u v
+  have hnorm1 (a : ℂ) (ha : a ∈ Ω) : ‖a‖ = 1 := by
+    obtain ⟨k, -, rfl⟩ := Finset.mem_image.mp ha
+    rw [norm_pow, hζ.norm'_eq_one (Nat.succ_ne_zero m), one_pow]
+  have hne0 (a : ℂ) (ha : a ∈ Ω) : a ≠ 0 := by
+    intro h0; have := hnorm1 a ha; rw [h0, norm_zero] at this; norm_num at this
+  have hy0 : y ≠ 0 := hne0 y hyΩ
+  have hx0 : x ≠ 0 := hne0 x hxΩ
+  have hzu : z = y * u := (mul_inv_cancel_left₀ hy0 z).symm
+  have hxv : x = y * v := (mul_inv_cancel_left₀ hy0 x).symm
+  have hv0 : v ≠ 0 := by intro h0; rw [h0, mul_zero] at hxv; exact hx0 hxv
+  have hnorm_v : ‖v‖ = 1 := by
+    rw [show v = y⁻¹ * x from rfl, norm_mul, norm_inv, hnorm1 y hyΩ, hnorm1 x hxΩ]; norm_num
+  have hv2 : (-2 : ℂ) - v ≠ 0 := by
+    intro h0; have hv_eq : v = -2 := by linear_combination -h0
+    rw [hv_eq] at hnorm_v; norm_num at hnorm_v
+  have hyp : y ^ m = y * y ^ (m - 1) := by rw [← pow_succ', Nat.sub_add_cancel (by omega)]
+  refine ⟨?_, ?_, ?_⟩
+  · have h2 : (Ω.erase y).erase z = (Ω.erase z).erase y := Finset.erase_right_comm
+    have hy_in_z : y ∈ Ω.erase z := Finset.mem_erase.mpr ⟨hzy.symm, hyΩ⟩
+    have h3 : (z - y) * ∏ a ∈ (Ω.erase z).erase y, (z - a) = ∏ a ∈ Ω.erase z, (z - a) :=
+      Finset.mul_prod_erase (Ω.erase z) (fun a ↦ z - a) hy_in_z
+    have h4 : ∏ a ∈ Ω.erase z, (z - a) = ((m + 1 : ℕ) : ℂ) * z ^ m := by
+      rw [prod_erase_root_sub hζ hzΩ z]
+      have ht : ∀ k ∈ Finset.range (m + 1), z ^ k * z ^ (m - k) = z ^ m := fun k hk ↦ by
+        rw [← pow_add, Nat.add_sub_cancel' (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))]
+      rw [Finset.sum_congr rfl ht, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+    rw [h2, eq_div_iff (sub_ne_zero.mpr hzy), mul_comm, h3, h4]
+  · have hz_in_y : z ∈ Ω.erase y := Finset.mem_erase.mpr ⟨hzy, hzΩ⟩
+    have h2 : x * ∏ a ∈ (Ω.erase y).erase z, (z + x - a) = ∏ a ∈ Ω.erase y, (z + x - a) := by
+      simpa [show z + x - z = x by ring] using
+        Finset.mul_prod_erase (Ω.erase y) (fun a ↦ z + x - a) hz_in_y
+    have h3 : ∏ a ∈ Ω.erase y, (z + x - a) = y ^ m * geomSum (m + 1) (u + v) := by
+      rw [prod_erase_root_sub hζ hyΩ (z + x), geomSum, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun k hk ↦ ?_
+      have hk' : k ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+      rw [hzu, hxv, ← mul_add, mul_pow, mul_right_comm, ← pow_add, show k + (m - k) = m by omega]
+    rw [eq_div_iff hv0]
+    have hmul : y * v * ∏ a ∈ (Ω.erase y).erase z, (z + x - a) =
+        y ^ m * geomSum (m + 1) (u + v) := by rw [← hxv, h2, h3]
+    rw [hyp] at hmul
+    apply mul_left_cancel₀ hy0
+    linear_combination hmul
+  · have h2 : (Ω.erase y).erase z = (Ω.erase z).erase y := Finset.erase_right_comm
+    have hy_in_z : y ∈ Ω.erase z := Finset.mem_erase.mpr ⟨hzy.symm, hyΩ⟩
+    have h3 : (-y - x - y) * ∏ a ∈ (Ω.erase z).erase y, (-y - x - a) =
+        ∏ a ∈ Ω.erase z, (-y - x - a) :=
+      Finset.mul_prod_erase (Ω.erase z) (fun a ↦ -y - x - a) hy_in_z
+    have h4 : ∏ a ∈ Ω.erase z, (-y - x - a) =
+        y ^ m * ∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j := by
+      rw [prod_erase_root_sub hζ hzΩ (-y - x), Finset.mul_sum, ← Finset.sum_range_reflect]
+      refine Finset.sum_congr rfl fun j hj ↦ ?_
+      have hj' : j ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+      have hsub1 : m + 1 - 1 - j = m - j := by omega
+      have hsub2 : m - (m - j) = j := by omega
+      rw [hsub1, hsub2, hzu, hxv, show -y - y * v = y * (-1 - v) by ring, mul_pow, mul_pow]
+      have hpowy : y ^ (m - j) * y ^ j = y ^ m := by rw [← pow_add, Nat.sub_add_cancel hj']
+      linear_combination (-1 - v) ^ (m - j) * u ^ j * hpowy
+    rw [h2, eq_div_iff hv2]
+    have hmul : y * (-2 - v) * ∏ a ∈ (Ω.erase z).erase y, (-y - x - a) =
+        y * (y ^ (m - 1) * ∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) := by
+      have hleft : y * (-2 - v) = -y - x - y := by rw [hxv]; ring
+      rw [hleft, h3, h4, hyp, mul_assoc]
+    apply mul_left_cancel₀ hy0
+    linear_combination hmul
+
+private theorem erase_eq_image_of_inj {m : ℕ} {Ω : Finset ℂ} (hΩcard : #Ω = m + 1)
+    {f : Fin m → ℂ} (hfΩ : ∀ i, f i ∈ Ω) (hfinj : Function.Injective f)
+    {y : ℂ} (hyΩ : y ∈ Ω) (hy_not : y ∉ Finset.univ.image f) :
+    Ω.erase y = Finset.univ.image f := by
+  have hsub : Finset.univ.image f ⊆ Ω := Finset.image_subset_iff.mpr fun i _ ↦ hfΩ i
+  refine Finset.eq_of_subset_of_card_le ?_ ?_
+  · intro a ha
+    obtain ⟨hay, haΩ⟩ := Finset.mem_erase.mp ha
+    by_contra hnot
+    have hcard_sdiff : #(Ω \ Finset.univ.image f) = 1 := by
+      have h1 := Finset.card_sdiff_add_card_eq_card hsub
+      have h2 : #(Finset.univ.image f) = m := by
+        rw [Finset.card_image_of_injective _ hfinj, Finset.card_univ, Fintype.card_fin]
+      omega
+    obtain ⟨w, hw⟩ := Finset.card_eq_one.mp hcard_sdiff
+    have hy_in : y ∈ Ω \ Finset.univ.image f := Finset.mem_sdiff.mpr ⟨hyΩ, hy_not⟩
+    have ha_in : a ∈ Ω \ Finset.univ.image f := Finset.mem_sdiff.mpr ⟨haΩ, hnot⟩
+    rw [hw, Finset.mem_singleton] at hy_in ha_in
+    exact hay (ha_in.trans hy_in.symm)
+  · rw [Finset.card_image_of_injective _ hfinj, Finset.card_univ, Fintype.card_fin,
+      Finset.card_erase_of_mem hyΩ, hΩcard]
+    omega
+
+private theorem subdividedStarPoly_inj_term {m : ℕ} (hm : 2 ≤ m) {ζ : ℂ}
+    (hζ : IsPrimitiveRoot ζ (m + 1)) {f : Fin m → ℂ}
+    (hfΩ : ∀ i, f i ∈ Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val)
+    (hfinj : Function.Injective f) {y : ℂ}
+    (hyΩ : y ∈ Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val)
+    (hy_not : y ∉ Finset.univ.image f) :
+    let Ω : Finset ℂ := Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val
+    let i0 : Fin m := ⟨0, by omega⟩
+    let i1 : Fin m := ⟨1, by omega⟩
+    let u : ℂ := y⁻¹ * f i0
+    let v : ℂ := y⁻¹ * f i1
+    MvPolynomial.eval f (MvPolynomial.map (Int.castRingHom ℂ) (subdividedStarPoly m hm)) *
+        (∏ i : Fin m, ∏ a ∈ Ω.erase (f i), (f i - a))⁻¹ =
+      (-1 : ℂ) ^ (m * (m + 1) / 2) / ((m + 1 : ℕ) : ℂ) ^ 2 *
+        ((u + 2 * v + 1) * u * (u - 1) * (geomSum (m + 1) (u + v) / v) *
+          ((∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) / (-2 - v))) := by
+  classical
+  intro Ω i0 i1 u v
+  have hinj_pow : Function.Injective (fun k : Fin (m + 1) ↦ ζ ^ k.val) := by
+    intro a b h
+    exact Fin.ext (hζ.injOn_pow (Finset.mem_coe.mpr (Finset.mem_range.mpr a.isLt))
+      (Finset.mem_coe.mpr (Finset.mem_range.mpr b.isLt)) h)
+  have hΩcard : #Ω = m + 1 := by
+    rw [Finset.card_image_of_injective _ hinj_pow, Finset.card_univ, Fintype.card_fin]
+  have hΩsum : ∑ a ∈ Ω, a = 0 := by
+    rw [Finset.sum_image (fun a _ b _ h ↦ hinj_pow h),
+      Fin.sum_univ_eq_sum_range (fun k ↦ ζ ^ k) (m + 1)]
+    exact hζ.geom_sum_eq_zero (by omega)
+  have hpow1 (a : ℂ) (ha : a ∈ Ω) : a ^ (m + 1) = 1 := by
+    obtain ⟨k, -, rfl⟩ := Finset.mem_image.mp ha
+    rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow]
+  have hnorm1 (a : ℂ) (ha : a ∈ Ω) : ‖a‖ = 1 := by
+    obtain ⟨k, -, rfl⟩ := Finset.mem_image.mp ha
+    rw [norm_pow, hζ.norm'_eq_one (Nat.succ_ne_zero m), one_pow]
+  have hne0 (a : ℂ) (ha : a ∈ Ω) : a ≠ 0 := by
+    intro h0; have := hnorm1 a ha; rw [h0, norm_zero] at this; norm_num at this
+  have hΩ_erase_y : Ω.erase y = Finset.univ.image f :=
+    erase_eq_image_of_inj hΩcard hfΩ hfinj hyΩ hy_not
+  have hsum_f : ∑ k : Fin m, f k = -y := by
+    have h1 : ∑ a ∈ Ω.erase y, a = ∑ k : Fin m, f k := by
+      rw [hΩ_erase_y, Finset.sum_image (fun a _ b _ h ↦ hfinj h)]
+    have h2 : y + ∑ a ∈ Ω.erase y, a = ∑ a ∈ Ω, a := Finset.add_sum_erase Ω id hyΩ
+    rw [hΩsum, h1] at h2
+    linear_combination h2
+  have hIoi_img : (Finset.Ioi i0).image f = (Ω.erase y).erase (f i0) := by
+    ext a
+    constructor
+    · intro ha
+      obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp ha
+      have hj0 : j ≠ i0 := (Finset.mem_Ioi.mp hj).ne'
+      exact Finset.mem_erase.mpr ⟨hfinj.ne hj0,
+        hΩ_erase_y ▸ Finset.mem_image_of_mem f (Finset.mem_univ j)⟩
+    · intro ha
+      obtain ⟨ha0, hay⟩ := Finset.mem_erase.mp ha
+      rw [hΩ_erase_y] at hay
+      obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hay
+      have hj0 : i0 < j := by
+        have hne : j ≠ i0 := fun h ↦ ha0 (congrArg f h)
+        change (0 : ℕ) < j.val
+        have : j.val ≠ 0 := fun h ↦ hne (Fin.ext h)
+        omega
+      exact Finset.mem_image.mpr ⟨j, Finset.mem_Ioi.mpr hj0, rfl⟩
+  let z : ℂ := f i0
+  let x : ℂ := f i1
+  have hzΩ : z ∈ Ω := hfΩ i0
+  have hxΩ : x ∈ Ω := hfΩ i1
+  have hy0 : y ≠ 0 := hne0 y hyΩ
+  have hz0 : z ≠ 0 := hne0 z hzΩ
+  have hx0 : x ≠ 0 := hne0 x hxΩ
+  have hzy : z ≠ y := fun h ↦ hy_not (h ▸ Finset.mem_image_of_mem f (Finset.mem_univ i0))
+  have hzu : z = y * u := (mul_inv_cancel_left₀ hy0 z).symm
+  have hxv : x = y * v := (mul_inv_cancel_left₀ hy0 x).symm
+  have hv0 : v ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at hxv; exact hx0 hxv
+  have hnorm_v : ‖v‖ = 1 := by
+    rw [show v = y⁻¹ * x from rfl, norm_mul, norm_inv, hnorm1 y hyΩ, hnorm1 x hxΩ]
+    norm_num
+  have hv2 : (-2 : ℂ) - v ≠ 0 := by
+    intro h0
+    have hv_eq : v = -2 := by linear_combination -h0
+    rw [hv_eq] at hnorm_v
+    norm_num at hnorm_v
+  have hm1_ne : ((m + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
+  obtain ⟨hpz_Ω, hps0_Ω, hps1_Ω⟩ := prod_erase_two_roots hm hζ hyΩ hzΩ hxΩ hzy
+  have hprod_z : ∏ j ∈ Finset.Ioi i0, (z - f j) = ((m + 1 : ℕ) : ℂ) * z ^ m / (z - y) := by
+    rw [← hpz_Ω, ← hIoi_img, Finset.prod_image (fun a _ b _ h ↦ hfinj h)]
+  have hprod_s0 :
+      ∏ j ∈ Finset.Ioi i0, (z + x - f j) = y ^ (m - 1) * geomSum (m + 1) (u + v) / v := by
+    rw [← hps0_Ω, ← hIoi_img, Finset.prod_image (fun a _ b _ h ↦ hfinj h)]
+  have hprod_s1 :
+      ∏ j ∈ Finset.Ioi i0, (-y - x - f j) =
+        y ^ (m - 1) * (∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) / (-2 - v) := by
+    rw [← hps1_Ω, ← hIoi_img, Finset.prod_image (fun a _ b _ h ↦ hfinj h)]
+  -- Evaluate `subdividedStarPoly` and factor out `Δ_E^2` just like in `starPoly_inj_term`.
+  let ΔE : ℂ := ∏ i : Fin m, ∏ j ∈ Finset.Ioi i, (f i - f j)
+  have hΔE_split : ΔE =
+      (∏ j ∈ Finset.Ioi i0, (z - f j)) *
+        (∏ i ∈ Finset.Ioi i0, ∏ j ∈ Finset.Ioi i, (f i - f j)) := by
+    have huniv : (Finset.univ : Finset (Fin m)) = insert i0 (Finset.Ioi i0) := by
+      ext j
+      simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_Ioi, true_iff]
+      by_cases hj : j = i0
+      · exact Or.inl hj
+      · exact Or.inr (show (0 : ℕ) < j.val by
+          have : j.val ≠ 0 := fun h ↦ hj (Fin.ext h)
+          omega)
+    have hnot : i0 ∉ Finset.Ioi i0 := Finset.notMem_Ioi_self
+    dsimp only [ΔE]
+    rw [huniv, Finset.prod_insert hnot]
+  have hΔE_ne : ΔE ≠ 0 := by
+    rw [Finset.prod_ne_zero_iff]
+    intro i _
+    rw [Finset.prod_ne_zero_iff]
+    intro j hj
+    exact sub_ne_zero.mpr (hfinj.ne (Finset.mem_Ioi.mp hj).ne)
+  have heval_P :
+      MvPolynomial.eval f (MvPolynomial.map (Int.castRingHom ℂ) (subdividedStarPoly m hm)) *
+          (∏ j ∈ Finset.Ioi i0, (z - f j)) =
+        ΔE ^ 2 * ((z + x - (-y - x)) *
+          (∏ j ∈ Finset.Ioi i0, (z + x - f j)) *
+          (∏ j ∈ Finset.Ioi i0, (-y - x - f j))) := by
+    have hpe :
+        MvPolynomial.eval f (MvPolynomial.map (Int.castRingHom ℂ) (subdividedStarPoly m hm)) =
+          ΔE * ((z + x - (-y - x)) *
+            (∏ j ∈ Finset.Ioi i0, (z + x - f j)) *
+            (∏ j ∈ Finset.Ioi i0, (-y - x - f j)) *
+            (∏ i ∈ Finset.Ioi i0, ∏ j ∈ Finset.Ioi i, (f i - f j))) := by
+      simp [subdividedStarPoly, ΔE, z, x, i0, i1, hsum_f, map_mul, map_prod, map_sub, map_add,
+        map_sum, MvPolynomial.eval_X]
+    rw [hpe]
+    linear_combination
+      ΔE * (z + x - (-y - x)) * (∏ j ∈ Finset.Ioi i0, (z + x - f j)) *
+        (∏ j ∈ Finset.Ioi i0, (-y - x - f j)) * hΔE_split.symm
+  have hden := prod_erase_roots_factor hζ hfΩ hfinj hyΩ hy_not hΩ_erase_y
+  have hsign_exp : m + m * (m - 1) / 2 = m * (m + 1) / 2 := by
+    have h2 : 2 * (m * (m - 1) / 2) = m * (m - 1) := by
+      have := card_sigma_Ioi_fin m; omega
+    have h2' : 2 * (m * (m + 1) / 2) = m * (m + 1) := by
+      obtain ⟨k, hk⟩ := Nat.even_mul_succ_self m; omega
+    have hsum : 2 * m + m * (m - 1) = m * (m + 1) := by
+      rcases m with _ | k
+      · simp
+      · simp only [Nat.add_sub_cancel]; ring
+    omega
+  have hpow_sign : ((-1 : ℂ) ^ m * (-1 : ℂ) ^ (m * (m - 1) / 2))⁻¹ =
+      (-1 : ℂ) ^ (m * (m + 1) / 2) := by
+    rw [← pow_add, hsign_exp, ← inv_pow, inv_neg, inv_one]
+  have hpz_ne : ∏ j ∈ Finset.Ioi i0, (z - f j) ≠ 0 := by
+    rw [Finset.prod_ne_zero_iff]
+    intro j hj
+    exact sub_ne_zero.mpr (hfinj.ne (Finset.mem_Ioi.mp hj).ne)
+  have hpe_div :
+      MvPolynomial.eval f (MvPolynomial.map (Int.castRingHom ℂ) (subdividedStarPoly m hm)) =
+        ΔE ^ 2 * ((z + x - (-y - x)) *
+          (∏ j ∈ Finset.Ioi i0, (z + x - f j)) *
+          (∏ j ∈ Finset.Ioi i0, (-y - x - f j))) /
+        (∏ j ∈ Finset.Ioi i0, (z - f j)) :=
+    (eq_div_iff hpz_ne).mpr heval_P
+  rw [hpe_div, hden, hprod_z, hprod_s0, hprod_s1]
+  have hzm : z ^ m = z⁻¹ := by
+    apply mul_left_cancel₀ hz0
+    rw [← pow_succ', hpow1 z hzΩ, mul_inv_cancel₀ hz0]
+  have hdiff : z + x - (-y - x) = y * (u + 2 * v + 1) := by rw [hzu, hxv]; ring
+  have hzy_u : z - y = y * (u - 1) := by rw [hzu]; ring
+  have hy_comb : y * (y ^ (m - 1) * y ^ (m - 1)) * (y * y) = y ^ m * y ^ (m + 1) := by
+    have h1 : y ^ (m - 1) * y = y ^ m := by rw [← pow_succ, Nat.sub_add_cancel (by omega)]
+    have h2 : y ^ (m - 1) * y * y = y ^ (m + 1) := by
+      rw [h1, ← pow_succ]
+    linear_combination y ^ (m - 1) * y * y * h1 + y ^ m * h2
+  have hyp1 : y ^ (m + 1) = 1 := hpow1 y hyΩ
+  have hzm_ne : z ^ m ≠ 0 := pow_ne_zero m hz0
+  have hym_ne : y ^ m ≠ 0 := pow_ne_zero m hy0
+  have hΔE2_ne : ΔE ^ 2 ≠ 0 := pow_ne_zero 2 hΔE_ne
+  have hzy_ne : z - y ≠ 0 := sub_ne_zero.mpr hzy
+  have hzm_eq : (z ^ m)⁻¹ = y * u := by rw [hzm, inv_inv, hzu]
+  rw [hdiff]
+  have hstep :
+      (ΔE ^ 2 * (y * (u + 2 * v + 1) * (y ^ (m - 1) * geomSum (m + 1) (u + v) / v) *
+          (y ^ (m - 1) * (∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) / (-2 - v))) /
+        (((m + 1 : ℕ) : ℂ) * z ^ m / (z - y))) *
+        ((-1 : ℂ) ^ m * (((m + 1 : ℕ) : ℂ) * y ^ m) * ((-1 : ℂ) ^ (m * (m - 1) / 2) * ΔE ^ 2))⁻¹ =
+      ((-1 : ℂ) ^ m * (-1 : ℂ) ^ (m * (m - 1) / 2))⁻¹ / ((m + 1 : ℕ) : ℂ) ^ 2 *
+        ((y * y ^ (m - 1) * y ^ (m - 1) * (z - y) * (z ^ m)⁻¹ / y ^ m) *
+          ((u + 2 * v + 1) * (geomSum (m + 1) (u + v) / v) *
+            ((∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) / (-2 - v)))) := by
+    field_simp [hΔE2_ne, hym_ne, hm1_ne, hzm_ne, hzy_ne, hv0, hv2]
+  rw [hstep, hpow_sign, hzy_u, hzm_eq]
+  have hy_fac : y * y ^ (m - 1) * y ^ (m - 1) * (y * (u - 1)) * (y * u) / y ^ m = u * (u - 1) := by
+    rw [div_eq_iff hym_ne]
+    calc y * y ^ (m - 1) * y ^ (m - 1) * (y * (u - 1)) * (y * u)
+        = (y * (y ^ (m - 1) * y ^ (m - 1)) * (y * y)) * (u * (u - 1)) := by ring
+      _ = (y ^ m * y ^ (m + 1)) * (u * (u - 1)) := by rw [hy_comb]
+      _ = u * (u - 1) * y ^ m := by rw [hyp1, mul_one, mul_comm]
+  rw [hy_fac]
+  ring
+
+private theorem subdividedStarPoly_totalDegree (m : ℕ) (hm : 2 ≤ m) :
+    (MvPolynomial.map (Int.castRingHom ℂ) (subdividedStarPoly m hm)).totalDegree ≤
+      ∑ _i : Fin m, m := by
+  let Pℂ : MvPolynomial (Fin m) ℂ := MvPolynomial.map (Int.castRingHom ℂ) (subdividedStarPoly m hm)
+  let i0 : Fin m := ⟨0, by omega⟩
+  let i1 : Fin m := ⟨1, by omega⟩
+  let s0 : MvPolynomial (Fin m) ℂ := X i0 + X i1
+  let s1 : MvPolynomial (Fin m) ℂ := (∑ k : Fin m, X k) - X i1
+  have hs0 : s0.totalDegree ≤ 1 :=
+    (MvPolynomial.totalDegree_add _ _).trans
+      (max_le (by simp [MvPolynomial.totalDegree_X]) (by simp [MvPolynomial.totalDegree_X]))
+  have hs1 : s1.totalDegree ≤ 1 :=
+    (MvPolynomial.totalDegree_sub _ _).trans
+      (max_le (totalDegree_sum_le_one _ _ fun _ _ ↦ by simp [MvPolynomial.totalDegree_X])
+        (by simp [MvPolynomial.totalDegree_X]))
+  have hsub1 (p q : MvPolynomial (Fin m) ℂ) (hp : p.totalDegree ≤ 1) (hq : q.totalDegree ≤ 1) :
+      (p - q).totalDegree ≤ 1 :=
+    (MvPolynomial.totalDegree_sub _ _).trans (max_le hp hq)
+  have hIoi_card : #(Finset.Ioi i0) = m - 1 := by
+    have h : Finset.Ioi i0 = (Finset.univ : Finset (Fin m)).erase i0 := by
+      ext j
+      simp only [Finset.mem_Ioi, Finset.mem_erase, Finset.mem_univ, and_true]
+      constructor
+      · intro hlt; exact hlt.ne'
+      · intro hne
+        change (0 : ℕ) < j.val
+        have : j.val ≠ 0 := fun h ↦ hne (Fin.ext h)
+        omega
+    rw [h, Finset.card_erase_of_mem (Finset.mem_univ i0), Finset.card_univ, Fintype.card_fin]
+  have hdeg1 :
+      (∏ i : Fin m, ∏ j ∈ Finset.Ioi i, (X i - X j : MvPolynomial (Fin m) ℂ)).totalDegree ≤
+        #(Finset.univ.sigma fun i : Fin m ↦ Finset.Ioi i) := by
+    rw [Finset.prod_sigma']
+    exact totalDegree_prod_le_card _ _ fun p _ ↦
+      hsub1 _ _ (by simp [MvPolynomial.totalDegree_X]) (by simp [MvPolynomial.totalDegree_X])
+  have hdeg2 : (∏ i ∈ Finset.Ioi i0, ∏ j ∈ Finset.Ioi i,
+      (X i - X j : MvPolynomial (Fin m) ℂ)).totalDegree ≤
+      #((Finset.Ioi i0).sigma fun i : Fin m ↦ Finset.Ioi i) := by
+    rw [Finset.prod_sigma']
+    exact totalDegree_prod_le_card _ _ fun p _ ↦
+      hsub1 _ _ (by simp [MvPolynomial.totalDegree_X]) (by simp [MvPolynomial.totalDegree_X])
+  have hsig_sub : #((Finset.Ioi i0).sigma fun i : Fin m ↦ Finset.Ioi i) + (m - 1) =
+      #(Finset.univ.sigma fun i : Fin m ↦ Finset.Ioi i) := by
+    rw [Finset.card_sigma, Finset.card_sigma]
+    have huniv : (Finset.univ : Finset (Fin m)) = insert i0 (Finset.Ioi i0) := by
+      ext j
+      simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_Ioi, true_iff]
+      by_cases hj : j = i0
+      · exact Or.inl hj
+      · exact Or.inr (show (0 : ℕ) < j.val by
+          have : j.val ≠ 0 := fun h ↦ hj (Fin.ext h); omega)
+    rw [huniv, Finset.sum_insert Finset.notMem_Ioi_self, hIoi_card, add_comm]
+  have hdeg_s0 : (∏ j ∈ Finset.Ioi i0, (s0 - X j)).totalDegree ≤ m - 1 := by
+    rw [← hIoi_card]
+    exact totalDegree_prod_le_card _ _ fun _ _ ↦
+      hsub1 _ _ hs0 (by simp [MvPolynomial.totalDegree_X])
+  have hdeg_s1 : (∏ j ∈ Finset.Ioi i0, (s1 - X j)).totalDegree ≤ m - 1 := by
+    rw [← hIoi_card]
+    exact totalDegree_prod_le_card _ _ fun _ _ ↦
+      hsub1 _ _ hs1 (by simp [MvPolynomial.totalDegree_X])
+  have hPeq : Pℂ =
+      (∏ i : Fin m, ∏ j ∈ Finset.Ioi i, (X i - X j : MvPolynomial (Fin m) ℂ)) *
+        ((s0 - s1) * (∏ j ∈ Finset.Ioi i0, (s0 - X j)) *
+          (∏ j ∈ Finset.Ioi i0, (s1 - X j)) *
+          (∏ i ∈ Finset.Ioi i0, ∏ j ∈ Finset.Ioi i, (X i - X j))) := by
+    simp [Pℂ, subdividedStarPoly, s0, s1, i0, i1, map_mul, map_prod, map_sub, map_add,
+      map_sum, map_X]
+  have hIcard := card_sigma_Ioi_fin m
+  change Pℂ.totalDegree ≤ _
+  rw [hPeq]
+  have h1 := MvPolynomial.totalDegree_mul
+    (∏ i : Fin m, ∏ j ∈ Finset.Ioi i, (X i - X j : MvPolynomial (Fin m) ℂ))
+    ((s0 - s1) * (∏ j ∈ Finset.Ioi i0, (s0 - X j)) * (∏ j ∈ Finset.Ioi i0, (s1 - X j)) *
+      (∏ i ∈ Finset.Ioi i0, ∏ j ∈ Finset.Ioi i, (X i - X j)))
+  have h2 := MvPolynomial.totalDegree_mul
+    ((s0 - s1) * (∏ j ∈ Finset.Ioi i0, (s0 - X j)) * (∏ j ∈ Finset.Ioi i0, (s1 - X j)))
+    (∏ i ∈ Finset.Ioi i0, ∏ j ∈ Finset.Ioi i, (X i - X j))
+  have h3 := MvPolynomial.totalDegree_mul
+    ((s0 - s1) * (∏ j ∈ Finset.Ioi i0, (s0 - X j)))
+    (∏ j ∈ Finset.Ioi i0, (s1 - X j))
+  have h4 := MvPolynomial.totalDegree_mul (s0 - s1) (∏ j ∈ Finset.Ioi i0, (s0 - X j))
+  have h5 := hsub1 s0 s1 hs0 hs1
+  have hsum_m : ∑ _i : Fin m, m = m * m := by
+    simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+  have harith : m * (m - 1) + m = m * m := by
+    rcases m with _ | k
+    · simp
+    · simp only [Nat.add_sub_cancel]; ring
+  rw [hsum_m]
+  omega
+
+private theorem card_subdividedStar_fiber {m : ℕ} (hm : 2 ≤ m) {Ω : Finset ℂ}
+    (hΩcard : #Ω = m + 1) {y' u' v' : ℂ} (hy'Ω : y' ∈ Ω) (hy'0 : y' ≠ 0)
+    (hyu_mem : y' * u' ∈ Ω.erase y') (hyv_mem : y' * v' ∈ (Ω.erase y').erase (y' * u')) :
+    let i0 : Fin m := ⟨0, by omega⟩
+    let i1 : Fin m := ⟨1, by omega⟩
+    let Ginj := (Fintype.piFinset fun _ : Fin m ↦ Ω).filter Function.Injective
+    let key : (Fin m → ℂ) → ℂ × ℂ × ℂ := fun f ↦
+      let y := ∑ a ∈ Ω \ Finset.univ.image f, a
+      (y, y⁻¹ * f i0, y⁻¹ * f i1)
+    #(Ginj.filter (fun f ↦ key f = (y', u', v'))) = (m - 2).factorial := by
+  classical
+  intro i0 i1 Ginj key
+  let rem : Finset ℂ := ((Ω.erase y').erase (y' * u')).erase (y' * v')
+  have hrem_card : #rem = m - 2 := by
+    dsimp only [rem]
+    rw [Finset.card_erase_of_mem hyv_mem, Finset.card_erase_of_mem hyu_mem,
+      Finset.card_erase_of_mem hy'Ω, hΩcard]
+    omega
+  have hbij : #(Ginj.filter (fun f ↦ key f = (y', u', v'))) =
+      Fintype.card (Fin (m - 2) ↪ rem) := by
+    rw [← Finset.card_univ]
+    refine Finset.card_bij
+      (fun f hf ↦ ⟨fun k ↦ ⟨f ⟨k.val + 2, by omega⟩, by
+        obtain ⟨hfGinj, hkf⟩ := Finset.mem_filter.mp hf
+        obtain ⟨hfG, hfinj⟩ := Finset.mem_filter.mp hfGinj
+        have hfΩ : ∀ i, f i ∈ Ω := Fintype.mem_piFinset.mp hfG
+        have hsub : Finset.univ.image f ⊆ Ω := Finset.image_subset_iff.mpr fun i _ ↦ hfΩ i
+        have hcard_sdiff : #(Ω \ Finset.univ.image f) = 1 := by
+          have h1 := Finset.card_sdiff_add_card_eq_card hsub
+          have h2 : #(Finset.univ.image f) = m := by
+            rw [Finset.card_image_of_injective _ hfinj, Finset.card_univ, Fintype.card_fin]
+          omega
+        obtain ⟨y0, hy0_eq⟩ := Finset.card_eq_one.mp hcard_sdiff
+        have hy0_mem : y0 ∈ Ω \ Finset.univ.image f := hy0_eq ▸ Finset.mem_singleton_self y0
+        have hy0_sum : ∑ a ∈ Ω \ Finset.univ.image f, a = y0 := by
+          rw [hy0_eq, Finset.sum_singleton]
+        simp only [key, hy0_sum, Prod.mk.injEq] at hkf
+        rcases hkf with ⟨rfl, hu_eq, hv_eq⟩
+        have hf0 : f i0 = y0 * u' := by rw [← hu_eq, mul_inv_cancel_left₀ hy'0]
+        have hf1 : f i1 = y0 * v' := by rw [← hv_eq, mul_inv_cancel_left₀ hy'0]
+        refine Finset.mem_erase.mpr ⟨?_, Finset.mem_erase.mpr ⟨?_,
+          Finset.mem_erase.mpr ⟨?_, hfΩ _⟩⟩⟩
+        · rw [← hf1]; exact hfinj.ne (by simp [i1, Fin.ext_iff])
+        · rw [← hf0]; exact hfinj.ne (by simp [i0, Fin.ext_iff])
+        · intro h; exact (Finset.mem_sdiff.mp hy0_mem).2
+            (h ▸ Finset.mem_image_of_mem f (Finset.mem_univ _))⟩,
+        fun a b h ↦ by
+          have hfGinj := (Finset.mem_filter.mp hf).1
+          have hfinj := (Finset.mem_filter.mp hfGinj).2
+          have hval := hfinj (congrArg Subtype.val h)
+          exact Fin.ext (by simpa [Fin.ext_iff] using hval)⟩)
+      (fun _ _ ↦ Finset.mem_univ _)
+      (fun f hf g' hg' heq ↦ by
+        have hkey_eq (h : Fin m → ℂ) (hh : h ∈ Ginj.filter (fun f ↦ key f = (y', u', v'))) :
+            h i0 = y' * u' ∧ h i1 = y' * v' := by
+          obtain ⟨hh1, hkh⟩ := Finset.mem_filter.mp hh
+          obtain ⟨hhG, hhinj⟩ := Finset.mem_filter.mp hh1
+          have hhΩ : ∀ i, h i ∈ Ω := Fintype.mem_piFinset.mp hhG
+          have hsub : Finset.univ.image h ⊆ Ω := Finset.image_subset_iff.mpr fun i _ ↦ hhΩ i
+          have hcard_sdiff : #(Ω \ Finset.univ.image h) = 1 := by
+            have h1 := Finset.card_sdiff_add_card_eq_card hsub
+            have h2 : #(Finset.univ.image h) = m := by
+              rw [Finset.card_image_of_injective _ hhinj, Finset.card_univ, Fintype.card_fin]
+            omega
+          obtain ⟨y0, hy0_eq⟩ := Finset.card_eq_one.mp hcard_sdiff
+          have hy0_sum : ∑ a ∈ Ω \ Finset.univ.image h, a = y0 := by
+            rw [hy0_eq, Finset.sum_singleton]
+          simp only [key, hy0_sum, Prod.mk.injEq] at hkh
+          rcases hkh with ⟨rfl, hu_eq, hv_eq⟩
+          exact ⟨by rw [← hu_eq, mul_inv_cancel_left₀ hy'0],
+            by rw [← hv_eq, mul_inv_cancel_left₀ hy'0]⟩
+        obtain ⟨hf0, hf1⟩ := hkey_eq f hf
+        obtain ⟨hg0, hg1⟩ := hkey_eq g' hg'
+        funext i
+        by_cases h0 : i.val = 0
+        · have hi : i = i0 := Fin.ext h0
+          rw [hi, hf0, hg0]
+        · by_cases h1 : i.val = 1
+          · have hi : i = i1 := Fin.ext h1
+            rw [hi, hf1, hg1]
+          · have hk : f ⟨i.val - 2 + 2, by omega⟩ = g' ⟨i.val - 2 + 2, by omega⟩ :=
+              congrArg (fun e : Fin (m - 2) ↪ rem ↦ (e ⟨i.val - 2, by omega⟩).val) heq
+            have hi_eq : (⟨i.val - 2 + 2, by omega⟩ : Fin m) = i := Fin.ext (by dsimp; omega)
+            simpa [hi_eq] using hk)
+      (fun e _ ↦ by
+        let f : Fin m → ℂ := fun i ↦
+          if h0 : i.val = 0 then y' * u'
+          else if h1 : i.val = 1 then y' * v'
+          else (e ⟨i.val - 2, by omega⟩).val
+        have hfΩ : ∀ i, f i ∈ Ω := fun i ↦ by
+          dsimp only [f]
+          split_ifs
+          · exact Finset.mem_of_mem_erase hyu_mem
+          · exact Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hyv_mem)
+          · exact Finset.mem_of_mem_erase (Finset.mem_of_mem_erase
+              (Finset.mem_of_mem_erase (e _).property))
+        have hfinj : Function.Injective f := by
+          intro a b hab
+          dsimp only [f] at hab
+          split_ifs at hab with ha0 hb0 hb1 ha1 hb0' hb1' hb0'' hb1''
+          · exact Fin.ext (by omega)
+          · exact absurd hab.symm (Finset.mem_erase.mp hyv_mem).1
+          · exact absurd hab.symm (Finset.mem_erase.mp (Finset.mem_erase.mp (e _).property).2).1
+          · exact absurd hab (Finset.mem_erase.mp hyv_mem).1
+          · exact Fin.ext (by omega)
+          · exact absurd hab.symm (Finset.mem_erase.mp (e _).property).1
+          · exact absurd hab (Finset.mem_erase.mp (Finset.mem_erase.mp (e _).property).2).1
+          · exact absurd hab (Finset.mem_erase.mp (e _).property).1
+          · have h := e.injective (Subtype.ext hab)
+            exact Fin.ext (by have := congrArg Fin.val h; dsimp at this; omega)
+        have hy_not : y' ∉ Finset.univ.image f := by
+          intro hmem
+          obtain ⟨i, -, hi⟩ := Finset.mem_image.mp hmem
+          dsimp only [f] at hi
+          split_ifs at hi
+          · exact (Finset.mem_erase.mp hyu_mem).1 hi
+          · exact (Finset.mem_erase.mp (Finset.mem_erase.mp hyv_mem).2).1 hi
+          · exact (Finset.mem_erase.mp (Finset.mem_erase.mp
+              (Finset.mem_erase.mp (e _).property).2).2).1 hi
+        have hsdiff : Ω \ Finset.univ.image f = {y'} := by
+          refine Finset.eq_singleton_iff_unique_mem.mpr
+            ⟨Finset.mem_sdiff.mpr ⟨hy'Ω, hy_not⟩, fun a ha ↦ ?_⟩
+          have hsub : Finset.univ.image f ⊆ Ω := Finset.image_subset_iff.mpr fun i _ ↦ hfΩ i
+          have hcard_sdiff : #(Ω \ Finset.univ.image f) = 1 := by
+            have h1 := Finset.card_sdiff_add_card_eq_card hsub
+            have h2 : #(Finset.univ.image f) = m := by
+              rw [Finset.card_image_of_injective _ hfinj, Finset.card_univ, Fintype.card_fin]
+            omega
+          obtain ⟨w, hw⟩ := Finset.card_eq_one.mp hcard_sdiff
+          have h1 := Finset.mem_singleton.mp (hw ▸ ha)
+          have h2 := Finset.mem_singleton.mp (hw ▸ Finset.mem_sdiff.mpr ⟨hy'Ω, hy_not⟩)
+          exact h1.trans h2.symm
+        have hkf : key f = (y', u', v') := by
+          simp only [key, hsdiff, Finset.sum_singleton, Prod.mk.injEq, true_and]
+          refine ⟨?_, ?_⟩
+          · simp [f, i0, inv_mul_cancel_left₀ hy'0]
+          · simp [f, i1, inv_mul_cancel_left₀ hy'0]
+        refine ⟨f, Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr
+          ⟨Fintype.mem_piFinset.mpr hfΩ, hfinj⟩, hkf⟩, ?_⟩
+        ext k
+        simp [f])
+  rw [hbij, Fintype.card_embedding_eq, Fintype.card_coe, hrem_card, Fintype.card_fin,
+    Nat.descFactorial_self]
+
+private theorem roots_mul_mem {m : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (m + 1)) {a b : ℂ}
+    (ha : a ∈ Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val)
+    (hb : b ∈ Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val) :
+    a * b ∈ Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val := by
+  obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp ha
+  obtain ⟨k, -, rfl⟩ := Finset.mem_image.mp hb
+  refine Finset.mem_image.mpr ⟨⟨(j.val + k.val) % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩,
+    Finset.mem_univ _, ?_⟩
+  dsimp only
+  calc ζ ^ ((j.val + k.val) % (m + 1))
+      = 1 * ζ ^ ((j.val + k.val) % (m + 1)) := (one_mul _).symm
+    _ = (ζ ^ (m + 1)) ^ ((j.val + k.val) / (m + 1)) * ζ ^ ((j.val + k.val) % (m + 1)) := by
+        rw [hζ.pow_eq_one, one_pow]
+    _ = ζ ^ ((m + 1) * ((j.val + k.val) / (m + 1)) + (j.val + k.val) % (m + 1)) := by
+        rw [← pow_mul, ← pow_add]
+    _ = ζ ^ (j.val + k.val) := by rw [Nat.div_add_mod]
+    _ = ζ ^ j.val * ζ ^ k.val := pow_add _ _ _
+
+private theorem roots_inv_mem {m : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (m + 1)) {a : ℂ}
+    (ha : a ∈ Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val) :
+    a⁻¹ ∈ Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val := by
+  obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp ha
+  refine Finset.mem_image.mpr ⟨⟨(m + 1 - j.val) % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩,
+    Finset.mem_univ _, ?_⟩
+  have hj : j.val < m + 1 := j.isLt
+  have hmul : ζ ^ ((m + 1 - j.val) % (m + 1)) * ζ ^ j.val = 1 := by
+    by_cases hj0 : j.val = 0
+    · simp [hj0]
+    · rw [Nat.mod_eq_of_lt (by omega), ← pow_add, Nat.sub_add_cancel (by omega), hζ.pow_eq_one]
+  exact eq_inv_of_mul_eq_one_left hmul
+
+private theorem subdividedStarPoly_coeff (m : ℕ) (hm : 2 ≤ m) :
+    (subdividedStarPoly m hm).coeff (Finsupp.equivFunOnFinite.symm fun _ ↦ m) =
+      (-1 : ℤ) ^ (m * (m + 1) / 2) * ((m - 2).factorial : ℤ) * subdividedStarFactor (m + 1) := by
+  classical
+  apply Int.cast_injective (α := ℂ)
+  let Pℂ : MvPolynomial (Fin m) ℂ := MvPolynomial.map (Int.castRingHom ℂ) (subdividedStarPoly m hm)
+  have hmap_coeff :
+      ((subdividedStarPoly m hm).coeff (Finsupp.equivFunOnFinite.symm fun _ ↦ m) : ℂ) =
+        Pℂ.coeff (Finsupp.equivFunOnFinite.symm fun _ ↦ m) := by
+    rw [MvPolynomial.coeff_map]; rfl
+  rw [hmap_coeff]
+  let ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I / (m + 1 : ℕ))
+  have hζ : IsPrimitiveRoot ζ (m + 1) := Complex.isPrimitiveRoot_exp (m + 1) (Nat.succ_ne_zero m)
+  have hinj_pow : Function.Injective (fun k : Fin (m + 1) ↦ ζ ^ k.val) := by
+    intro a b h
+    exact Fin.ext (hζ.injOn_pow (Finset.mem_coe.mpr (Finset.mem_range.mpr a.isLt))
+      (Finset.mem_coe.mpr (Finset.mem_range.mpr b.isLt)) h)
+  let Ω : Finset ℂ := Finset.univ.image fun k : Fin (m + 1) ↦ ζ ^ k.val
+  have hΩcard : #Ω = m + 1 := by
+    rw [Finset.card_image_of_injective _ hinj_pow, Finset.card_univ, Fintype.card_fin]
+  have h1Ω : (1 : ℂ) ∈ Ω := Finset.mem_image.mpr
+    ⟨⟨0, Nat.succ_pos m⟩, Finset.mem_univ _, by simp only [pow_zero]⟩
+  have hmul_mem (a b : ℂ) (ha : a ∈ Ω) (hb : b ∈ Ω) : a * b ∈ Ω := roots_mul_mem hζ ha hb
+  have hinv_mem (a : ℂ) (ha : a ∈ Ω) : a⁻¹ ∈ Ω := roots_inv_mem hζ ha
+  have hne0 (a : ℂ) (ha : a ∈ Ω) : a ≠ 0 := by
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp ha
+    exact pow_ne_zero _ (hζ.ne_zero (Nat.succ_ne_zero m))
+  let i0 : Fin m := ⟨0, by omega⟩
+  let i1 : Fin m := ⟨1, by omega⟩
+  have hdegP : Pℂ.totalDegree ≤ ∑ _i : Fin m, m := subdividedStarPoly_totalDegree m hm
+  rw [mvPolynomial_coeff_eq_sum_eval Pℂ (fun _ ↦ m) (fun _ ↦ Ω) (fun _ ↦ hΩcard) hdegP]
+  let G := Fintype.piFinset fun _ : Fin m ↦ Ω
+  let Ginj := G.filter Function.Injective
+  have hzero_noninj : ∀ f ∈ G, f ∉ Ginj →
+      MvPolynomial.eval f Pℂ * (∏ i : Fin m, ∏ a ∈ Ω.erase (f i), (f i - a))⁻¹ = 0 := by
+    intro f hf hni
+    have hnotinj : ¬Function.Injective f := fun hi ↦ hni (Finset.mem_filter.mpr ⟨hf, hi⟩)
+    unfold Function.Injective at hnotinj
+    push Not at hnotinj
+    obtain ⟨i, j, hij, hne⟩ := hnotinj
+    have hv0 : ∏ a : Fin m, ∏ b ∈ Finset.Ioi a, (f a - f b) = 0 := by
+      rcases lt_or_gt_of_ne hne with hlt | hlt
+      · exact Finset.prod_eq_zero (Finset.mem_univ i)
+          (Finset.prod_eq_zero (Finset.mem_Ioi.mpr hlt) (by rw [hij, sub_self]))
+      · exact Finset.prod_eq_zero (Finset.mem_univ j)
+          (Finset.prod_eq_zero (Finset.mem_Ioi.mpr hlt) (by rw [hij, sub_self]))
+    have hev : MvPolynomial.eval f Pℂ = 0 := by
+      simp [Pℂ, subdividedStarPoly, map_mul, map_prod, map_sub, map_add, map_sum,
+        MvPolynomial.eval_X, hv0]
+    rw [hev, zero_mul]
+  change ∑ f ∈ G, MvPolynomial.eval f Pℂ * (∏ i : Fin m, ∏ a ∈ Ω.erase (f i), (f i - a))⁻¹ = _
+  rw [← Finset.sum_subset (Finset.filter_subset _ _) hzero_noninj]
+  -- Partition `Ginj` by `(y, u, v)` (`y` omitted root, `u = y⁻¹ * f 0`, `v = y⁻¹ * f 1`).
+  let T : Finset (ℂ × ℂ × ℂ) :=
+    Ω.biUnion fun y ↦ (Ω.erase 1).biUnion fun u ↦ ((Ω.erase 1).erase u).image fun v ↦ (y, u, v)
+  let key : (Fin m → ℂ) → ℂ × ℂ × ℂ := fun f ↦
+    let y := ∑ a ∈ Ω \ Finset.univ.image f, a
+    (y, y⁻¹ * f i0, y⁻¹ * f i1)
+  have hmaps : ∀ f ∈ Ginj, key f ∈ T := by
+    intro f hf
+    obtain ⟨hfG, hfinj⟩ := Finset.mem_filter.mp hf
+    have hfΩ : ∀ i, f i ∈ Ω := Fintype.mem_piFinset.mp hfG
+    have hsub : Finset.univ.image f ⊆ Ω := Finset.image_subset_iff.mpr fun i _ ↦ hfΩ i
+    have hcard_sdiff : #(Ω \ Finset.univ.image f) = 1 := by
+      have h1 := Finset.card_sdiff_add_card_eq_card hsub
+      have h2 : #(Finset.univ.image f) = m := by
+        rw [Finset.card_image_of_injective _ hfinj, Finset.card_univ, Fintype.card_fin]
+      omega
+    obtain ⟨y, hy_eq⟩ := Finset.card_eq_one.mp hcard_sdiff
+    have hyΩ : y ∈ Ω := (Finset.mem_sdiff.mp (hy_eq ▸ Finset.mem_singleton_self y)).1
+    have hy_not : y ∉ Finset.univ.image f :=
+      (Finset.mem_sdiff.mp (hy_eq ▸ Finset.mem_singleton_self y)).2
+    have hkey_y : ∑ a ∈ Ω \ Finset.univ.image f, a = y := by rw [hy_eq, Finset.sum_singleton]
+    have hy0 : y ≠ 0 := hne0 y hyΩ
+    have huΩ : y⁻¹ * f i0 ∈ Ω := hmul_mem _ _ (hinv_mem y hyΩ) (hfΩ i0)
+    have hvΩ : y⁻¹ * f i1 ∈ Ω := hmul_mem _ _ (hinv_mem y hyΩ) (hfΩ i1)
+    have hu1 : y⁻¹ * f i0 ≠ 1 := by
+      intro h1
+      have : f i0 = y := by rw [← mul_inv_cancel_left₀ hy0 (f i0), h1, mul_one]
+      exact hy_not (this ▸ Finset.mem_image_of_mem f (Finset.mem_univ i0))
+    have hv1 : y⁻¹ * f i1 ≠ 1 := by
+      intro h1
+      have : f i1 = y := by rw [← mul_inv_cancel_left₀ hy0 (f i1), h1, mul_one]
+      exact hy_not (this ▸ Finset.mem_image_of_mem f (Finset.mem_univ i1))
+    have hvu : y⁻¹ * f i1 ≠ y⁻¹ * f i0 := by
+      intro h
+      have hfi : f i1 = f i0 := mul_left_cancel₀ (inv_ne_zero hy0) h
+      have h01 : i1 = i0 := hfinj hfi
+      have := congrArg Fin.val h01
+      simp [i0, i1] at this
+    simp only [key, hkey_y, T, Finset.mem_biUnion, Finset.mem_image, Finset.mem_erase]
+    exact ⟨y, hyΩ, y⁻¹ * f i0, ⟨hu1, huΩ⟩, y⁻¹ * f i1, ⟨hvu, hv1, hvΩ⟩, rfl⟩
+  let g : ℂ → ℂ → ℂ := fun u v ↦
+    (-1 : ℂ) ^ (m * (m + 1) / 2) / ((m + 1 : ℕ) : ℂ) ^ 2 *
+      ((u + 2 * v + 1) * u * (u - 1) * (geomSum (m + 1) (u + v) / v) *
+        ((∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) / (-2 - v)))
+  rw [← Finset.sum_fiberwise_of_maps_to hmaps]
+  have hfiber (p : ℂ × ℂ × ℂ) (hp : p ∈ T) :
+      ∑ f ∈ Ginj.filter (fun f ↦ key f = p),
+          MvPolynomial.eval f Pℂ * (∏ i : Fin m, ∏ a ∈ Ω.erase (f i), (f i - a))⁻¹ =
+        ((m - 2).factorial : ℂ) * g p.2.1 p.2.2 := by
+    rcases p with ⟨y, u, v⟩
+    simp only [T, Finset.mem_biUnion, Finset.mem_image, Finset.mem_erase, Prod.mk.injEq] at hp
+    obtain ⟨y', hy'Ω, u', ⟨hu'1, hu'Ω⟩, v', ⟨hv'u', hv'1, hv'Ω⟩, rfl, rfl, rfl⟩ := hp
+    have hconst : ∀ f ∈ Ginj.filter (fun f ↦ key f = (y', u', v')),
+        MvPolynomial.eval f Pℂ * (∏ i : Fin m, ∏ a ∈ Ω.erase (f i), (f i - a))⁻¹ = g u' v' := by
+      intro f hf
+      obtain ⟨hfGinj, hkf⟩ := Finset.mem_filter.mp hf
+      obtain ⟨hfG, hfinj⟩ := Finset.mem_filter.mp hfGinj
+      have hfΩ : ∀ i, f i ∈ Ω := Fintype.mem_piFinset.mp hfG
+      have hsub : Finset.univ.image f ⊆ Ω := Finset.image_subset_iff.mpr fun i _ ↦ hfΩ i
+      have hcard_sdiff : #(Ω \ Finset.univ.image f) = 1 := by
+        have h1 := Finset.card_sdiff_add_card_eq_card hsub
+        have h2 : #(Finset.univ.image f) = m := by
+          rw [Finset.card_image_of_injective _ hfinj, Finset.card_univ, Fintype.card_fin]
+        omega
+      obtain ⟨y0, hy0_eq⟩ := Finset.card_eq_one.mp hcard_sdiff
+      have hy0_mem : y0 ∈ Ω \ Finset.univ.image f := hy0_eq ▸ Finset.mem_singleton_self y0
+      have hy0_sum : ∑ a ∈ Ω \ Finset.univ.image f, a = y0 := by
+        rw [hy0_eq, Finset.sum_singleton]
+      simp only [key, hy0_sum, Prod.mk.injEq] at hkf
+      rcases hkf with ⟨rfl, hu_eq, hv_eq⟩
+      have hterm := subdividedStarPoly_inj_term hm hζ hfΩ hfinj
+        (Finset.mem_sdiff.mp hy0_mem).1 (Finset.mem_sdiff.mp hy0_mem).2
+      simpa [Pℂ, g, i0, i1, hu_eq, hv_eq] using hterm
+    rw [Finset.sum_congr rfl hconst, Finset.sum_const, nsmul_eq_mul]
+    congr 1
+    have hy'0 : y' ≠ 0 := hne0 y' hy'Ω
+    have hyu_mem : y' * u' ∈ Ω.erase y' :=
+      Finset.mem_erase.mpr ⟨fun h ↦ hu'1 (mul_left_cancel₀ hy'0 (by simpa using h)),
+        hmul_mem _ _ hy'Ω hu'Ω⟩
+    have hyv_mem : y' * v' ∈ (Ω.erase y').erase (y' * u') :=
+      Finset.mem_erase.mpr ⟨fun h ↦ hv'u' (mul_left_cancel₀ hy'0 h),
+        Finset.mem_erase.mpr ⟨fun h ↦ hv'1 (mul_left_cancel₀ hy'0 (by simpa using h)),
+          hmul_mem _ _ hy'Ω hv'Ω⟩⟩
+    exact_mod_cast card_subdividedStar_fiber hm hΩcard hy'Ω hy'0 hyu_mem hyv_mem
+  rw [Finset.sum_congr rfl hfiber]
+  -- Expand the sum over `T` into triple nested sums over `y`, `u`, `v`.
+  have hT_sum :
+      ∑ p ∈ T, ((m - 2).factorial : ℂ) * g p.2.1 p.2.2 =
+        ∑ y ∈ Ω, ∑ u ∈ Ω.erase 1, ∑ v ∈ (Ω.erase 1).erase u,
+          ((m - 2).factorial : ℂ) * g u v := by
+    dsimp only [T]
+    rw [Finset.sum_biUnion]
+    · refine Finset.sum_congr rfl fun y _ ↦ ?_
+      rw [Finset.sum_biUnion]
+      · refine Finset.sum_congr rfl fun u _ ↦ ?_
+        rw [Finset.sum_image (fun v₁ _ v₂ _ h ↦ by simpa using h)]
+      · intro u₁ _ u₂ _ hne
+        change Disjoint _ _
+        rw [Finset.disjoint_left]
+        intro p hp1 hp2
+        obtain ⟨v₁, -, rfl⟩ := Finset.mem_image.mp hp1
+        obtain ⟨v₂, -, h⟩ := Finset.mem_image.mp hp2
+        exact hne (Prod.mk.inj (Prod.mk.inj h.symm).2).1
+    · intro y₁ _ y₂ _ hne
+      change Disjoint _ _
+      rw [Finset.disjoint_left]
+      intro p hp1 hp2
+      obtain ⟨u₁, -, hp1'⟩ := Finset.mem_biUnion.mp hp1
+      obtain ⟨v₁, -, rfl⟩ := Finset.mem_image.mp hp1'
+      obtain ⟨u₂, -, hp2'⟩ := Finset.mem_biUnion.mp hp2
+      obtain ⟨v₂, -, h⟩ := Finset.mem_image.mp hp2'
+      exact hne (Prod.mk.inj h.symm).1
+  rw [hT_sum, Finset.sum_const, hΩcard, nsmul_eq_mul]
+  have hpull :
+      ∑ u ∈ Ω.erase 1, ∑ v ∈ (Ω.erase 1).erase u, ((m - 2).factorial : ℂ) * g u v =
+        ((m - 2).factorial : ℂ) * ((-1 : ℂ) ^ (m * (m + 1) / 2) / ((m + 1 : ℕ) : ℂ) ^ 2) *
+          ∑ u ∈ Ω.erase 1, ∑ v ∈ (Ω.erase 1).erase u,
+            (u + 2 * v + 1) * u * (u - 1) * (geomSum (m + 1) (u + v) / v) *
+              ((∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) / (-2 - v)) := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun u _ ↦ ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun v _ ↦ ?_
+    dsimp only [g]
+    ring
+  rw [hpull]
+  have hdouble := sum_roots_subdividedStar (by omega : 1 ≤ m) hζ
+  have hm1_ne : ((m + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
+  have hdouble' :
+      ∑ u ∈ Ω.erase 1, ∑ v ∈ (Ω.erase 1).erase u,
+          (u + 2 * v + 1) * u * (u - 1) * (geomSum (m + 1) (u + v) / v) *
+            ((∑ j ∈ Finset.range (m + 1), (-1 - v) ^ (m - j) * u ^ j) / (-2 - v)) =
+        ((m + 1 : ℕ) : ℂ) * (subdividedStarFactor (m + 1) : ℂ) := by
+    rw [mul_comm]
+    exact (div_eq_iff hm1_ne).mp hdouble
+  rw [hdouble']
+  push_cast
+  field_simp [hm1_ne]
+
+private theorem subdividedStarGraph_vertexSumPoly_zero (m : ℕ) (hm : 2 ≤ m) :
+    vertexSumPoly (subdividedStarGraph m) ⟨0, by omega⟩ =
+      X (subdividedStarEdgeEquiv m hm ⟨0, by omega⟩) +
+        X (subdividedStarEdgeEquiv m hm ⟨1, by omega⟩) := by
+  classical
+  let eEdge := subdividedStarEdgeEquiv m hm
+  let i0 : Fin m := ⟨0, by omega⟩
+  let i1 : Fin m := ⟨1, by omega⟩
+  unfold vertexSumPoly
+  rw [← Equiv.sum_comp eEdge, ← Finset.sum_subset (Finset.subset_univ {i0, i1})]
+  · rw [Finset.sum_pair (by simp [i0, i1, Fin.ext_iff])]
+    have hm0 : (⟨0, by omega⟩ : Fin (m + 1)) ∈ (eEdge i0).val := by
+      dsimp only [eEdge, subdividedStarEdgeEquiv_apply, subdividedStarEdge, i0]
+      rw [dite_eq_left rfl]; simp
+    have hm1 : (⟨0, by omega⟩ : Fin (m + 1)) ∈ (eEdge i1).val := by
+      dsimp only [eEdge, subdividedStarEdgeEquiv_apply, subdividedStarEdge, i1]
+      rw [dite_eq_right (by norm_num), dite_eq_left rfl]; simp
+    rw [ite_eq_left hm0, ite_eq_left hm1]
+  · intro i _ hnot
+    have hi0 : i.val ≠ 0 := fun h ↦ hnot (by rw [show i = i0 from Fin.ext h]; simp)
+    have hi1 : i.val ≠ 1 := fun h ↦ hnot (by rw [show i = i1 from Fin.ext h]; simp)
+    have hnotmem : (⟨0, by omega⟩ : Fin (m + 1)) ∉ (eEdge i).val := by
+      dsimp only [eEdge, subdividedStarEdgeEquiv_apply, subdividedStarEdge]
+      rw [dite_eq_right hi0, dite_eq_right hi1]
+      simp only [Sym2.mem_iff, Fin.ext_iff, Fin.val_succ, not_or]
+      omega
+    exact ite_eq_right hnotmem
+
+private theorem subdividedStarGraph_vertexSumPoly_one (m : ℕ) (hm : 2 ≤ m) :
+    vertexSumPoly (subdividedStarGraph m) ⟨1, by omega⟩ =
+      (∑ k : Fin m, X (subdividedStarEdgeEquiv m hm k)) -
+        X (subdividedStarEdgeEquiv m hm ⟨1, by omega⟩) := by
+  classical
+  let eEdge := subdividedStarEdgeEquiv m hm
+  let i1 : Fin m := ⟨1, by omega⟩
+  unfold vertexSumPoly
+  rw [← Equiv.sum_comp eEdge]
+  trans ∑ i : Fin m, if i = i1 then (0 : MvPolynomial (subdividedStarGraph m).edgeSet ℤ)
+      else X (eEdge i)
+  · refine Finset.sum_congr rfl fun i _ ↦ ?_
+    by_cases hi0 : i.val = 0
+    · have hne : i ≠ i1 := fun h ↦ by have := congrArg Fin.val h; simp [i1] at this; omega
+      have hmem : (⟨1, by omega⟩ : Fin (m + 1)) ∈ (eEdge i).val := by
+        dsimp only [eEdge, subdividedStarEdgeEquiv_apply, subdividedStarEdge]
+        rw [dite_eq_left hi0]; simp
+      rw [ite_eq_left hmem, ite_eq_right hne]
+    · by_cases hi1 : i.val = 1
+      · have heq : i = i1 := Fin.ext hi1
+        have hnotmem : (⟨1, by omega⟩ : Fin (m + 1)) ∉ (eEdge i).val := by
+          dsimp only [eEdge, subdividedStarEdgeEquiv_apply, subdividedStarEdge]
+          rw [dite_eq_right hi0, dite_eq_left hi1]
+          simp only [Sym2.mem_iff, Fin.ext_iff, not_or]
+          omega
+        rw [ite_eq_right hnotmem, ite_eq_left heq]
+      · have hne : i ≠ i1 := fun h ↦ hi1 (congrArg Fin.val h)
+        have hmem : (⟨1, by omega⟩ : Fin (m + 1)) ∈ (eEdge i).val := by
+          dsimp only [eEdge, subdividedStarEdgeEquiv_apply, subdividedStarEdge]
+          rw [dite_eq_right hi0, dite_eq_right hi1]; simp
+        rw [ite_eq_left hmem, ite_eq_right hne]
+  rw [← Finset.add_sum_erase Finset.univ (fun i ↦ X (eEdge i)) (Finset.mem_univ i1),
+    ← Finset.add_sum_erase Finset.univ
+      (fun i ↦ if i = i1 then (0 : MvPolynomial _ ℤ) else X (eEdge i)) (Finset.mem_univ i1)]
+  have hcongr :
+      ∑ i ∈ Finset.univ.erase i1, (if i = i1 then (0 : MvPolynomial _ ℤ) else X (eEdge i)) =
+        ∑ i ∈ Finset.univ.erase i1, X (eEdge i) :=
+    Finset.sum_congr rfl fun i hi ↦ ite_eq_right (Finset.mem_erase.mp hi).1
+  rw [ite_eq_left rfl, zero_add, hcongr, add_sub_cancel_left]
+
+private theorem subdividedStarGraph_vertexSumPoly_leaf (m : ℕ) (hm : 2 ≤ m)
+    (j : Fin m) (hj : (⟨0, by omega⟩ : Fin m) < j) :
+    vertexSumPoly (subdividedStarGraph m) j.succ = X (subdividedStarEdgeEquiv m hm j) := by
+  classical
+  let eEdge := subdividedStarEdgeEquiv m hm
+  have hj0 : j.val ≠ 0 := Nat.ne_of_gt hj
+  unfold vertexSumPoly
+  rw [← Equiv.sum_comp eEdge, Finset.sum_eq_single j]
+  · by_cases hj1 : j.val = 1
+    · have hsucc : j.succ = ⟨2, by omega⟩ := Fin.ext (by simp [Fin.val_succ, hj1])
+      have hmem : j.succ ∈ (eEdge j).val := by
+        dsimp only [eEdge, subdividedStarEdgeEquiv_apply, subdividedStarEdge]
+        rw [dite_eq_right hj0, dite_eq_left hj1, hsucc]; simp
+      rw [ite_eq_left hmem]
+    · have hmem : j.succ ∈ (eEdge j).val := by
+        dsimp only [eEdge, subdividedStarEdgeEquiv_apply, subdividedStarEdge]
+        rw [dite_eq_right hj0, dite_eq_right hj1]; simp
+      rw [ite_eq_left hmem]
+  · intro k _ hkj
+    have hnotmem : j.succ ∉ (eEdge k).val := by
+      dsimp only [eEdge, subdividedStarEdgeEquiv_apply, subdividedStarEdge]
+      split_ifs with hk0 hk1
+      · simp only [Sym2.mem_iff, Fin.ext_iff, Fin.val_succ, not_or]; omega
+      · simp only [Sym2.mem_iff, Fin.ext_iff, Fin.val_succ, not_or]
+        have : k.val ≠ j.val := fun h ↦ hkj (Fin.ext h)
+        omega
+      · simp only [Sym2.mem_iff, Fin.ext_iff, Fin.val_succ, not_or]
+        have : k.val ≠ j.val := fun h ↦ hkj (Fin.ext h)
+        omega
+    exact ite_eq_right hnotmem
+  · intro h; exact absurd (Finset.mem_univ j) h
+
+private theorem rename_subdividedStarPoly (m : ℕ) (hm : 2 ≤ m) :
+    let eEdge := subdividedStarEdgeEquiv m hm
+    let i0 : Fin m := ⟨0, by omega⟩
+    let i1 : Fin m := ⟨1, by omega⟩
+    MvPolynomial.rename eEdge (subdividedStarPoly m hm) =
+      (∏ i : Fin m, ∏ j ∈ Finset.Ioi i,
+          (X (eEdge i) - X (eEdge j) : MvPolynomial (subdividedStarGraph m).edgeSet ℤ)) *
+        ((X (eEdge i0) + X (eEdge i1) - ((∑ k : Fin m, X (eEdge k)) - X (eEdge i1))) *
+          (∏ j ∈ Finset.Ioi i0, (X (eEdge i0) + X (eEdge i1) - X (eEdge j))) *
+          (∏ j ∈ Finset.Ioi i0, (((∑ k : Fin m, X (eEdge k)) - X (eEdge i1)) - X (eEdge j))) *
+          (∏ i ∈ Finset.Ioi i0, ∏ j ∈ Finset.Ioi i, (X (eEdge i) - X (eEdge j)))) := by
+  intro eEdge i0 i1
+  have hsum : MvPolynomial.rename eEdge (∑ k : Fin m, (X k : MvPolynomial (Fin m) ℤ)) =
+      ∑ k : Fin m, X (eEdge k) := by
+    rw [map_sum]; exact Finset.sum_congr rfl fun k _ ↦ rename_X eEdge k
+  have hs0 : MvPolynomial.rename eEdge (X i0 + X i1 : MvPolynomial (Fin m) ℤ) =
+      X (eEdge i0) + X (eEdge i1) := by
+    rw [map_add, rename_X, rename_X]
+  have hs1 : MvPolynomial.rename eEdge ((∑ k : Fin m, (X k : MvPolynomial (Fin m) ℤ)) - X i1) =
+      (∑ k : Fin m, X (eEdge k)) - X (eEdge i1) := by
+    rw [map_sub, hsum, rename_X]
+  unfold subdividedStarPoly
+  dsimp only
+  rw [map_mul, map_mul, map_mul, map_mul, map_sub, hs0, hs1]
+  have hp1 : MvPolynomial.rename eEdge
+      (∏ i : Fin m, ∏ j ∈ Finset.Ioi i, (X i - X j : MvPolynomial (Fin m) ℤ)) =
+      ∏ i : Fin m, ∏ j ∈ Finset.Ioi i, (X (eEdge i) - X (eEdge j)) := by
+    rw [map_prod]; refine Finset.prod_congr rfl fun i _ ↦ ?_
+    rw [map_prod]; refine Finset.prod_congr rfl fun j _ ↦ by rw [map_sub, rename_X, rename_X]
+  have hp2 : MvPolynomial.rename eEdge
+      (∏ j ∈ Finset.Ioi i0, (X i0 + X i1 - X j : MvPolynomial (Fin m) ℤ)) =
+      ∏ j ∈ Finset.Ioi i0, (X (eEdge i0) + X (eEdge i1) - X (eEdge j)) := by
+    rw [map_prod]; refine Finset.prod_congr rfl fun j _ ↦ by rw [map_sub, hs0, rename_X]
+  have hp3 : MvPolynomial.rename eEdge
+      (∏ j ∈ Finset.Ioi i0, ((∑ k : Fin m, (X k : MvPolynomial (Fin m) ℤ)) - X i1 - X j)) =
+      ∏ j ∈ Finset.Ioi i0, ((∑ k : Fin m, X (eEdge k)) - X (eEdge i1) - X (eEdge j)) := by
+    rw [map_prod]; refine Finset.prod_congr rfl fun j _ ↦ by rw [map_sub, hs1, rename_X]
+  have hp4 : MvPolynomial.rename eEdge
+      (∏ i ∈ Finset.Ioi i0, ∏ j ∈ Finset.Ioi i, (X i - X j : MvPolynomial (Fin m) ℤ)) =
+      ∏ i ∈ Finset.Ioi i0, ∏ j ∈ Finset.Ioi i, (X (eEdge i) - X (eEdge j)) := by
+    rw [map_prod]; refine Finset.prod_congr rfl fun i _ ↦ ?_
+    rw [map_prod]; refine Finset.prod_congr rfl fun j _ ↦ by rw [map_sub, rename_X, rename_X]
+  rw [hp1, hp2, hp3, hp4]
+
+/-- The exact magnitude of `treeCoeff (subdividedStarGraph m)` for every `m ≥ 2`:
+`|c(S(1, m - 2))| = (m - 2)! * |subdividedStarFactor (m + 1)|`. -/
+theorem natAbs_treeCoeff_subdividedStarGraph (m : ℕ) (hm : 2 ≤ m) :
+    (treeCoeff (subdividedStarGraph m)).natAbs =
+      (m - 2).factorial * (subdividedStarFactor (m + 1)).natAbs := by
+  classical
+  let eEdge : Fin m ≃ (subdividedStarGraph m).edgeSet := subdividedStarEdgeEquiv m hm
+  have hcardE : Fintype.card (subdividedStarGraph m).edgeSet = m := by
+    rw [Fintype.card_congr eEdge.symm, Fintype.card_fin]
+  let i0 : Fin m := ⟨0, by omega⟩
+  let i1 : Fin m := ⟨1, by omega⟩
+  have hvs0 := subdividedStarGraph_vertexSumPoly_zero m hm
+  have hvs1 := subdividedStarGraph_vertexSumPoly_one m hm
+  have hvs_leaf := subdividedStarGraph_vertexSumPoly_leaf m hm
+  let eE := (Fintype.equivFin (subdividedStarGraph m).edgeSet).symm
+  let eV := (Fintype.equivFin (Fin (m + 1))).symm
+  let cE : Fin (Fintype.card (subdividedStarGraph m).edgeSet) ≃ Fin m := eE.trans eEdge.symm
+  let σE : Equiv.Perm (Fin (Fintype.card (subdividedStarGraph m).edgeSet)) :=
+    cE.trans (finCongr hcardE.symm)
+  let σV : Equiv.Perm (Fin (Fintype.card (Fin (m + 1)))) :=
+    eV.trans (finCongr (Fintype.card_fin (m + 1)).symm)
+  have hprodE :
+      ∏ i : Fin (Fintype.card (subdividedStarGraph m).edgeSet), ∏ j ∈ Finset.Ioi i,
+          (X (eE i) - X (eE j) : MvPolynomial (subdividedStarGraph m).edgeSet ℤ) =
+        (σE.sign : ℤ) * ∏ i : Fin m, ∏ j ∈ Finset.Ioi i,
+          (X (eEdge i) - X (eEdge j) : MvPolynomial (subdividedStarGraph m).edgeSet ℤ) := by
+    have h1 : ∀ i j, (X (eE i) - X (eE j) : MvPolynomial (subdividedStarGraph m).edgeSet ℤ) =
+        X (eEdge (finCongr hcardE (σE i))) - X (eEdge (finCongr hcardE (σE j))) := fun i j ↦ by
+      simp [σE, cE]
+    simp_rw [h1]
+    rw [σE.prod_Ioi_comp_eq_sign_mul_prod
+      (f := fun i j ↦ X (eEdge (finCongr hcardE i)) - X (eEdge (finCongr hcardE j)))
+      (fun _ _ ↦ by ring)]
+    congr 1
+    refine Fintype.prod_equiv (finCongr hcardE) _ _ fun i ↦ ?_
+    refine Finset.prod_bij (fun j _ ↦ finCongr hcardE j)
+      (fun j hj ↦ Finset.mem_Ioi.mpr (by
+        change (finCongr hcardE i).val < (finCongr hcardE j).val
+        simpa using Finset.mem_Ioi.mp hj))
+      (fun _ _ _ _ h ↦ (finCongr hcardE).injective h)
+      (fun k hk ↦ ⟨(finCongr hcardE).symm k, Finset.mem_Ioi.mpr (by
+        change i.val < ((finCongr hcardE).symm k).val
+        have hlt : (finCongr hcardE i).val < k.val := Fin.lt_def.mp (Finset.mem_Ioi.mp hk)
+        simpa using hlt), by simp⟩)
+      (fun _ _ ↦ rfl)
+  have hprodV :
+      ∏ i : Fin (Fintype.card (Fin (m + 1))), ∏ j ∈ Finset.Ioi i,
+          (vertexSumPoly (subdividedStarGraph m) (eV i) -
+            vertexSumPoly (subdividedStarGraph m) (eV j)) =
+        (σV.sign : ℤ) *
+          ((vertexSumPoly (subdividedStarGraph m) ⟨0, by omega⟩ -
+              vertexSumPoly (subdividedStarGraph m) ⟨1, by omega⟩) *
+            (∏ j ∈ Finset.Ioi i0,
+              (vertexSumPoly (subdividedStarGraph m) ⟨0, by omega⟩ - X (eEdge j))) *
+            (∏ j ∈ Finset.Ioi i0,
+              (vertexSumPoly (subdividedStarGraph m) ⟨1, by omega⟩ - X (eEdge j))) *
+            (∏ i ∈ Finset.Ioi i0, ∏ j ∈ Finset.Ioi i, (X (eEdge i) - X (eEdge j)))) := by
+    have h1 : ∀ i j, vertexSumPoly (subdividedStarGraph m) (eV i) -
+        vertexSumPoly (subdividedStarGraph m) (eV j) =
+        vertexSumPoly (subdividedStarGraph m) (finCongr (Fintype.card_fin (m + 1)) (σV i)) -
+          vertexSumPoly (subdividedStarGraph m) (finCongr (Fintype.card_fin (m + 1)) (σV j)) :=
+      fun i j ↦ by simp [σV]
+    simp_rw [h1]
+    rw [σV.prod_Ioi_comp_eq_sign_mul_prod
+      (f := fun i j ↦
+        vertexSumPoly (subdividedStarGraph m) (finCongr (Fintype.card_fin (m + 1)) i) -
+          vertexSumPoly (subdividedStarGraph m) (finCongr (Fintype.card_fin (m + 1)) j))
+      (fun _ _ ↦ by ring)]
+    congr 1
+    have hrew :
+        ∏ i : Fin (Fintype.card (Fin (m + 1))), ∏ j ∈ Finset.Ioi i,
+            (vertexSumPoly (subdividedStarGraph m) (finCongr (Fintype.card_fin (m + 1)) i) -
+              vertexSumPoly (subdividedStarGraph m) (finCongr (Fintype.card_fin (m + 1)) j)) =
+          ∏ i : Fin (m + 1), ∏ j ∈ Finset.Ioi i,
+            (vertexSumPoly (subdividedStarGraph m) i -
+              vertexSumPoly (subdividedStarGraph m) j) := by
+      refine Fintype.prod_equiv (finCongr (Fintype.card_fin (m + 1))) _ _ fun i ↦ ?_
+      refine Finset.prod_bij (fun j _ ↦ finCongr (Fintype.card_fin (m + 1)) j)
+        (fun j hj ↦ Finset.mem_Ioi.mpr (by
+          change (finCongr (Fintype.card_fin (m + 1)) i).val <
+            (finCongr (Fintype.card_fin (m + 1)) j).val
+          simpa using Finset.mem_Ioi.mp hj))
+        (fun _ _ _ _ h ↦ (finCongr _).injective h)
+        (fun k hk ↦ ⟨(finCongr _).symm k, Finset.mem_Ioi.mpr (by
+          change i.val < ((finCongr (Fintype.card_fin (m + 1))).symm k).val
+          have hlt : (finCongr (Fintype.card_fin (m + 1)) i).val < k.val :=
+            Fin.lt_def.mp (Finset.mem_Ioi.mp hk)
+          simpa using hlt), by simp⟩)
+        (fun _ _ ↦ rfl)
+    rw [hrew, Fin.prod_univ_succ]
+    have h0eq : (0 : Fin (m + 1)) = ⟨0, by omega⟩ := rfl
+    have h1eq : (i0.succ : Fin (m + 1)) = ⟨1, by omega⟩ := rfl
+    have hfirst :
+        ∏ j ∈ Finset.Ioi (0 : Fin (m + 1)),
+            (vertexSumPoly (subdividedStarGraph m) 0 - vertexSumPoly (subdividedStarGraph m) j) =
+          (vertexSumPoly (subdividedStarGraph m) ⟨0, by omega⟩ -
+              vertexSumPoly (subdividedStarGraph m) ⟨1, by omega⟩) *
+            ∏ j ∈ Finset.Ioi i0,
+              (vertexSumPoly (subdividedStarGraph m) ⟨0, by omega⟩ - X (eEdge j)) := by
+      rw [Fin.Ioi_zero_eq_map, Finset.prod_map]
+      have huniv : (Finset.univ : Finset (Fin m)) = insert i0 (Finset.Ioi i0) := by
+        ext j
+        simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_Ioi, true_iff]
+        by_cases hj : j = i0
+        · exact Or.inl hj
+        · exact Or.inr (show (0 : ℕ) < j.val by have : j.val ≠ 0 := fun h ↦ hj (Fin.ext h); omega)
+      rw [huniv, Finset.prod_insert Finset.notMem_Ioi_self]
+      congr 1
+      refine Finset.prod_congr rfl fun j hj ↦ ?_
+      simp [eEdge, hvs_leaf j (Finset.mem_Ioi.mp hj)]
+    have hrest :
+        ∏ i : Fin m, ∏ j ∈ Finset.Ioi i.succ,
+            (vertexSumPoly (subdividedStarGraph m) i.succ -
+              vertexSumPoly (subdividedStarGraph m) j) =
+          (∏ j ∈ Finset.Ioi i0,
+              (vertexSumPoly (subdividedStarGraph m) ⟨1, by omega⟩ - X (eEdge j))) *
+            (∏ i ∈ Finset.Ioi i0, ∏ j ∈ Finset.Ioi i, (X (eEdge i) - X (eEdge j))) := by
+      have huniv : (Finset.univ : Finset (Fin m)) = insert i0 (Finset.Ioi i0) := by
+        ext j
+        simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_Ioi, true_iff]
+        by_cases hj : j = i0
+        · exact Or.inl hj
+        · exact Or.inr (show (0 : ℕ) < j.val by have : j.val ≠ 0 := fun h ↦ hj (Fin.ext h); omega)
+      rw [huniv, Finset.prod_insert Finset.notMem_Ioi_self]
+      congr 1
+      · rw [Fin.Ioi_succ, Finset.prod_map]
+        refine Finset.prod_congr rfl fun j hj ↦ ?_
+        simp [eEdge, h1eq, hvs_leaf j (Finset.mem_Ioi.mp hj)]
+      · refine Finset.prod_congr rfl fun i hi ↦ ?_
+        rw [Fin.Ioi_succ, Finset.prod_map]
+        refine Finset.prod_congr rfl fun j hj ↦ ?_
+        have hi' : i0 < i := Finset.mem_Ioi.mp hi
+        have hj' : i0 < j := lt_trans hi' (Finset.mem_Ioi.mp hj)
+        simp [eEdge, hvs_leaf i hi', hvs_leaf j hj']
+    rw [hfirst, hrest]
+    ring
+  have htree : treePoly (subdividedStarGraph m) =
+      ((σE.sign : ℤ) * (σV.sign : ℤ)) • MvPolynomial.rename eEdge (subdividedStarPoly m hm) := by
+    unfold treePoly
+    dsimp only
+    change (∏ i : Fin (Fintype.card (subdividedStarGraph m).edgeSet), ∏ j ∈ Finset.Ioi i,
+        (X (eE i) - X (eE j) : MvPolynomial (subdividedStarGraph m).edgeSet ℤ)) *
+      (∏ i : Fin (Fintype.card (Fin (m + 1))), ∏ j ∈ Finset.Ioi i,
+        (vertexSumPoly (subdividedStarGraph m) (eV i) -
+          vertexSumPoly (subdividedStarGraph m) (eV j))) = _
+    rw [hprodE, hprodV, hvs0, hvs1, rename_subdividedStarPoly m hm, zsmul_eq_mul, Int.cast_mul]
+    ring
+  let tE : (subdividedStarGraph m).edgeSet →₀ ℕ :=
+    Finsupp.equivFunOnFinite.symm fun _ ↦ Fintype.card (subdividedStarGraph m).edgeSet
+  let tM : Fin m →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ ↦ m
+  have ht_map : Finsupp.mapDomain eEdge tM = tE := by
+    ext e
+    rw [Finsupp.mapDomain_equiv_apply]
+    simp [tM, tE, hcardE]
+  have hcoeff : treeCoeff (subdividedStarGraph m) =
+      ((σE.sign : ℤ) * (σV.sign : ℤ)) * (subdividedStarPoly m hm).coeff tM := by
+    unfold treeCoeff
+    change (treePoly (subdividedStarGraph m)).coeff tE = _
+    rw [htree]
+    have hsmul :
+        ((((σE.sign : ℤ) * (σV.sign : ℤ)) •
+            MvPolynomial.rename eEdge (subdividedStarPoly m hm))).coeff tE =
+          ((σE.sign : ℤ) * (σV.sign : ℤ)) *
+            (MvPolynomial.rename eEdge (subdividedStarPoly m hm)).coeff tE := by
+      rw [AddMonoidAlgebra.coeff_smul]; rfl
+    rw [hsmul, ← ht_map,
+      MvPolynomial.coeff_rename_mapDomain eEdge eEdge.injective (subdividedStarPoly m hm) tM]
+  rw [hcoeff, subdividedStarPoly_coeff m hm]
+  have h1 : (σE.sign : ℤ).natAbs = 1 := by
+    rcases Int.units_eq_one_or σE.sign with h | h <;> simp [h]
+  have h2 : (σV.sign : ℤ).natAbs = 1 := by
+    rcases Int.units_eq_one_or σV.sign with h | h <;> simp [h]
+  have h3 : ((-1 : ℤ) ^ (m * (m + 1) / 2)).natAbs = 1 := by
+    rw [Int.natAbs_pow]; simp
+  simp only [Int.natAbs_mul, h1, h2, h3, one_mul, Int.natAbs_natCast]
+
+private theorem three_pow_gt_linear_two_pow :
+    ∀ n : ℕ, 7 ≤ n → 3 * (3 : ℤ) ^ n > 4 * ((n : ℤ) + 3) * (2 : ℤ) ^ n := by
+  intro n hn
+  induction n, hn using Nat.le_induction with
+  | base => norm_num
+  | succ k hk ih =>
+    push_cast [pow_succ]
+    have h2pos : (0 : ℤ) < (2 : ℤ) ^ k := by positivity
+    nlinarith
+
+/-- For every `n ≥ 5`, `subdividedStarFactor n ≠ 0` (regardless of the parity of `n`). -/
+theorem subdividedStarFactor_ne_zero (n : ℕ) (hn : 5 ≤ n) : subdividedStarFactor n ≠ 0 := by
+  rcases eq_or_lt_of_le hn with rfl | hn6
+  · decide
+  rcases eq_or_lt_of_le (Nat.succ_le_of_lt hn6) with rfl | hn7
+  · decide
+  unfold subdividedStarFactor
+  have hdom := three_pow_gt_linear_two_pow n hn7
+  have h2pos : (0 : ℤ) < (2 : ℤ) ^ n := by positivity
+  by_cases he : Even n
+  · rw [ite_eq_left he]
+    have hge : 12 * (((3 : ℤ) ^ n - 1) / 4 - (n : ℤ) * ((2 : ℤ) ^ n - 1) / 3) > 0 := by
+      have h4 : 4 * (((3 : ℤ) ^ n - 1) / 4) ≥ (3 : ℤ) ^ n - 4 := by omega
+      have h3 : 3 * ((n : ℤ) * ((2 : ℤ) ^ n - 1) / 3) ≤ (n : ℤ) * ((2 : ℤ) ^ n - 1) := by omega
+      nlinarith
+    omega
+  · rw [ite_eq_right he]
+    have hlt : 12 * (-((3 : ℤ) ^ n + 1) / 4 +
+        (((n : ℤ) + 3) * (2 : ℤ) ^ n + (n : ℤ)) / 3 - ((n : ℤ) ^ 2 - (n : ℤ) + 2)) < 0 := by
+      have h4 : 4 * (-((3 : ℤ) ^ n + 1) / 4) ≤ -((3 : ℤ) ^ n + 1) := by omega
+      have h3 : 3 * ((((n : ℤ) + 3) * (2 : ℤ) ^ n + (n : ℤ)) / 3) ≤
+          ((n : ℤ) + 3) * (2 : ℤ) ^ n + (n : ℤ) := by omega
+      have hquad : (n : ℤ) ^ 2 - (n : ℤ) + 2 ≥ (n : ℤ) := by nlinarith
+      nlinarith
+    omega
+
+/-- For every `m ≥ 4` (both even and odd), the subdivided star `S(1, m - 2)` has nonzero
+balanced Nullstellensatz coefficient `treeCoeff`. -/
+theorem treeCoeff_subdividedStarGraph_ne_zero (m : ℕ) (hm : 4 ≤ m) :
+    treeCoeff (subdividedStarGraph m) ≠ 0 := by
+  intro h0
+  have h := natAbs_treeCoeff_subdividedStarGraph m (by omega)
+  rw [h0, Int.natAbs_zero] at h
+  have hfac : (m - 2).factorial ≠ 0 := Nat.factorial_ne_zero _
+  have hsf : (subdividedStarFactor (m + 1)).natAbs ≠ 0 :=
+    Int.natAbs_ne_zero.mpr (subdividedStarFactor_ne_zero (m + 1) (by omega))
+  exact mul_ne_zero hfac hsf h.symm
+
+/-- Helper: if `G` on `n ≥ 5` vertices has distinct vertices `r, u, w` with `G.Adj u w`,
+`G.Adj r u`, and `G.Adj r v` for all `v ∉ {r, w}`, then `G` contains a spanning subdivided star
+`S(1, n - 3)` and therefore admits list-antimagic labelings from lists of size `m + 1` for all
+real vertex offsets. -/
+private theorem exists_list_antimagic_of_subdividedStar_triple {V : Type*} [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hV : 5 ≤ Fintype.card V)
+    (r u w : V) (hur : u ≠ r) (hwr : w ≠ r) (huw : G.Adj u w)
+    (hradj : ∀ v, v ≠ r → v ≠ w → G.Adj r v)
+    (L : Sym2 V → Finset ℝ) (hL : ∀ e ∈ G.edgeSet, #G.edgeFinset + 1 ≤ #(L e)) (b : V → ℝ) :
+    ∃ x : Sym2 V → ℝ, (∀ e ∈ G.edgeSet, x e ∈ L e) ∧ Set.InjOn x G.edgeSet ∧
+      Function.Injective fun v ↦ b v + ∑ e ∈ G.incidenceFinset v, x e := by
+  classical
+  obtain ⟨m, hm⟩ : ∃ m, Fintype.card V = m + 1 := ⟨Fintype.card V - 1, by omega⟩
+  have hm4 : 4 ≤ m := by omega
+  let e0 : V ≃ Fin (m + 1) := Fintype.equivFinOfCardEq hm
+  let e1 : V ≃ Fin (m + 1) := e0.trans (Equiv.swap (e0 u) ⟨0, by omega⟩)
+  have he1u : e1 u = ⟨0, by omega⟩ := by simp [e1]
+  have he1r_ne0 : e1 r ≠ ⟨0, by omega⟩ := fun h ↦ hur (e1.injective (h.trans he1u.symm)).symm
+  let e2 : V ≃ Fin (m + 1) := e1.trans (Equiv.swap (e1 r) ⟨1, by omega⟩)
+  have he2u : e2 u = ⟨0, by omega⟩ := by
+    simp only [e2, Equiv.trans_apply, he1u]
+    exact Equiv.swap_apply_of_ne_of_ne he1r_ne0.symm (by simp [Fin.ext_iff])
+  have he2r : e2 r = ⟨1, by omega⟩ := by simp [e2]
+  have he2w_ne0 : e2 w ≠ ⟨0, by omega⟩ := fun h ↦
+    huw.ne' (e2.injective (h.trans he2u.symm))
+  have he2w_ne1 : e2 w ≠ ⟨1, by omega⟩ := fun h ↦
+    hwr (e2.injective (h.trans he2r.symm))
+  let e : V ≃ Fin (m + 1) := e2.trans (Equiv.swap (e2 w) ⟨2, by omega⟩)
+  have heu : e u = ⟨0, by omega⟩ := by
+    simp only [e, Equiv.trans_apply, he2u]
+    exact Equiv.swap_apply_of_ne_of_ne he2w_ne0.symm (by simp [Fin.ext_iff])
+  have her : e r = ⟨1, by omega⟩ := by
+    simp only [e, Equiv.trans_apply, he2r]
+    exact Equiv.swap_apply_of_ne_of_ne he2w_ne1.symm (by simp [Fin.ext_iff])
+  have hew : e w = ⟨2, by omega⟩ := by simp [e]
+  have heu_symm : e.symm ⟨0, by omega⟩ = u := e.symm_apply_eq.mpr heu.symm
+  have her_symm : e.symm ⟨1, by omega⟩ = r := e.symm_apply_eq.mpr her.symm
+  have hew_symm : e.symm ⟨2, by omega⟩ = w := e.symm_apply_eq.mpr hew.symm
+  let G' : SimpleGraph (Fin (m + 1)) := G.comap e.symm
+  have hTG : subdividedStarGraph m ≤ G' := by
+    intro a b hab
+    change G.Adj (e.symm a) (e.symm b)
+    rcases hab with ⟨ha, hb | hb⟩ | ⟨hb, ha | ha⟩ | ⟨ha, hb⟩ | ⟨hb, ha⟩
+    · rw [show a = ⟨0, by omega⟩ from Fin.ext ha, show b = ⟨1, by omega⟩ from Fin.ext hb,
+        heu_symm, her_symm]
+      exact (hradj u hur huw.ne).symm
+    · rw [show a = ⟨0, by omega⟩ from Fin.ext ha, show b = ⟨2, by omega⟩ from Fin.ext hb,
+        heu_symm, hew_symm]
+      exact huw
+    · rw [show b = ⟨0, by omega⟩ from Fin.ext hb, show a = ⟨1, by omega⟩ from Fin.ext ha,
+        heu_symm, her_symm]
+      exact hradj u hur huw.ne
+    · rw [show b = ⟨0, by omega⟩ from Fin.ext hb, show a = ⟨2, by omega⟩ from Fin.ext ha,
+        heu_symm, hew_symm]
+      exact huw.symm
+    · rw [show a = ⟨1, by omega⟩ from Fin.ext ha, her_symm]
+      exact hradj (e.symm b)
+        (fun h ↦ by
+          have := congrArg e h; rw [e.apply_symm_apply, her] at this
+          have := congrArg Fin.val this; dsimp at this; omega)
+        (fun h ↦ by
+          have := congrArg e h; rw [e.apply_symm_apply, hew] at this
+          have := congrArg Fin.val this; dsimp at this; omega)
+    · rw [show b = ⟨1, by omega⟩ from Fin.ext hb, her_symm]
+      exact (hradj (e.symm a)
+        (fun h ↦ by
+          have := congrArg e h; rw [e.apply_symm_apply, her] at this
+          have := congrArg Fin.val this; dsimp at this; omega)
+        (fun h ↦ by
+          have := congrArg e h; rw [e.apply_symm_apply, hew] at this
+          have := congrArg Fin.val this; dsimp at this; omega)).symm
+  have hT_card :
+      Fintype.card (Fin (m + 1)) = Fintype.card (subdividedStarGraph m).edgeSet + 1 := by
+    rw [Fintype.card_fin, Fintype.card_congr (subdividedStarEdgeEquiv m (by omega)).symm,
+      Fintype.card_fin]
+  have hcardG' : #G'.edgeFinset = #G.edgeFinset := by
+    refine Finset.card_bij (fun s _ ↦ Sym2.map e.symm s) ?_ ?_ ?_
+    · intro s hs; induction s with | _ a b => simpa [G', mem_edgeFinset, mem_edgeSet] using hs
+    · intro s₁ _ s₂ _ h; have := congrArg (Sym2.map e) h; simpa [Sym2.map_map] using this
+    · intro s hs; refine ⟨Sym2.map e s, ?_, by simp [Sym2.map_map]⟩
+      induction s with | _ a b => simpa [G', mem_edgeFinset, mem_edgeSet] using hs
+  let L' : Sym2 (Fin (m + 1)) → Finset ℝ := fun s ↦ L (Sym2.map e.symm s)
+  obtain ⟨x', hx'L, hx'inj, hx'sum⟩ :=
+    exists_list_antimagic_of_treeCoeff G' (subdividedStarGraph m) hTG hT_card
+      (treeCoeff_subdividedStarGraph_ne_zero m hm4) L'
+      (fun s hs ↦ by
+        rw [hcardG']
+        refine hL (Sym2.map e.symm s) ?_
+        induction s with | _ a b => simpa [G', mem_edgeSet] using hs)
+      (fun i ↦ b (e.symm i))
+  refine ⟨fun s ↦ x' (Sym2.map e s), ?_, ?_, ?_⟩
+  · intro s hs
+    have hs' : Sym2.map e s ∈ G'.edgeSet := by
+      induction s with | _ a b => simpa [G', mem_edgeSet] using hs
+    simpa [L', Sym2.map_map] using hx'L (Sym2.map e s) hs'
+  · intro s₁ hs₁ s₂ hs₂ h
+    have hs₁' : Sym2.map e s₁ ∈ G'.edgeSet := by
+      induction s₁ with | _ a b => simpa [G', mem_edgeSet] using hs₁
+    have hs₂' : Sym2.map e s₂ ∈ G'.edgeSet := by
+      induction s₂ with | _ a b => simpa [G', mem_edgeSet] using hs₂
+    have := congrArg (Sym2.map e.symm) (hx'inj hs₁' hs₂' h)
+    simpa [Sym2.map_map] using this
+  · intro v₁ v₂ huv
+    have hinc (v₀ : V) :
+        ∑ s ∈ G.incidenceFinset v₀, x' (Sym2.map e s) =
+          ∑ s ∈ G'.incidenceFinset (e v₀), x' s := by
+      refine Finset.sum_bij (fun s _ ↦ Sym2.map e s) ?_ ?_ ?_ (fun _ _ ↦ rfl)
+      · intro s hs
+        rw [incidenceFinset_eq_filter, mem_filter, mem_edgeFinset] at hs ⊢
+        refine ⟨?_, by simp [Sym2.mem_map, hs.2]⟩
+        induction s with | _ a b => simpa [G', mem_edgeSet] using hs.1
+      · intro s₁ _ s₂ _ h; have := congrArg (Sym2.map e.symm) h; simpa [Sym2.map_map] using this
+      · intro s hs
+        rw [incidenceFinset_eq_filter, mem_filter, mem_edgeFinset] at hs
+        refine ⟨Sym2.map e.symm s, ?_, by simp [Sym2.map_map]⟩
+        rw [incidenceFinset_eq_filter, mem_filter, mem_edgeFinset]
+        refine ⟨?_, Sym2.mem_map.mpr ⟨e v₀, hs.2, e.symm_apply_apply v₀⟩⟩
+        induction s with | _ a b => simpa [G', mem_edgeSet] using hs.1
+    have hsum' :
+        b (e.symm (e v₁)) + ∑ s ∈ G'.incidenceFinset (e v₁), x' s =
+          b (e.symm (e v₂)) + ∑ s ∈ G'.incidenceFinset (e v₂), x' s := by
+      simpa [hinc] using huv
+    exact e.injective (hx'sum hsum')
+
+/-- **Theorem 4 (One extra label for graphs with a spanning subdivided star)**:
+Let `G` be a connected graph on `n ≥ 5` vertices (even or odd) with a vertex `r` of degree at
+least `n - 2`. Unless `G` is an even-order star `K_{1, n - 1}` (equivalently, assuming `n` is odd,
+or `G.degree r = n - 2`, or `#G.edgeFinset ≥ n`), lists of `|E(G)| + 1` real numbers suffice for
+all real vertex offsets. -/
+theorem exists_list_antimagic_of_deg_ge_sub_two {V : Type*} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (hconn : G.Connected) (hV : 5 ≤ Fintype.card V)
+    (r : V) (hr : Fintype.card V - 2 ≤ G.degree r)
+    (hnotstar : Odd (Fintype.card V) ∨ G.degree r = Fintype.card V - 2 ∨
+      Fintype.card V ≤ #G.edgeFinset)
+    (L : Sym2 V → Finset ℝ) (hL : ∀ e ∈ G.edgeSet, #G.edgeFinset + 1 ≤ #(L e)) (b : V → ℝ) :
+    ∃ x : Sym2 V → ℝ, (∀ e ∈ G.edgeSet, x e ∈ L e) ∧ Set.InjOn x G.edgeSet ∧
+      Function.Injective fun v ↦ b v + ∑ e ∈ G.incidenceFinset v, x e := by
+  classical
+  by_cases hdeg_univ : G.degree r = Fintype.card V - 1
+  · have hradj : ∀ v ≠ r, G.Adj r v := by
+      have hcard : #(G.neighborFinset r) = #((Finset.univ : Finset V).erase r) := by
+        rw [← G.card_neighborFinset_eq_degree] at hdeg_univ
+        rw [Finset.card_erase_of_mem (Finset.mem_univ r), Finset.card_univ, hdeg_univ]
+      have hsub : G.neighborFinset r ⊆ (Finset.univ : Finset V).erase r := by
+        intro v hv
+        rw [mem_neighborFinset] at hv
+        exact Finset.mem_erase.mpr ⟨hv.ne', Finset.mem_univ v⟩
+      have heq := Finset.eq_of_subset_of_card_le hsub hcard.ge
+      intro v hv
+      have : v ∈ G.neighborFinset r := heq ▸ Finset.mem_erase.mpr ⟨hv, Finset.mem_univ v⟩
+      exact (mem_neighborFinset G r v).mp this
+    rcases hnotstar with hodd | hdeg2 | hedges
+    · exact exists_list_antimagic_universal G hodd (by omega) r hradj L hL b
+    · omega
+    · have hex : ∃ u w : V, u ≠ r ∧ w ≠ r ∧ G.Adj u w := by
+        by_contra hno
+        push Not at hno
+        have hsub : G.edgeFinset ⊆ G.incidenceFinset r := by
+          intro e he
+          induction e with | _ u w =>
+          rw [mem_edgeFinset, mem_edgeSet] at he
+          rw [incidenceFinset_eq_filter, mem_filter, mem_edgeFinset, mem_edgeSet]
+          refine ⟨he, ?_⟩
+          by_contra hrnot
+          simp only [Sym2.mem_iff, not_or] at hrnot
+          exact hno u w (Ne.symm hrnot.1) (Ne.symm hrnot.2) he
+        have hle := Finset.card_le_card hsub
+        rw [G.card_incidenceFinset_eq_degree] at hle
+        omega
+      obtain ⟨u, w, hur, hwr, huw⟩ := hex
+      exact exists_list_antimagic_of_subdividedStar_triple G hV r u w hur hwr huw
+        (fun v hvr _ ↦ hradj v hvr) L hL b
+  · have hdeg_le : G.degree r ≤ Fintype.card V - 1 := by
+      have h := G.degree_lt_card_verts r
+      omega
+    have hdeg_eq : G.degree r = Fintype.card V - 2 := by omega
+    let nonNbr : Finset V := ((Finset.univ : Finset V).erase r) \ G.neighborFinset r
+    have hsub_nbr : G.neighborFinset r ⊆ (Finset.univ : Finset V).erase r := by
+      intro v hv
+      exact Finset.mem_erase.mpr ⟨((mem_neighborFinset G r v).mp hv).ne', Finset.mem_univ v⟩
+    have hcard_non : #nonNbr = 1 := by
+      have h := Finset.card_sdiff_add_card_eq_card hsub_nbr
+      change #nonNbr + #(G.neighborFinset r) = #((Finset.univ : Finset V).erase r) at h
+      rw [Finset.card_erase_of_mem (Finset.mem_univ r), Finset.card_univ,
+        G.card_neighborFinset_eq_degree, hdeg_eq] at h
+      omega
+    obtain ⟨w, hw_eq⟩ := Finset.card_eq_one.mp hcard_non
+    have hw_mem : w ∈ nonNbr := hw_eq ▸ Finset.mem_singleton_self w
+    have hwr : w ≠ r := (Finset.mem_erase.mp (Finset.mem_sdiff.mp hw_mem).1).1
+    have hnot_rw : ¬G.Adj r w := fun h ↦
+      (Finset.mem_sdiff.mp hw_mem).2 ((mem_neighborFinset G r w).mpr h)
+    have hradj : ∀ v, v ≠ r → v ≠ w → G.Adj r v := by
+      intro v hvr hvw
+      by_contra hnot
+      have hv_in : v ∈ nonNbr :=
+        Finset.mem_sdiff.mpr ⟨Finset.mem_erase.mpr ⟨hvr, Finset.mem_univ v⟩,
+          fun h ↦ hnot ((mem_neighborFinset G r v).mp h)⟩
+      rw [hw_eq, Finset.mem_singleton] at hv_in
+      exact hvw hv_in
+    obtain ⟨p⟩ := hconn w r
+    cases p with
+    | nil => exact absurd rfl hwr
+    | @cons _ u _ hwu _ =>
+      have hur : u ≠ r := fun h ↦ hnot_rw (h ▸ hwu.symm)
+      exact exists_list_antimagic_of_subdividedStar_triple G hV r u w hur hwr hwu.symm hradj L hL b
+
+/-- Every connected graph on `n ≥ 5` vertices (even or odd) with a vertex of degree at least
+`n - 2`—other than an even-order star `K_{1, n - 1}`—admits an injective edge labeling from
+`{1, ..., m + 1}` whose vertex sums are all distinct. -/
+theorem exists_vertexSum_injective_of_deg_ge_sub_two {V : Type*} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (hconn : G.Connected) (hV : 5 ≤ Fintype.card V)
+    (r : V) (hr : Fintype.card V - 2 ≤ G.degree r)
+    (hnotstar : Odd (Fintype.card V) ∨ G.degree r = Fintype.card V - 2 ∨
+      Fintype.card V ≤ #G.edgeFinset) :
+    ∃ ℓ : Sym2 V → ℕ, Set.MapsTo ℓ G.edgeSet (Set.Icc 1 (#G.edgeFinset + 1)) ∧
+      Set.InjOn ℓ G.edgeSet ∧ Function.Injective (vertexSum G ℓ) := by
+  classical
+  obtain ⟨x, hx, hi, hs⟩ := exists_list_antimagic_of_deg_ge_sub_two G hconn hV r hr hnotstar
+    (fun _ ↦ (Icc 1 (#G.edgeFinset + 1)).map Nat.castEmbedding) (by simp) 0
+  have hn (e) (he : e ∈ G.edgeSet) : ∃ a ∈ Icc 1 (#G.edgeFinset + 1), (a : ℝ) = x e := by
+    simpa only [mem_map, Nat.castEmbedding_apply] using hx e he
+  choose! ℓ hℓ hcast using hn
+  refine ⟨ℓ, fun e he ↦ mem_Icc.1 (hℓ e he), fun e he f hf h ↦ hi he hf ?_, fun u v h ↦ hs ?_⟩
+  · rw [← hcast e he, ← hcast f hf, h]
+  · have cast (v : V) : ∑ e ∈ G.incidenceFinset v, x e = vertexSum G ℓ v := by
+      rw [vertexSum, Nat.cast_sum]
+      exact sum_congr rfl fun e he ↦
+        (hcast e (G.incidenceSet_subset v (mem_incidenceFinset.1 he))).symm
+    simp only [Pi.zero_apply, zero_add, cast, h]
+
+end SubdividedStar
 
 end TreeCoeff
 

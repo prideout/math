@@ -19,7 +19,6 @@ For example:
     /notes/0002/1-2-3-theorem.md
     /notes/0003/abstract.md
     /notes/0003/list-1-2-3-conjecture.md
-    /notes/0003/List123.lean -> ../../lean/List123.lean
     /notes/0003/figure1.svg
     /notes/0003/figure2.svg
     /notes/0003/metadata.toml
@@ -132,10 +131,8 @@ To check a file, render it with GitHub's renderer and read the TeX inside each
 
 # Lean
 
-If a note has a corresponding Lean file, put a relative symlink to it in the
-note's folder, keeping the same filename. For example, from the repo root run
-`ln -s ../../lean/List123.lean notes/0003/List123.lean`. Keep the source file
-in `lean/` and link to it directly from the Markdown.
+Keep a note's Lean file in `lean/` (no symlinks in the note's folder) and link
+to it directly from the Markdown, e.g. `../../lean/List123.lean`.
 
 Use mathlib to the fullest extent possible; don't re-define things if they are
 already in mathlib.

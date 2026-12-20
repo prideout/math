@@ -1,13 +1,17 @@
 # Attack Plan: The Slice-Ribbon Conjecture
 
 - [Problem setup and core obstacle](#problem-setup-and-core-obstacle)
+- [Status as of December 2026](#status-as-of-december-2026)
 - [Angle 1: Double branched covers and Donaldson's theorem](#angle-1-double-branched-covers-and-donaldsons-theorem)
 - [Angle 2: Homotopy-ribbon and Floer-theoretic ribbon obstructions](#angle-2-homotopy-ribbon-and-floer-theoretic-ribbon-obstructions)
 - [Angle 3: Counterexamples via shared 0-surgery and homotopy 4-spheres](#angle-3-counterexamples-via-shared-0-surgery-and-homotopy-4-spheres)
 - [Angle 4: Counterexamples via fibered knots and iterated cables](#angle-4-counterexamples-via-fibered-knots-and-iterated-cables)
 - [Angle 5: Splitting the conjecture through homotopy-ribbonness](#angle-5-splitting-the-conjecture-through-homotopy-ribbonness)
 - [Angle 6: Computational and certificate-driven search](#angle-6-computational-and-certificate-driven-search)
+- [Angle 7: Downward closure and confluence](#angle-7-downward-closure-and-confluence)
+- [Angle 8: Disks with fibered exteriors](#angle-8-disks-with-fibered-exteriors)
 - [Summary of angles](#summary-of-angles)
+- [Next milestones](#next-milestones)
 - [References](#references)
 
 ## Problem setup and core obstacle
@@ -23,10 +27,12 @@ K \subset S^3 \text{ is smoothly slice} \iff K \text{ is ribbon}.
 A knot $`K`$ is *smoothly slice* if it bounds a smoothly embedded disk
 $`D \subset B^4`$, and *ribbon* if $`D`$ can be chosen so that the radial
 function on $`B^4`$ restricts to a Morse function on $`D`$ with no local maxima
-(index-$`2`$ critical points) in the interior. Equivalently, $`K`$ bounds a
-smooth disk $`D \subset B^4`$ whose exterior $`B^4 \setminus \nu(D)`$ has a
-handle decomposition with only $`0`$-, $`1`$-, and $`2`$-handles (no
-$`3`$-handles).
+(index-$`2`$ critical points) in the interior. The exterior
+$`B^4 \setminus \nu(D)`$ of such a disk has a handle decomposition with only
+$`0`$-, $`1`$-, and $`2`$-handles. A knot that bounds a disk with this weaker
+property (no $`3`$-handles in the exterior) is called *handle-ribbon*, or
+*strongly homotopy-ribbon*. Whether handle-ribbon knots are always ribbon is an
+open question [18], so the two notions must be kept apart; see Angle 5.
 
 Because there is no consensus on whether the conjecture is true or false, a
 serious attack must work both sides simultaneously: proving
@@ -47,6 +53,91 @@ The fundamental obstacle is an **asymmetry of invariants**:
   exotic smooth structures on $`S^4`$.
 
 Each angle below targets a different way around this asymmetry.
+
+## Status as of December 2026
+
+We know of no proof and no counterexample. The facts that shape the plan are:
+
+- **Data.** Among the $`352{,}152{,}252`$ nontrivial prime knots with at most
+  $`19`$ crossings, Dunfield and Gong [9] found $`1{,}633{,}786`$ ribbon knots
+  and left the smooth sliceness of $`11{,}383`$ knots undecided.
+- **The best candidate.** The fibered knot $`18nh_{00000601}`$ (genus $`5`$) is
+  slice in $`B^4`$, but no ribbon disk is known. Oliveira-Smith [10] proved that
+  it is slice, and also that it is handle-ribbon.
+- **The `openai/math` repository** [15] has nothing on slice or ribbon knots,
+  but its family 381 (December 4, 2026) claims that exotic $`4`$-spheres exist.
+  This matters here, because several routes pass through homotopy $`4`$-spheres.
+- **Cinna Davis's proofs** [16] are in combinatorics and number theory, and none
+  of them applies here. We borrow their layout: each result keeps its proof, its
+  sources, and its finite checks apart.
+
+**How far to trust family 381.** The manuscripts are not refereed. A Lean proof
+in the repository covers one statement, that some smooth $`4`$-manifold is
+homotopy equivalent but not diffeomorphic to $`S^4`$. We read that statement but
+did not build the proof. The results that we use below, on handles and on
+knotted spheres, are *not* part of the Lean proof. We mark whatever depends on
+them as *conditional*.
+
+### Consequences for this plan
+
+**Lemma 1 (twins are handle-ribbon).** *Let $`K_1`$ be handle-ribbon in $`B^4`$,
+and let $`S^3_0(K_1) \cong S^3_0(K_2)`$, preserving orientation. Glue the
+exterior of the disk of $`K_1`$ to the trace $`X_0(K_2)`$ to get a homotopy
+$`4`$-sphere $`\Sigma`$. Then $`K_2`$ is handle-ribbon in the homotopy ball
+$`\Sigma \setminus B^4`$, and $`\Sigma`$ has a handle decomposition without
+$`3`$-handles.*
+
+*Proof.* Let $`W`$ be the exterior of the disk of $`K_1`$. The trace
+$`X_0(K_2)`$ is a $`4`$-ball with one $`2`$-handle, so $`\Sigma \setminus B^4`$
+is $`W`$ with a $`2`$-handle attached. The core of the $`2`$-handle of the trace
+is a disk in $`\Sigma \setminus B^4`$ with boundary $`K_2`$, and its exterior is
+$`W`$ again. By assumption $`W`$ has no $`3`$-handles. The sphere $`\Sigma`$ is
+$`W`$ with a $`2`$-handle and a $`4`$-handle. $`\square`$
+
+The lemma is elementary, and Oliveira-Smith's result on $`18nh_{00000601}`$ is
+an instance. It has two consequences for Angle 3:
+
+- If $`K_1`$ is ribbon and $`\Sigma \cong S^4`$, then $`K_2`$ can never be shown
+  to be *not* homotopy-ribbon. An earlier version of this plan proposed exactly
+  that.
+- *Conditional.* The exotic spheres of [17, Theorem 1.1] need both $`1`$- and
+  $`3`$-handles, so they never arise as such a $`\Sigma`$. The invariant that
+  detects them is also trivial on every homotopy sphere without $`1`$-handles
+  [15, "Gluing, sweep operators and skein width," Theorem 6.9]. Turning
+  $`\Sigma`$ upside down shows that it is one of these.
+
+**Proposition 2 (standardness must be used; conditional).** *There is a homotopy
+$`4`$-ball $`V`$ in which the unknot is slice, and even homotopy-ribbon, but in
+which no knot is handle-ribbon.*
+
+*Proof.* Let $`V`$ be an exotic sphere of [17, Theorem 1.1] without a ball. The
+unknot bounds a trivial disk near $`\partial V`$, whose exterior has fundamental
+group $`\mathbb{Z}`$, generated by a meridian. If some knot bounded a
+handle-ribbon disk in $`V`$, then adding a $`2`$-handle and a $`4`$-handle to
+the exterior would give a decomposition of the closed sphere without
+$`3`$-handles. $`\square`$
+
+So a proof that slice knots are handle-ribbon has to use that the ball is the
+standard $`B^4`$. An argument that works in every homotopy ball, such as one
+that only uses $`\pi_1`$ and duality, proves too much.
+
+**Lemma 3 (a link with Wall's D(2) problem).** *Let $`W`$ be the exterior of a
+homotopy-ribbon disk in a homotopy $`4`$-ball. Then $`H_i(\widetilde{W}) = 0`$
+for $`i \ge 3`$, and $`H^3(W; B) = 0`$ for all local coefficients $`B`$.*
+
+*Proof.* The map $`\pi_1(\partial W) \to \pi_1(W)`$ is onto. Hence
+$`H^3(W; B) \cong H_1(W, \partial W; B) = 0`$. With $`G = \pi_1(W)`$ we also
+get $`H_3(\widetilde{W}) \cong H^1(W, \partial W; \mathbb{Z}G) = 0`$, and
+$`H_4(\widetilde{W}) = 0`$ because $`W`$ has boundary. $`\square`$
+
+These are the hypotheses of Wall's D(2) problem, which asks whether such a
+complex is homotopy equivalent to a finite $`2`$-complex. The exterior of a
+handle-ribbon disk always is. Family 321 of [15] claims a D(2) counterexample,
+so there is no general algebraic reason for homotopy-ribbon disks to be
+handle-ribbon. That counterexample is not a disk exterior in any obvious way: it
+is detected by a character that is nontrivial on an element of finite order, and
+for a disk exterior $`H_1(W) = \mathbb{Z}`$, so no such character exists. One
+would need a version with higher-rank representations.
 
 ## Angle 1: Double branched covers and Donaldson's theorem
 
@@ -107,7 +198,7 @@ smooth concordance:
   $`\pi_1(S^3 \setminus K) \twoheadrightarrow \pi_1(B^4 \setminus D)`$ (the
   definition of *homotopy-ribbon*). Gordon conjectured that ribbon concordance
   is a partial order; Agol (2022) [11] proved this using representation
-  varieties into finite groups.
+  varieties into $`SO(N)`$.
 - **Floer and Khovanov injectivity.** Zemke (2019) [12] proved that a ribbon
   concordance $`K_0 \le_r K_1`$ induces an injection on knot Floer homology
   $`\widehat{\mathrm{HFK}}(K_0) \hookrightarrow \widehat{\mathrm{HFK}}(K_1)`$
@@ -124,6 +215,11 @@ smooth concordance:
   surjectivity of $`\pi_1`$ forces the image of $`\rho`$ on the disk exterior
   to coincide with its image on the knot exterior (rather than enlarging inside
   a larger group $`G`$).
+
+**What these tools can see.** They obstruct handle-ribbon disks, not only ribbon
+disks. For example, Miller and Zemke [19] proved the injection on knot Floer
+homology for strongly homotopy-ribbon concordances. We know of no invariant that
+separates ribbon from handle-ribbon knots.
 
 **Concrete steps:**
 
@@ -150,7 +246,9 @@ build a smooth homotopy $`4`$-sphere $`\Sigma`$ in which $`K_2`$ bounds a
 smooth slice disk. If $`\Sigma`$ is shown to be diffeomorphic to the standard
 $`S^4`$ (via Kirby calculus), then $`K_2`$ is **guaranteed to be smoothly slice
 in $`B^4`$**—even though the gluing destroys the radial Morse structure and
-gives no reason for $`K_2`$ to be ribbon!
+gives no ribbon disk for $`K_2`$. By Lemma 1, however, $`K_2`$ is always
+handle-ribbon. This angle can therefore only separate handle-ribbon knots from
+ribbon knots.
 
 This is currently one of the most active counterexample routes in
 $`4`$-manifold topology:
@@ -158,9 +256,11 @@ $`4`$-manifold topology:
 - **Gompf, Scharlemann, and Thompson (2010)** [4] linked fibered potential
   counterexamples to the Generalized Property R Conjecture and Andrews–Curtis
   moves.
-- **Abe and Tagami (2016)** [6] systematically built pairs of knots with the
-  same $`0`$-surgery (via dualizable patterns and annulus twists) where one
-  member is ribbon and the other is fibered or non-obviously ribbon.
+- **Abe and Tagami (2016)** [6] studied fibered knots with the same
+  $`0`$-surgery. They proved that the Slice-Ribbon Conjecture contradicts a
+  modified form of the Akbulut–Kirby conjecture, which says that knots with the
+  same $`0`$-surgery are concordant. They also gave a fibered potential
+  counterexample.
 - **Dunfield and Gong (2025)** [9] conducted large-scale searches producing
   slice knots via ribbon concordances and homotopy $`4`$-spheres, and
   **Oliveira-Smith (2026)** [10] proved via handle calculus that a
@@ -171,15 +271,23 @@ $`4`$-manifold topology:
 
 1. **Generate $`0`$-surgery twins $`(K_1, K_2)`$** using dualizable patterns,
    annulus twists, and RBG-link constructions, choosing $`K_1`$ to be ribbon
-   with small fusion number and $`K_2`$ to be **fibered** (so Angle 4's
-   monodromy obstructions apply to $`K_2`$).
+   with small fusion number.
 2. **Certify standardness of $`\Sigma`$.** Apply automated and human-guided
    Kirby-calculus simplification (handle slides and $`1/2`$-handle
    cancellations, following Oliveira-Smith [10]) to prove
    $`\Sigma \cong S^4`$, certifying that $`K_2`$ is genuinely smoothly slice.
-3. **Obstruct $`K_2`$ from being homotopy-ribbon.** If $`K_2`$ is fibered, test
-   the Casson–Gordon handlebody-extension criterion on its monodromy (Angle 4).
-   A single twin pair passing steps 2 and 3 refutes the conjecture.
+   By Lemma 1, $`\Sigma`$ comes from a link whose $`0`$-surgery is
+   $`\#^n (S^1 \times S^2)`$, so this is a case of the Generalized Property R
+   problem.
+3. **Find an obstruction to being ribbon that handle-ribbon knots can fail.**
+   Monodromy, $`\pi_1`$, and Floer injectivity are all blind here: if $`K_2`$ is
+   fibered, then so is $`K_1`$, and both have the same closed monodromy. One
+   place to look is the group of the disk exterior. For a ribbon disk it has a
+   presentation with one more generator than relators, in which every generator
+   is a meridian and every relator says that two generators are conjugate. For a
+   handle-ribbon disk we only know the count of generators and relators. Such a
+   test applies to one disk at a time, so it also needs some control over all
+   disks of the knot. The knot $`18nh_{00000601}`$ is the test case.
 
 ## Angle 4: Counterexamples via fibered knots and iterated cables
 
@@ -188,17 +296,26 @@ the conjecture or uncover new smooth slice obstructions.
 
 **Mechanism.** By a theorem of Casson and Gordon (1983) [13], a fibered knot
 $`K`$ with closed monodromy
-$`\widehat{\varphi} : \widehat{\Sigma} \to \widehat{\Sigma}`$ is **homotopy-ribbon** if and only if $`\widehat{\varphi}`$ extends to a
-homeomorphism of a handlebody $`H`$ bounding $`\widehat{\Sigma}`$. This is a
-purely $`3`$-dimensional / mapping-class-group criterion that directly
-obstructs *homotopy-ribbonness* without touching $`4`$-dimensional slice disks!
+$`\widehat{\varphi} : \widehat{\Sigma} \to \widehat{\Sigma}`$ is
+**homotopy-ribbon** in some homotopy $`4`$-ball if and only if
+$`\widehat{\varphi}`$ extends to a homeomorphism of a handlebody $`H`$ bounding
+$`\widehat{\Sigma}`$. This is a purely $`3`$-dimensional / mapping-class-group
+criterion that directly obstructs *homotopy-ribbonness* without touching
+$`4`$-dimensional slice disks! Note that the homotopy ball is not under control.
+If exotic $`4`$-balls exist, a monodromy that extends over a handlebody need not
+give a slice disk in $`B^4`$.
 
-Using this rigidity, Miyazaki (1994) [14] proved that for any fibered knot
-$`K`$ (and in particular the figure-eight knot $`4_1`$, which is negative
-amphichiral and therefore has order $`2`$ in concordance), the $`(2, 1)`$-cable
-$`C_{2, 1}(4_1)`$ is **not ribbon**—and in fact not homotopy-ribbon. For three
-decades, $`C_{2, 1}(4_1)`$ was the premier candidate counterexample to
-Slice-Ribbon (see also Baker's conjecture on concordances of fibered knots [5]).
+Using this rigidity, Miyazaki (1994) [14] proved that the $`(2, 1)`$-cable
+$`C_{2, 1}(4_1)`$ of the figure-eight knot is **not ribbon**—and in fact not
+homotopy-ribbon. (The figure-eight knot is negative amphichiral and has order
+$`2`$ in concordance. Cabling does not always destroy ribbonness: if $`K`$ is
+ribbon, so is $`C_{2, 1}(K)`$.) For decades, $`C_{2, 1}(4_1)`$ was a leading
+candidate counterexample to Slice-Ribbon.
+
+Agol and Ren (2026) [20] made the criterion effective. They gave an algorithm
+that finds all knots below a given fibered knot in the order of strongly
+homotopy-ribbon concordance, up to homotopy $`S^3 \times I`$. In particular it
+decides whether a fibered knot is homotopy-ribbon in a homotopy $`4`$-ball.
 
 Two recent breakthroughs reshaped this front:
 
@@ -222,54 +339,71 @@ Two recent breakthroughs reshaped this front:
      strengthening evidence for Slice-Ribbon), or
    - a candidate survives every known smooth slice obstruction and becomes a
      top target for constructing an explicit slice disk (e.g., via Angle 3).
-3. **Explore Baker's fibered concordance conjecture [5].** Baker showed that
-   if every two fibered knots with the same $`0`$-surgery or tight monodromy
-   constraints behave rigidly, Slice-Ribbon holds for large fibered classes;
-   conversely, finding a non-ribbon fibered slice knot $`K`$ with $`K \# -J`$
-   ribbon would refute Baker's conjecture and Slice-Ribbon at once.
+3. **Use Baker's dichotomy [5].** Baker proved that either fibered knots that
+   support the tight contact structure are unique in their smooth concordance
+   class, or there is a fibered counterexample to Slice-Ribbon. So two distinct
+   concordant knots of this kind would refute the conjecture.
+4. **Run the Agol–Ren algorithm on the undecided fibered knots.** Table 5 of [9]
+   lists $`25`$ fibered knots. Two are settled by now ($`17ns_{29}`$, which is
+   $`C_{2, 1}(4_1)`$, and $`18nh_{00000601}`$). The other $`23`$ have genus at
+   least $`4`$. Each of them is either not homotopy-ribbon, and then a target
+   for slice obstructions or a counterexample, or handle-ribbon in a homotopy
+   ball.
 
 ## Angle 5: Splitting the conjecture through homotopy-ribbonness
 
-**Goal:** Decompose the conjecture into two sharper, structurally distinct
-questions along the chain
+**Goal:** Decompose the conjecture into sharper, structurally distinct questions
+along the chain
 
 ```math
-\text{ribbon} \implies \text{homotopy-ribbon}
+\text{ribbon} \implies \text{handle-ribbon} \implies \text{homotopy-ribbon}
   \implies \text{smoothly slice} \implies \text{topologically slice}.
 ```
 
 We already know that the last implication is strict (for instance, the Conway
 knot and the untwisted Whitehead double of the trefoil are topologically slice
-but not smoothly slice). Splitting Slice-Ribbon at the middle node separates
-two different worlds:
+but not smoothly slice). None of the first three is known to be strict in
+$`B^4`$ [18]. Their converses are:
 
-1. **Sub-conjecture 5A**
+1. **5A**
    ($`\text{smoothly slice} \stackrel{?}{\implies} \text{homotopy-ribbon}`$).
-   Does every smoothly slice knot bound *some* smooth slice disk
-   $`D \subset B^4`$ with
-   $`\pi_1(S^3 \setminus K) \twoheadrightarrow \pi_1(B^4 \setminus D)`$? Note
-   that Casson–Gordon's handlebody criterion (Angle 4) obstructs
-   *homotopy-ribbon* directly—so any counterexample from Angle 4 would actually
-   refute 5A.
-2. **Sub-conjecture 5B**
-   ($`\text{homotopy-ribbon} \stackrel{?}{\implies} \text{ribbon}`$). If $`K`$ bounds a smooth slice disk whose exterior has $`\pi_1`$-surjection
-   from $`S^3 \setminus K`$, can the $`3`$-handles (local maxima) always be
-   eliminated? Here $`\pi_1`$-based obstructions vanish, and the problem
-   becomes purely one of $`4`$-dimensional handle calculus (closely tied to
-   Andrews–Curtis and exotic $`4`$-balls).
+   Does every smoothly slice knot bound *some* smooth disk $`D \subset B^4`$
+   with $`\pi_1(S^3 \setminus K) \twoheadrightarrow \pi_1(B^4 \setminus D)`$?
+   For fibered knots, the Casson–Gordon criterion (Angle 4) obstructs the
+   conclusion, so a counterexample from Angle 4 would refute 5A. Angle 8 proves
+   a small case of a weaker statement, in which the homotopy ball may change.
+2. **5B**
+   ($`\text{homotopy-ribbon} \stackrel{?}{\implies} \text{handle-ribbon}`$). Can
+   the $`3`$-handles of the exterior be removed? By Lemma 3 the first
+   obstruction is homotopy-theoretic, and an instance of Wall's D(2) problem.
+   For fibered knots 5B holds if one allows the homotopy ball to change, because
+   the mapping torus of a handlebody has no $`3`$-handles.
+3. **5C** ($`\text{handle-ribbon} \stackrel{?}{\implies} \text{ribbon}`$). Is a
+   disk whose exterior has no $`3`$-handles isotopic to a ribbon disk, or at
+   least replaceable by one? This is close to the Andrews–Curtis and Generalized
+   Property R problems. We know of no obstruction at all. All candidates from
+   Angle 3 live here, including $`18nh_{00000601}`$.
 
-**Concrete value of the split:** Every obstruction tool should be tagged by
-whether it attacks 5A (e.g., Casson–Gordon monodromy, twisted Alexander
-polynomials) or 5B (e.g., ribbon number, fusion number, handle-cancellation
-barriers). A proof of 5A for a family reduces Slice-Ribbon on that family to a
-pure handle-theoretic question; conversely, a counterexample to 5A is much
-easier to obstruct algebraically than a counterexample to 5B.
+**Concrete value of the split:** Every obstruction tool should be tagged by the
+step it attacks. Casson–Gordon monodromy and twisted Alexander polynomials
+attack 5A, and presentations of $`\pi_1(B^4 \setminus D)`$ attack 5B: if the
+disk is handle-ribbon, this group has a presentation with one more generator
+than relators. The statements also differ for disks and for knots.
+*Conditional:* a $`2`$-knot $`S \subset S^4`$ with group $`\mathbb{Z}`$ that
+bounds no smooth $`3`$-ball is claimed in family 381 of [15]. The sum of the
+trivial disk and $`S`$ is then a homotopy-ribbon disk for the unknot in $`B^4`$
+that is not smoothly isotopic to the trivial disk. Is it handle-ribbon?
 
 ## Angle 6: Computational and certificate-driven search
 
 **Goal:** Build a systematic software pipeline that separates low-complexity
 knots into *certified ribbon*, *certified non-slice*, and a small *high-value
 watchlist* of unresolved candidates.
+
+**Starting point.** Dunfield and Gong [9] have done this at scale, using more
+than $`100`$ CPU-years. Their code, data, and ribbon certificates are public, so
+new work should start from their list of $`11{,}383`$ undecided knots rather
+than repeat the search.
 
 **Pipeline:**
 
@@ -297,16 +431,312 @@ watchlist* of unresolved candidates.
    - **Kirby-calculus simplification** of the associated homotopy $`4`$-sphere
      (Angle 3).
 
+## Angle 7: Downward closure and confluence
+
+**Goal:** Replace "every slice knot is ribbon" by a statement about the order of
+ribbon concordance, and attack that statement with rewriting theory.
+
+Write $`R \ge K`$ if there is a ribbon concordance from $`R`$ down to $`K`$, so
+that $`K`$ is ribbon if and only if $`K \ge U`$.
+
+**Observation.** *A knot $`K`$ is slice if and only if $`R \ge K`$ for some
+ribbon knot $`R`$.* If $`K`$ is slice, there is a ribbon knot $`J`$ such that
+$`K \# J`$ is ribbon [9, Section 2.6], and $`K \# J \ge K`$ because
+$`J \ge U`$. Conversely, $`R \ge K`$ makes $`K`$ concordant to a slice knot.
+Hence
+
+```math
+\text{Slice-Ribbon} \iff
+  \text{the set of ribbon knots is closed downward under } \ge.
+```
+
+So it suffices to study the knots *below* a known ribbon knot. For a fibered
+ribbon knot there are finitely many of them, all fibered, and an algorithm lists
+a finite set that contains them [20].
+
+**Confluence.** Let $`\ge_h`$ be strongly homotopy-ribbon concordance in some
+homotopy $`S^3 \times I`$. On fibered knots, $`K \ge_h J`$ means that the
+monodromy of $`K`$ compresses to that of $`J`$ [20, Theorem 1.7]. The genus
+drops at each proper step, so every chain is finite, and Newman's lemma applies:
+
+> *Suppose that any two immediate predecessors of a fibered knot have a common
+> lower bound under $`\ge_h`$. Then each fibered knot has exactly one minimal
+> predecessor. In particular, if $`K`$ and $`J`$ are fibered, and both $`J`$ and
+> $`K \# J`$ are homotopy-ribbon in homotopy balls, then so is $`K`$.*
+
+For the last claim, $`K \# J`$ lies above both $`U`$ and $`K`$. Its only minimal
+predecessor is $`U`$, which is then also the minimal predecessor of $`K`$.
+
+The hypothesis is a local question about two compressions of one surface map.
+Agol and Ren classify minimal compressions into six forms. This does not yet
+make the question finite, because a step between two knots can be a *chain* of
+minimal compressions that passes through closed surfaces. For example, the step
+from $`K \# -K`$ to $`U`$ first compresses the curve parallel to the boundary
+[20, proof of Theorem 1.13]. So one first has to classify the chains that
+realize a single step between knots, and then compare pairs of chains.
+
+Agol and Ren also state a partial result: hyperbolic fibered knots of genus at
+most $`3`$ that are minimal, and that lie below a common fibered knot, are
+equal. In general, Slice-Ribbon implies that a concordance class contains at
+most one minimal fibered knot [20, Corollary 1.14]. Two different minimal
+fibered knots below a common one would therefore give a counterexample to
+Slice-Ribbon or an exotic $`S^3 \times I`$.
+
+**A warning.** Confluence fails if closed components are allowed. The closed
+monodromy of $`K \# -K`$ extends over a handlebody, but it also compresses to
+a map of two closed surfaces that may not compress any further. The
+hypothesis therefore has to be about knots, that is, about connected surfaces
+with one boundary circle.
+
+## Angle 8: Disks with fibered exteriors
+
+**Goal:** Prove 5A for fibered knots, up to a change of the homotopy ball. Start
+with slice disks whose exterior is itself fibered. For such a disk the problem
+is three-dimensional.
+
+The results in this section are ours. We did not find them in the literature,
+but they use standard tools, and experts on cobordism of surface automorphisms
+(Bonahon [21]) may know them. They have not been refereed or formalized. A
+second AI agent checked the proofs and found no error in them.
+
+**Theorem 4.** *Let $`K \subset S^3`$ be a fibered knot of genus $`2`$ with
+closed monodromy $`\varphi : F \to F`$. Suppose that $`\varphi`$ extends to a
+homeomorphism $`\Phi`$ of a compact connected orientable $`3`$-manifold $`M`$
+with $`\partial M = F`$, and that $`\Phi_* - 1`$ maps $`H_1(M; \mathbb{Z})`$
+onto itself. Then $`\varphi`$ extends over a handlebody.*
+
+**Corollary 5.** *Let a fibered knot $`K \subset S^3`$ of genus $`2`$ bound a
+smooth disk $`D`$ in an integral homology $`4`$-ball, such that the fibration of
+the exterior of $`K`$ extends over the exterior of $`D`$. Then $`K`$ is
+handle-ribbon in some homotopy $`4`$-ball.*
+
+*Proof of the corollary.* The fiber $`M`$ of the disk exterior has boundary
+$`F`$. The exterior has the homology of a circle, and the fibration is an
+isomorphism on $`H_1`$, so $`M`$ is connected. The Wang sequence shows that
+$`\Phi_* - 1`$ is onto. By Theorem 4 and Casson–Gordon [13], $`K`$ bounds a disk
+in a homotopy ball whose exterior is the mapping torus of a handlebody. That
+exterior has no $`3`$-handles. $`\square`$
+
+In other words, suppose that a fibered knot of genus $`2`$ is slice but is not
+homotopy-ribbon in any homotopy $`4`$-ball. Then the fibration of its exterior
+extends over the exterior of no slice disk in $`B^4`$. The corollary does not
+prove 5A for the knots that it covers, because Step 5 below does not control the
+new homotopy ball. It could be exotic.
+
+**The homology condition is needed over $`\mathbb{Z}`$.** Let $`K`$ be
+$`C_{2, 1}(4_1)`$, which has genus $`2`$. Agol and Ren [20, Section 7.1] observe
+that its monodromy compresses to a map that swaps two tori and whose square is
+$`A^2`$, where
+
+```math
+A = \begin{pmatrix} 1 & 1 \cr 1 & 0 \end{pmatrix}.
+```
+
+Since $`\det A = -1`$, this map extends over $`T^2 \times I`$. So $`\varphi`$
+extends over a $`3`$-manifold $`M`$ with
+$`H_1(M) = \mathbb{Z}^2 \oplus \mathbb{Z}`$. Here $`\Phi_*`$ acts by $`A`$ on
+the first summand and reverses the second modulo the first, and the cokernel of
+$`\Phi_* - 1`$ has order $`|\det(A - 1)| \cdot 2 = 2`$. This is the rational
+picture of a knot that is rationally slice but, by Miyazaki, not
+homotopy-ribbon.
+
+### Two lemmas
+
+We use one algebraic fact throughout. Let $`\alpha`$ be an automorphism of a
+finitely generated abelian group $`G`$ such that $`\alpha - 1`$ is onto. Then
+$`\alpha - 1`$ is bijective on $`G`$, on every quotient by an invariant
+subgroup, and hence on every invariant subgroup. Call this **(∗)**.
+
+**Lemma 6 (tree lemma).** *Let $`\gamma`$ be an automorphism of a finite
+connected graph $`\Gamma`$ that fixes a vertex. If $`\gamma - 1`$ is onto on
+$`H_1(\Gamma; \mathbb{Z})`$, then $`\Gamma`$ is a tree.*
+
+*Proof.* Let the vertex orbits have sizes $`1 = v_0, v_1, \dots, v_m`$. Let the
+edge orbits have sizes $`e_j`$, and call an orbit *flipped* if a power of
+$`\gamma`$ reverses one of its edges. The cellular chain complex gives
+
+```math
+\det(x - \gamma \mid H_1(\Gamma)) =
+  \frac{\prod_{\text{unflipped}} (x^{e_j} - 1) \prod_{\text{flipped}} (x^{e_j} + 1)}
+       {\prod_{i = 1}^{m} (x^{v_i} - 1)}.
+```
+
+At $`x = 1`$ the value must be $`\pm 1`$, so there are exactly $`m`$ unflipped
+orbits, and $`2^{f} \prod e_j = \prod_{i \ge 1} v_i`$, where $`f`$ is the number
+of flipped orbits. A flipped edge joins two vertices of the same orbit. The
+unflipped orbits therefore connect the $`m + 1`$ vertex orbits, and they form a
+tree. Root it at the fixed vertex. The orbit of the edge above the $`i`$-th
+vertex orbit maps onto that vertex orbit, so its size is at least $`v_i`$.
+Equality holds everywhere, and $`f = 0`$. So $`\Gamma`$ has one edge fewer than
+it has vertices. $`\square`$
+
+The fixed vertex is needed. The theta graph has an automorphism of order $`6`$
+that swaps its vertices, with determinant $`1`$.
+
+**Lemma 7 (torus lemma).** *Let $`Q`$ be a compact orientable $`3`$-manifold
+with $`\partial Q`$ a torus $`T`$, let $`c \subset T`$ be an essential simple
+closed curve, and let $`g`$ be an orientation-preserving homeomorphism of $`Q`$
+with $`g(c) = \pm c`$. If $`g_* - 1`$ is onto on
+$`H_1(Q; \mathbb{Z}) / \langle c \rangle`$, then $`g`$ acts on $`H_1(T)`$ as
+$`1`$ or as $`-1`$.*
+
+*Proof.* Let $`\lambda`$ be a primitive generator of the kernel of
+$`H_1(T; \mathbb{Q}) \to H_1(Q; \mathbb{Q})`$, which has rank one. Then
+$`g \lambda = \pm \lambda`$. Let $`g c = \varepsilon c`$. If
+$`\lambda \ne \pm c`$, then $`g`$ preserves two different lines and has
+determinant $`1`$, so it acts as $`\varepsilon`$. Suppose that
+$`\lambda = \pm c`$. Then $`c`$ has finite order in $`H_1(Q)`$. Choose
+$`\mu \in H_1(T)`$ that meets $`c`$ once, so that
+$`g \mu = \varepsilon \mu + k c`$. In the free group
+$`V = (H_1(Q) / \langle c \rangle) / \text{torsion}`$, the image of $`\mu`$ is
+nonzero, and $`g`$ multiplies it by $`\varepsilon`$. By (∗), $`g - 1`$ is
+bijective on $`V`$, so $`\varepsilon = -1`$. It is also bijective on the nonzero
+free group $`\ker(g + 1) \subset V`$, where it is multiplication by $`-2`$. This
+is a contradiction. $`\square`$
+
+### Proof of Theorem 4
+
+Maps are considered up to isotopy. Since $`\Delta_K(1) = \pm 1`$, the map
+$`\varphi_* - 1`$ is bijective on $`H_1(F; \mathbb{Z})`$.
+
+**Step 1: $`M`$ is irreducible.** Write $`M = M_0 \# M_1`$, where $`M_0`$ is
+irreducible and contains $`F`$. After composing $`\Phi`$ with slide
+homeomorphisms that fix $`F`$, we may assume that it preserves the splitting
+[22, Lemma 1.2]. Slides preserve the subgroup $`H_1(M_0) \subset H_1(M)`$ and
+act trivially on it. By (∗) the homology condition passes to $`M_0`$.
+
+**Step 2: compress.** Let $`C \subset M`$ be the characteristic compression body
+of $`F`$, which is unique up to isotopy [21], so that $`\Phi(C) = C`$. The
+components $`N_j`$ of the rest have incompressible boundary. Collapse $`C`$ and
+each $`N_j`$ to a vertex, with one edge for each component of the inner boundary
+$`\partial_i C`$. The group $`H_1(M)`$ maps onto $`H_1`$ of this graph, and the
+vertex of $`C`$ is fixed. By Lemma 6 each $`N_j`$ has connected boundary.
+
+**Step 3: no tori.** Suppose that some $`\partial N_j`$ is a torus $`T`$, and
+let $`\psi`$ be the first return map of $`\Phi`$ on $`T`$. It preserves the line
+$`\ker(H_1(T; \mathbb{Q}) \to H_1(N_j; \mathbb{Q}))`$, so both eigenvalues are
+the same $`\varepsilon = \pm 1`$. But $`H_1(F)`$ maps onto $`H_1(C)`$, which
+contains $`H_1(\partial_i C)`$. On the orbit of $`T`$, the determinant of
+$`\Phi_* - 1`$ is $`\pm \det(\psi - 1)`$. By (∗),
+$`\det(\psi - 1) = 2 - 2 \varepsilon \in \{0, 4\}`$ would have to be $`\pm 1`$.
+Since $`F`$ has genus $`2`$, either $`\partial_i C`$ is empty, and $`M = C`$ is
+a handlebody, or $`F`$ is incompressible in $`M`$. Assume the latter.
+
+Let $`P`$ be the union of the $`I`$-bundles over surfaces of negative Euler
+characteristic in the characteristic submanifold of $`M`$ (Jaco–Shalen and
+Johannson). Its horizontal boundary $`\partial_h P`$ is an essential subsurface
+of $`F`$, and $`\chi(F) = -2`$. So either $`P`$ is empty, or it is connected
+with a base $`B`$ of Euler characteristic $`-1`$.
+
+**Step 4: $`P`$ is empty.** All other pieces are Seifert fibered or collars, and
+meet $`F`$ in annuli, or they are simple and have finite mapping class group by
+a theorem of Johannson. So a power $`\varphi^m`$ is a product of powers $`k_i`$
+of Dehn twists along disjoint curves $`c_i`$.
+
+*The map $`\varphi`$ is periodic.* If not, take the $`c_i`$ to be its canonical
+reduction system, so that all $`k_i \ne 0`$. Disjoint separating curves in genus
+$`2`$ are parallel, so if every $`c_i`$ separates, there is only one. Otherwise,
+let $`U`$ be the smallest direct summand of $`H_1(F)`$ that contains the classes
+of the $`c_i`$. Its rank is $`1`$ or $`2`$, the map $`\varphi`$ has finite order
+on it, and $`\det(\varphi - 1 \mid U) = \pm 1`$ by (∗). This excludes rank
+$`1`$. In rank $`2`$ it forces order $`6`$, so there are three nonseparating
+curves, which $`\varphi`$ permutes cyclically, and no others. In both cases
+$`\varphi`$ permutes the $`c_i`$ transitively, so all $`k_i`$ are equal. By
+McCullough [22], the extension of $`\varphi^m`$ over $`M`$ makes it a product of
+twists along disjoint annuli and disks in $`M`$ with boundary in the $`c_i`$.
+There are no such disks. A twist along an annulus has opposite signs at its two
+ends, so $`\sum k_i = 0`$, and all $`k_i`$ vanish. This is a contradiction.
+
+*Periodic maps.* Now $`\varphi`$ has finite order, and its characteristic
+polynomial on $`H_1(F)`$ is a product of cyclotomic polynomials with value
+$`\pm 1`$ at $`1`$. The candidates are $`\Phi_{10}`$, $`\Phi_{12}`$, and
+$`\Phi_6^2`$. The kernel of $`H_1(F; \mathbb{Q}) \to H_1(M; \mathbb{Q})`$ is an
+invariant subspace of dimension $`2`$, which leaves $`\Phi_6^2`$. So $`\varphi`$
+has order $`6`$. Counting the fixed points of its powers shows that the quotient
+is a sphere with cone points of orders $`2, 2, 3, 3`$, and that the rotation
+data are $`3, 3, 2, 4 \in \mathbb{Z}/6`$. Such a map is unique up to conjugation
+and the choice of generator. It is the closed monodromy of $`3_1 \# -3_1`$,
+which extends over (fiber of $`3_1`$) $`\times I`$, a handlebody.
+
+**Step 5: $`P`$ is not empty.** If $`B`$ is closed, then $`M`$ is a twisted
+$`I`$-bundle over a nonorientable surface. Then $`H_1(M)`$ has torsion subgroup
+$`\mathbb{Z}/2`$, where $`\Phi_* - 1 = 0`$, which contradicts (∗).
+
+So $`B`$ has boundary, and the rest of $`F`$ consists of annuli. Let $`Q_j`$ be
+the components of $`M \setminus P`$. They meet $`P`$ in the vertical annuli over
+$`\partial B`$, and every component of $`\partial Q_j`$ is a torus that contains
+such an annulus, because $`F`$ is connected. Form the graph with a vertex for
+$`P`$, a vertex for each $`Q_j`$, and an edge for each vertical annulus. The
+vertex of $`P`$ is fixed, so by Lemma 6 the graph is a tree, and each $`Q_j`$
+meets $`P`$ in a single annulus $`a_j`$ with core $`c_j`$. In particular
+$`\partial Q_j`$ is connected. Let $`g`$ be the first return map on $`Q_j`$. The
+group $`H_1(M)`$ maps onto
+$`H_1(M, P) = \bigoplus_j H_1(Q_j) / \langle c_j \rangle`$, so $`g`$ satisfies
+the hypothesis of Lemma 7. Hence $`g = \pm 1`$ on $`H_1(\partial Q_j)`$, and it
+preserves every slope.
+
+Choose a slope on $`\partial Q_j`$ that meets $`c_j`$ once, carry it around the
+orbit of $`Q_j`$ by $`\Phi`$, and replace each $`Q_j`$ by a solid torus with
+this meridian. The map on the boundary extends over the solid tori. Each solid
+torus is a collar of its annulus $`a_j`$, so the new manifold is homeomorphic to
+$`P`$. Its boundary is still $`F`$, with the map $`\varphi`$. Since
+$`\partial B`$ is not empty, $`P`$ is a handlebody. $`\blacksquare`$
+
+**Finite checks.** The script
+[`check_fibered_disks.py`](../scripts/0004/check_fibered_disks.py) tests Lemma 6
+on $`39{,}108`$ small graphs with an automorphism. Only $`167`$ of them satisfy
+the hypothesis, and all of those are trees. It also recomputes the arithmetic in
+Lemma 7, in Step 4, and in the example of $`C_{2, 1}(4_1)`$. These checks
+support the proof but do not replace it.
+
+### What is missing
+
+- **Higher genus.** Steps 1 to 3 rule out torus components in every genus. Step
+  5 works in every genus if $`F`$ is incompressible in $`M`$, the bundle $`P`$
+  is connected, and $`F \setminus \partial_h P`$ consists of annuli. The open
+  cases have several $`I`$-bundle pieces, or pieces $`Q_j`$ with boundary of
+  higher genus, where the cores of the attaching annuli must stay primitive.
+  Step 4 also uses genus $`2`$, for the list of reducing curves and of periodic
+  maps.
+- **Control of the homotopy ball.** To prove a case of 5A itself, one has to
+  show that the new ball is the standard $`B^4`$.
+- **Disks whose exterior is not fibered.** This is the main gap between Theorem
+  4 and 5A. The infinite cyclic cover of the exterior still satisfies
+  three-dimensional Poincaré duality over a field, which is the setting of
+  Casson and Gordon's loop theorem [13].
+- **The census has no test case.** The only undecided genus-$`2`$ fibered knot
+  in [9, Table 5] was $`C_{2, 1}(4_1)`$. Genus $`4`$ is the first useful case,
+  with $`20`$ knots.
+
 ## Summary of angles
 
 | Angle | Direction | Target class | Primary tools | Main bottleneck |
 | :---- | :-------- | :----------- | :------------ | :-------------- |
 | 1. Branched covers | Prove | Alternating, Montesinos, arborescent | Donaldson's theorem, lattice embeddings | Needs negative-definite plumbing; doesn't obstruct ribbonness alone |
 | 2. Ribbon obstructions | Both | General / satellite knots | Ribbon concordance, $`\widehat{\mathrm{HFK}}`$, $`\mathrm{SL}_2(\mathbb{C})`$ | Most obstructions are weak for $`U \le_r K`$ |
-| 3. Shared $`0`$-surgery | Disprove | $`0`$-surgery twins of ribbon knots | Dualizable patterns, Kirby calculus | Certifying $`\Sigma \cong S^4`$ and obstructing ribbonness simultaneously |
+| 3. Shared $`0`$-surgery | Disprove (5C only) | $`0`$-surgery twins of ribbon knots | Dualizable patterns, Kirby calculus | Twins are always handle-ribbon (Lemma 1), and nothing obstructs ribbon from there |
 | 4. Fibered & cables | Disprove / test | Iterated cables of fibered knots | Casson–Gordon monodromy, involutive HF | Involutive HF keeps killing candidates (e.g., $`C_{2,1}(4_1)`$) |
-| 5. Homotopy-ribbon split | Structural | General knots | $`\pi_1`$-surjectivity, handle calculus | 5B hits Andrews–Curtis / $`3`$-handle barriers |
+| 5. Homotopy-ribbon split | Structural | General knots | $`\pi_1`$-surjectivity, D(2) problem, handle calculus | 5C hits Andrews–Curtis / Property R barriers |
 | 6. Computational search | Both | Census knots, twins, cables | `SnapPy`, `Regina`, band-move search | Finding high-fusion-number ribbon disks vs. true non-ribbonness |
+| 7. Downward closure | Prove | Knots below fibered ribbon knots | Compressions of monodromies, Newman's lemma | Local confluence of minimal compressions |
+| 8. Fibered disks | Prove 5A up to the choice of homotopy ball | Fibered knots, disks with fibered exterior | Characteristic submanifolds, homology | Higher genus, and disks whose exterior does not fiber |
+
+## Next milestones
+
+Ranked by tractability:
+
+1. **Have an expert check Theorem 4,** both for correctness and for novelty. The
+   steps that lean most on the literature are the characteristic compression
+   body in Step 2 and the characteristic submanifold in Steps 4 and 5.
+2. **Extend Theorem 4 to genus $`3`$ and $`4`$,** where $`P`$ can have two
+   components.
+3. **Classify the chains of compressions** that realize one step between fibered
+   knots (Angle 7). Then test local confluence on pairs of chains, starting with
+   compressions inside periodic pieces.
+4. **Decide the $`23`$ fibered knots** of Angle 4 with the Agol–Ren algorithm.
+   We do not know of an implementation.
+5. **Look for an invariant for 5C,** and test it on $`18nh_{00000601}`$. Without
+   one, the Slice-Ribbon Conjecture cannot be refuted through Angle 3.
 
 ## References
 
@@ -341,7 +771,29 @@ watchlist* of unresolved candidates.
 12. Ian Zemke, "Knot Floer homology obstructs ribbon concordance," *Annals of
     Mathematics* **190**(3) (2019), 931–947.
 13. Andrew J. Casson and Cameron McA. Gordon, "A loop theorem for duality spaces
-    and fibred ribbon knots," *Inventiones Mathematicae* **72**(1) (1983),
-    119–127.
+    and fibred ribbon knots," *Inventiones Mathematicae* **74**(1) (1983),
+    119–137.
 14. Katura Miyazaki, "Nonsimple, ribbon fibered knots," *Transactions of the
     American Mathematical Society* **341**(1) (1994), 1–44.
+15. OpenAI, *Mathematics manuscript collection*, GitHub repository
+    [openai/math](https://github.com/openai/math) (2026), families 321 and 381.
+    Not refereed.
+16. Cinna Davis, *Solved conjectures in combinatorics and number theory*, GitHub
+    repository
+    [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures)
+    (2026).
+17. OpenAI, "Exotic four-spheres detected by Khovanov homology," manuscript in
+    [15] (December 4, 2026). Not refereed.
+18. Maggie Miller and Alexander Zupan, "Equivalent characterizations of
+    handle-ribbon knots," preprint (2020),
+    [arXiv:2005.11243](https://arxiv.org/abs/2005.11243).
+19. Maggie Miller and Ian Zemke, "Knot Floer homology and strongly
+    homotopy-ribbon concordances," preprint (2019),
+    [arXiv:1903.05772](https://arxiv.org/abs/1903.05772).
+20. Ian Agol and Qiuyu Ren, "Ribbon concordance of fibered knots and
+    compressions of surface homeomorphisms," preprint (2026),
+    [arXiv:2603.10884](https://arxiv.org/abs/2603.10884).
+21. Francis Bonahon, "Cobordism of automorphisms of surfaces," *Annales
+    scientifiques de l'École Normale Supérieure* (4) **16**(2) (1983), 237–270.
+22. Darryl McCullough, "Homeomorphisms which are Dehn twists on the boundary,"
+    *Algebraic & Geometric Topology* **6** (2006), 1331–1340.
