@@ -15,7 +15,7 @@ incident to $`v`$.
 is an edge labeling $`\ell : E \to \{1, 2, 3\}`$ such that
 $`s_\ell(u) \neq s_\ell(v)`$ for every edge $`uv \in E`$.
 
-Less formally, the theorem can be viewed as a two-step game:
+This can be viewed as a two-step game:
 
 1. An adversary hands us *any* finite simple graph $`G`$ with no isolated edge
    (no connected component isomorphic to $`K_2`$)—as large, dense, or symmetric

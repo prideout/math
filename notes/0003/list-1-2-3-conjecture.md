@@ -18,7 +18,7 @@ $`s(v) = \sum_{e \ni v} x_e`$ for the sum of the labels at $`v`$.
 **Theorem 1** (List 1-2-3 Conjecture [1]). One can choose labels with
 $`s(u) \neq s(v)`$ for all $`uv \in E`$.
 
-Less formally, Theorem 1 can be viewed as a two-step game:
+This can be viewed as a two-step game:
 
 1. An adversary assigns each edge $`e`$ *any* three distinct real numbers as its
    list $`L(e)`$—positive, negative, or zero, possibly different on every edge.
