@@ -5,8 +5,8 @@
 # ///
 """Writhe five with at most two pairs of powers in the folded normal form.
 
-See Note 0005. All tests use exact rational arithmetic. The only continuous
-test is converted to positivity of coefficients, checked by interpolation.
+See workbook/jones-writhe-five.md. All tests use exact rational arithmetic.
+Interval tests use positivity of coefficients, checked by interpolation.
 """
 
 from fractions import Fraction as Q
@@ -14,7 +14,7 @@ from functools import cache
 
 
 def scaled_disc(r, m):
-    """(2g)^4 D(z,u) from (5), with r = 2 sin(theta), w = 5, m = -i b/x^5."""
+    """(2g)^4 D(z,u) from (2), with r = 2 sin(theta), w = 5, m = -i b/x^5."""
     d2 = 4 - r**2
     g, f = d2 - 1, d2**2 - 3 * d2 + 1
     # d*U + i*V = 2 exp(5 i theta),  d*X + i*Y = 2g z.
@@ -71,7 +71,7 @@ def cosines(r):
 
 
 def trace(k, runs, r):
-    """m for F^k L^a R^b L^c R^d by the two-pair formula in the note."""
+    """m for F^k L^a R^b L^c R^d by the two-pair formula in the workbook."""
     a, b, c, d = runs
     p, q = a + c, b + d
     assert q - p == 6 * k - 5

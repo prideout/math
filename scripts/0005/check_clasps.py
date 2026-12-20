@@ -55,9 +55,9 @@ def bracket(length: int, *, reverse: bool = False):
         yield [i for i, other in enumerate(choices) if other], factor
 
 
-def jones(states, signs: tuple[int, ...]) -> dict[int, int]:
-    """Sum the normalized bracket. The two exterior crossings stay positive."""
-    signs = (1, 1) + signs
+def jones(states, signs: tuple[int, ...], exterior=(1, 1)) -> dict[int, int]:
+    """Sum the normalized bracket, keeping the exterior positive by default."""
+    signs = exterior + signs
     writhe = sum(signs)
     result = Counter()
     for other, factor in states:
@@ -117,6 +117,15 @@ def main() -> None:
         else:
             assert max(f) < 21
     print(f"{degrees.total()} sign choices, {degrees[21]} of degree 21, none higher.")
+
+    # Also check the hypothesis simultaneously over all gray crossing signs.
+    for signs in product([1, -1], repeat=11):
+        f = layers(jones(five, signs[2:], signs[:2]))
+        if signs == (-1,) * 11:
+            assert max(f) == 22 and f[22] == (-1, 0)
+        else:
+            assert max(f) < 22
+    print("All 2,048 choices: only the all-negative state reaches degree 22.")
 
 
 if __name__ == "__main__":

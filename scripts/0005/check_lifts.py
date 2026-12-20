@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Check Note 0005's lift criterion at t = -1 against the bracket.
+"""Check the t = -1 lift criterion in workbook/jones-writhe-five.md.
 
 Braids are lists of signed generator indices. The bracket calculation
 only uses planar pairings. It does not call either Burau representation.
@@ -107,7 +107,7 @@ def folded_word(word):
 
 
 def jones_at_four(word):
-    """Use (4) at x=2 modulo 101. A non-unit residue certifies V != 1."""
+    """Use (1) at x=2 modulo 101. A residue other than one certifies V != 1."""
     def trace(n):
         rows = [[int(i == j) for j in range(n)] for i in range(n)]
         inv = pow(4, -1, 101)

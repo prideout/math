@@ -10,6 +10,8 @@
 - [Angle 6: Computational and certificate-driven search](#angle-6-computational-and-certificate-driven-search)
 - [Angle 7: Downward closure and confluence](#angle-7-downward-closure-and-confluence)
 - [Angle 8: Disks with fibered exteriors](#angle-8-disks-with-fibered-exteriors)
+- [Angle 9: Taming the bands of a ribbon disk](#angle-9-taming-the-bands-of-a-ribbon-disk)
+- [Angle 10: Doubled disks and Gluck twists](#angle-10-doubled-disks-and-gluck-twists)
 - [Summary of angles](#summary-of-angles)
 - [Next milestones](#next-milestones)
 - [References](#references)
@@ -63,7 +65,9 @@ We know of no proof and no counterexample. The facts that shape the plan are:
   and left the smooth sliceness of $`11{,}383`$ knots undecided.
 - **The best candidate.** The fibered knot $`18nh_{00000601}`$ (genus $`5`$) is
   slice in $`B^4`$, but no ribbon disk is known. Oliveira-Smith [10] proved that
-  it is slice, and also that it is handle-ribbon.
+  it is slice, and also that it is handle-ribbon. A computation in Angle 9
+  indicates that one of its handle-ribbon disks is not a ribbon disk with one
+  band.
 - **The `openai/math` repository** [15] has nothing on slice or ribbon knots,
   but its family 381 (December 4, 2026) claims that exotic $`4`$-spheres exist.
   This matters here, because several routes pass through homotopy $`4`$-spheres.
@@ -287,7 +291,8 @@ $`4`$-manifold topology:
    is a meridian and every relator says that two generators are conjugate. For a
    handle-ribbon disk we only know the count of generators and relators. Such a
    test applies to one disk at a time, so it also needs some control over all
-   disks of the knot. The knot $`18nh_{00000601}`$ is the test case.
+   disks of the knot. Angle 9 carries out a first test of this kind on
+   $`18nh_{00000601}`$.
 
 ## Angle 4: Counterexamples via fibered knots and iterated cables
 
@@ -381,18 +386,20 @@ $`B^4`$ [18]. Their converses are:
 3. **5C** ($`\text{handle-ribbon} \stackrel{?}{\implies} \text{ribbon}`$). Is a
    disk whose exterior has no $`3`$-handles isotopic to a ribbon disk, or at
    least replaceable by one? This is close to the Andrews–Curtis and Generalized
-   Property R problems. We know of no obstruction at all. All candidates from
-   Angle 3 live here, including $`18nh_{00000601}`$.
+   Property R problems. We know of no obstruction for a knot. The meridian test
+   in Angle 9 obstructs single disks. All candidates from Angle 3 live here,
+   including $`18nh_{00000601}`$.
 
 **Concrete value of the split:** Every obstruction tool should be tagged by the
 step it attacks. Casson–Gordon monodromy and twisted Alexander polynomials
 attack 5A, and presentations of $`\pi_1(B^4 \setminus D)`$ attack 5B: if the
 disk is handle-ribbon, this group has a presentation with one more generator
-than relators. The statements also differ for disks and for knots.
-*Conditional:* a $`2`$-knot $`S \subset S^4`$ with group $`\mathbb{Z}`$ that
-bounds no smooth $`3`$-ball is claimed in family 381 of [15]. The sum of the
-trivial disk and $`S`$ is then a homotopy-ribbon disk for the unknot in $`B^4`$
-that is not smoothly isotopic to the trivial disk. Is it handle-ribbon?
+than relators. The Gluck twist test in Angle 10 attacks 5A and 5B together. The
+statements also differ for disks and for knots. *Conditional:* a $`2`$-knot
+$`S \subset S^4`$ with group $`\mathbb{Z}`$ that bounds no smooth $`3`$-ball is
+claimed in family 381 of [15]. The sum of the trivial disk and $`S`$ is then a
+homotopy-ribbon disk for the unknot in $`B^4`$ that is not smoothly isotopic to
+the trivial disk. Is it handle-ribbon?
 
 ## Angle 6: Computational and certificate-driven search
 
@@ -708,6 +715,292 @@ support the proof but do not replace it.
   in [9, Table 5] was $`C_{2, 1}(4_1)`$. Genus $`4`$ is the first useful case,
   with $`20`$ knots.
 
+## Angle 9: Taming the bands of a ribbon disk
+
+**Goal:** Turn the infinite search for a ribbon disk into a finite one, by
+reducing every complicated band to a simpler one. For one band on a fibered
+knot, most of this is known. It is open for two or more bands. The results
+without a citation are ours, and they have not been refereed or formalized.
+
+**Why a plain search cannot prove a "no".** One can list all ribbon disks made
+of unit squares in a cubic lattice of size $`N`$. If a knot is ribbon, then some
+$`N`$ shows it. If nothing is found at size $`N`$, this says nothing about size
+$`N + 1`$, because no bound is known on the complexity of the simplest ribbon
+disk [9, Section 2.2]. For the unknot there is such a bound: Dynnikov proved
+that a grid diagram of the unknot can be simplified without ever making it
+larger [23]. The question is what could play this role for ribbon disks.
+
+We describe a ribbon disk with $`n + 1`$ minima by $`n`$ bands attached to
+$`K`$. Surgery along all the bands gives the unlink with $`n + 1`$ components.
+
+### The number of windings
+
+**Proposition 8.** *Let a band $`b`$ turn the knot $`K`$ into a link $`L`$ with
+two components. Let $`c`$ be an unknotted circle in the complement of
+$`K \cup b`$ such that twisting along $`c`$ does not change $`K`$, for example a
+circle around one strand of $`K`$ and one strand of $`b`$. Let $`L_n`$ be the
+link obtained from the band that is twisted $`n`$ times along $`c`$. If
+$`L \cup c`$ is hyperbolic, then $`L_n`$ is an unlink for at most two values of
+$`n`$, and two such values are consecutive.*
+
+*Proof.* The exterior of $`L_n`$ is the Dehn filling of the exterior of
+$`L \cup c`$ along the slope $`-1/n`$ on the torus around $`c`$. The exterior of
+an unlink with at least two components is reducible. By Gordon and Luecke [24],
+two reducible fillings have distance at most $`1`$, and the distance of $`-1/m`$
+and $`-1/n`$ is $`|m - n|`$. $`\square`$
+
+So the number of times that a band winds around a fixed circle is not a problem.
+The problem is the infinite number of circles.
+
+### One band
+
+**Proposition 9.** *Let $`K`$ be a fibered knot of genus $`g \ge 1`$ with fiber
+$`F`$. Let $`\widehat{\varphi} : \widehat{F} \to \widehat{F}`$ be its closed
+monodromy. Let $`D`$ be a ribbon disk for $`K`$ with one band $`b`$.*
+
+1. *The band $`b`$ can be isotoped into $`F`$.*
+2. *The exterior of $`D`$ fibers over the circle, and the fiber is a handlebody
+   $`H`$ with $`\partial H = \widehat{F}`$.*
+3. *Let $`a \subset F`$ be parallel to one of the two components of
+   $`\partial(F \setminus b)`$. Then all the curves $`\widehat{\varphi}^n(a)`$
+   bound disks in $`H`$, the group $`\pi_1(H)`$ is the quotient of
+   $`\pi_1(\widehat{F})`$ by these curves, and $`a`$ does not separate
+   $`\widehat{F}`$.*
+
+*Proof.* Parts 1 and 2 are due to Miller [25, Corollary 1.13]. Part 1 rests on a
+theorem of Scharlemann and Thompson [26]: if surgery along a band raises the
+maximal Euler characteristic $`\chi`$ of a Seifert surface without closed
+components, then the band can be isotoped into a Seifert surface that is maximal
+for the original link. Here $`\chi`$ goes from $`1 - 2g`$ to $`2`$, and $`F`$ is
+the only maximal surface of $`K`$.
+
+For part 3, let $`W`$ be the exterior of $`D`$, and let $`L_1 \cup L_2`$ be the
+unlink $`\partial(F \setminus b)`$. In the complement of $`K \cup b`$ the curve
+$`a`$ is a parallel copy of $`L_1`$ with framing $`-\mathrm{lk}(L_1, L_2) = 0`$.
+So $`a`$ bounds a disk in the complement of the unlink, and it is trivial in
+$`\pi_1(W)`$.
+
+Let $`\alpha`$ be the core of $`b`$. Moving down past $`b`$ attaches a
+$`2`$-handle to the exterior of $`K`$. Its attaching circle $`\gamma`$ is the
+boundary of a thin disk that is normal to $`F`$ and contains $`\alpha`$. Seen
+from the boundary, the two minima only add handles of index $`3`$ and $`4`$.
+Hence
+$`\pi_1(W) = \pi_1(S^3 \setminus K) / \langle\langle \gamma \rangle\rangle`$.
+The circle $`\gamma`$ consists of two parallel copies of $`\alpha`$ on the two
+sides of $`F`$, joined around $`K`$. Write $`a = \alpha \cup \delta`$ with
+$`\delta`$ parallel to an arc of $`K`$. Modulo $`a`$, we can replace both copies
+of $`\alpha`$ by copies of $`\delta`$, and $`\gamma`$ becomes a circle that
+bounds a disk in the torus around $`K`$. The other component $`L_2`$ is trivial
+for the same reason as $`L_1`$, and so is the longitude of $`K`$. Therefore
+$`\pi_1(W) = \pi_1(S^3_0(K)) / \langle\langle a \rangle\rangle`$. The kernel of
+the map to $`\mathbb{Z}`$ is $`\pi_1(H)`$, which gives the formula. The curves
+bound disks by Dehn's lemma. If $`a`$ separated $`\widehat{F}`$, then $`H_1(H)`$
+would have rank $`2g`$ instead of $`g`$. $`\square`$
+
+So one band leads to one curve on a surface of genus $`g`$, and this curve
+determines the exterior of the disk. Every candidate for $`H`$ is an extension
+of the closed monodromy over a handlebody. If the monodromy is pseudo-Anosov, it
+has only finitely many minimal compressions (Casson and Long [27]), and Agol and
+Ren [20] list the minimal compressions of every surface homeomorphism up to
+symmetry. An extension over a handlebody is a chain of minimal compressions. The
+later steps of a chain can have infinitely many symmetries, so it is not
+automatic that the list of extensions is finite.
+
+**Corollary 10 (meridian test).** *Let $`W`$ be the exterior of a ribbon disk
+for $`K`$ with one band. Then $`\pi_1(W)`$ is generated by two conjugates of the
+meridian of $`K`$. In particular, every quotient of $`\pi_1(W)`$ in which the
+meridian has order $`2`$ is a dihedral group or has order $`2`$.*
+
+*Proof.* $`W`$ has one $`0`$-handle, two $`1`$-handles, and one $`2`$-handle.
+The $`1`$-handles come from the minima and represent meridians. Two elements of
+order $`2`$ generate a dihedral group. $`\square`$
+
+The test does not mention the band at all, so one finite group can rule out
+infinitely many bands.
+
+### The test on the best candidate
+
+Let $`K = 18nh_{00000601}`$, let $`J`$ be its ribbon twin, and let $`Z`$ be
+their common $`0`$-surgery. We start from the link of [9, Table 11] that defines
+both knots.
+
+**Computation 11.** *The knot $`J`$ has a ribbon disk with a single band, which
+has no twists and crosses no strand of a certain diagram with $`31`$ crossings.
+Let $`W`$ be its exterior. By Lemma 1, $`W`$ is also the exterior of a
+handle-ribbon disk $`D`$ for $`K`$ in a homotopy ball. The group $`\pi_1(W)`$
+maps onto a group of order $`160`$ such that the meridian of $`K`$ has order
+$`2`$. So $`D`$ is not a ribbon disk with one band. If $`D`$ is ribbon, it has
+at least three minima.*
+
+- The group of order $`160`$ is an extension of the dihedral group of order
+  $`10`$ by $`(\mathbb{Z}/2)^4`$. Two conjugates of the meridian generate at
+  most $`10`$ elements of it, and three can generate all of it.
+- The meridian of $`J`$ has no such map, as Corollary 10 demands.
+- $`Z`$ is hyperbolic, and its only nontrivial isometry reverses the
+  orientation. So there are two ways to glue $`W`$ to $`Z`$. The result is the
+  same for both. The band relation of each gluing also holds in all $`15`$
+  transitive quotients of degree at most $`7`$ of the other, so the two may be
+  the same extension.
+
+The script [`check_one_band.py`](../scripts/0004/check_one_band.py) repeats the
+computation with SnapPy [28]. The step that writes the band of $`J`$ in terms of
+the meridian of $`K`$ uses hyperbolic structures in floating-point arithmetic.
+It is strong evidence, but not a rigorous proof. The finite group theory is
+exact.
+
+**What this does not show.** It concerns the disks with this exterior, and not
+all disks of $`K`$. Nor do we know whether $`D`$ is the disk of Oliveira-Smith
+[10], because $`J`$ may have several ribbon disks.
+
+**How to rule out every ribbon disk with one band.** Use Proposition 9. List the
+extensions of the closed monodromy of $`K`$ over handlebodies, and apply the
+meridian test to each. Two facts help. First, $`Z`$ is hyperbolic, so the closed
+monodromy is pseudo-Anosov. Second, $`\Delta_K(t)`$ is $`f(t) f(t^{-1})`$ up to
+units, where $`f(t) = t^5 - 2t^4 + t^3 - 1`$ is irreducible and differs from its
+reciprocal. So the kernel of
+$`H_1(\widehat{F}; \mathbb{Q}) \to H_1(H; \mathbb{Q})`$ is one of only two
+subspaces. The extension above realizes one of them.
+
+### Two or more bands
+
+The theorem of Scharlemann and Thompson needs $`\chi`$ to go up, and with
+several bands it can first go down.
+
+**Proposition 12.** *Let $`K`$ be a fibered knot of genus $`g`$ with a ribbon
+disk that has two bands $`b_1`$ and $`b_2`$. Let $`L_i`$ be the result of
+surgery on $`K`$ along $`b_i`$ alone.*
+
+1. *The band $`b_2`$ can be isotoped into a maximal Seifert surface of $`L_1`$,
+   and $`b_1`$ into one of $`L_2`$.*
+2. *If $`\chi(L_i) \ge 2 - 2g`$, then $`b_i`$ can be isotoped into the fiber of
+   $`K`$.*
+
+*Proof.* We have $`\chi(L_i) \le 2`$, and the unlink with three components has
+$`\chi = 3`$. Apply [26] to the second band for part 1, and to the first band
+for part 2. $`\square`$
+
+The isotopies in the two parts can disturb the other band, so the proposition
+does not put both bands in good position at once. This is the missing reduction
+step. Miller [25, Theorem 1.7] shows what it would give: if all the bands can be
+made disjoint and transverse to the fibration at the same time, then the
+exterior of the disk is fibered by handlebodies.
+
+> **Question 13.** *Let $`K`$ be a fibered knot. Can the bands of every ribbon
+> disk for $`K`$ be made transverse to the fibration, possibly after sliding
+> bands over each other?*
+
+A positive answer would put all ribbon disks of $`K`$, and not only those with
+one band, on the list of extensions of the closed monodromy. The first case to
+study is two bands with $`\chi(L_1)`$ and $`\chi(L_2)`$ both at most $`-2g`$.
+
+## Angle 10: Doubled disks and Gluck twists
+
+**Goal:** Test a slice disk by gluing two copies of it to a knotted sphere. The
+test asks whether a certain homotopy $`4`$-sphere is standard. Every
+handle-ribbon disk in $`B^4`$ passes it, so it is aimed at 5A and 5B, and it
+cannot help with 5C. The results without a citation are ours, and they have not
+been refereed or formalized.
+
+**Mechanism.** Let $`S`$ be a $`2`$-sphere in a $`4`$-manifold with a
+neighborhood $`S^2 \times D^2`$. The *Gluck twist* along $`S`$ removes this
+neighborhood and glues it back by the map
+$`(x, \theta) \mapsto (r_\theta(x), \theta)`$ of $`S^2 \times S^1`$, where
+$`r_\theta`$ is the rotation of $`S^2`$ by the angle $`\theta`$ about a fixed
+axis [29]. Two such twists cancel, because
+$`\pi_1(\mathrm{SO}(3)) = \mathbb{Z}/2`$. A Gluck twist of $`S^4`$ is a homotopy
+$`4`$-sphere, and it is an open question whether it is always $`S^4`$ [30].
+
+Let $`D`$ be a slice disk for $`K`$ in a homotopy $`4`$-ball $`B`$, with
+exterior $`W`$. The double $`B \cup -B = \partial(B \times I)`$ contains the
+sphere $`D \cup -D`$. Let $`G(D)`$ be the Gluck twist of the double along this
+sphere. Let $`C_m`$ be $`W`$ with a $`2`$-handle attached along a meridian of
+$`K`$ with framing $`m`$, where $`C_0 = B`$. Then:
+
+- $`C_m`$ is contractible, and its boundary is the surgery $`S^3_{-1/m}(K)`$.
+- The double of $`C_m`$ is $`B \cup -B`$ if $`m`$ is even, and $`G(D)`$ if $`m`$
+  is odd [31, Remark 2.1]. Indeed, the double bounds $`C_m \times I`$, which is
+  $`W \times I`$ with a $`5`$-dimensional $`2`$-handle, and the framing of such
+  a handle only matters modulo $`2`$.
+
+**Proposition 14 (handle-ribbon disks pass).** *If $`D`$ is handle-ribbon in
+$`B`$, then $`G(D) \cong B \cup -B`$. In particular, $`G(D) \cong S^4`$ for
+every handle-ribbon disk in $`B^4`$.*
+
+*Proof.* Let $`Q`$ be the union of the $`0`$- and $`1`$-handles of
+$`W \times I`$, and let $`\alpha : \pi_1(W) \to \mathbb{Z}/2`$ send the meridian
+to $`1`$. A $`1`$-handle of $`Q`$ is $`I \times B^4`$. Twist it by a full
+rotation of $`B^4`$, which generates $`\pi_1(\mathrm{SO}(4)) = \mathbb{Z}/2`$,
+whenever $`\alpha`$ is $`1`$ on it. This gives a diffeomorphism $`g`$ of $`Q`$
+that induces the identity on $`\pi_1(Q)`$. It changes the framing of a circle
+$`c \subset \partial Q`$, relative to a fixed trivialization of the tangent
+bundle of $`Q`$, by $`\alpha(c)`$.
+
+The attaching circles of the $`2`$-handles are trivial in $`\pi_1(W)`$, so $`g`$
+preserves their framings. It moves them to homotopic circles in $`\partial Q`$,
+because $`\pi_1(\partial Q) = \pi_1(Q)`$. Homotopic families of disjoint circles
+in a $`4`$-manifold are isotopic. Hence $`g`$ extends to a diffeomorphism of
+$`W \times I`$. Since $`W`$ has no $`3`$-handles, we have
+$`\pi_1(\partial(W \times I)) = \pi_1(W)`$, and the same argument applies to the
+meridian. Now $`\alpha`$ is $`1`$, so $`g`$ carries the meridian to itself with
+the other framing. So $`g`$ extends to a diffeomorphism from $`C_0 \times I`$ to
+$`C_1 \times I`$. Their boundaries are $`B \cup -B`$ and $`G(D)`$. $`\square`$
+
+For ribbon disks in $`B^4`$ this is Gluck's theorem on ribbon $`2`$-knots [29,
+30], and Larson and Meier [32, Remark 4.7] cover fibered homotopy-ribbon disks.
+We did not find the general case in the literature. The proof breaks down for
+disks with $`3`$-handles in the exterior, because $`g`$ may change their
+attaching spheres.
+
+**Corollary 15 (a version for knots).** *Let $`K`$ be slice in $`B^4`$. Then
+$`S^3_{1/m}(K)`$ embeds smoothly in $`S^4`$ for every even $`m`$. If $`K`$ is
+handle-ribbon in $`B^4`$, this holds for every $`m`$.*
+
+*Proof.* The surgery $`S^3_{1/m}(K)`$ lies in the double of $`C_{-m}`$, which is
+$`S^4`$ for even $`m`$ and $`G(D)`$ for odd $`m`$. $`\square`$
+
+Kim [31, Corollary 1.3] proved the second part for ribbon knots, and asks
+whether it holds for all slice knots [31, Question 1.4]. So a slice knot $`K`$
+for which some $`S^3_{1/m}(K)`$ does not embed in $`S^4`$ would refute the
+Slice-Ribbon Conjecture. Unlike the test in Angle 9, this one does not depend on
+the disk.
+
+### What the test can and cannot do
+
+- **It says nothing about $`18nh_{00000601}`$.** This knot is handle-ribbon in
+  $`B^4`$, so it passes the version for knots. The same holds for every
+  candidate from Angle 3 whose homotopy $`4`$-sphere is standard, by Lemma 1.
+- **Passing proves nothing.** Let $`S`$ be the spun trefoil, and remove a small
+  ball around a point of $`S`$ from $`S^4`$. What is left of $`S`$ is a slice
+  disk for the unknot, and the group of its exterior is the trefoil group. The
+  group $`\mathbb{Z}`$ does not map onto it, so the disk is not even
+  homotopy-ribbon. But its double is the ribbon $`2`$-knot $`S \# -S`$, so it
+  passes.
+- **Failing would be hard to detect.** A failure would be an exotic
+  $`4`$-sphere, and no Gluck twist of $`S^4`$ is known to be one. For odd $`m`$,
+  the surgery $`S^3_{1/m}(K)`$ embeds in the homotopy $`4`$-sphere $`G(D)`$, so
+  an obstruction must be able to tell homotopy $`4`$-spheres apart. Rasmussen's
+  $`s`$-invariant cannot do this here: it vanishes on every knot that is slice
+  in a Gluck twist of $`S^4`$ [33, Corollary 1.13].
+- **The claimed exotic spheres are no failures.** *Conditional.* A Gluck twist
+  of $`S^4`$ becomes standard after a connected sum with $`\mathbb{CP}^2`$, for
+  either orientation [33]. Akhmedov and Park [34, Corollary 2] deduce from [17]
+  that the exotic spheres of [17, Theorem 1.1] do not. So none of them is a
+  Gluck twist of $`S^4`$.
+- **It is open even for the unknot.** As above, every $`2`$-knot $`S`$ gives a
+  slice disk for the unknot with double $`S \# -S`$. Gabai, Naylor, and Schwartz
+  [30, Theorem 4.3] proved that this disk passes if $`S`$ is a union of two
+  ribbon disks, one of which becomes trivial after a single band pass.
+
+> **Question 16.** *Does every slice disk $`D \subset B^4`$ satisfy
+> $`G(D) \cong S^4`$?*
+
+A positive answer would also answer Kim's question, and it would show that this
+test is useless. A negative answer for one disk would show that this disk is not
+handle-ribbon, but the knot could still have another disk that is. The first
+case to study is a disk with one local maximum. Its exterior has a single
+$`3`$-handle, and the five-dimensional handle cancellation of [30] is a natural
+tool.
+
 ## Summary of angles
 
 | Angle | Direction | Target class | Primary tools | Main bottleneck |
@@ -720,23 +1013,35 @@ support the proof but do not replace it.
 | 6. Computational search | Both | Census knots, twins, cables | `SnapPy`, `Regina`, band-move search | Finding high-fusion-number ribbon disks vs. true non-ribbonness |
 | 7. Downward closure | Prove | Knots below fibered ribbon knots | Compressions of monodromies, Newman's lemma | Local confluence of minimal compressions |
 | 8. Fibered disks | Prove 5A up to the choice of homotopy ball | Fibered knots, disks with fibered exterior | Characteristic submanifolds, homology | Higher genus, and disks whose exterior does not fiber |
+| 9. Taming bands | Disprove, one number of bands at a time | Fibered handle-ribbon knots | Bands in the fiber, finite quotients | Listing all handlebody extensions; two or more bands (Question 13) |
+| 10. Doubled disks | Disprove (5A and 5B only) | Slice disks with local maxima | Gluck twists, $`5`$-dimensional handles | A failure is an exotic $`4`$-sphere, and no known invariant detects one of this kind |
 
 ## Next milestones
 
 Ranked by tractability:
 
-1. **Have an expert check Theorem 4,** both for correctness and for novelty. The
+1. **Rule out all ribbon disks with one band for $`18nh_{00000601}`$.** One
+   extension of its closed monodromy is done (Computation 11). What remains is
+   to list the others, with the algorithm of Casson–Long and Agol–Ren, and to
+   apply the meridian test to each. A second task is to make the numerical step
+   of Computation 11 rigorous.
+2. **Have an expert check Theorem 4,** both for correctness and for novelty. The
    steps that lean most on the literature are the characteristic compression
    body in Step 2 and the characteristic submanifold in Steps 4 and 5.
-2. **Extend Theorem 4 to genus $`3`$ and $`4`$,** where $`P`$ can have two
+3. **Extend Theorem 4 to genus $`3`$ and $`4`$,** where $`P`$ can have two
    components.
-3. **Classify the chains of compressions** that realize one step between fibered
+4. **Classify the chains of compressions** that realize one step between fibered
    knots (Angle 7). Then test local confluence on pairs of chains, starting with
    compressions inside periodic pieces.
-4. **Decide the $`23`$ fibered knots** of Angle 4 with the Agol–Ren algorithm.
-   We do not know of an implementation.
-5. **Look for an invariant for 5C,** and test it on $`18nh_{00000601}`$. Without
-   one, the Slice-Ribbon Conjecture cannot be refuted through Angle 3.
+5. **Decide the $`23`$ fibered knots** of Angle 4 with the Agol–Ren algorithm.
+   We do not know of an implementation. Milestone 1 needs the same code.
+6. **Answer Question 13 for two bands.** Without it, the meridian test says
+   nothing about ribbon disks with more bands.
+7. **Answer Question 16 for disks with one local maximum.** Either answer is
+   useful, but it does not bear on the best candidate.
+8. **Look for an invariant for 5C** that does not depend on the disk. Without
+   one, or a complete list of disks, the Slice-Ribbon Conjecture cannot be
+   refuted through Angle 3.
 
 ## References
 
@@ -797,3 +1102,37 @@ Ranked by tractability:
     scientifiques de l'École Normale Supérieure* (4) **16**(2) (1983), 237–270.
 22. Darryl McCullough, "Homeomorphisms which are Dehn twists on the boundary,"
     *Algebraic & Geometric Topology* **6** (2006), 1331–1340.
+23. Ivan Dynnikov, "Arc-presentations of links: Monotonic simplification,"
+    *Fundamenta Mathematicae* **190** (2006),
+    [arXiv:math/0208153](https://arxiv.org/abs/math/0208153).
+24. Cameron McA. Gordon and John Luecke, "Reducible manifolds and Dehn surgery,"
+    *Topology* **35**(2) (1996), 385–409.
+25. Maggie Miller, "Extending fibrations of knot complements to ribbon disk
+    complements," *Geometry & Topology* **25**(3) (2021), 1479–1550,
+    [arXiv:1811.09639](https://arxiv.org/abs/1811.09639).
+26. Martin Scharlemann and Abigail Thompson, "Link genus and the Conway moves,"
+    *Commentarii Mathematici Helvetici* **64**(4) (1989), 527–535.
+27. Andrew J. Casson and Darren D. Long, "Algorithmic compression of surface
+    automorphisms," *Inventiones Mathematicae* **81**(2) (1985), 295–303.
+28. Marc Culler, Nathan M. Dunfield, Matthias Goerner, and Jeffrey R. Weeks,
+    *SnapPy, a computer program for studying the geometry and topology of
+    3-manifolds*, [snappy.computop.org](https://snappy.computop.org).
+29. Herman Gluck, "The embedding of two-spheres in the four-sphere,"
+    *Transactions of the American Mathematical Society* **104**(2) (1962),
+    308–333.
+30. David Gabai, Patrick Naylor, and Hannah Schwartz, "Doubles of Gluck twists:
+    a five-dimensional approach," *Advances in Mathematics* **480** (2025),
+    110455, [arXiv:2307.06388](https://arxiv.org/abs/2307.06388).
+31. Min Hoon Kim, "A note on embedding homology 3-spheres in the 4-sphere,"
+    *Kyungpook Mathematical Journal* **64**(3) (2024), 505–509,
+    [doi:10.5666/KMJ.2024.64.3.505](https://doi.org/10.5666/KMJ.2024.64.3.505).
+32. Kyle Larson and Jeffrey Meier, "Fibered ribbon disks," *Journal of Knot
+    Theory and Its Ramifications* **24**(14) (2015), 1550066,
+    [arXiv:1410.4854](https://arxiv.org/abs/1410.4854).
+33. Ciprian Manolescu, Marco Marengon, Sucharit Sarkar, and Michael Willis, "A
+    generalization of Rasmussen's invariant, with applications to surfaces in
+    some four-manifolds," *Duke Mathematical Journal* **172**(2) (2023),
+    231–311, [arXiv:1910.08195](https://arxiv.org/abs/1910.08195).
+34. Anar Akhmedov and B. Doug Park, "Homotopy four-spheres, projective planes,
+    and circle surgery," preprint (2026),
+    [arXiv:2612.08655](https://arxiv.org/abs/2612.08655).

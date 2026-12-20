@@ -1,16 +1,14 @@
-We prove that a four-braid closing to a knot with Jones polynomial $`1`$
-has writhe of absolute value at most five. A discriminant inequality for a
-unitary matrix gives the bound and leaves only two possible HOMFLY-PT
-polynomials up to mirroring. At writhe five, signatures and exact trace
-tests exclude all six candidates of Korzun, Lanina and Sleptsov. We give
-an exact congruence criterion for lifting a three-braid to a four-braid
-knot with Jones value one at $`-1`$. We also exhibit a trefoil
-counterexample to the degree bound in Carmi and Cohen's
-proposed proof of unknot detection. When $`V_K\ne1`$, we bound the order
-of vanishing of $`V_K-1`$ at $`1`$ strictly below the span of $`V_K`$.
-No fixed number of derivatives suffices even at braid index four. Using
-braid commutators and Thom's theorem on unitary matrices, we construct
-knots whose Jones polynomials agree with $`1`$ to any prescribed order at
-finitely many roots of unity and approximate $`1`$ uniformly on the right
-semicircle, yet grow arbitrarily large at $`2`$. The general conjecture
-remains open.
+The Jones unknot conjecture asks whether the Jones polynomial detects
+the unknot. We examine the clasped twists in Carmi and Cohen's proposed
+proof. The two-crossing skein relation simplifies the final step and
+shows why the preceding reduction fails. For a trefoil exterior, the
+diagram drawn after the move has Jones value $`20`$ at $`-1`$, while
+the diagram required by the argument has value $`4`$. For this exterior
+the maximum degree in the Jones–Vassiliev expansion is $`2L+11`$ for
+every odd twist length $`L\ge5`$, contradicting the proposed uniform bound.
+More generally, a bound independent of $`L`$ would already imply the
+crossing-change equality sought in the proof. For knots with $`V_K\ne1`$
+we use divisibility at roots of unity and a power series with positive
+coefficients to bound the order of vanishing of $`V_K-1`$ at $`1`$
+strictly below the span of $`V_K`$. The trefoil attains this bound. The
+conjecture remains open.

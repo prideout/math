@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Exact checks for the folded three-braid in Note 0005.
+"""Exact checks for the folded three-braid in workbook/jones-writhe-five.md.
 
 L = sigma_1, R = sigma_2^(-1), F = (sigma_1 sigma_2)^3.
 A candidate has the form F^k W with W a positive word in L and R.
@@ -89,7 +89,7 @@ def main():
     ]
     traces = [kls_trace(*word) for word in words]
     assert traces == [-122, 22, 28, -26, -8, -8]
-    print("Traces for the six words in [16]:", *traces)
+    print("Traces for the six words of Korzun, Lanina and Sleptsov:", *traces)
 
     expected = {
         2: [("LLRLRRRRRRRLRRR", 184), ("LLRRRLRRRRRRRLR", 184)],
