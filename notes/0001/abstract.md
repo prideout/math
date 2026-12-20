@@ -12,5 +12,5 @@ Yang. For one extra label ($`k = 1`$), the method reduces to a spanning-tree
 polynomial coefficient $`c(T)`$. Using multivariate Lagrange interpolation on
 roots of unity, we evaluate $`c(K_{1, m})`$ to establish $`k = 1`$ for
 odd-order graphs with a universal vertex, show that $`c(T) = 0`$ whenever an
-automorphism of $`T`$ reverses an edge, report computations through $`n = 11`$,
-and outline open questions. All proved theorems are verified in Lean 4.
+automorphism of $`T`$ reverses an edge, and verify $`c(T) \neq 0`$ for all
+odd-order trees through $`n = 11`$. All proved theorems are verified in Lean 4.

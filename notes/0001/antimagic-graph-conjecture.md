@@ -4,7 +4,6 @@
 - [Survey of known results](#survey-of-known-results)
 - [Labels from lists](#labels-from-lists)
 - [One extra label](#one-extra-label)
-- [Open questions and a proof plan](#open-questions-and-a-proof-plan)
 - [References](#references)
 - [Lean formalization](#lean-formalization)
 
@@ -94,9 +93,7 @@ vertices using $`m + k`$ labels whenever $`km \ge n(n - 1)`$, and
 label ($`m + 1`$) suffices via a spanning-tree polynomial coefficient $`c(T)`$.
 All of these proofs—paths, cycles, Theorem 1, Lemma 2, Theorem 3, and
 Lemma 4—are formally verified in
-[`lean/Antimagic.lean`](../../lean/Antimagic.lean). Finally, we lay out
-[open questions and a proof plan](#open-questions-and-a-proof-plan) aimed at
-reducing the number of extra labels for sparse graphs.
+[`lean/Antimagic.lean`](../../lean/Antimagic.lean).
 
 ## Survey of known results
 
@@ -566,98 +563,6 @@ odd-edge stars $`K_{1, m}`$ from Theorem 3. In particular, $`c(T) \neq 0`$ for
 all $`297`$ trees on $`3, 5, 7, 9`$, or $`11`$ vertices; by Lemma 2, every
 connected graph on $`3, 5, 7, 9`$, or $`11`$ vertices admits a valid choice
 from any lists of size $`m + 1`$ for all offsets.
-
-## Open questions and a proof plan
-
-The questions below aim to go beyond Theorem 1 for trees and other sparse
-graphs, where neither large-order bounds [13] nor minimum-degree bounds [14]
-apply.
-
-**Question A.** *Is $`c(T) \neq 0`$ for every tree $`T`$ with an odd number
-$`n \ge 3`$ of vertices?*
-
-By Lemma 2, a positive answer would prove that one extra label ($`m + 1`$)
-suffices for every connected graph of odd order, for all lists and offsets. For
-even $`n \ge 4`$, allowing two extra labels ($`m + 2`$) permits any
-degree-$`m^2`$ monomial of $`P_T(x)`$ whose exponents are all at most
-$`m + 1`$. Finding one for every even-order tree would prove Wong and Zhu's
-two-extra-label conjecture for all connected graphs;
-[`check_coefficients.py`](../../scripts/0001/check_coefficients.py) verifies
-that such a monomial exists for every tree on $`4, 6`$, or $`8`$ vertices.
-
-**Question B.** *Let $`G`$ be a connected graph with $`n \ge 4`$ vertices and
-$`m = n + 1`$ edges. Does the product
-$`\prod_{e < f} (x_e - x_f) \prod_{u < v} (s(u) - s(v))`$ always have a monomial
-with nonzero coefficient in which every exponent is at most $`m - 1`$?*
-
-A positive answer would prove the full Antimagic Graph Conjecture (even with
-arbitrary lists of size $`m`$ and arbitrary offsets) for every connected graph
-with at least $`n + 1`$ edges, because every such graph contains a connected
-spanning subgraph with $`n + 1`$ edges to which the argument of Lemma 2
-applies. Here the polynomial has degree $`n^2`$ while the exponent caps allow
-total degree up to $`m(m - 1) = n(n + 1)`$, leaving room to spare. Computation
-confirms the answer is yes for all $`92`$ such graphs with $`n \le 7`$.
-
-**Question C.** *For a tree $`T`$ with $`m`$ edges, define (up to sign)*
-
-```math
-a(T) = \sum_{\ell} \mathrm{sgn}(\ell)
-       \prod_{u < v} \bigl(s_\ell(u) - s_\ell(v)\bigr),
-```
-
-*summed over all bijections $`\ell : E(T) \to \{1, \dots, m\}`$. Is
-$`a(T) \neq 0`$ for every tree $`T`$ with no edge-reversing automorphism?*
-
-Whenever $`a(T) \neq 0`$, at least one summand is nonzero and its bijection
-$`\ell`$ is an antimagic labeling of $`T`$. The proof of Lemma 4 shows that
-$`a(T) = 0`$ whenever $`T`$ has an edge-reversing automorphism (composing
-$`\ell`$ with $`\sigma_E`$ multiplies the summand by
-$`\mathrm{sgn}(\sigma_E)\,\mathrm{sgn}(\sigma_V) = -1`$). Computation verifies
-$`a(T) \neq 0`$ for all other trees with at most $`11`$ vertices. Note that
-the Combinatorial Nullstellensatz alone cannot resolve Question C, since
-$`P_T`$ has degree $`m^2`$ whereas lists of size $`m`$ only allow total degree
-$`m(m - 1)`$.
-
-### A plan for Question A
-
-Three natural routes suggest themselves for proving $`c(T) \neq 0`$ on
-odd-order trees:
-
-1. **Rewrite $`c(T)`$ as a signed sum of binomial products.** Expand both
-   products in $`P_T(x)`$ as Vandermonde determinants:
-   $`\displaystyle \prod_{e < f} (x_e - x_f) = \pm \sum_{\lambda_0} \mathrm{sgn}(\lambda_0) \prod_e x_e^{\lambda_0(e)}`$
-   and
-   $`\displaystyle \prod_{u < v} (s_T(u) - s_T(v)) = \pm \sum_{\tau} \mathrm{sgn}(\tau) \prod_v s_T(v)^{\tau(v)}`$,
-   over bijections $`\lambda_0 : E \to \{0, \dots, m - 1\}`$ and
-   $`\tau : V \to \{0, \dots, m\}`$. To reach $`\prod_e x_e^m`$, the second
-   factor must contribute $`x_e^{\lambda(e)}`$ where
-   $`\lambda(e) = m - \lambda_0(e) \in \{1, \dots, m\}`$ is a bijection
-   $`\lambda : E \to \{1, \dots, m\}`$. Expanding each $`s_T(v)^{\tau(v)}`$
-   splits each $`\lambda(e)`$ ($`e = uv`$) into nonnegative integers
-   $`a_{u, e} + a_{v, e} = \lambda(e)`$ summing to $`\tau(v)`$ at every vertex
-   $`v`$. Because $`T`$ is a tree, peeling from the leaves shows that at most
-   one such split exists for a given pair $`(\tau, \lambda)`$, contributing
-   $`\prod_v \tau(v)! / \prod_{e = uv} (a_{u, e}!\, a_{v, e}!)`$. Since
-   $`\prod_{v \in V} \tau(v)! = 0!\,1!\cdots m! = \prod_{e \in E} \lambda(e)!`$,
-   the factorials collapse into binomial coefficients:
-   $`\displaystyle c(T) = \pm \sum_{\tau, \lambda} \mathrm{sgn}(\tau)\,\mathrm{sgn}(\lambda) \prod_{e \in E} \binom{\lambda(e)}{k_e}`$,
-   summed over pairs $`(\tau, \lambda)`$ admitting a valid split, where $`k_e`$
-   is either part of $`\lambda(e)`$.
-2. **Sign-reversing involution.** Search for an involution on valid pairs
-   $`(\tau, \lambda)`$ that flips $`\mathrm{sgn}(\tau)\,\mathrm{sgn}(\lambda)`$
-   while preserving $`\prod_e \binom{\lambda(e)}{k_e}`$, leaving only fixed
-   points of a common sign—with total weight $`m!`$ on even-edge stars and none
-   on the symmetric trees of Lemma 4.
-3. **Induction by leaf moves.** Every tree can be transformed into a star by
-   repeatedly detaching a leaf and reattaching it to an adjacent vertex.
-   Understanding how $`c(T)`$ transforms under a single leaf move would yield
-   an inductive proof, though signs must be tracked carefully: on $`5`$-vertex
-   trees, $`|c(T)|`$ takes the irregular values $`24, 8, 196`$
-   ([Figure 5](figure5.svg)).
-
-One tempting modular shortcut fails: for prime $`n`$, one might hope that
-$`n \nmid c(T)`$ for every $`n`$-vertex tree. This holds for $`n \le 7`$, but
-fails for $`30`$ of the $`235`$ trees on $`11`$ vertices.
 
 ## References
 

@@ -7,6 +7,7 @@ Top level structure of the rep:
     README.md
     AGENTS.md
     /notes
+    /workbook
     /scripts
     /lean
     /references
