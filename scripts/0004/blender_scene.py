@@ -31,7 +31,7 @@ def add(name, data, location=(0, 0, 0)):
     return result
 
 
-def tube(points, color, radius, closed=True):
+def tube(points, color, closed, radius):
     curve = bpy.data.curves.new("tube", "CURVE")
     curve.dimensions = "3D"
     curve.bevel_depth, curve.bevel_resolution = radius, 12
@@ -47,10 +47,14 @@ def tube(points, color, radius, closed=True):
 
 def sheet(grid, color, alpha):
     n = len(grid[0])
-    mesh = bpy.data.meshes.new("sheet")
     faces = [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j)
              for i in range(len(grid) - 1) for j in range(n - 1)]
-    mesh.from_pydata([p for row in grid for p in row], [], faces)
+    return surface([p for row in grid for p in row], faces, color, alpha)
+
+
+def surface(points, faces, color, alpha):
+    mesh = bpy.data.meshes.new("sheet")
+    mesh.from_pydata(points, [], faces)
     # Weld points that coincide, such as the center of a disk.
     welded = bmesh.new()
     welded.from_mesh(mesh)
@@ -100,9 +104,11 @@ def main(job):
     scene.view_settings.view_transform = "Standard"  # keep the colors of the palette
 
     for panel in job["panels"]:
-        objects = [tube(points, color, job["radius"], *closed) for points, color, *closed in panel["tubes"]]
+        objects = [tube(points, color, *(rest + [True, job["radius"]][len(rest):]))
+                   for points, color, *rest in panel["tubes"]]
         objects += [sheet(grid, color, job.get("alpha", 1)) for grid, color in panel["sheets"]]
-        objects += [tube(points, color, 0.4 * job["radius"], closed=False) for points, color in panel.get("arcs", [])]
+        objects += [surface(*mesh, job.get("alpha", 1)) for mesh in panel.get("meshes", [])]
+        objects += [tube(points, color, False, 0.4 * job["radius"]) for points, color in panel.get("arcs", [])]
         scene.render.filepath = panel["output"]
         bpy.ops.render.render(write_still=True)
         for item in objects:

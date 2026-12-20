@@ -24,11 +24,13 @@ Morse function with no local maxima in the interior of $`D`$. Thinking of the
 radius as time running from the boundary of $`B^4`$ inward to the center, a
 general slice disk traces out a movie of curves in $`S^3`$ in which loops can
 split, merge, shrink away to a point (local minima), or appear out of nowhere
-(local maxima). For a ribbon disk, no new loop is ever born in the interior:
-only saddles and minima occur. Equivalently, $`K`$ bounds an immersed disk in
-$`S^3`$ whose only self-intersections are *ribbon singularities*—arcs where one
-sheet of the disk passes cleanly through the interior of another sheet, like a
-ribbon threaded through a slit.
+(local maxima). This [animation](critical-points.webp) shows all four events for
+a disk bounded by the unknot, with curves that stay in a plane. For a ribbon
+disk, no new loop is ever born in the interior: only saddles and minima occur.
+Equivalently, $`K`$ bounds an immersed disk in $`S^3`$ whose only
+self-intersections are *ribbon singularities*—arcs where one sheet of the disk
+passes cleanly through the interior of another sheet, like a ribbon threaded
+through a slit.
 
 Every ribbon knot is slice by definition, since a ribbon disk is a special kind
 of slice disk. The **Slice-Ribbon Conjecture**, posed by Fox (1962), asserts
