@@ -4,15 +4,15 @@ notes using a mix of frontier AI models.
 
 | # | Note | Status |
 | :- | :--- | :----- |
-| 0001 | The Antimagic Graph Conjecture [[md]](notes/0001/antimagic-graph-conjecture.md) | Open conjecture (Hartsfield–Ringel, 1990) |
-| 0002 | The 1-2-3 Theorem [[md]](notes/0002/1-2-3-theorem.md) | Theorem (Keusch, 2024) |
-| 0003 | A Proof of the List 1-2-3 Conjecture [[md]](notes/0003/list-1-2-3-conjecture.md) [[pdf]](notes/0003/paper.pdf) | Proven here using Wu–Yang (2026) |
-| 0004 | The Slice-Ribbon Conjecture [[md]](notes/0004/slice-ribbon-conjecture.md) | Open conjecture (Fox, 1962) |
-| 0005 | The Jones Unknot Conjecture [[md]](notes/0005/jones-unknot-conjecture.md) | Open conjecture (Jones, 2000) |
-| 0006 | Ringel's Conjecture for Large Trees [[md]](notes/0006/ringels-conjecture-for-large-trees.md) | Theorem (Montgomery–Pokrovskiy–Sudakov, 2021) |
-| 0007 | The Tutte Polynomial Detects a Cycle of Length at Least Six [[md]](notes/0007/tutte-polynomial-cycle-six.md) [[pdf]](notes/0007/paper.pdf) | Proven here (Goodall–de Mier–Noble–Noy, 2011) |
-| 0008 | The Topological Concordance Order of 12n846 [[md]](notes/0008/concordance-order-12n846.md) [[pdf]](notes/0008/paper.pdf) | Proven here (Collins, 2012) |
-| 0009 | The Jones and HOMFLY-PT Unknot Conjectures Coincide on Four-Braids [[md]](notes/0009/four-braid-reduction.md) [[pdf]](notes/0009/paper.pdf) | Proven here (Korzun–Lanina–Sleptsov, 2026) |
+| 0001 | **The Antimagic Graph Conjecture** [[md]](notes/0001/antimagic-graph-conjecture.md) | Open conjecture (Hartsfield–Ringel, 1990) |
+| 0002 | **The 1-2-3 Theorem** [[md]](notes/0002/1-2-3-theorem.md) | Theorem (Keusch, 2024) |
+| 0003 | **A Proof of the List 1-2-3 Conjecture** [[md]](notes/0003/list-1-2-3-conjecture.md) [[pdf]](notes/0003/paper.pdf) | Proven here using Wu–Yang (2026) |
+| 0004 | **The Slice-Ribbon Conjecture** [[md]](notes/0004/slice-ribbon-conjecture.md) | Open conjecture (Fox, 1962) |
+| 0005 | **The Jones Unknot Conjecture** [[md]](notes/0005/jones-unknot-conjecture.md) | Open conjecture (Jones, 2000) |
+| 0006 | **Ringel's Conjecture for Large Trees** [[md]](notes/0006/ringels-conjecture-for-large-trees.md) | Theorem (Montgomery et al, 2020) |
+| 0007 | **The Tutte Polynomial Detects a Cycle of Length at Least Six** [[md]](notes/0007/tutte-polynomial-cycle-six.md) [[pdf]](notes/0007/paper.pdf) | Proven here |
+| 0008 | **The Topological Concordance Order of 12n846** [[md]](notes/0008/concordance-order-12n846.md) [[pdf]](notes/0008/paper.pdf) | Proven here |
+| 0009 | **The Jones and HOMFLY-PT Unknot Conjectures Coincide on Four-Braids** [[md]](notes/0009/four-braid-reduction.md) [[pdf]](notes/0009/paper.pdf) | Proven here |
 
 ## Skills
 
