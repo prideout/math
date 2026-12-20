@@ -1,16 +1,16 @@
 An antimagic labeling of a finite simple graph with $`m`$ edges is a bijection
-from its edges to $`\{1, \dots, m\}`$ such that the sums of the labels at the
-vertices are pairwise distinct. Hartsfield and Ringel conjectured in 1990 that
-every connected graph other than $`K_2`$ has such a labeling. We survey what is
-known about this conjecture, including a recent preprint on graphs of large
-order. We then prove a relaxation for every connected graph with $`n \ge 3`$
-vertices: if $`km \ge n(n - 1)`$, then one can choose distinct labels from
-arbitrary lists of $`m + k`$ real numbers such that the vertex sums are
-distinct, even after adding a given number to each of them. In particular,
-$`k = n`$ always suffices. The proof combines the Combinatorial Nullstellensatz
-with a recent theorem of Wu and Yang on products of linear forms, and is
-verified in Lean 4. For trees and $`k = 1`$, the method depends on a single
-coefficient. We compute it for stars, show that it vanishes if an automorphism
-reverses an edge, and report computations for all trees with at most $`11`$
-vertices. Whether one or two extra labels always suffice remains open, and we
-suggest a plan.
+from its edges to $`\{1, \dots, m\}`$ whose incident vertex sums are pairwise
+distinct. Hartsfield and Ringel conjectured in 1990 that every connected graph
+other than $`K_2`$ is antimagic. We survey known results—regular graphs,
+special tree families, dense graphs, and a recent preprint for large graphs—and
+prove the conjecture for all paths and cycles on at least three vertices. We
+then prove a list-antimagic relaxation with arbitrary real vertex offsets for
+every connected graph on $`n \ge 3`$ vertices: lists of $`m + k`$ real numbers
+suffice whenever $`km \ge n(n - 1)`$ (so $`k = n`$ always works), combining
+Alon's Combinatorial Nullstellensatz with a recent permanent theorem of Wu and
+Yang. For one extra label ($`k = 1`$), the method reduces to a spanning-tree
+polynomial coefficient $`c(T)`$. Using multivariate Lagrange interpolation on
+roots of unity, we evaluate $`c(K_{1, m})`$ to establish $`k = 1`$ for
+odd-order graphs with a universal vertex, show that $`c(T) = 0`$ whenever an
+automorphism of $`T`$ reverses an edge, report computations through $`n = 11`$,
+and outline open questions. All proved theorems are verified in Lean 4.
