@@ -10,8 +10,8 @@ lake build
 ```
 
 Each note has one module in this folder, listed under `roots` in `lakefile.toml`.
-The folder [`Saxton`](Saxton/README.md) has code by Cinna Davis that `List123.lean`
-uses, under its own license.
+The folder [`Saxton`](Saxton/README.md) has code by Cinna Davis that
+`Antimagic.lean` and `List123.lean` use, under its own license.
 
 | Module | Note |
 | :----- | :--- |
@@ -19,3 +19,5 @@ uses, under its own license.
 | [`List123.lean`](List123.lean) | [0003 — A Proof of the List 1-2-3 Conjecture](../notes/0003/list-1-2-3-conjecture.md) |
 | [`Jones.lean`](Jones.lean) | [0005 — The Jones Unknot Conjecture](../notes/0005/jones-unknot-conjecture.md) |
 | [`Ringel.lean`](Ringel.lean) | [0006 — Ringel's Conjecture for Large Trees](../notes/0006/ringels-conjecture-for-large-trees.md) |
+| [`Tutte.lean`](Tutte.lean) | [0007 — The Tutte Polynomial Detects a Cycle of Length at Least Six](../notes/0007/tutte-polynomial-cycle-six.md) |
+| [`Concordance.lean`](Concordance.lean) | [0008 — The Topological Concordance Order of 12n846](../notes/0008/concordance-order-12n846.md) |

@@ -17,10 +17,10 @@ rev = "v4.37.0-rc2"
 
 [[lean_lib]]
 name = "Notes"
-roots = ["Antimagic", "List123", "Jones", "Ringel"] # one module per note
+roots = ["Antimagic", "List123", "Jones", "Ringel", "Tutte", "Concordance"] # one module per note
 
 [[lean_lib]]
-name = "Saxton" # by Cinna Davis, used by List123
+name = "Saxton" # by Cinna Davis, used by Antimagic and List123
 globs = ["Saxton.+"]
 
 [lean_lib.leanOptions]

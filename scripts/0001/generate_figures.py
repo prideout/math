@@ -211,8 +211,33 @@ def figure4() -> None:
     fig.save("figure4.svg")
 
 
+def figure5() -> None:
+    """Small trees with their coefficients c(T), which check_coefficients.py explains."""
+    fig = Figure(160)
+    y = 62
+    spokes = [(290 + 46 * math.cos(math.radians(a)), y + 8 + 46 * math.sin(math.radians(a))) for a in (-90, 30, 150)]
+    for points, edges, value in [
+        ([(50 + 42 * i, y) for i in range(4)], [(0, 1), (2, 3), (1, 2)], 0),
+        ([(290, y + 8), *spokes], [(0, 1), (0, 2), (0, 3)], 0),
+        ([(425, y), (425, y - 42), (467, y), (425, y + 42), (383, y)], [(0, 1), (0, 2), (0, 3), (0, 4)], 24),
+        ([(536, y - 34), (536, y + 34), (562, y), (604, y), (646, y)], [(0, 2), (1, 2), (2, 3), (3, 4)], 8),
+        ([(696 + 21 * i, y + (21 if i % 2 else -21)) for i in range(5)], [(0, 1), (1, 2), (2, 3), (3, 4)], 196),
+    ]:
+        for u, v in edges:
+            (x1, y1), (x2, y2) = points[u], points[v]
+            color = RED if len(points) == 4 and (u, v) == (1, 2) else GRAY
+            fig.items.append(
+                f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" stroke-width="2"/>'
+            )
+        fig.items += [f'<circle cx="{a:.1f}" cy="{b:.1f}" r="7" fill="{BLUE}"/>' for a, b in points]
+        xs = [a for a, _ in points]
+        fig.text((min(xs) + max(xs)) / 2, 142, value)
+    fig.save("figure5.svg")
+
+
 if __name__ == "__main__":
     figure1()
     figure2()
     figure3()
     figure4()
+    figure5()
