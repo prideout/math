@@ -8,31 +8,235 @@ public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Logic.Relation
 public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The Jones Unknot Conjecture
 
-Algebra of the clasp calculation in Note 0005. The geometric inputs are the two skein
-identities for an antiparallel twist and for the same twist with positive clasps.
-Index `n` here means signed twist length `2n - 1`, starting at length `-1`.
+Formalization of the Jones Unknot Conjecture (via closed braids, Markov equivalence,
+and the Kauffman bracket state sum), followed by the supporting algebra from Note 0005.
 
-The conclusion `crossing_eq_of_bounded` explains why one cannot prove a uniform
-upper degree bound for every exterior. It would make the two signs of the original
-crossing indistinguishable.
-
-The second part proves the span bounds in the note from the stated polynomial
-divisibilities, using the positive reciprocal argument of Ichihara and Kishimoto.
-
-The final part proves the four-braid writhe bound from the unitary trace formula.
-The topology, special values, and braid representations are inputs to these arguments.
+1. **Conjecture statement:** Oriented links in `S³` are represented as closures of
+   braid words up to Markov equivalence (Alexander's and Markov's theorems), knots
+   are closed braids with transitive strand permutation, and `jonesPoly` computes
+   `V_K(t)` in the variable `A = t⁻¹/⁴` via the normalized Kauffman bracket.
+2. **Clasp calculation:** The two skein identities for an antiparallel twist and
+   for the same twist with positive clasps (`twist_difference`, `clasp_difference`,
+   `crossing_eq_of_bounded`). Index `n` means signed twist length `2n - 1`.
+3. **Span bounds:** Lower bounds on the span of `V_K` from polynomial divisibilities,
+   adapting the positive reciprocal argument of Ichihara and Kishimoto.
+4. **Four-braid writhe bound:** Derived from the unitary trace formula.
 -/
 
 @[expose] public section
 
 namespace LittleGrasshopper.Jones
+
+section Conjecture
+
+open LaurentPolynomial
+
+/-- A braid word on `n + 1` strands. Each entry `(i, true)` represents the positive
+Artin generator `σ_i` and `(i, false)` represents `σ_i⁻¹`. By Alexander's theorem,
+every oriented link in `S³` is the closure of some braid. -/
+abbrev Braid := Σ n : ℕ, List (Fin n × Bool)
+
+/-- The trivial 1-strand braid, whose closure is the unknot. -/
+def unknot : Braid := ⟨0, []⟩
+
+/-- The permutation of strands induced by a braid word. -/
+def braidPerm : (b : Braid) → Equiv.Perm (Fin (b.1 + 1))
+  | ⟨_, w⟩ => (w.map fun (i, _) ↦ Equiv.swap i.castSucc i.succ).prod
+
+/-- A closed braid is a knot (a single component) iff its induced permutation
+acts transitively on the strands. -/
+def IsKnot (b : Braid) : Prop :=
+  ∀ i j : Fin (b.1 + 1), ∃ k : ℕ, (braidPerm b ^ k) i = j
+
+/-- Elementary braid and Markov moves on braid words. By Markov's theorem,
+their equivalence closure is ambient isotopy of oriented links in `S³`. -/
+inductive MarkovStep : Braid → Braid → Prop
+  | cancel {n : ℕ} (w₁ w₂ : List (Fin n × Bool)) (i : Fin n) (s : Bool) :
+      MarkovStep ⟨n, w₁ ++ (i, s) :: (i, !s) :: w₂⟩ ⟨n, w₁ ++ w₂⟩
+  | commute {n : ℕ} (w₁ w₂ : List (Fin n × Bool)) (i j : Fin n) (s₁ s₂ : Bool)
+      (h : i.val + 1 < j.val) :
+      MarkovStep ⟨n, w₁ ++ (i, s₁) :: (j, s₂) :: w₂⟩
+        ⟨n, w₁ ++ (j, s₂) :: (i, s₁) :: w₂⟩
+  | braid {n : ℕ} (w₁ w₂ : List (Fin n × Bool)) (i j : Fin n)
+      (h : j.val = i.val + 1) :
+      MarkovStep ⟨n, w₁ ++ (i, true) :: (j, true) :: (i, true) :: w₂⟩
+        ⟨n, w₁ ++ (j, true) :: (i, true) :: (j, true) :: w₂⟩
+  | conjugate {n : ℕ} (g : Fin n × Bool) (w : List (Fin n × Bool)) :
+      MarkovStep ⟨n, g :: w⟩ ⟨n, w ++ [g]⟩
+  | stabilize {n : ℕ} (w : List (Fin n × Bool)) (s : Bool) :
+      MarkovStep ⟨n, w⟩
+        ⟨n + 1, w.map (fun (i, s') ↦ (i.castSucc, s')) ++ [(Fin.last n, s)]⟩
+
+/-- Ambient isotopy of oriented closed braids via Markov's theorem. -/
+def MarkovEquiv : Braid → Braid → Prop :=
+  Relation.EqvGen MarkovStep
+
+/-- Adjacency relation (before symmetrization) for a Kauffman state `s` of the
+closed braid `w`. Vertex `(k, false, j)` is the bottom of strand `j` at crossing
+`k`, and `(k, true, j)` is the top. -/
+def stateRel {n : ℕ} (w : List (Fin n × Bool)) (s : Fin w.length → Bool)
+    (u v : Fin w.length × Bool × Fin (n + 1)) : Prop :=
+  let next : Fin w.length :=
+    ⟨(u.1.val + 1) % w.length, Nat.mod_lt _ (Nat.zero_lt_of_lt u.1.isLt)⟩
+  let i := (w[u.1]).1
+  (u.2.1 = true ∧ v = (next, false, u.2.2)) ∨
+  (u.2.1 = false ∧ v = (u.1, true, u.2.2) ∧
+    (s u.1 = false ∨ (u.2.2 ≠ i.castSucc ∧ u.2.2 ≠ i.succ))) ∨
+  (s u.1 = true ∧ u.2.2 = i.castSucc ∧ v = (u.1, u.2.1, i.succ))
+
+/-- Number of closed loops in a Kauffman state of the closed braid `⟨n, w⟩`. -/
+noncomputable def stateCircles {n : ℕ} (w : List (Fin n × Bool))
+    (s : Fin w.length → Bool) : ℕ :=
+  if w.length = 0 then n + 1
+  else Nat.card (SimpleGraph.fromRel (stateRel w s)).ConnectedComponent
+
+/-- Writhe (signed crossing count) of a braid word. -/
+def braidWrithe (b : Braid) : ℤ :=
+  (b.2.map fun (_, s) ↦ if s then (1 : ℤ) else -1).sum
+
+/-- Normalized Kauffman bracket of a closed braid in `ℤ[A, A⁻¹]`, with `⟨unknot⟩ = 1`. -/
+noncomputable def kauffmanBracket (b : Braid) : ℤ[T;T⁻¹] :=
+  ∑ s : Fin b.2.length → Bool,
+    (∏ k : Fin b.2.length, if (b.2[k]).2 == s k then T (-1) else T 1) *
+      (-T 2 - T (-2)) ^ (stateCircles b.2 s - 1)
+
+/-- The Jones polynomial `V_K(t)` of a closed braid, expressed in the variable
+`A = t⁻¹/⁴` (so `T (-4)` corresponds to `t`). -/
+noncomputable def jonesPoly (b : Braid) : ℤ[T;T⁻¹] :=
+  (-1 : ℤ[T;T⁻¹]) ^ (braidWrithe b).natAbs * T (-3 * braidWrithe b) * kauffmanBracket b
+
+/-- **Jones Unknot Conjecture** (Jones, 2000): Every oriented knot whose Jones
+polynomial equals `1` is isotopic to the unknot. -/
+def JonesUnknotConjecture : Prop :=
+  ∀ b : Braid, IsKnot b → jonesPoly b = 1 → MarkovEquiv b unknot
+
+theorem unknot_isKnot : IsKnot unknot := by
+  intro i j
+  exact ⟨0, by dsimp [unknot] at i j ⊢; exact Subsingleton.elim i j⟩
+
+theorem jonesPoly_unknot : jonesPoly unknot = 1 := by
+  simp only [jonesPoly, kauffmanBracket, braidWrithe, stateCircles, unknot,
+    List.map_nil, List.sum_nil, Int.natAbs_zero, pow_zero, mul_zero, T_zero, one_mul,
+    List.length_nil, ↓reduceIte, Nat.sub_self, mul_one]
+  rw [Finset.sum_eq_single Fin.elim0]
+  · exact Finset.prod_eq_one fun k _ ↦ Fin.elim0 k
+  · intro s _ hs
+    exact absurd (funext fun k ↦ Fin.elim0 k) hs
+  · intro h
+    exact absurd (Finset.mem_univ _) h
+
+private lemma card_connectedComponent_eq {V : Type*} {G : SimpleGraph V} {k : ℕ}
+    (f : V → Fin k)
+    (compat : ∀ u v, G.Adj u v → f u = f v)
+    (surj : Function.Surjective f)
+    (inj : ∀ u v, f u = f v → G.Reachable u v) :
+    Nat.card G.ConnectedComponent = k := by
+  let e : G.ConnectedComponent ≃ Fin k :=
+    { toFun := SimpleGraph.ConnectedComponent.lift f (fun u v p hp ↦ by
+        clear hp
+        induction p with
+        | nil => rfl
+        | cons adj _ ih => exact (compat _ _ adj).trans ih)
+      invFun := fun c ↦ G.connectedComponentMk (surj c).choose
+      left_inv := fun cc ↦ by
+        induction cc using SimpleGraph.ConnectedComponent.ind with
+        | _ u =>
+          apply SimpleGraph.ConnectedComponent.sound
+          exact inj _ _ (surj (f u)).choose_spec
+      right_inv := fun c ↦ (surj c).choose_spec }
+  rw [Nat.card_congr e, Nat.card_fin]
+
+/-- Sanity check: the stabilized unknot `σ₀` on 2 strands is Markov equivalent to
+`unknot` and has Jones polynomial `1`. -/
+theorem jonesPoly_stabilized_unknot :
+    MarkovEquiv ⟨1, [(0, true)]⟩ unknot ∧ jonesPoly ⟨1, [(0, true)]⟩ = 1 := by
+  constructor
+  · exact Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ (MarkovStep.stabilize [] true))
+  · let w : List (Fin 1 × Bool) := [(0, true)]
+    have hc_false : stateCircles w (fun _ ↦ false) = 2 := by
+      unfold stateCircles
+      simp only [w, List.length_cons, List.length_nil, Nat.add_eq_zero_iff, one_ne_zero, and_false,
+        ↓reduceIte]
+      refine card_connectedComponent_eq (fun v ↦ v.2.2) ?_ ?_ ?_
+      · intro u v h
+        rcases h with ⟨_, h | h⟩
+        · rcases h with ⟨_, rfl⟩ | ⟨_, rfl, _⟩ | ⟨h', _⟩
+          · rfl
+          · rfl
+          · exact absurd h' Bool.false_ne_true
+        · rcases h with ⟨_, rfl⟩ | ⟨_, rfl, _⟩ | ⟨h', _⟩
+          · rfl
+          · rfl
+          · exact absurd h' Bool.false_ne_true
+      · intro c; exact ⟨(0, false, c), rfl⟩
+      · intro u v h
+        rcases u with ⟨u1, u2, u3⟩; rcases v with ⟨v1, v2, v3⟩
+        dsimp at h; subst h
+        fin_cases u1; fin_cases v1
+        cases u2 <;> cases v2
+        · exact SimpleGraph.Reachable.refl _
+        · refine SimpleGraph.Adj.reachable ⟨(fun he ↦ by cases he), Or.inl ?_⟩
+          exact Or.inr (Or.inl ⟨rfl, rfl, Or.inl rfl⟩)
+        · refine SimpleGraph.Adj.reachable ⟨(fun he ↦ by cases he), Or.inl ?_⟩
+          exact Or.inl ⟨rfl, by ext <;> simp⟩
+        · exact SimpleGraph.Reachable.refl _
+    have hc_true : stateCircles w (fun _ ↦ true) = 1 := by
+      unfold stateCircles
+      simp only [w, List.length_cons, List.length_nil, Nat.add_eq_zero_iff, one_ne_zero, and_false,
+        ↓reduceIte]
+      refine card_connectedComponent_eq (fun _ ↦ (0 : Fin 1)) (fun _ _ _ ↦ rfl)
+        (fun c ↦ ⟨(0, false, 0), Subsingleton.elim _ _⟩) ?_
+      intro u v _
+      have reach0 : ∀ x : Fin 1 × Bool × Fin 2,
+          (SimpleGraph.fromRel (stateRel w (fun _ ↦ true))).Reachable x (0, false, 0) := by
+        rintro ⟨k, side, j⟩
+        fin_cases k
+        have e_ft : ∀ j' : Fin 2, (SimpleGraph.fromRel (stateRel w (fun _ ↦ true))).Adj
+            (0, true, j') (0, false, j') := fun j' ↦
+          ⟨(fun he ↦ by cases he), Or.inl (Or.inl ⟨rfl, by ext <;> simp [w]⟩)⟩
+        have e_01 : ∀ s' : Bool, (SimpleGraph.fromRel (stateRel w (fun _ ↦ true))).Adj
+            (0, s', 0) (0, s', 1) := fun s' ↦
+          ⟨(fun he ↦ by
+            have := congrArg (fun p : Fin 1 × Bool × Fin 2 ↦ p.2.2) he
+            exact Fin.zero_ne_one this),
+            Or.inl (Or.inr (Or.inr ⟨rfl, rfl, rfl⟩))⟩
+        fin_cases j <;> cases side
+        · exact SimpleGraph.Reachable.refl _
+        · exact (e_ft 0).reachable
+        · exact (e_01 false).symm.reachable
+        · exact (e_ft 1).reachable.trans (e_01 false).symm.reachable
+      exact (reach0 u).trans (reach0 v).symm
+    have hsum : kauffmanBracket ⟨1, w⟩ = T 1 * (-T 2 - T (-2)) + T (-1) := by
+      unfold kauffmanBracket
+      have huniv : (Finset.univ : Finset (Fin w.length → Bool)) =
+          {fun _ ↦ false, fun _ ↦ true} := by
+        ext f; simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff]
+        cases h : f ⟨0, by decide⟩
+        · left; ext i; fin_cases i; exact h
+        · right; ext i; fin_cases i; exact h
+      dsimp only
+      rw [huniv, Finset.sum_pair (by intro h; exact Bool.false_ne_true (congrFun h ⟨0, by decide⟩))]
+      rw [hc_false, hc_true]
+      simp [w]
+    have hw : braidWrithe ⟨1, w⟩ = 1 := rfl
+    rw [jonesPoly, hw, hsum]
+    simp only [Int.natAbs_one, pow_one, mul_one, neg_mul, one_mul, mul_add, mul_sub,
+      mul_neg, neg_neg, ← T_add]
+    ring_nf
+    exact T_zero
+
+end Conjecture
 
 /-- Subtract consecutive instances of the twist skein relation. -/
 theorem twist_difference {R : Type*} [CommRing R] {t s : R} {P : ℕ → R}

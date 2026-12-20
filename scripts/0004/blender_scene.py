@@ -100,7 +100,7 @@ def main(job):
     scene.view_settings.view_transform = "Standard"  # keep the colors of the palette
 
     for panel in job["panels"]:
-        objects = [tube(points, color, job["radius"]) for points, color in panel["tubes"]]
+        objects = [tube(points, color, job["radius"], *closed) for points, color, *closed in panel["tubes"]]
         objects += [sheet(grid, color, job.get("alpha", 1)) for grid, color in panel["sheets"]]
         objects += [tube(points, color, 0.4 * job["radius"], closed=False) for points, color in panel.get("arcs", [])]
         scene.render.filepath = panel["output"]

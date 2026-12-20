@@ -84,6 +84,8 @@ stevedore knot does bound a ribbon disk.
 *Figure 2. A slice disk for the stevedore knot, from the boundary of $`B^4`$
 inward.*
 
+An [animated version](figure2.webp) of Figure 2 shows the whole movie.
+
 [Figure 2](figure2.png) builds a ribbon disk for the stevedore knot as a
 four-stage movie in $`S^3`$:
 

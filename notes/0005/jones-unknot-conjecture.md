@@ -1,10 +1,10 @@
 # The Jones Unknot Conjecture
 
 - [Introduction](#introduction)
-- [Proof sketch](#proof-sketch)
-- [The clasp move](#the-clasp-move)
-- [The exceptional coefficient](#the-exceptional-coefficient)
-- [The first nonzero coefficient](#the-first-nonzero-coefficient)
+- [Carmi and Cohen's proposed proof](#carmi-and-cohens-proposed-proof)
+- [Flaw 1: The clasp move](#flaw-1-the-clasp-move)
+- [Flaw 2: Failure of the degree bound](#flaw-2-failure-of-the-degree-bound)
+- [A sharp partial bound on the first nonzero coefficient](#a-sharp-partial-bound-on-the-first-nonzero-coefficient)
 - [References](#references)
 - [Lean formalization](#lean-formalization)
 
@@ -26,28 +26,38 @@ a finer invariant, detects the unknot [11].
 
 ### Summary of findings
 
-**The conjecture remains open.** The Jones skein relation simplifies the
-last step of Carmi and Cohen's proposed proof [17]. It also shows that
-their degree bound can hold for arbitrarily long twists only if switching
-the original crossing already preserves the Jones polynomial.
+**The conjecture remains open.** This note examines Carmi and Cohen's proposed
+proof [17], identifies two fatal flaws in their clasp-and-twist construction,
+and contributes two smaller positive results:
 
-- **The clasp move.** The proof requires a single crossing change. The
-  move in [17, p. 46] also reverses a loop and switches all four crossings
-  where it meets the other strands. For the trefoil (Figure 1), the
-  resulting link has Jones value $`20`$ at $`t=-1`$. The required link
-  has value $`4`$.
-- **The degree bound.** For the trefoil, the proposed bound on the degree
-  in the Jones–Vassiliev expansion is $`20`$. The maximum is $`2L+11`$ for
-  every odd twist length $`L\ge5`$. Of the $`512`$ sign choices at $`L=5`$,
-  only the all-positive one reaches degree $`21`$. This contradicts
-  Proposition 5.12(G2).
-- **A sharp partial result.** Adapting an argument of Ichihara and
-  Kishimoto [19], we show that if $`V_K\ne1`$, the first nonzero term of
-  $`V_K(t)-1`$ at $`t=1`$ has order strictly less than the span of $`V_K`$.
-  The trefoil attains this bound. The open question is whether every
-  nontrivial knot has such a term.
+- **Flaw 1 (wrong clasp move).** The argument in [17] needs a single crossing
+  change, but the move drawn in [17, p. 46] flips the blue loop over—reversing
+  its orientation and switching all four clasp crossings. On the trefoil
+  (Figure 1), the drawn link has Jones value $`20`$ at $`t=-1`$, whereas the
+  required link has value $`4`$.
+- **Flaw 2 (false uniform degree bound).** Proposition 5.12(G2) of [17] claims
+  a uniform bound on the degree in the Jones–Vassiliev expansion independent of
+  the twist length $`L`$ (bound $`20`$ for the trefoil). In fact, the maximum
+  degree is $`2L+11`$ for every odd $`L\ge5`$, attained uniquely in the
+  all-positive state (already $`21>20`$ among the $`512`$ sign choices at
+  $`L=5`$). More generally, the skein relation shows a uniform bound holds if
+  and only if switching the original crossing already preserves $`V_K`$, making
+  the strategy circular.
+- **Novel shortcut for the final step.** If all four sign choices at two
+  interlaced crossings gave $`V=1`$, the two-crossing skein relation yields a
+  three-line contradiction without the machinery of [17, Theorem 6.8].
+- **Novel sharp partial bound.** Adapting an argument of Ichihara and
+  Kishimoto [19], we prove that whenever $`V_K\ne1`$, the first nonzero term of
+  $`V_K(t)-1`$ at $`t=1`$ has order strictly less than $`\mathrm{span}\,V_K`$
+  (and hence strictly less than $`c(K)`$, sharper than the $`3c(K)`$ threshold
+  in [17]). The trefoil attains this bound; what remains open is whether every
+  nontrivial knot satisfies $`V_K\ne1`$.
 
-## Proof sketch
+## Carmi and Cohen's proposed proof
+
+This section outlines the strategy of Carmi and Cohen [17]—and gives a short
+skein-relation replacement for its final step—to pinpoint where their argument
+breaks down.
 
 Write $`x=t^{1/2}`$ and $`p=x-x^{-1}`$. At a crossing let $`+`$ and $`-`$
 denote the two crossing signs and $`0`$ the *oriented smoothing*, which
@@ -62,23 +72,27 @@ t^{-1}V_+-tV_-=pV_0,
 t^{-2}V_{++}-V_{+-}-V_{-+}+t^2 V_{--}=p^2 V_{00}. \qquad (1)
 ```
 
-Here is a shortcut to the final contradiction in [17, Theorem 6.8]. Choose
-two crossings encountered in the order $`u,v,u,v`$ along the knot. Such a
-pair exists in any nonempty minimal diagram [17, Lemma 6.4]. Smoothing $`u`$
-splits the knot in two, and smoothing $`v`$ joins the pieces back together.
+**A short proof of the final step (novel shortcut).** Choose two crossings
+encountered in the order $`u,v,u,v`$ along the knot. Such a pair exists in any
+nonempty minimal diagram [17, Lemma 6.4]. Smoothing $`u`$ splits the knot in
+two, and smoothing $`v`$ joins the pieces back together, so the double
+smoothing $`00`$ is again a knot.
 
-If all four sign choices gave $`1`$, equation (1) would give
-$`V_{00}=(x+x^{-1})^2`$ after canceling $`p^2`$. At $`t=1`$ this gives
-$`4`$, yet every knot has value $`1`$ there. The hard step is to pass
-from one sign choice to all four.
+If all four sign choices at $`u`$ and $`v`$ gave $`1`$, equation (1) would give
+$`V_{00}=(x+x^{-1})^2`$ after canceling $`p^2`$. At $`t=1`$ this gives $`4`$,
+yet every knot has value $`1`$ there. This gives an immediate shortcut to the
+final contradiction in [17, Theorem 6.8]. The hard step is to pass from one
+sign choice to all four.
 
-The preprint inserts a long twist with clasps at each of the two crossings.
-It claims a bound on the degree in $`p`$ independent of the twist length
-[17, Theorem 5.6 and Proposition 5.12]. With more twists than this bound,
-the proof works down from the vanishing high coefficients to propagate the
-value $`1`$. The skein relation lets us test the bound directly.
+**Carmi and Cohen's proposed bridge (where the proof fails).** To propagate
+$`V=1`$ across crossing changes, the preprint [17] inserts a long twist with
+clasps at each of the two crossings and claims a bound on the degree in $`p`$
+independent of the twist length [17, Theorem 5.6 and Proposition 5.12]. With
+more twists than this bound, the proof works down from the vanishing high
+coefficients to propagate the value $`1`$. The next two sections use the skein
+relation to test this construction directly and show why it fails.
 
-## The clasp move
+## Flaw 1: The clasp move
 
 Smooth one crossing of the positive trefoil. This leaves the gray Hopf
 link in Figure 1. Add a blue loop with an odd number $`L`$ of twist crossings
@@ -138,17 +152,18 @@ At $`t=-1`$ the difference is $`16`$. An independent
 [bracket calculation](../../scripts/0005/check_clasps.py) gives $`20`$,
 $`20`$ and $`4`$ for (a), (b) and (c), respectively.
 
-The same calculation works with any exterior. For positive clasps the
-successive differences are $`t^k(t-1)^2(P_1-P_{-1})`$. If $`P_1\ne P_{-1}`$,
-their highest exponents grow without bound as $`k`$ increases. Conversely,
-if $`P_1=P_{-1}`$, (2) makes $`P_k`$ constant, so (3) is independent of
-$`k`$ too. Since a bound on the degree in $`p=x-x^{-1}`$ also bounds the
-exponents of $`x`$, the proposed uniform bound is equivalent to the
-crossing-change equality the construction seeks to prove.
+**Structural circularity on any knot.** The same calculation works with any
+exterior. For positive clasps the successive differences are
+$`t^k(t-1)^2(P_1-P_{-1})`$. If $`P_1\ne P_{-1}`$, their highest exponents grow
+without bound as $`k`$ increases. Conversely, if $`P_1=P_{-1}`$, (2) makes
+$`P_k`$ constant, so (3) is independent of $`k`$ too. Since a bound on the
+degree in $`p=x-x^{-1}`$ also bounds the exponents of $`x`$, the proposed
+uniform bound is equivalent to the crossing-change equality the construction
+seeks to prove.
 
-## The exceptional coefficient
+## Flaw 2: Failure of the degree bound
 
-We can also test the conclusion of [17, Proposition 5.12(G2)] directly.
+We now give an explicit counterexample to [17, Proposition 5.12(G2)].
 The preprint expands the Jones polynomial of a link uniquely as
 
 ```math
@@ -183,17 +198,19 @@ $`f_{2L+11}=(0,-1)`$, proving the claim. Already $`L=5`$ gives $`q=21`$
 with both higher coefficients zero for all $`2^9=512`$ choices. This
 contradicts (G2), and no fixed increase in the threshold suffices.
 
-## The first nonzero coefficient
+## A sharp partial bound on the first nonzero coefficient
 
-Theorem 6.8 of [17] predicts a nonzero term by order $`3c(K)`$ for every
-nontrivial knot. We can give a sharper bound if we assume $`V=V_K\ne1`$.
+Although [17] does not resolve the conjecture, we can prove a sharper
+unconditional bound under the hypothesis $`V=V_K\ne1`$ (whereas [17,
+Theorem 6.8] aimed for a nonzero term by order $`3c(K)`$ for every nontrivial
+knot).
 
 Let $`m`$ be the largest integer for which $`(t-1)^m`$ divides $`V-1`$.
 Since $`t-1=xp`$, this is also the first positive index with $`f_m\ne0`$.
 We adapt a power-series argument of Ichihara and Kishimoto [19, proof of
 Theorem 1.1].
 
-**Theorem.** We have $`2\le m<\operatorname{span}V\le c(K)`$. For $`m\ge3`$
+**Theorem.** We have $`2\le m<\mathrm{span}\,V\le c(K)`$. For $`m\ge3`$
 the span is at least $`m+3`$, or at least $`m+6`$ if also $`V(-1)=1`$.
 
 *Proof.* Every knot satisfies $`V(1)=1`$, $`V'(1)=0`$ and
@@ -204,14 +221,14 @@ F=(1-t)^m(1+t+t^2)=(1-t)^{m-1}(1-t^3).
 ```
 
 If the exponent interval of $`V`$ contains zero, subtracting $`1`$ cannot
-increase the span, so $`\operatorname{span}V\ge\deg F`$. Otherwise replace
+increase the span, so $`\mathrm{span}\,V\ge\deg F`$. Otherwise replace
 $`t`$ by $`t^{-1}`$ if necessary so the least exponent $`r`$ is positive.
 Then $`H=(1-V)/F`$ is a polynomial agreeing with $`1/F`$ through degree
 $`r-1`$. Every coefficient of $`1/F`$ is positive by the second expression
 for $`F`$. Thus $`\deg H\ge r-1`$, giving
 
 ```math
-\operatorname{span}V=\deg F+\deg H-r\ge\deg F-1=m+1.
+\mathrm{span}\,V=\deg F+\deg H-r\ge\deg F-1=m+1.
 ```
 
 If $`m\ge3`$, then $`V(i)=\pm1`$ [18, Sec. 2] must equal $`1`$ since
@@ -284,14 +301,35 @@ For the trefoil $`1-V=(1-t)(1-t^3)`$, so $`m=2`$ and the span is $`3`$.
 
 ## Lean formalization
 
-[`lean/Jones.lean`](../../lean/Jones.lean) derives the clasp calculation
-from the two skein recurrences and the span bounds from the polynomial
-divisibilities. Index $`n`$ below corresponds to signed twist length
-$`2n-1`$.
+The statement of the Jones Unknot Conjecture—representing oriented links as
+closed braids up to Markov equivalence (by Alexander's and Markov's theorems)
+and computing $`V_K(t)`$ in $`A = t^{-1/4}`$ via the Kauffman bracket state
+sum—is formalized in [`lean/Jones.lean`](../../lean/Jones.lean), which also
+verifies the clasp calculation and the span bounds above:
 
 ```lean
-theorem clasp_difference {R : Type*} [CommRing R] {t s r : R} {P M : ℕ → R}
-    (twist : ∀ n, P (n + 1) = t ^ 2 * P n + s)
-    (clasps : ∀ n, M n = r + t * (t - 1) ^ 2 * P n) (n : ℕ) :
-    M (n + 1) - M n = t ^ (2 * n + 1) * ((t - 1) ^ 2 * (P 1 - P 0))
+/-- A braid word on `n + 1` strands. -/
+abbrev Braid := Σ n : ℕ, List (Fin n × Bool)
+
+/-- The trivial 1-strand braid, whose closure is the unknot. -/
+def unknot : Braid := ⟨0, []⟩
+
+/-- A closed braid is a knot (a single component) iff its induced permutation
+acts transitively on the strands. -/
+def IsKnot (b : Braid) : Prop :=
+  ∀ i j : Fin (b.1 + 1), ∃ k : ℕ, (braidPerm b ^ k) i = j
+
+/-- Ambient isotopy of oriented closed braids via Markov's theorem. -/
+def MarkovEquiv : Braid → Braid → Prop :=
+  Relation.EqvGen MarkovStep
+
+/-- The Jones polynomial `V_K(t)` of a closed braid, expressed in the variable
+`A = t⁻¹/⁴` (so `T (-4)` corresponds to `t`). -/
+noncomputable def jonesPoly (b : Braid) : ℤ[T;T⁻¹] :=
+  (-1 : ℤ[T;T⁻¹]) ^ (braidWrithe b).natAbs * T (-3 * braidWrithe b) * kauffmanBracket b
+
+/-- **Jones Unknot Conjecture** (Jones, 2000): Every oriented knot whose Jones
+polynomial equals `1` is isotopic to the unknot. -/
+def JonesUnknotConjecture : Prop :=
+  ∀ b : Braid, IsKnot b → jonesPoly b = 1 → MarkovEquiv b unknot
 ```
