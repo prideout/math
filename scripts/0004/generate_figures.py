@@ -9,7 +9,7 @@ Each knot is an alternating diagram with a left-right symmetric projection,
 given by a trigonometric series: x(t) is a sum of sines and y(t) is a sum of
 cosines, with y pointing down as usual in SVG.
 
-Figure 2 is rendered with Blender, which has to be in /Applications.
+Figures 2 and 3 are rendered with Blender, which has to be in /Applications.
 """
 
 import json
@@ -18,8 +18,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import ribbon_disk
 import slice_movie
 
 NOTE = Path(__file__).resolve().parents[2] / "notes" / "0004"
@@ -177,6 +179,17 @@ def slice_examples() -> str:
     ]) + "\n"
 
 
+def blender(job: dict, folder: str) -> None:
+    """Render the panels of a job; see blender_scene.py."""
+    scene = Path(folder, "scene.json")
+    scene.write_text(json.dumps(job, default=np.ndarray.tolist), encoding="utf-8")
+    script = Path(__file__).with_name("blender_scene.py")
+    command = [BLENDER, "--background", "--factory-startup", "--python-exit-code", "1"]
+    done = subprocess.run([*command, "--python", script, "--", scene], capture_output=True, text=True)
+    if done.returncode:
+        raise SystemExit(done.stdout + done.stderr)
+
+
 def slice_movie_panels():
     """The stevedore of Figure 1, drawn at the same size."""
     size = 310
@@ -187,20 +200,14 @@ def render_slice_movie(output: Path) -> None:
     """Figure 2: level sets of a slice disk for the stevedore knot."""
     pixels, footer, zoom = 600, 90, 3  # zoom is relative to the 800 units of the SVGs
     with tempfile.TemporaryDirectory() as folder:
-        job = {"extent": 3.4, "samples": 256, "pixels": pixels, "radius": slice_movie.RADIUS, "panels": []}
+        job = {"extent": 3.4, "samples": 256, "pixels": [pixels, pixels], "radius": slice_movie.RADIUS, "panels": []}
         for i, (curves, sheets) in enumerate(slice_movie_panels()):
             job["panels"].append({
-                "tubes": [(c.tolist(), color) for c, color in zip(curves, (BLUE, TEAL))],
-                "sheets": [([row.tolist() for row in grid], GOLD) for grid in sheets],
+                "tubes": list(zip(curves, (BLUE, TEAL))),
+                "sheets": [(grid, GOLD) for grid in sheets],
                 "output": f"{folder}/{i}.png",
             })
-        scene = Path(folder, "scene.json")
-        scene.write_text(json.dumps(job), encoding="utf-8")
-        script = Path(__file__).with_name("blender_scene.py")
-        command = [BLENDER, "--background", "--factory-startup", "--python-exit-code", "1"]
-        done = subprocess.run([*command, "--python", script, "--", scene], capture_output=True, text=True)
-        if done.returncode:
-            raise SystemExit(done.stdout + done.stderr)
+        blender(job, folder)
         strip = Image.new("RGBA", (4 * pixels, pixels + footer))
         for i, panel in enumerate(job["panels"]):
             strip.paste(Image.open(panel["output"]), (i * pixels, 0))
@@ -211,10 +218,34 @@ def render_slice_movie(output: Path) -> None:
     strip.save(output, optimize=True)
 
 
+def render_ribbon_disk(output: Path) -> None:
+    """Figure 3: a translucent disk that passes through itself."""
+    azimuth, elevation = math.radians(-50), math.radians(40)
+    right = np.array([-math.sin(azimuth), math.cos(azimuth), 0])
+    toward = np.array([*(math.cos(elevation) * np.array([math.cos(azimuth), math.sin(azimuth)])), math.sin(elevation)])
+    view = np.stack([right, np.cross(toward, right), toward], axis=1)
+    knot, sheets, arcs = ribbon_disk.surface()
+    with tempfile.TemporaryDirectory() as folder:
+        blender({
+            "extent": 6, "samples": 512, "pixels": [2400, 1260], "radius": 0.07,
+            "lights": (1100, 450, 0.6), "alpha": 0.7,
+            "panels": [{
+                "tubes": [(knot @ view, BLUE)],
+                "sheets": [([row @ view for row in grid], GOLD) for grid in sheets],
+                "arcs": [(arc @ view, RED) for arc in arcs],
+                "output": f"{folder}/disk.png",
+            }],
+        }, folder)
+        Image.open(f"{folder}/disk.png").save(output, optimize=True)
+
+
 if __name__ == "__main__":
     path = NOTE / "figure1.svg"
     path.write_text(slice_examples(), encoding="utf-8")
     print(path)
     path = NOTE / "figure2.png"
     render_slice_movie(path)
+    print(path)
+    path = NOTE / "figure3.png"
+    render_ribbon_disk(path)
     print(path)

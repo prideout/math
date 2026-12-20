@@ -6,12 +6,17 @@
 ## Introduction
 
 A knot $`K \subset S^3 = \partial B^4`$ is **slice** if it is the boundary of a
-smoothly embedded disk $`D \subset B^4`$. In ordinary three-dimensional space
-(or its compactification $`S^3`$), the only knot that bounds an embedded disk is
-the unknot; any knotted curve gets in its own way. Viewing $`S^3`$ as the
-boundary of the four-dimensional ball $`B^4`$ provides an extra radial dimension
-moving inward toward the center, and a slice knot is one that can be smoothly
-filled in by a non-self-intersecting disk using that extra room.
+smoothly embedded disk $`D \subset B^4`$. Notice the role of the extra
+dimension: *inside three-dimensional $`S^3`$*, the only knot that bounds an
+embedded disk is the unknot, because any disk bounded by a nontrivial knot in
+$`S^3`$ must intersect itself. Viewing $`S^3`$ as the boundary of the
+four-dimensional ball $`B^4`$ adds a fourth (radial) coordinate moving inward
+toward the center. Just as lifting one strand of a crossing curve off a flat
+sheet of paper into $`\mathbb{R}^3`$ removes the self-intersection, pushing
+colliding sheets of a disk to slightly different radii inside $`B^4`$ can
+eliminate self-intersections. A nontrivial knot is slice when this fourth
+dimension lets it bound a smoothly embedded disk in $`B^4`$ even though it
+cannot bound one in $`S^3`$.
 
 A knot $`K`$ is **ribbon** if it bounds a smoothly embedded disk
 $`D \subset B^4`$ on which the radial distance from the center of $`B^4`$ is a
@@ -40,14 +45,39 @@ classes of knots—most notably by Lisca (2007) for all two-bridge knots.
 
 *Figure 1. (a) The trefoil is not slice. (b) The stevedore knot is slice.*
 
-Fox and Milnor (1966) showed that the Alexander polynomial of a slice knot has
-the form $`\Delta(t) = \pm t^k f(t) f(t^{-1})`$ for some polynomial $`f`$ with
-integer coefficients. In particular, its determinant $`|\Delta(-1)|`$ is a
-perfect square. The trefoil in [Figure 1(a)](figure1.svg) has determinant $`3`$,
-so it is not slice. The stevedore knot in [Figure 1(b)](figure1.svg), which is
-$`6_1`$ in the knot tables, has determinant $`9`$ and passes the test, since
-$`2t^2 - 5t + 2 = (2t - 1)(t - 2)`$. Passing the test does not prove that a knot
-is slice, but the stevedore knot does bound a ribbon disk.
+A remarkable obstruction to being slice comes from a purely algebraic invariant,
+the Alexander polynomial $`\Delta(t)`$:
+
+**Fox–Milnor Theorem** (Fox and Milnor, 1966). If a knot is slice, its
+Alexander polynomial factors as
+
+```math
+\Delta(t) = \pm t^k f(t) f(t^{-1})
+```
+
+for some integer $`k`$ and some polynomial $`f`$ with integer coefficients.
+
+Evaluating at $`t = -1`$ (where $`t^{-1} = -1`$) turns this four-dimensional
+topological condition into a striking arithmetic test: the knot's determinant
+must be a perfect square,
+
+```math
+|\Delta(-1)| = f(-1)^2.
+```
+
+The trefoil in [Figure 1(a)](figure1.svg) has Alexander polynomial
+$`t^2 - t + 1`$ and determinant $`|\Delta(-1)| = 3`$, which is not a square, so
+it cannot be slice. The stevedore knot in [Figure 1(b)](figure1.svg), listed as
+$`6_1`$ in the knot tables, has Alexander polynomial $`2t^2 - 5t + 2`$ and
+determinant $`9 = 3^2`$. It passes the full Fox–Milnor test with
+$`f(t) = 2t - 1`$, since
+
+```math
+2t^2 - 5t + 2 = (2t - 1)(t - 2) = -t(2t - 1)(2t^{-1} - 1).
+```
+
+Passing this test does not by itself prove that a knot is slice, but the
+stevedore knot does bound a ribbon disk.
 
 ![A slice disk for the stevedore knot in four steps](figure2.png)
 
@@ -85,6 +115,20 @@ whose boundary on $`\partial B^4`$ is the stevedore knot. Moreover, the radial
 distance from the center of $`B^4`$ has just one saddle point (on the band in
 (a)) and two local minima (one at the center of each capping disk in (d)), with
 no local maxima in the interior. The stevedore knot is therefore ribbon.
+
+![An immersed disk bounded by the stevedore knot](figure3.png)
+
+*Figure 3. A disk in $`S^3`$ with two ribbon singularities, shown in red.*
+
+[Figure 3](figure3.png) shows the equivalent description in $`S^3`$: an immersed
+disk bounded by the stevedore knot, after an isotopy of the knot in
+[Figure 1(b)](figure1.svg). It consists of two round disks joined by a band,
+which carries one half-twist and passes once through each of the round disks.
+The surface meets itself only in the two red arcs, and both are ribbon
+singularities. Each red arc has two preimages in the disk: one lies in the
+interior, and the other cuts across the band from edge to edge. Pushing a
+neighborhood of each interior preimage into $`B^4`$ separates the sheets, which
+gives an embedded disk.
 
 ## References
 

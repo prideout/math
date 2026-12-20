@@ -14,12 +14,13 @@ def linear(color):
     return [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in values] + [1]
 
 
-def material(color, roughness):
+def material(color, roughness, alpha=1):
     result = bpy.data.materials.new(color)
     result.use_nodes = True
     shader = result.node_tree.nodes["Principled BSDF"]
     shader.inputs["Base Color"].default_value = linear(color)
     shader.inputs["Roughness"].default_value = roughness
+    shader.inputs["Alpha"].default_value = alpha
     return result
 
 
@@ -30,7 +31,7 @@ def add(name, data, location=(0, 0, 0)):
     return result
 
 
-def tube(points, color, radius):
+def tube(points, color, radius, closed=True):
     curve = bpy.data.curves.new("tube", "CURVE")
     curve.dimensions = "3D"
     curve.bevel_depth, curve.bevel_resolution = radius, 12
@@ -38,12 +39,13 @@ def tube(points, color, radius):
     spline.points.add(len(points) - 1)
     for target, point in zip(spline.points, points):
         target.co = (*point, 1)
-    spline.use_cyclic_u = spline.use_smooth = True
+    spline.use_cyclic_u, spline.use_smooth = closed, True
+    curve.use_fill_caps = not closed
     curve.materials.append(material(color, 0.3))
     return add("tube", curve)
 
 
-def sheet(grid, color):
+def sheet(grid, color, alpha):
     n = len(grid[0])
     mesh = bpy.data.meshes.new("sheet")
     faces = [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j)
@@ -57,10 +59,11 @@ def sheet(grid, color):
     welded.free()
     for face in mesh.polygons:
         face.use_smooth = True
-    mesh.materials.append(material(color, 0.45))
+    mesh.materials.append(material(color, 0.45, alpha))
     result = add("sheet", mesh)
-    solid = result.modifiers.new("solid", "SOLIDIFY")
-    solid.thickness, solid.offset = 0.025, 0
+    if alpha == 1:
+        solid = result.modifiers.new("solid", "SOLIDIFY")
+        solid.thickness, solid.offset = 0.025, 0
     return result
 
 
@@ -93,12 +96,13 @@ def main(job):
     scene.cycles.device = "GPU"
     scene.cycles.samples, scene.cycles.use_denoising = job["samples"], True
     scene.render.film_transparent = True
-    scene.render.resolution_x = scene.render.resolution_y = job["pixels"]
+    scene.render.resolution_x, scene.render.resolution_y = job["pixels"]
     scene.view_settings.view_transform = "Standard"  # keep the colors of the palette
 
     for panel in job["panels"]:
         objects = [tube(points, color, job["radius"]) for points, color in panel["tubes"]]
-        objects += [sheet(grid, color) for grid, color in panel["sheets"]]
+        objects += [sheet(grid, color, job.get("alpha", 1)) for grid, color in panel["sheets"]]
+        objects += [tube(points, color, 0.4 * job["radius"], closed=False) for points, color in panel.get("arcs", [])]
         scene.render.filepath = panel["output"]
         bpy.ops.render.render(write_still=True)
         for item in objects:
