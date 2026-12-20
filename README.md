@@ -1,5 +1,6 @@
-Some math notes written in GitHub-friendly markdown, plus accompanying Lean
-formalizations. I use various models (Claude, Gemini, OpenAI) for this.
+These are some math notes written in GitHub-friendly markdown, along with
+figures, animations, and Lean formalizations. I generated and refined these
+notes using a mix of frontier AI models.
 
 | # | Note | Status |
 | :- | :--- | :----- |
