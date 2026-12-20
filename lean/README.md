@@ -21,3 +21,4 @@ The folder [`Saxton`](Saxton/README.md) has code by Cinna Davis that
 | [`Ringel.lean`](Ringel.lean) | [0006 — Ringel's Conjecture for Large Trees](../notes/0006/ringels-conjecture-for-large-trees.md) |
 | [`Tutte.lean`](Tutte.lean) | [0007 — The Tutte Polynomial Detects a Cycle of Length at Least Six](../notes/0007/tutte-polynomial-cycle-six.md) |
 | [`Concordance.lean`](Concordance.lean) | [0008 — The Topological Concordance Order of 12n846](../notes/0008/concordance-order-12n846.md) |
+| [`FourBraid.lean`](FourBraid.lean) | [0009 — The Jones and HOMFLY-PT Unknot Conjectures Coincide on Four-Braids](../notes/0009/four-braid-reduction.md) |

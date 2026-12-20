@@ -24,8 +24,9 @@ For example:
     /notes/0003/metadata.toml
     /notes/0003/paper.pdf
 
-The README.md at the root has a table that links to each to the md file in each
-note (not to its `abstract.md`).
+The README.md at the root has a table of the notes. Each note's title is plain
+text, followed by an `[[md]](…)` link to its md file (not to its `abstract.md`)
+and, if it has a checked-in `paper.pdf`, a `[[pdf]](…)` link to that.
 
 In general when writing code, it is acceptable to assume it is only invoked on
 macOS (no need for cross platform considerations). However all Python scripts

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="308" viewBox="0 0 800 308" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+<title>Three closed four-braids: two unknots and a trefoil</title>
+<path d="M 66.00 66.00 V 96.00 M 66.00 186.00 V 216.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 92.00 66.00 V 96.00 M 92.00 186.00 V 216.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 118.00 66.00 V 96.00 M 118.00 186.00 V 216.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 144.00 66.00 V 96.00 M 144.00 186.00 V 216.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 118.00 96.00 V 126.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 144.00 96.00 V 126.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 66.00 96.00 C 66.00 101.23 68.92 104.57 72.80 107.29" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 85.20 114.71 C 89.08 117.43 92.00 120.77 92.00 126.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 92.00 96.00 C 92.00 111.60 66.00 110.40 66.00 126.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 66.00 126.00 V 156.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 144.00 126.00 V 156.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 92.00 126.00 C 92.00 131.23 94.92 134.57 98.80 137.29" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 111.20 144.71 C 115.08 147.43 118.00 150.77 118.00 156.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 118.00 126.00 C 118.00 141.60 92.00 140.40 92.00 156.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 66.00 156.00 V 186.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 92.00 156.00 V 186.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 118.00 156.00 C 118.00 161.23 120.92 164.57 124.80 167.29" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 137.20 174.71 C 141.08 177.43 144.00 180.77 144.00 186.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 144.00 156.00 C 144.00 171.60 118.00 170.40 118.00 186.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 66.00 216.00 V 254.00 Q 66.00 265.00 77.00 265.00 H 198.00 Q 209.00 265.00 209.00 254.00 V 28.00 Q 209.00 17.00 198.00 17.00 H 77.00 Q 66.00 17.00 66.00 28.00 V 66.00" stroke="#316DCA" stroke-width="3.4"/>
+<path transform="translate(209.00 141.00) rotate(-90.0)" d="M 5.80 0 L -5.22 -4.18 L -5.22 4.18 Z" fill="#316DCA" stroke="none"/>
+<path d="M 92.00 216.00 V 242.00 Q 92.00 253.00 103.00 253.00 H 183.00 Q 194.00 253.00 194.00 242.00 V 40.00 Q 194.00 29.00 183.00 29.00 H 103.00 Q 92.00 29.00 92.00 40.00 V 66.00" stroke="#316DCA" stroke-width="3.4"/>
+<path transform="translate(194.00 141.00) rotate(-90.0)" d="M 5.80 0 L -5.22 -4.18 L -5.22 4.18 Z" fill="#316DCA" stroke="none"/>
+<path d="M 118.00 216.00 V 230.00 Q 118.00 241.00 129.00 241.00 H 168.00 Q 179.00 241.00 179.00 230.00 V 52.00 Q 179.00 41.00 168.00 41.00 H 129.00 Q 118.00 41.00 118.00 52.00 V 66.00" stroke="#316DCA" stroke-width="3.4"/>
+<path transform="translate(179.00 141.00) rotate(-90.0)" d="M 5.80 0 L -5.22 -4.18 L -5.22 4.18 Z" fill="#316DCA" stroke="none"/>
+<path d="M 144.00 216.00 V 220.00 Q 144.00 229.00 153.00 229.00 H 155.00 Q 164.00 229.00 164.00 220.00 V 62.00 Q 164.00 53.00 155.00 53.00 H 153.00 Q 144.00 53.00 144.00 62.00 V 66.00" stroke="#316DCA" stroke-width="3.4"/>
+<path transform="translate(164.00 141.00) rotate(-90.0)" d="M 5.80 0 L -5.22 -4.18 L -5.22 4.18 Z" fill="#316DCA" stroke="none"/>
+<text x="137.50" y="291.00" fill="#6E7781" font-size="15" stroke="none">(a) Unknot, <tspan font-style="italic">w</tspan> = 3</text>
+<path d="M 328.00 66.00 V 96.00 M 328.00 186.00 V 216.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 354.00 66.00 V 96.00 M 354.00 186.00 V 216.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 380.00 66.00 V 96.00 M 380.00 186.00 V 216.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 406.00 66.00 V 96.00 M 406.00 186.00 V 216.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 380.00 96.00 V 126.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 406.00 96.00 V 126.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 328.00 96.00 C 328.00 101.23 330.92 104.57 334.80 107.29" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 347.20 114.71 C 351.08 117.43 354.00 120.77 354.00 126.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 354.00 96.00 C 354.00 111.60 328.00 110.40 328.00 126.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 328.00 126.00 V 156.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 406.00 126.00 V 156.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 354.00 126.00 C 354.00 131.23 356.92 134.57 360.80 137.29" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 373.20 144.71 C 377.08 147.43 380.00 150.77 380.00 156.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 380.00 126.00 C 380.00 141.60 354.00 140.40 354.00 156.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 328.00 156.00 V 186.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 354.00 156.00 V 186.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 406.00 156.00 C 406.00 161.23 403.08 164.57 399.20 167.29" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 386.80 174.71 C 382.92 177.43 380.00 180.77 380.00 186.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 380.00 156.00 C 380.00 171.60 406.00 170.40 406.00 186.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 328.00 216.00 V 254.00 Q 328.00 265.00 339.00 265.00 H 460.00 Q 471.00 265.00 471.00 254.00 V 28.00 Q 471.00 17.00 460.00 17.00 H 339.00 Q 328.00 17.00 328.00 28.00 V 66.00" stroke="#316DCA" stroke-width="3.4"/>
+<path transform="translate(471.00 141.00) rotate(-90.0)" d="M 5.80 0 L -5.22 -4.18 L -5.22 4.18 Z" fill="#316DCA" stroke="none"/>
+<path d="M 354.00 216.00 V 242.00 Q 354.00 253.00 365.00 253.00 H 445.00 Q 456.00 253.00 456.00 242.00 V 40.00 Q 456.00 29.00 445.00 29.00 H 365.00 Q 354.00 29.00 354.00 40.00 V 66.00" stroke="#316DCA" stroke-width="3.4"/>
+<path transform="translate(456.00 141.00) rotate(-90.0)" d="M 5.80 0 L -5.22 -4.18 L -5.22 4.18 Z" fill="#316DCA" stroke="none"/>
+<path d="M 380.00 216.00 V 230.00 Q 380.00 241.00 391.00 241.00 H 430.00 Q 441.00 241.00 441.00 230.00 V 52.00 Q 441.00 41.00 430.00 41.00 H 391.00 Q 380.00 41.00 380.00 52.00 V 66.00" stroke="#316DCA" stroke-width="3.4"/>
+<path transform="translate(441.00 141.00) rotate(-90.0)" d="M 5.80 0 L -5.22 -4.18 L -5.22 4.18 Z" fill="#316DCA" stroke="none"/>
+<path d="M 406.00 216.00 V 220.00 Q 406.00 229.00 415.00 229.00 H 417.00 Q 426.00 229.00 426.00 220.00 V 62.00 Q 426.00 53.00 417.00 53.00 H 415.00 Q 406.00 53.00 406.00 62.00 V 66.00" stroke="#316DCA" stroke-width="3.4"/>
+<path transform="translate(426.00 141.00) rotate(-90.0)" d="M 5.80 0 L -5.22 -4.18 L -5.22 4.18 Z" fill="#316DCA" stroke="none"/>
+<text x="399.50" y="291.00" fill="#6E7781" font-size="15" stroke="none">(b) Unknot, <tspan font-style="italic">w</tspan> = 1</text>
+<path d="M 642.00 66.00 V 96.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 668.00 66.00 V 96.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 590.00 66.00 C 590.00 71.23 592.92 74.57 596.80 77.29" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 609.20 84.71 C 613.08 87.43 616.00 90.77 616.00 96.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 616.00 66.00 C 616.00 81.60 590.00 80.40 590.00 96.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 642.00 96.00 V 126.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 668.00 96.00 V 126.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 590.00 96.00 C 590.00 101.23 592.92 104.57 596.80 107.29" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 609.20 114.71 C 613.08 117.43 616.00 120.77 616.00 126.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 616.00 96.00 C 616.00 111.60 590.00 110.40 590.00 126.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 642.00 126.00 V 156.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 668.00 126.00 V 156.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 590.00 126.00 C 590.00 131.23 592.92 134.57 596.80 137.29" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 609.20 144.71 C 613.08 147.43 616.00 150.77 616.00 156.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 616.00 126.00 C 616.00 141.60 590.00 140.40 590.00 156.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 590.00 156.00 V 186.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 668.00 156.00 V 186.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 616.00 156.00 C 616.00 161.23 618.92 164.57 622.80 167.29" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 635.20 174.71 C 639.08 177.43 642.00 180.77 642.00 186.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 642.00 156.00 C 642.00 171.60 616.00 170.40 616.00 186.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 590.00 186.00 V 216.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 616.00 186.00 V 216.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 642.00 186.00 C 642.00 191.23 644.92 194.57 648.80 197.29" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 661.20 204.71 C 665.08 207.43 668.00 210.77 668.00 216.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 668.00 186.00 C 668.00 201.60 642.00 200.40 642.00 216.00" stroke="#316DCA" stroke-width="3.4"/>
+<path d="M 590.00 216.00 V 254.00 Q 590.00 265.00 601.00 265.00 H 722.00 Q 733.00 265.00 733.00 254.00 V 28.00 Q 733.00 17.00 722.00 17.00 H 601.00 Q 590.00 17.00 590.00 28.00 V 66.00" stroke="#316DCA" stroke-width="3.4"/>
+<path transform="translate(733.00 141.00) rotate(-90.0)" d="M 5.80 0 L -5.22 -4.18 L -5.22 4.18 Z" fill="#316DCA" stroke="none"/>
+<path d="M 616.00 216.00 V 242.00 Q 616.00 253.00 627.00 253.00 H 707.00 Q 718.00 253.00 718.00 242.00 V 40.00 Q 718.00 29.00 707.00 29.00 H 627.00 Q 616.00 29.00 616.00 40.00 V 66.00" stroke="#316DCA" stroke-width="3.4"/>
+<path transform="translate(718.00 141.00) rotate(-90.0)" d="M 5.80 0 L -5.22 -4.18 L -5.22 4.18 Z" fill="#316DCA" stroke="none"/>
+<path d="M 642.00 216.00 V 230.00 Q 642.00 241.00 653.00 241.00 H 692.00 Q 703.00 241.00 703.00 230.00 V 52.00 Q 703.00 41.00 692.00 41.00 H 653.00 Q 642.00 41.00 642.00 52.00 V 66.00" stroke="#316DCA" stroke-width="3.4"/>
+<path transform="translate(703.00 141.00) rotate(-90.0)" d="M 5.80 0 L -5.22 -4.18 L -5.22 4.18 Z" fill="#316DCA" stroke="none"/>
+<path d="M 668.00 216.00 V 220.00 Q 668.00 229.00 677.00 229.00 H 679.00 Q 688.00 229.00 688.00 220.00 V 62.00 Q 688.00 53.00 679.00 53.00 H 677.00 Q 668.00 53.00 668.00 62.00 V 66.00" stroke="#316DCA" stroke-width="3.4"/>
+<path transform="translate(688.00 141.00) rotate(-90.0)" d="M 5.80 0 L -5.22 -4.18 L -5.22 4.18 Z" fill="#316DCA" stroke="none"/>
+<text x="661.50" y="291.00" fill="#6E7781" font-size="15" stroke="none">(c) Trefoil, <tspan font-style="italic">w</tspan> = 5</text>
+</svg>
