@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="185" viewBox="0 0 800 185" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">
+<line x1="95.0" y1="118.0" x2="95.0" y2="42.0" stroke="#316DCA" stroke-width="4"/>
+<line x1="200.0" y1="118.0" x2="200.0" y2="42.0" stroke="#316DCA" stroke-width="4"/>
+<line x1="305.0" y1="118.0" x2="305.0" y2="42.0" stroke="#316DCA" stroke-width="4"/>
+<line x1="95.0" y1="118.0" x2="200.0" y2="118.0" stroke="#BC4C00" stroke-width="4"/>
+<line x1="200.0" y1="118.0" x2="305.0" y2="118.0" stroke="#BC4C00" stroke-width="4"/>
+<circle cx="95.0" cy="118.0" r="6" fill="#6E7781"/>
+<circle cx="200.0" cy="118.0" r="6" fill="#6E7781"/>
+<circle cx="305.0" cy="118.0" r="6" fill="#6E7781"/>
+<circle cx="95.0" cy="42.0" r="6" fill="#6E7781"/>
+<circle cx="200.0" cy="42.0" r="6" fill="#6E7781"/>
+<circle cx="305.0" cy="42.0" r="6" fill="#6E7781"/>
+<text x="75.0" y="80.0" dy=".35em" font-size="15" fill="#316DCA"><tspan font-style="italic">e</tspan><tspan dy="4" font-size="11">1</tspan></text>
+<text x="180.0" y="80.0" dy=".35em" font-size="15" fill="#316DCA"><tspan font-style="italic">e</tspan><tspan dy="4" font-size="11">2</tspan></text>
+<text x="325.0" y="80.0" dy=".35em" font-size="15" fill="#316DCA"><tspan font-style="italic">e</tspan><tspan dy="4" font-size="11">3</tspan></text>
+<text x="147.5" y="138.0" dy=".35em" font-size="15" fill="#BC4C00"><tspan font-style="italic">e</tspan><tspan dy="4" font-size="11">4</tspan></text>
+<text x="252.5" y="138.0" dy=".35em" font-size="15" fill="#BC4C00"><tspan font-style="italic">e</tspan><tspan dy="4" font-size="11">5</tspan></text>
+<text x="200.0" y="169.0" dy=".35em" font-size="15" fill="#6E7781">(a)</text>
+<line x1="490.0" y1="45.0" x2="545.0" y2="120.0" stroke="#6E7781" stroke-width="2"/>
+<line x1="600.0" y1="45.0" x2="545.0" y2="120.0" stroke="#6E7781" stroke-width="2"/>
+<line x1="600.0" y1="45.0" x2="655.0" y2="120.0" stroke="#6E7781" stroke-width="2"/>
+<line x1="710.0" y1="45.0" x2="655.0" y2="120.0" stroke="#6E7781" stroke-width="2"/>
+<line x1="545.0" y1="120.0" x2="655.0" y2="120.0" stroke="#6E7781" stroke-width="2"/>
+<circle cx="490.0" cy="45.0" r="16" fill="#316DCA"/>
+<text x="490.0" y="43.5" dy=".35em" font-size="15" fill="#FFFFFF"><tspan font-style="italic">e</tspan><tspan dy="4" font-size="11">1</tspan></text>
+<circle cx="600.0" cy="45.0" r="16" fill="#316DCA"/>
+<text x="600.0" y="43.5" dy=".35em" font-size="15" fill="#FFFFFF"><tspan font-style="italic">e</tspan><tspan dy="4" font-size="11">2</tspan></text>
+<circle cx="710.0" cy="45.0" r="16" fill="#316DCA"/>
+<text x="710.0" y="43.5" dy=".35em" font-size="15" fill="#FFFFFF"><tspan font-style="italic">e</tspan><tspan dy="4" font-size="11">3</tspan></text>
+<circle cx="545.0" cy="120.0" r="16" fill="#BC4C00"/>
+<text x="545.0" y="118.5" dy=".35em" font-size="15" fill="#FFFFFF"><tspan font-style="italic">e</tspan><tspan dy="4" font-size="11">4</tspan></text>
+<circle cx="655.0" cy="120.0" r="16" fill="#BC4C00"/>
+<text x="655.0" y="118.5" dy=".35em" font-size="15" fill="#FFFFFF"><tspan font-style="italic">e</tspan><tspan dy="4" font-size="11">5</tspan></text>
+<text x="600.0" y="169.0" dy=".35em" font-size="15" fill="#6E7781">(b)</text>
+</svg>

@@ -27,9 +27,11 @@ with $`s(u) \ne s(v)`$. When $`r = 2`$, $`H`$ is an ordinary graph and a weak
 weighting simply separates the endpoints of every edge.
 
 Bennett, Dudek, Frieze, and Helenius [1, Conjecture 1.6] conjectured that every
-$`r`$-uniform hypergraph ($`r \ge 2`$) without isolated edges admits a weak
+$`r`$-uniform hypergraph ($`r \ge 3`$) without isolated edges admits a weak
 weighting from $`\{1, 2, 3\}`$; Kalkowski, Karoński, and Pfender [4, Conjecture
-10] posed the $`3`$-uniform case. We prove the stronger list version.
+10] posed the $`3`$-uniform case. For $`r = 2`$, the same statement is the 1-2-3
+Conjecture for graphs. We prove the stronger list version for every
+$`r \ge 2`$.
 
 **Theorem 1.** *Let $`H = (V, E)`$ be a finite $`r`$-uniform hypergraph
 ($`r \ge 2`$) with no isolated edge. Given a list $`L(e)`$ of three distinct
@@ -151,9 +153,10 @@ in the edge variables, the coefficient of $`x_f`$ is
 
 This vanishes when $`f = e`$ (giving $`r - r = 0`$) and when
 $`e \cap f = \varnothing`$. For every other edge $`f \ne e`$ intersecting $`e`$,
-gives $`1 \le |e \cap f| \le r - 1`$, so the coefficient is nonzero regardless
-of whether $`a_e \in f`$. Thus $`D(\{F_e\})`$ consists precisely of all edges
-$`f \ne e`$ that intersect $`e`$.
+distinctness and $`r`$-uniformity give $`1 \le |e \cap f| \le r - 1`$, so the
+coefficient is nonzero regardless of whether $`a_e \in f`$. Thus
+$`D(\{F_e\})`$ consists precisely of all edges $`f \ne e`$ that intersect
+$`e`$.
 
 Now take any subset $`S \subseteq E^*`$ and write $`D = D(S)`$. For each vertex
 $`v \in V`$, let $`d_S(v)`$ and $`d_D(v)`$ denote the numbers of edges of $`S`$
@@ -319,9 +322,9 @@ real constant—can be satisfied from lists of size $`r`$, provided every
 variable occurs in at most $`r`$ requirements in total. Indeed, delete any
 duplicate singleton requirements (which impose the same condition
 $`x_f \ne 0`$). In any subfamily of $`m`$ remaining requirements involving
-most $`n + 1`$ requirements have size $`1`$ (at most one singleton $`x_f \ne 0`$
-per variable, plus at most the one extra requirement). Counting variable
-occurrences gives
+$`n`$ variables, at most $`n + 1`$ requirements have size $`1`$ (at most one
+singleton $`x_f \ne 0`$ per variable, plus at most the one extra requirement).
+Counting variable occurrences gives
 
 ```math
 2m \le rn + n + 1.
@@ -329,10 +332,11 @@ occurrences gives
 
 Since $`r \ge 3`$ and $`m, n`$ are integers,
 $`2m \le (r + 1)n + 1 \le 2(r - 1)n + 1`$, so $`m \le (r - 1)n`$. By Hall's
-of each variable, we can assign to each requirement a variable appearing in its
-sum so that each variable is assigned at most $`r - 1`$ times. Because every
-coefficient in every requirement's linear part is $`+1`$, the resulting
-monomial in the product of the linear parts cannot cancel with any other term.
+theorem applied to $`r - 1`$ copies of each variable, we can assign to each
+requirement a variable appearing in its sum so that each variable is assigned at
+most $`r - 1`$ times. Because every coefficient in every requirement's linear
+part is $`+1`$, the resulting monomial in the product of the linear parts cannot
+cancel with any other term.
 Alon's Combinatorial Nullstellensatz [3, Theorem 1.2] therefore yields valid
 labels from lists of size $`r`$.
 
@@ -399,22 +403,38 @@ This contradicts the failure of $`R`$ and proves Theorem 3. $`\square`$
 
 ## Lean formalization
 
-**Status:** Partial (Theorem 1 is completely proved with no `sorry`; Theorems 2
-and 3 and the sharpness constructions are not formalized).
+**Status:** Complete (verified end-to-end with no `sorry`).
 
-[`lean/Hypergraph123.lean`](../../lean/Hypergraph123.lean) proves Theorem 1
-(`weak_list123`) using the affine forms lemma from
-[`lean/Antimagic.lean`](../../lean/Antimagic.lean) and the permanent theorem in
-[`lean/Saxton`](../../lean/Saxton).
+[`lean/WeakWeighting.lean`](../../lean/WeakWeighting.lean) proves Theorem 1
+(`weak_list123`), Theorem 2 (`weak_offsets`), Theorem 3 (`weak_signed`), and
+Lemma 2 (`minimal_failing_disjoint`), together with the three constructions
+that show the list sizes are sharp: the twin $`6`$-cycle
+(`weak_list123_sharp`), the star (`weak_offsets_sharp`), and the four-uniform
+gadget (`weak_signed_sharp`). It uses the affine forms lemma from
+[`lean/Antimagic.lean`](../../lean/Antimagic.lean), the permanent theorem in
+[`lean/Saxton`](../../lean/Saxton), and the reductions in
+[`lean/Hypergraph123.lean`](../../lean/Hypergraph123.lean).
 
 ```lean
-/-- The weak 1-2-3 conjecture for uniform hypergraphs with no isolated edge.
-Every edge may have its own list of three distinct positive real numbers. -/
-theorem weak_list123 (hr : 2 ≤ r)
-    (uniform : ∀ e ∈ H.edgeSet, e.ncard = r)
+/-- Theorem 1. -/
+theorem weak_list123 (hr : 2 ≤ r) (uniform : ∀ e ∈ H.edgeSet, e.ncard = r)
     (notIsolated : ∀ e ∈ H.edgeSet, ∃ f, e ≠ f ∧ H.EAdj e f)
     (L : H.edgeSet → Finset ℝ) (length : ∀ e, 2 < #(L e))
     (pos : ∀ e, ∀ t ∈ L e, 0 < t) :
+    ∃ x : H.edgeSet → ℝ, (∀ e, x e ∈ L e) ∧
+      ∀ e ∈ H.edgeSet, ∃ u ∈ e, ∃ v ∈ e, color H x u ≠ color H x v
+
+/-- Theorem 2, upper bound. -/
+theorem weak_offsets (hr : 2 ≤ r) (uniform : ∀ e ∈ H.edgeSet, e.ncard = r)
+    (notIsolated : ∀ e ∈ H.edgeSet, ∃ f, e ≠ f ∧ H.EAdj e f) (b : α → ℝ)
+    (L : H.edgeSet → Finset ℝ) (length : ∀ e, r < #(L e)) :
+    ∃ x : H.edgeSet → ℝ, (∀ e, x e ∈ L e) ∧
+      ∀ e ∈ H.edgeSet, ∃ u ∈ e, ∃ v ∈ e, b u + color H x u ≠ b v + color H x v
+
+/-- Theorem 3, upper bound. -/
+theorem weak_signed (hr : 3 ≤ r) (uniform : ∀ e ∈ H.edgeSet, e.ncard = r)
+    (notIsolated : ∀ e ∈ H.edgeSet, ∃ f, e ≠ f ∧ H.EAdj e f)
+    (L : H.edgeSet → Finset ℝ) (length : ∀ e, r ≤ #(L e)) :
     ∃ x : H.edgeSet → ℝ, (∀ e, x e ∈ L e) ∧
       ∀ e ∈ H.edgeSet, ∃ u ∈ e, ∃ v ∈ e, color H x u ≠ color H x v
 ```

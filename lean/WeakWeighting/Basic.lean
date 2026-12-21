@@ -106,7 +106,8 @@ instance [DecidableEq E] (e : E) : DecidablePred (Inc F e) :=
 /-- The labels that the test on edge `e` depends on. -/
 def vars [Fintype E] [DecidableEq E] (e : E) : Finset E := {f | Inc F e f}
 
-@[simp] theorem mem_vars [Fintype E] [DecidableEq E] {e f : E} : f ∈ vars F e ↔ Inc F e f := by simp [vars]
+@[simp] theorem mem_vars [Fintype E] [DecidableEq E] {e f : E} : f ∈ vars F e ↔ Inc F e f := by
+  simp [vars]
 
 /-- The vertex sums, shifted by the offsets `b`, are not constant on edge `e`. -/
 def Good [Fintype E] (b : V → ℝ) (x : E → ℝ) (e : E) : Prop :=
@@ -119,7 +120,8 @@ theorem incidentSum_sub [Fintype E] (x y : E → ℝ) (v : V) :
   split <;> simp
 
 /-- Changing the labels of edges that miss `e` shifts every sum on `e` by the same amount. -/
-theorem incidentSum_sub_of_agree [Fintype E] {e : E} {x y : E → ℝ} (h : ∀ f, Inc F e f → x f = y f)
+theorem incidentSum_sub_of_agree [Fintype E] {e : E} {x y : E → ℝ}
+    (h : ∀ f, Inc F e f → x f = y f)
     {u : V} (hu : u ∈ F e) : incidentSum F y u - incidentSum F x u = y e - x e := by
   rw [incidentSum_sub, sum_eq_single e]
   · simp [hu]
@@ -130,7 +132,8 @@ theorem incidentSum_sub_of_agree [Fintype E] {e : E} {x y : E → ℝ} (h : ∀ 
     · rfl
   · simp
 
-theorem good_congr [Fintype E] (b : V → ℝ) {e : E} {x y : E → ℝ} (h : ∀ f, Inc F e f → x f = y f) :
+theorem good_congr [Fintype E] (b : V → ℝ) {e : E} {x y : E → ℝ}
+    (h : ∀ f, Inc F e f → x f = y f) :
     Good F b x e → Good F b y e := by
   rintro ⟨u, hu, v, hv, huv⟩
   refine ⟨u, hu, v, hv, fun heq ↦ huv ?_⟩
@@ -138,7 +141,8 @@ theorem good_congr [Fintype E] (b : V → ℝ) {e : E} {x y : E → ℝ} (h : �
   have h2 := incidentSum_sub_of_agree F h hv
   linarith
 
-theorem good_dependsOn [Fintype E] [DecidableEq E] (b : V → ℝ) (e : E) : DependsOn (fun x ↦ Good F b x e) (vars F e) :=
+theorem good_dependsOn [Fintype E] [DecidableEq E] (b : V → ℝ) (e : E) :
+    DependsOn (fun x ↦ Good F b x e) (vars F e) :=
   fun _ _ h ↦ good_congr F b fun f hf ↦ h f ((mem_vars F).mpr hf)
 
 theorem incidentSum_update [Fintype E] [DecidableEq E] (x : E → ℝ) (f : E) (t : ℝ) (v : V) :
@@ -151,7 +155,8 @@ theorem incidentSum_update [Fintype E] [DecidableEq E] (x : E → ℝ) (f : E) (
   · simp
 
 /-- A label that meets edge `e` without containing it can spoil the test for one value. -/
-theorem good_oneBad [Fintype E] [DecidableEq E] (b : V → ℝ) {e f : E} (hmeet : (F e ∩ F f).Nonempty) (hsub : ¬ F e ⊆ F f) :
+theorem good_oneBad [Fintype E] [DecidableEq E] (b : V → ℝ) {e f : E}
+    (hmeet : (F e ∩ F f).Nonempty) (hsub : ¬ F e ⊆ F f) :
     OneBad (fun x ↦ Good F b x e) f := by
   intro x t t' ht ht'
   obtain ⟨u, hu⟩ := hmeet
@@ -169,21 +174,24 @@ theorem not_subset_of_ne {r : ℕ} (inj : Function.Injective F) (size : ∀ e, #
     {e f : E} (hne : e ≠ f) : ¬ F e ⊆ F f := fun h ↦
   hne (inj (eq_of_subset_of_card_le h (by rw [size, size])))
 
-theorem good_oneBad_of_inc [Fintype E] [DecidableEq E] {r : ℕ} (inj : Function.Injective F) (size : ∀ e, #(F e) = r)
+theorem good_oneBad_of_inc [Fintype E] [DecidableEq E] {r : ℕ} (inj : Function.Injective F)
+    (size : ∀ e, #(F e) = r)
     (b : V → ℝ) (e : E) : ∀ f ∈ vars F e, OneBad (fun x ↦ Good F b x e) f := fun _ hf ↦
   good_oneBad F b ((mem_vars F).mp hf).2 (not_subset_of_ne F inj size ((mem_vars F).mp hf).1)
 
 /-- Pairwise disjoint edges meet a given edge in at most its size of vertices in total. -/
-theorem sum_card_inter_le (R : Finset E) (hR : ∀ e ∈ R, ∀ f ∈ R, e ≠ f → Disjoint (F e) (F f))
-    (g : E) : ∑ e ∈ R, #(F e ∩ F g) ≤ #(F g) := by
+theorem sum_card_inter_le (R : Finset E)
+    (hR : ∀ e ∈ R, ∀ f ∈ R, e ≠ f → Disjoint (F e) (F f)) (g : E) :
+    ∑ e ∈ R, #(F e ∩ F g) ≤ #(F g) := by
   classical
   rw [← card_biUnion]
   · exact card_le_card (biUnion_subset.mpr fun _ _ ↦ inter_subset_right)
   · intro e he f hf hne
     exact (hR e he f hf hne).mono inter_subset_left inter_subset_left
 
-theorem card_meet_le (R : Finset E) (hR : ∀ e ∈ R, ∀ f ∈ R, e ≠ f → Disjoint (F e) (F f))
-    (g : E) : #{e ∈ R | (F e ∩ F g).Nonempty} ≤ #(F g) := by
+theorem card_meet_le (R : Finset E)
+    (hR : ∀ e ∈ R, ∀ f ∈ R, e ≠ f → Disjoint (F e) (F f)) (g : E) :
+    #{e ∈ R | (F e ∩ F g).Nonempty} ≤ #(F g) := by
   classical
   refine le_trans ?_ (sum_card_inter_le F R hR g)
   rw [card_eq_sum_ones, sum_filter]
@@ -207,10 +215,30 @@ theorem card_verts (e : H.edgeSet) : #(verts H e) = e.val.ncard :=
 theorem verts_injective : Function.Injective (verts H) :=
   fun _ _ h ↦ Subtype.ext (Set.Finite.toFinset_inj.mp h)
 
-open scoped Classical in
-theorem incidentSum_verts [Fintype α] (x : H.edgeSet → ℝ) (v : α) :
-    incidentSum (verts H) x v = color H x v := by
-  simp [incidentSum, color]
+theorem incidentSum_verts [Fintype α] [DecidableEq α] [Fintype H.edgeSet] (x : H.edgeSet → ℝ)
+    (v : α) : incidentSum (verts H) x v = color H x v := by
+  rw [incidentSum, color]
+  convert Fintype.sum_equiv (Equiv.refl _) _ _ fun e ↦ ?_
+  simp only [Equiv.refl_apply]
+  classical
+  exact if_congr (mem_verts H) rfl rfl
+
+theorem good_verts_iff [Fintype α] [DecidableEq α] [Fintype H.edgeSet] (b : α → ℝ)
+    (x : H.edgeSet → ℝ)
+    (e : H.edgeSet) :
+    Good (verts H) b x e ↔ ∃ u ∈ e.val, ∃ v ∈ e.val, b u + color H x u ≠ b v + color H x v := by
+  simp only [Good, mem_verts, incidentSum_verts]
+
+theorem exists_inc_verts [DecidableEq α]
+    (notIsolated : ∀ e ∈ H.edgeSet, ∃ f, e ≠ f ∧ H.EAdj e f) (e : H.edgeSet) :
+    ∃ f, Inc (verts H) e f := by
+  obtain ⟨f, hne, hadj⟩ := notIsolated e.val e.prop
+  obtain ⟨v, hve, hvf⟩ := hadj.2.2
+  exact ⟨⟨f, hadj.2.1⟩, fun h ↦ hne (congrArg Subtype.val h), v, by simp [hve, hvf]⟩
+
+theorem card_verts_eq {r : ℕ} (uniform : ∀ e ∈ H.edgeSet, e.ncard = r) (e : H.edgeSet) :
+    #(verts H e) = r := by
+  rw [card_verts, uniform e.val e.prop]
 
 end Hyper
 
@@ -232,15 +260,52 @@ theorem toEdge_bijective (inj : Function.Injective F) : Function.Bijective (toEd
   exact Finset.coe_injective (congrArg Subtype.val h)
 
 /-- The vertex sums of `ofFamily F` are those of the family. -/
-theorem color_ofFamily [Fintype α] [DecidableEq α] [Fintype E] (inj : Function.Injective F) (x : (ofFamily F).edgeSet → ℝ) (v : α) :
+theorem color_ofFamily [Fintype α] [DecidableEq α] [Fintype E] (inj : Function.Injective F)
+    (x : (ofFamily F).edgeSet → ℝ) (v : α) :
     color (ofFamily F) x v = incidentSum F (fun i ↦ x (toEdge F i)) v := by
   classical
   rw [color, incidentSum]
   refine (Fintype.sum_bijective (toEdge F) (toEdge_bijective F inj) _ _ fun i ↦ ?_).symm
   simp [toEdge]
 
-theorem mem_ofFamily_edgeSet {e : Set α} : e ∈ (ofFamily F).edgeSet ↔ ∃ i, (F i : Set α) = e :=
+theorem mem_ofFamily_edgeSet {e : Set α} :
+    e ∈ (ofFamily F).edgeSet ↔ ∃ i, (F i : Set α) = e :=
   Iff.rfl
+
+theorem uniform_ofFamily {r : ℕ} (size : ∀ i, #(F i) = r) :
+    ∀ e ∈ (ofFamily F).edgeSet, e.ncard = r := by
+  rintro _ ⟨i, rfl⟩
+  rw [Set.ncard_coe_finset, size]
+
+theorem notIsolated_ofFamily [DecidableEq α] (inj : Function.Injective F)
+    (h : ∀ i, ∃ j, Inc F i j) : ∀ e ∈ (ofFamily F).edgeSet, ∃ f, e ≠ f ∧ (ofFamily F).EAdj e f := by
+  rintro _ ⟨i, rfl⟩
+  obtain ⟨j, hne, v, hv⟩ := h i
+  obtain ⟨hvi, hvj⟩ := mem_inter.mp hv
+  refine ⟨F j, fun h ↦ hne (inj (Finset.coe_injective h)), ⟨i, rfl⟩, ⟨j, rfl⟩, v, ?_, ?_⟩
+  · exact mem_coe.mpr hvi
+  · exact mem_coe.mpr hvj
+
+/-- The tests of `ofFamily F` are those of the family. -/
+theorem good_ofFamily [Fintype α] [DecidableEq α] [Fintype E] (inj : Function.Injective F)
+    (b : α → ℝ) (x : (ofFamily F).edgeSet → ℝ) (i : E) :
+    (∃ u ∈ (F i : Set α), ∃ v ∈ (F i : Set α),
+      b u + color (ofFamily F) x u ≠ b v + color (ofFamily F) x v) ↔
+      Good F b (fun i ↦ x (toEdge F i)) i := by
+  simp only [Good, mem_coe, color_ofFamily F inj]
+
+/-- A family in which every choice from the lists fails some test gives a hypergraph in which
+every choice from the lists fails some test. -/
+theorem fails_ofFamily [Fintype α] [DecidableEq α] [Fintype E] (inj : Function.Injective F)
+    (b : α → ℝ) (L : E → Finset ℝ) (h : ∀ y : E → ℝ, (∀ i, y i ∈ L i) → ∃ i, ¬ Good F b y i) :
+    ¬ ∃ x : (ofFamily F).edgeSet → ℝ,
+      (∀ e, x e ∈ L ((Equiv.ofBijective _ (toEdge_bijective F inj)).symm e)) ∧
+      ∀ e ∈ (ofFamily F).edgeSet, ∃ u ∈ e, ∃ v ∈ e,
+        b u + color (ofFamily F) x u ≠ b v + color (ofFamily F) x v := by
+  rintro ⟨x, hx, hgood⟩
+  obtain ⟨i, hi⟩ := h (fun i ↦ x (toEdge F i)) fun i ↦ by
+    simpa using hx (toEdge F i)
+  exact hi ((good_ofFamily F inj b x i).mp (hgood _ ⟨i, rfl⟩))
 
 end Family
 

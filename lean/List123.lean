@@ -6,6 +6,7 @@ Authors: Philip Rideout
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.Basic.Real.Basic
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import Mathlib.Combinatorics.SimpleGraph.Copy
 import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
@@ -19,12 +20,18 @@ Let `G` be a finite simple graph with no connected component isomorphic to `K₂
 have a list of three distinct real numbers. Bartnicki, Grytczuk, and Niwczyk (2009) conjectured
 that one can choose a label from each list such that adjacent vertices have different sums of
 incident labels. This file proves it as `list123`, and with a fixed offset at every vertex as
-`list123_with_offsets`.
+`list123_with_offsets`. Theorem 3 of Note 0003, `list123_clawFree`, generalizes the latter from line
+graphs to claw-free graphs without isolated vertices, with arbitrary nonzero weights.
 
 By the Combinatorial Nullstellensatz, it is enough that the product of the differences of the sums
-at the two ends of every edge contains a monomial with all exponents at most two. This is
-`exists_cubeFree_monomial`. The proof uses Cinna Davis's formalization of the Saxton–Yu permanent
-conjecture, which is in the folder `Saxton`.
+at the two ends of every edge contains a monomial with all exponents at most two
+(`exists_choice_of_coeff`). This is `exists_cubeFree_monomial`. For any matrix with symmetric
+support and no zero row, `exists_coeff` finds such a monomial if every column has at most two
+nonzero entries in any set of rows whose pairwise entries vanish. For a claw-free graph, this
+says that no vertex has three pairwise nonadjacent neighbors.
+
+The proof uses Cinna Davis's formalization of the Saxton–Yu permanent conjecture, which is in the
+folder `Saxton`.
 
 The rows of a matrix `A : E → E → ℝ` are linear forms, and `Saxton.weight (flip A) d D R` is the
 coefficient of the monomial with exponents `d` in the product of the rows `R`, restricted to the
@@ -186,6 +193,45 @@ private theorem combine (m : Finset E) (D : Finset E)
         sum_congr rfl (fun i hi ↦ by rw [outD i hi])]
     exact mul_ne_zero h₂ h₁
 
+omit [DecidableEq E] in
+/-- Let `A` have symmetric support and no zero row. Suppose that every column has at most two
+nonzero entries in any set of rows whose pairwise entries all vanish. Then the product of the
+linear forms given by the rows contains a monomial with all exponents at most two. -/
+private theorem exists_coeff (symm : ∀ i j, A i j ≠ 0 → A j i ≠ 0) (row : ∀ i, ∃ j, A i j ≠ 0)
+    (sparse : ∀ m : Finset E, (∀ i ∈ m, ∀ j ∈ m, A i j = 0) →
+      ∀ j, #{i ∈ m | A i j ≠ 0} ≤ 2) :
+    ∃ d : E →₀ ℕ, d.degree = Fintype.card E ∧ (∀ j, d j ≤ 2) ∧
+      (∏ i, ∑ j, C (A i j) * X j).coeff d ≠ 0 := by
+  classical
+  obtain ⟨m, hm, hall⟩ := split_rows A symm
+  refine combine A m (hits A univ m) (fun j hj i hi ↦ ?_)
+    (sparse_weight A (fun i hi ↦ ?_) (sparse m hm)) (hall_weight A hall)
+  · exact by_contra fun h ↦ (mem_sdiff.mp hj).2 (in_hits.mpr ⟨mem_univ _, i, hi, h⟩)
+  · obtain ⟨j, h⟩ := row i
+    exact ⟨j, in_hits.mpr ⟨mem_univ _, i, hi, h⟩, h⟩
+
+omit [DecidableEq E] in
+/-- By the Combinatorial Nullstellensatz, such a monomial gives a choice from lists of three
+reals that makes every affine form `∑ j, A i j * y j + b i` nonzero. -/
+private theorem exists_choice_of_coeff (b : E → ℝ) {d : E →₀ ℕ}
+    (hd : d.degree = Fintype.card E) (hb : ∀ j, d j ≤ 2)
+    (hn : (∏ i, ∑ j, C (A i j) * X j).coeff d ≠ 0)
+    (L : E → Finset ℝ) (hL : ∀ j, #(L j) = 3) :
+    ∃ y : E → ℝ, (∀ j, y j ∈ L j) ∧ ∀ i, ∑ j, A i j * y j + b i ≠ 0 := by
+  classical
+  let P := affinePoly A b univ univ
+  have hp : P.coeff d ≠ 0 := by
+    unfold P
+    rw [affine_top A b univ univ hd]
+    exact hn
+  have ht : P.totalDegree = d.degree :=
+    le_antisymm ((deg_affine _ _ _ _).trans_eq hd.symm) (le_totalDegree (mem_support_iff.mpr hp))
+  obtain ⟨y, hy, hz⟩ := combinatorial_nullstellensatz_exists_eval_ne_zero P d hp ht L
+    fun j ↦ (hb j).trans_lt (by rw [hL j]; decide)
+  refine ⟨y, hy, fun i ↦ ?_⟩
+  simp only [P, affinePoly, map_prod, prod_ne_zero_iff] at hz
+  simpa [col, flip] using hz i (mem_univ i)
+
 end LinearForms
 
 section Differences
@@ -289,17 +335,11 @@ theorem exists_cubeFree_monomial [Fintype G.edgeSet]
     ∃ d : G.edgeSet →₀ ℕ, d.degree = Fintype.card G.edgeSet ∧ (∀ e, d e ≤ 2) ∧
       (∏ e : G.edgeSet, ∑ f : G.edgeSet, C (differenceCoeff e f) * X f).coeff d ≠ 0 := by
   classical
-  obtain ⟨m, hm, hall⟩ := split_rows (differenceCoeff (G := G)) fun e f hef ↦ by
-    obtain ⟨hne, v, hve, hvf⟩ := (differenceCoeff_ne_zero e f).mp hef
+  refine exists_coeff differenceCoeff (fun e f hef ↦ ?_) (fun e ↦ ?_) card_filter_le_two
+  · obtain ⟨hne, v, hve, hvf⟩ := (differenceCoeff_ne_zero e f).mp hef
     exact (differenceCoeff_ne_zero f e).mpr ⟨hne.symm, v, hvf, hve⟩
-  refine combine differenceCoeff m (hits differenceCoeff univ m) ?_
-    (sparse_weight differenceCoeff ?_ (card_filter_le_two m hm)) (hall_weight differenceCoeff hall)
-  · intro f hf e he
-    exact by_contra fun h ↦ (mem_sdiff.mp hf).2 (in_hits.mpr ⟨mem_univ _, e, he, h⟩)
-  · intro e he
-    obtain ⟨f, hf⟩ := exists_edge_meeting hG e
-    have h := (differenceCoeff_ne_zero e f).mpr hf
-    exact ⟨f, in_hits.mpr ⟨mem_univ _, e, he, h⟩, h⟩
+  · obtain ⟨f, hf⟩ := exists_edge_meeting hG e
+    exact ⟨f, (differenceCoeff_ne_zero e f).mpr hf⟩
 
 end Differences
 
@@ -314,15 +354,8 @@ theorem list123_with_offsets {V : Type} [Fintype V] (G : SimpleGraph V) [Decidab
   classical
   obtain ⟨d, hd, hb, hn⟩ := exists_cubeFree_monomial hG
   let c (e : G.edgeSet) := b e.val.out.1 - b e.val.out.2
-  let P := affinePoly differenceCoeff c univ univ
-  have hp : P.coeff d ≠ 0 := by
-    unfold P
-    rw [affine_top differenceCoeff c univ univ hd]
-    exact hn
-  have ht : P.totalDegree = d.degree :=
-    le_antisymm ((deg_affine _ _ _ _).trans_eq hd.symm) (le_totalDegree (mem_support_iff.mpr hp))
-  obtain ⟨y, hy, hz⟩ := combinatorial_nullstellensatz_exists_eval_ne_zero P d hp ht (fun e ↦ L e)
-    fun e ↦ (hb e).trans_lt (by rw [hL e e.property]; decide)
+  obtain ⟨y, hy, hz⟩ := exists_choice_of_coeff differenceCoeff c hd hb hn (fun e ↦ L e)
+    fun e ↦ hL e e.property
   let x (e : Sym2 V) : ℝ := if h : e ∈ G.edgeSet then y ⟨e, h⟩ else 0
   have hx (e : G.edgeSet) : x e = y e := dite_eq_left e.property
   have hs (v : V) :
@@ -331,9 +364,7 @@ theorem list123_with_offsets {V : Type} [Fintype V] (G : SimpleGraph V) [Decidab
     exact sum_congr rfl fun e _ ↦ by rw [hx]
   have key (e : G.edgeSet) : b e.val.out.1 + ∑ f ∈ G.incidenceFinset e.val.out.1, x f ≠
       b e.val.out.2 + ∑ f ∈ G.incidenceFinset e.val.out.2, x f := by
-    have h : (∑ f, differenceCoeff e f * y f) + c e ≠ 0 := by
-      simp only [P, affinePoly, map_prod, prod_ne_zero_iff] at hz
-      simpa [col, flip] using hz e (mem_univ e)
+    have h := hz e
     simp only [differenceCoeff, c, sub_mul, ite_mul, one_mul, zero_mul, sum_sub_distrib] at h
     rw [hs, hs]
     intro he
@@ -355,5 +386,52 @@ theorem list123 {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     ∃ x : Sym2 V → ℝ, (∀ e ∈ G.edgeSet, x e ∈ L e) ∧ ∀ u v, G.Adj u v →
       ∑ e ∈ G.incidenceFinset u, x e ≠ ∑ e ∈ G.incidenceFinset v, x e := by
   simpa using list123_with_offsets G hG L hL 0
+
+/-- **Theorem 3.** Let `H` be a finite claw-free graph without isolated vertices, with a list of
+three real numbers at every vertex. For any forbidden real `c v` at every vertex `v`, and any
+nonzero real weight `w v u` for every ordered pair of adjacent vertices, one can choose a label
+from each list so that no weighted sum `∑ w v u * x u` over the neighbors `u` of `v` equals `c v`.
+(Theorem 2 is the case of a line graph, with weights `±1`.) -/
+theorem list123_clawFree {V : Type} [Fintype V] (H : SimpleGraph V) [DecidableRel H.Adj]
+    (claw : ¬ completeBipartiteGraph (Fin 1) (Fin 3) ⊴ H) (isolated : ∀ v, ¬ H.IsIsolated v)
+    (L : V → Finset ℝ) (hL : ∀ v, #(L v) = 3) (c : V → ℝ)
+    (w : V → V → ℝ) (hw : ∀ v u, H.Adj v u → w v u ≠ 0) :
+    ∃ x : V → ℝ, (∀ v, x v ∈ L v) ∧ ∀ v, ∑ u ∈ H.neighborFinset v, w v u * x u ≠ c v := by
+  classical
+  let A (v u : V) : ℝ := if H.Adj v u then w v u else 0
+  have hA (v u : V) : A v u ≠ 0 ↔ H.Adj v u := by
+    by_cases h : H.Adj v u <;> simp [A, h, hw]
+  obtain ⟨d, hd, hb, hn⟩ := exists_coeff A
+    (fun v u h ↦ (hA u v).mpr ((hA v u).mp h).symm)
+    (fun v ↦ by
+      obtain ⟨u, hu⟩ := not_forall_not.mp (isolated v)
+      exact ⟨u, (hA v u).mpr hu⟩)
+    fun m hm u ↦ by
+      -- Three pairwise nonadjacent neighbors of `u` would form a claw.
+      by_contra! h
+      obtain ⟨a, b, e, ha, hb, he, hab, hae, hbe⟩ := two_lt_card_iff.mp h
+      simp only [mem_filter, hA] at ha hb he
+      have no {i j : V} (hi : i ∈ m) (hj : j ∈ m) : ¬ H.Adj i j := fun hij ↦
+        (hA i j).mpr hij (hm i hi j hj)
+      let f : Fin 1 ⊕ Fin 3 → V := Sum.elim (fun _ ↦ u) ![a, b, e]
+      have hg : Function.Injective ![a, b, e] := by
+        intro i j hij
+        fin_cases i <;> fin_cases j <;> simp_all
+      have hf : Function.Injective f :=
+        Function.Injective.sumElim (Function.injective_of_subsingleton _) hg fun _ i ↦ by
+          fin_cases i <;> simp [ha.2.ne', hb.2.ne', he.2.ne']
+      refine claw ⟨⟨⟨f, hf⟩, fun {p q} ↦ ?_⟩⟩
+      rcases p with i | i <;> rcases q with j | j
+      · simp [f, completeBipartiteGraph]
+      · fin_cases j <;> simp [f, completeBipartiteGraph, ha.2.symm, hb.2.symm, he.2.symm]
+      · fin_cases i <;> simp [f, completeBipartiteGraph, ha.2, hb.2, he.2]
+      · fin_cases i <;> fin_cases j <;>
+          simp [f, completeBipartiteGraph, no ha.1 hb.1, no ha.1 he.1, no hb.1 ha.1,
+            no hb.1 he.1, no he.1 ha.1, no he.1 hb.1]
+  obtain ⟨x, hx, hz⟩ := exists_choice_of_coeff A (fun v ↦ -c v) hd hb hn L hL
+  refine ⟨x, hx, fun v h ↦ hz v ?_⟩
+  have : ∑ u, A v u * x u = ∑ u ∈ H.neighborFinset v, w v u * x u := by
+    simp [A, ite_mul, sum_ite, neighborFinset_eq_filter]
+  rw [this, h, add_neg_cancel]
 
 end LittleGrasshopper

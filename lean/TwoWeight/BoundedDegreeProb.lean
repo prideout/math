@@ -3,14 +3,8 @@ Copyright (c) 2026 Philip Rideout. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Philip Rideout
 -/
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # Two local lemmas for fair coins
@@ -84,18 +78,13 @@ theorem card_inter_le {B C : Finset (ι → Bool)} {P : Finset ι} {c : ℝ}
       exact ⟨(hC ω' ω fun i hi ↦ (h i hi).symm).mp (mem_inter.mp hω').2,
         fun i hi ↦ (h i hi).symm⟩
   have hpos : (0 : ℝ) < 2 ^ #P := by positivity
-  have : (2 : ℝ) ^ #P * #(B ∩ C) ≤ 2 ^ #P * (c * #C) := by
-    have := sum_le_sum fun ω (_ : ω ∈ C) ↦ hB ω
-    rw [sum_const, nsmul_eq_mul] at this
-    have key' : ((∑ ω ∈ C, #(B ∩ fiber P ω) : ℕ) : ℝ) = 2 ^ #P * #(B ∩ C) := by
-      rw [key]
-      push_cast
-      ring
-    push_cast at key'
-    linarith
+  have h1 := sum_le_sum fun ω (_ : ω ∈ C) ↦ hB ω
+  rw [sum_const, nsmul_eq_mul] at h1
+  have key' : (∑ ω ∈ C, (#(B ∩ fiber P ω) : ℝ)) = 2 ^ #P * #(B ∩ C) := by exact_mod_cast key
+  have : (2 : ℝ) ^ #P * #(B ∩ C) ≤ 2 ^ #P * (c * #C) := by linarith
   exact le_of_mul_le_mul_left this hpos
 
-variable {κ : Type*} [DecidableEq κ]
+variable {κ : Type*}
 
 /-- The outcomes that avoid every event `B j` with `j ∈ S`. -/
 def good (B : κ → Finset (ι → Bool)) (S : Finset κ) : Finset (ι → Bool) :=
@@ -107,7 +96,7 @@ theorem good_anti (B : κ → Finset (ι → Bool)) {S T : Finset κ} (h : S ⊆
   simp only [good, mem_filter, mem_univ, true_and] at hω ⊢
   exact fun j hj ↦ hω j (h hj)
 
-theorem card_good_insert (B : κ → Finset (ι → Bool)) (S : Finset κ) (j : κ) :
+theorem card_good_insert [DecidableEq κ] (B : κ → Finset (ι → Bool)) (S : Finset κ) (j : κ) :
     (#(good B (insert j S)) : ℝ) = #(good B S) - #(B j ∩ good B S) := by
   have h : good B (insert j S) = good B S \ (B j ∩ good B S) := by
     ext ω
@@ -135,6 +124,7 @@ theorem good_nonempty_of (B : κ → Finset (ι → Bool)) (T : Finset κ) (y : 
     (hy : ∀ j ∈ T, y j < 1)
     (h : ∀ S ⊆ T, ∀ j ∈ T, j ∉ S → (#(B j ∩ good B S) : ℝ) ≤ y j * #(good B S)) :
     (good B T).Nonempty := by
+  classical
   suffices ∀ S ⊆ T, 0 < #(good B S) from card_pos.mp (this T subset_rfl)
   intro S
   induction S using Finset.induction_on with
@@ -163,6 +153,7 @@ theorem exists_good_symm (T : Finset κ) (B : κ → Finset (ι → Bool)) (W P 
     (hdisj : ∀ i ∈ T, ∀ j ∈ T, j ≠ i → j ∉ N i → Disjoint (W j) (P i))
     (hx0 : 0 ≤ x) (hx1 : x < 1) (hp : p ≤ x * (1 - x) ^ Δ) :
     (good B T).Nonempty := by
+  classical
   have claim : ∀ S ⊆ T, ∀ i ∈ T, i ∉ S → (#(B i ∩ good B S) : ℝ) ≤ x * #(good B S) := by
     intro S
     induction S using Finset.strongInduction with
@@ -186,13 +177,13 @@ theorem exists_good_symm (T : Finset κ) (B : κ → Finset (ι → Bool)) (W P 
         have hUS₁ : U ⊆ S₁ := (subset_insert j U).trans hU
         obtain ⟨hjS, hjN⟩ := mem_filter.mp hjS₁
         have hRS : S₂ ∪ U ⊂ S := by
-          refine ssubset_iff_subset_ne.mpr ⟨union_subset (filter_subset _ _)
+          refine Finset.ssubset_iff_subset_ne.mpr ⟨union_subset (filter_subset _ _)
             (hUS₁.trans (filter_subset _ _)), fun h ↦ ?_⟩
           rw [← h] at hjS
           rcases mem_union.mp hjS with h' | h'
           · exact (mem_filter.mp h').2 hjN
           · exact hjU h'
-        have hjR : j ∉ S₂ ∪ U := fun h ↦ (ssubset_iff_subset_ne.mp hRS).2 (by
+        have hjR : j ∉ S₂ ∪ U := fun h ↦ (Finset.ssubset_iff_subset_ne.mp hRS).2 (by
           rcases mem_union.mp h with h' | h'
           · exact absurd hjN (mem_filter.mp h').2
           · exact absurd h' hjU)
@@ -203,8 +194,7 @@ theorem exists_good_symm (T : Finset κ) (B : κ → Finset (ι → Bool)) (W P 
         have := ihU hUS₁
         have h1x : 0 ≤ 1 - x := by linarith
         nlinarith
-    have hS : S₂ ∪ S₁ = S := filter_union_filter_neg_eq _ _ |>.symm.trans
-      (by rw [union_comm]) |>.symm
+    have hS : S₂ ∪ S₁ = S := by rw [union_comm]; exact filter_union_filter_not_eq _ _
     have hc := chain S₁ subset_rfl
     rw [hS] at hc
     have hsub : B i ∩ good B S ⊆ B i ∩ good B S₂ :=
@@ -213,7 +203,7 @@ theorem exists_good_symm (T : Finset κ) (B : κ → Finset (ι → Bool)) (W P 
       exact_mod_cast card_le_card hsub
     have hpow : (1 - x) ^ Δ ≤ (1 - x) ^ #S₁ :=
       pow_le_pow_of_le_one (by linarith) (by linarith)
-        ((card_le_card (filter_subset_of_mem _)).trans (hN i hi))
+        ((card_le_card fun j hj ↦ (mem_filter.mp hj).2).trans (hN i hi))
     have hg : (0 : ℝ) ≤ #(good B S₂) := Nat.cast_nonneg _
     calc (#(B i ∩ good B S) : ℝ) ≤ p * #(good B S₂) := h1.trans h₂
       _ ≤ x * (1 - x) ^ Δ * #(good B S₂) := mul_le_mul_of_nonneg_right hp hg
@@ -235,6 +225,7 @@ theorem exists_good_weighted (T : Finset κ) (B : κ → Finset (ι → Bool)) (
     (hρ : ∀ k, ∑ i ∈ T with k ∈ W i, q i ≤ ρ) (hρ0 : 0 ≤ ρ) (hKρ : K * ρ ≤ 1 / 2)
     (hq0 : ∀ i ∈ T, 0 ≤ q i) (hq1 : ∀ i ∈ T, q i < 1) :
     (good B T).Nonempty := by
+  classical
   have claim : ∀ S ⊆ T, ∀ i ∈ T, i ∉ S → (#(B i ∩ good B S) : ℝ) ≤ q i * #(good B S) := by
     intro S
     induction S using Finset.strongInduction with
@@ -253,9 +244,9 @@ theorem exists_good_weighted (T : Finset κ) (B : κ → Finset (ι → Bool)) (
     by_cases hS : S' = S
     · rw [hS] at h'
       have : (0 : ℝ) ≤ #(good B S) := Nat.cast_nonneg _
-      calc (#(B i ∩ good B S) : ℝ) ≤ q i / 2 * #(good B S) := by rw [← hS] at h1 ⊢; exact h1.trans h'
+      calc (#(B i ∩ good B S) : ℝ) ≤ q i / 2 * #(good B S) := h'
         _ ≤ q i * #(good B S) := by nlinarith
-    have hS' : S' ⊂ S := ssubset_iff_subset_ne.mpr ⟨filter_subset _ _, hS⟩
+    have hS' : S' ⊂ S := Finset.ssubset_iff_subset_ne.mpr ⟨filter_subset _ _, hS⟩
     have hIH : ∀ g ∈ S \ S', (#(B g ∩ good B S') : ℝ) ≤ q g * #(good B S') := by
       intro g hg
       obtain ⟨hgS, hgS'⟩ := mem_sdiff.mp hg

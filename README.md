@@ -14,9 +14,9 @@ the collection using a mix of frontier AI models.
 | 0007 | **The Tutte Polynomial Detects a Cycle of Length at Least Six** [[md]](notes/0007/tutte-polynomial-cycle-six.md) [[pdf]](notes/0007/paper.pdf) | Proven here |
 | 0008 | **The Topological Concordance Order of 12n846** [[md]](notes/0008/concordance-order-12n846.md) [[pdf]](notes/0008/paper.pdf) | Proven here |
 | 0009 | **The Jones and HOMFLY-PT Unknot Conjectures Coincide on Four-Braids** [[md]](notes/0009/four-braid-reduction.md) [[pdf]](notes/0009/paper.pdf) | Proven here |
-| 0010 | **Weak List Weightings of Uniform Hypergraphs** [[md]](notes/0010/weak-hypergraph-weightings.md) | Proven here\* |
-| 0011 | **Strong List Weightings of Hypergraphs and Intersecting Set Families** [[md]](notes/0011/strong-hypergraph-weightings.md) | Proven here\* |
-| 0012 | **Two-Weight Weak Weightings for Twin-Free Hypergraphs** [[md]](notes/0012/two-weight-hypergraphs.md) | Proven here |
+| 0010 | **Weak List Weightings of Uniform Hypergraphs** [[md]](notes/0010/weak-hypergraph-weightings.md) [[pdf]](notes/0010/paper.pdf) | Proven here\* |
+| 0011 | **Strong List Weightings of Hypergraphs and Intersecting Set Families** [[md]](notes/0011/strong-hypergraph-weightings.md) [[pdf]](notes/0011/paper.pdf) | Proven here\* |
+| 0012 | **Two-Weight Weak Weightings for Twin-Free Hypergraphs** [[md]](notes/0012/two-weight-hypergraphs.md) [[pdf]](notes/0012/paper.pdf) | Proven here |
 
 \*Starred proofs lean heavily on Wu and Yang's weighted permanent theorem
 (2026) and Alon's Combinatorial Nullstellensatz (1999).

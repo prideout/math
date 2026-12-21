@@ -171,7 +171,13 @@ before choosing any labels.
 The *line graph* of $`G`$ has one vertex for each edge of $`G`$, with two
 vertices adjacent when the edges share an end. A matching in $`G`$ becomes
 an *independent set* in the line graph, meaning a set of pairwise
-nonadjacent vertices.
+nonadjacent vertices (Figure 4).
+
+![A graph and its claw-free line graph](figure4.svg)
+
+*Figure 4. A graph with a blue matching and orange neighbors (a), and its
+claw-free line graph (b), where the matching becomes an independent set $`I`$
+whose orange neighbors each meet at most two vertices of $`I`$.*
 
 Theorem 2 asks that each weighted neighborhood sum in the line graph avoid
 one forbidden value. At $`e=uv`$, the neighbors meeting $`u`$ have weight
@@ -193,19 +199,53 @@ $`x_v \in L(v)`$ for every vertex so that
 \sum_{u \sim v} w_{vu}\,x_u \neq c_v \qquad \text{for every vertex } v.
 ```
 
+As with Theorem 1, this can be viewed as a two-step game on $`H`$:
+
+1. An adversary assigns each vertex $`v`$ *any* three distinct real numbers as
+   its list $`L(v)`$ and a forbidden value $`c_v`$, and assigns each ordered
+   pair of adjacent vertices $`v \sim u`$ a nonzero real weight $`w_{vu}`$
+   (which need not equal $`w_{uv}`$).
+2. After seeing the lists, forbidden values, and weights, we pick one label
+   $`x_v \in L(v)`$ for each vertex so that every vertex's weighted
+   neighborhood sum $`\sum_{u \sim v} w_{vu}\,x_u`$ avoids $`c_v`$.
+
+Theorem 3 says we can always win, no matter how the adversary chooses the
+lists, forbidden values, and weights. Three small graphs with all weights equal
+to $`1`$ show why each hypothesis is needed (Figure 5):
+
+- On an isolated vertex $`K_1`$, the empty neighborhood sum is always $`0`$, so
+  forbidding $`0`$ defeats any label $`x`$.
+- On $`P_3`$, if the center has only a two-element list $`\{1, 2\}`$ and the
+  leaves forbid $`1`$ and $`2`$, then either choice fails at one leaf.
+- On the *claw* $`K_{1,3}`$ (a star with three leaves), each leaf's sum is the
+  label at the center. Give the center the list $`\{1, 2, 3\}`$ and forbid
+  $`1`$, $`2`$, and $`3`$ at the three leaves, respectively; every choice fails
+  at one leaf.
+
+![Failure cases on K1, P3, and the claw K1,3](figure5.svg)
+
+*Figure 5. Unit weights: forbidding $`0`$ fails on $`K_1`$; a two-element
+center list fails on $`P_3`$; even a three-element list fails on the claw
+$`K_{1,3}`$.*
+
+Figure 6 shows an example of the game on a claw-free graph with varying lists,
+forbidden values, and nonzero weights (taken symmetric here, $`w_{vu}=w_{uv}`$,
+for simplicity).
+
+![Two choices of vertex labels on a claw-free graph](figure6.svg)
+
+*Figure 6. The bold choices in (a) are invalid because the weighted
+neighborhood sum at the right vertex equals its forbidden value $`4`$. Changing
+the top label from $`1`$ to $`2`$ gives the valid labeling in (b).*
+
 *Proof idea.* Maximize $`|F|-|N(F)|`$ over vertex sets $`F`$, where $`N(F)`$
-is the set of all neighbors of vertices in $`F`$. As before, discarding the
-vertices of $`F`$ with a neighbor in $`F`$ leaves an independent set $`I`$
+is the set of all neighbors of vertices in $`F`$. As in Figure 4, discarding
+the vertices of $`F`$ with a neighbor in $`F`$ leaves an independent set $`I`$
 that still attains the maximum. Since $`H`$ is claw-free, each vertex has at
 most two neighbors in $`I`$. We can therefore label $`N(I)`$ greedily to
 satisfy the inequalities at $`I`$. For any vertex set $`S`$ disjoint from
 $`I`$, maximality gives $`|N(S) \setminus N(I)| \ge |S|`$, so the affine
 forms lemma handles the rest.
-
-The theorem fails on the *claw*, a star with three leaves. With all weights
-equal to one, each leaf's sum is the label at the center. Give the center
-the list $`\{1,2,3\}`$ and forbid $`1`$, $`2`$, and $`3`$ at the three leaves,
-respectively. Every choice fails at one leaf.
 
 ## References
 
@@ -228,12 +268,11 @@ respectively. Every choice fails at one leaf.
 
 ## Lean formalization
 
-**Status:** Complete for Theorems 1 and 2 (verified end-to-end with no
-`sorry`); Theorem 3 (the claw-free graph generalization) is not formalized.
+**Status:** Complete (verified end-to-end with no `sorry`).
 
-[`lean/List123.lean`](../../lean/List123.lean) proves Theorem 1 (`list123`)
-and Theorem 2 (`list123_with_offsets`) using the formalized permanent theorem
-in [`lean/Saxton`](../../lean/Saxton).
+[`lean/List123.lean`](../../lean/List123.lean) proves Theorem 1 (`list123`),
+Theorem 2 (`list123_with_offsets`), and Theorem 3 (`list123_clawFree`) using
+the formalized permanent theorem in [`lean/Saxton`](../../lean/Saxton).
 
 ```lean
 theorem list123_with_offsets {V : Type} [Fintype V] (G : SimpleGraph V)
@@ -244,4 +283,13 @@ theorem list123_with_offsets {V : Type} [Fintype V] (G : SimpleGraph V)
     ∃ x : Sym2 V → ℝ, (∀ e ∈ G.edgeSet, x e ∈ L e) ∧ ∀ u v, G.Adj u v →
       b u + ∑ e ∈ G.incidenceFinset u, x e ≠
         b v + ∑ e ∈ G.incidenceFinset v, x e
+
+/-- Theorem 3. The first hypothesis says that `H` has no induced claw. -/
+theorem list123_clawFree {V : Type} [Fintype V] (H : SimpleGraph V)
+    [DecidableRel H.Adj] (claw : ¬ completeBipartiteGraph (Fin 1) (Fin 3) ⊴ H)
+    (isolated : ∀ v, ¬ H.IsIsolated v)
+    (L : V → Finset ℝ) (hL : ∀ v, #(L v) = 3) (c : V → ℝ)
+    (w : V → V → ℝ) (hw : ∀ v u, H.Adj v u → w v u ≠ 0) :
+    ∃ x : V → ℝ, (∀ v, x v ∈ L v) ∧
+      ∀ v, ∑ u ∈ H.neighborFinset v, w v u * x u ≠ c v
 ```

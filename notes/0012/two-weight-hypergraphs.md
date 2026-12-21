@@ -153,13 +153,15 @@ $`W_e`$ according to two cases:
   $`q_e = 2 r^{-3}`$.
 - **Low rank.** Otherwise the difference matrix has rank less than $`K`$. As
   long as some column has between $`1`$ and $`r / (2K)`$ ones on the currently
-  surviving rows, delete all rows containing a $`1`$ in that column. Each
-  deletion strictly lowers the rank of the difference matrix: every remaining
-  difference vanishes on that column, whereas before deletion some difference
-  was nonzero there. Thus fewer than $`K`$ deletions occur, leaving a set
-  $`U_e \subseteq e`$ of size
-  $`|U_e| > r - K \cdot \frac{r}{2K} = \frac{r}{2}`$. Let $`k < K`$ be the
-  rank of the remaining difference matrix on $`U_e`$. Distinctness of the
+  surviving rows, delete all rows containing a $`1`$ in that column. Before
+  each of the first $`K`$ deletions, more than
+  $`r - K \cdot \frac{r}{2K} = \frac{r}{2}`$ rows survive, so the column also
+  has a $`0`$ on some surviving row. Hence the deletion strictly lowers the
+  rank of the difference matrix: every remaining difference vanishes on that
+  column, whereas before the deletion some difference was nonzero there. Thus
+  fewer than $`K`$ deletions occur, leaving a set $`U_e \subseteq e`$ of size
+  $`|U_e| > \frac{r}{2}`$. Let $`k < K`$ be the rank of the remaining
+  difference matrix on $`U_e`$. Distinctness of the
   original rows on $`k`$ pivot columns forces $`2^k \ge |U_e| > r / 2`$, so
   $`2^{-k} < 2 / r`$. Leave those $`k`$ pivot labels undecided and set
   $`q_e = 4 / r`$.
@@ -298,7 +300,8 @@ By linearity of expectation and Markov's inequality, the expected number of
 sampled vertices losing more than half of their incident edges to collisions
 with other sampled vertices is strictly less than
 $`2M \cdot \frac{1/4}{1/2} = M`$. Hence some sample contains at least $`M`$
-private incident edges each; keep $`M`$ such vertices.
+vertices that keep at least half of their edges other than $`e`$, and so have at
+least $`t / 2`$ private incident edges each; keep $`M`$ such vertices.
 
 Set $`h = \lfloor t^{1/16} \rfloor`$ and $`L(t) = t^{1/8} / (3r)`$. We want to
 reserve $`h`$ private edges at each of the $`M`$ chosen vertices so that their
@@ -451,23 +454,33 @@ probability. $`\square`$
 *Proof of Theorem 2, second part.* Assume $`r \ge 256`$, no edge is isolated,
 and distinct edges intersect in at most
 $`1 + (r - 2) / (8M)`$ vertices, where $`M = \lceil 20 \log_2 r \rceil`$.
-(For linear hypergraphs, distinct edges meet in at most $`1`$ vertex, so all
-$`r`$ vertices of any edge already have completely disjoint sets of other
-incident edges.) Twin-freeness is no longer needed: because no edge is
-isolated, any edge containing a degree-$`1`$ vertex still contains a vertex of
-degree at least $`2`$, so the same candidate definition applies.
+Twin-freeness is no longer needed: because no edge is isolated, any edge
+containing a degree-$`1`$ vertex still contains a vertex of degree at least
+$`2`$, so the same candidate definition applies.
 
 Treat *every* candidate $`e`$ as large, with $`U_e = e`$,
 $`h = \lfloor t_e^{1/8} \rfloor`$, $`L(t) = t^{1/8} / (3r)`$, and
-$`q_e = r^{-5} t_e^{-2}`$. The sampling bound for $`2M`$ vertices becomes
+$`q_e = r^{-5} t_e^{-2}`$. We again need $`M`$ vertices of $`e`$ with at least
+$`t_e / 2`$ private edges each. Sampling $`2M`$ vertices of $`e`$ requires
+$`2M \le r`$, which fails for small $`r`$ (at $`r = 256`$, $`2M = 320`$), so
+there are two cases.
+
+If $`r < 8M + 2`$, then the intersection bound is less than $`2`$, so $`H`$ is
+linear. Every edge $`f \ne e`$ contains at most one vertex of $`e`$, so any
+$`M`$ vertices of $`e`$ have at least $`t_e`$ private edges each. There are
+enough vertices, since $`M \le r`$ for $`r \ge 256`$.
+
+If $`r \ge 8M + 2`$, then $`2M \le r`$, and we sample $`2M`$ vertices of $`e`$
+as before. The collision bound becomes
 
 ```math
 \frac{(2M - 1) \cdot (r - 2)/(8M)}{r - 1} < \frac{1}{4},
 ```
 
-producing $`M`$ vertices with at least $`t_e / 2`$ private edges each. The
-same recursive bound $`|B_t(f)| \le t^{1/3}`$ holds when $`L \ge 1`$, and
-$`M h t^{2/3} < t / 2`$ for $`t \ge (3r)^8`$.
+producing $`M`$ vertices with at least $`t_e / 2`$ private edges each.
+
+In both cases, the same recursive bound $`|B_t(f)| \le t^{1/3}`$ holds when
+$`L \ge 1`$, and $`M h t^{2/3} < t / 2`$ for $`t \ge (3r)^8`$.
 
 Now check the three numerical bounds explicitly for all $`r \ge 256`$ (where
 $`M \ge 160`$):
@@ -508,4 +521,31 @@ completing the induction for every $`r \ge 256`$. $`\square`$
 
 ## Lean formalization
 
-**Status:** Not formalized. There is no Lean formalization for this note yet.
+**Status:** Complete (verified end-to-end with no `sorry`).
+
+[`lean/TwoWeight.lean`](../../lean/TwoWeight.lean) proves both parts of
+Theorem 1 (`boundedDegreeRank` and `boundedDegreeLog`) and both parts of
+Theorem 2 (`smallIntersections`, for all $`r \ge 2^{1024}`$, and
+`nearlyLinear`, for all $`r \ge 256`$). The statements are in
+[`lean/TwoWeight/Basic.lean`](../../lean/TwoWeight/Basic.lean); for example:
+
+```lean
+/-- Edge labels form a weak weighting if no edge is monochromatic. -/
+def IsWeakWeighting (x : H.edgeSet → ℝ) : Prop :=
+  ∀ e ∈ H.edgeSet, ∃ u ∈ e, ∃ v ∈ e, color H x u ≠ color H x v
+
+/-- Theorem 1, part 2. -/
+def BoundedDegreeLog : Prop :=
+  ∀ (α : Type) [Fintype α] (H : Hypergraph α) (r d : ℕ), 2 ≤ r → 2 ≤ d →
+    (∀ e ∈ H.edgeSet, e.ncard = r) → TwinFree H → (∀ v, degree H v ≤ d) →
+    (d : ℝ) - 1 ≤ r / (20 * (⌈3 * Real.logb 2 r⌉₊ : ℝ) ^ 2) →
+    ∀ L : H.edgeSet → Finset ℝ, (∀ e, #(L e) = 2) →
+      ∃ x : H.edgeSet → ℝ, (∀ e, x e ∈ L e) ∧ IsWeakWeighting H x
+
+/-- Theorem 2, second part. -/
+def NearlyLinear : Prop :=
+  ∀ r ≥ 256, ∀ (α : Type) [Fintype α] (H : Hypergraph α),
+    (∀ e ∈ H.edgeSet, e.ncard = r) → (∀ e ∈ H.edgeSet, ∃ f, e ≠ f ∧ H.EAdj e f) →
+    InterAtMost H (1 + ((r : ℝ) - 2) / (8 * ⌈20 * Real.logb 2 r⌉₊)) →
+      ∃ x : H.edgeSet → ℝ, (∀ e, x e = 1 ∨ x e = 2) ∧ IsWeakWeighting H x
+```

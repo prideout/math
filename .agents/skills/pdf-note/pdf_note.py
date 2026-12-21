@@ -54,9 +54,10 @@ PANDOC_OPTIONS = [
 # The notes cite their references as [1], so label the list in the same way.
 REFERENCE_LABELS = r"\begingroup\renewcommand{\labelenumi}{[\arabic{enumi}]}"
 
-# The bold text that begins a theorem, such as "Lemma 2." or "Permanent theorem".
+# The bold text that begins a theorem, such as "Lemma 2." or "Permanent theorem", but not
+# "Proof of Lemma 2."
 STATEMENT = re.compile(
-    r"(.* )?(theorem|lemma|proposition|corollary|conjecture|claim)( \d+)?\.?", flags=re.IGNORECASE
+    r"(?!proof\b)(.* )?(theorem|lemma|proposition|corollary|conjecture|claim)( \d+)?\.?", flags=re.IGNORECASE
 )
 
 MERMAID_PAGE = """\
@@ -251,27 +252,43 @@ class Document:
             if not self.is_statement(block):
                 result.append(block)
                 continue
+            text, in_italics = self.statement(block["c"])
             result += [
                 {"t": "RawBlock", "c": ["latex", r"\begin{statement}"]},
-                {"t": "Para", "c": self.statement(block["c"])},
+                {"t": "Para", "c": text},
             ]
             while rest and rest[0]["t"] in ("BulletList", "OrderedList"):
-                result.append(rest.pop(0))
+                block = rest.pop(0)
+                items = block["c"] if block["t"] == "BulletList" else block["c"][1]
+                for part in (part for item in items for part in item):
+                    if in_italics and part["t"] in ("Para", "Plain"):
+                        part["c"] = self.without_italics(part["c"])
+                result.append(block)
             result.append({"t": "RawBlock", "c": ["latex", r"\end{statement}"]})
         return result
 
     @staticmethod
-    def statement(inlines: list[dict]) -> list[dict]:
-        """Keep the source of a theorem, which is in parentheses after its name, upright."""
+    def without_italics(inlines: list[dict]) -> list[dict]:
+        return [part for t in inlines for part in (t["c"] if t["t"] == "Emph" else [t])]
+
+    @classmethod
+    def statement(cls, inlines: list[dict]) -> tuple[list[dict], bool]:
+        """Keep the source of a theorem, which is in parentheses after its name, upright.
+
+        Also tell whether the theorem is already in italics in the note. If so, they are removed,
+        since the PDF sets the whole theorem in italics, and italics within those are upright.
+        """
         name, text = inlines[:1], inlines[1:]
         if words(text[:2]).startswith(" ("):
             end = next((i for i, t in enumerate(text, 1) if ")" in words([t])), 0)
             upright = [{"t": "RawInline", "c": ["latex", tex]} for tex in (r"{\upshape ", "}")]
             name += [text[0], upright[0], *text[1:end], upright[1]]
             text = text[end:]
-        if [t["t"] for t in text] == ["Space", "Emph"]:  # Already in italics in the note.
-            text = [text[0], *text[1]["c"]]
-        return name + text
+        kinds = [t["t"] for t in text]
+        in_italics = kinds[:2] == ["Space", "Emph"] and set(kinds) <= {
+            "Space", "SoftBreak", "Emph", "Math", "RawInline"
+        }  # Other than formulas, there is no text outside of the italics.
+        return name + (cls.without_italics(text) if in_italics else text), in_italics
 
     @staticmethod
     def is_display_math(block: dict) -> bool:

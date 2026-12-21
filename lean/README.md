@@ -10,8 +10,11 @@ lake build
 ```
 
 Each note has one module in this folder, listed under `roots` in `lakefile.toml`.
-The folder [`Saxton`](Saxton/README.md) has code by Cinna Davis that
-`Antimagic.lean` and `List123.lean` use, under its own license.
+A long formalization keeps its other modules in a subfolder of the same name,
+such as [`Tutte`](Tutte). [`Hypergraph123.lean`](Hypergraph123.lean) has the
+code that notes 0010 to 0012 share. The folder [`Saxton`](Saxton/README.md) has
+code by Cinna Davis that `Antimagic.lean` and `List123.lean` use, under its own
+license.
 
 | Module | Note |
 | :----- | :--- |
@@ -22,3 +25,6 @@ The folder [`Saxton`](Saxton/README.md) has code by Cinna Davis that
 | [`Tutte.lean`](Tutte.lean) | [0007 — The Tutte Polynomial Detects a Cycle of Length at Least Six](../notes/0007/tutte-polynomial-cycle-six.md) |
 | [`Concordance.lean`](Concordance.lean) | [0008 — The Topological Concordance Order of 12n846](../notes/0008/concordance-order-12n846.md) |
 | [`FourBraid.lean`](FourBraid.lean) | [0009 — The Jones and HOMFLY-PT Unknot Conjectures Coincide on Four-Braids](../notes/0009/four-braid-reduction.md) |
+| [`WeakWeighting.lean`](WeakWeighting.lean) | [0010 — Weak List Weightings of Uniform Hypergraphs](../notes/0010/weak-hypergraph-weightings.md) |
+| [`StrongWeighting.lean`](StrongWeighting.lean) | [0011 — Strong List Weightings of Hypergraphs and Intersecting Set Families](../notes/0011/strong-hypergraph-weightings.md) |
+| [`TwoWeight.lean`](TwoWeight.lean) | [0012 — Two-Weight Weak Weightings for Twin-Free Hypergraphs](../notes/0012/two-weight-hypergraphs.md) |

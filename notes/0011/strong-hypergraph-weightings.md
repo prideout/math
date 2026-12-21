@@ -25,10 +25,14 @@ vertex sums. Two distinct vertices are *twins* if they belong to exactly the
 same edges; twins always have equal sums $`s(u) = s(v)`$, so no edge may
 contain twins if a strong weighting (with zero offsets) is to exist.
 
-Bennett, Dudek, Frieze, and Helenius [1, Conjecture 1.5] conjectured that every
-$`r`$-uniform hypergraph ($`r \ge 2`$) with no twins inside any edge admits a
-strong weighting from $`\{1, \dots, r(r - 1) + 1\}`$. We prove the stronger
-list version with arbitrary real offsets and edges of size at most $`r`$.
+Bennett, Dudek, Frieze, and Helenius [1, Conjecture 1.5] conjectured that for
+every $`r \ge 3`$ there is a constant $`w(r)`$ such that every $`r`$-uniform
+hypergraph without twins admits a strong weighting from
+$`\{1, \dots, w(r)\}`$. They showed that $`w(r)`$ must be at least
+$`r(r - 1) + 1`$ whenever $`r - 1`$ is a prime power [1, Theorem 1.1]. We prove
+that $`w(r) = r(r - 1) + 1`$ always suffices, in a stronger list version with
+arbitrary real offsets, edges of size at most $`r`$, and twins allowed as long
+as no edge contains both.
 
 **Theorem 1.** *Let $`H = (V, E)`$ be a finite hypergraph whose edges all have
 size at most $`r`$ ($`r \ge 2`$), such that no edge contains a pair of twins.
@@ -216,11 +220,11 @@ and completes the proof. $`\square`$
 **Sharpness.** Suppose $`q = r - 1`$ is a prime power, and let $`\Pi`$ be the
 projective plane of order $`q`$ [1, Theorem 1.1]. It has
 $`q^2 + q + 1 = r(r - 1) + 1`$ points and as many lines, with $`r`$ points per
-Form an $`r`$-uniform hypergraph $`H`$ whose vertices are the incident
-point-line pairs $`(p, \ell)`$. Create one *point edge* $`e_p`$ for each point
-$`p`$ (consisting of all $`r`$ flags containing $`p`$) and one *line edge*
-$`e_\ell`$ for each line $`\ell`$ (consisting of all $`r`$ flags containing
-$`\ell`$).
+line and $`r`$ lines through each point. Form an $`r`$-uniform hypergraph
+$`H`$ whose vertices are the *flags*, the incident point-line pairs
+$`(p, \ell)`$. Create one *point edge* $`e_p`$ for each point $`p`$ (consisting
+of all $`r`$ flags containing $`p`$) and one *line edge* $`e_\ell`$ for each
+line $`\ell`$ (consisting of all $`r`$ flags containing $`\ell`$).
 
 Every vertex $`(p, \ell)`$ has degree $`2`$ and sum $`x_p + x_\ell`$, and no
 two vertices are twins since distinct flags differ in either their point or
@@ -230,13 +234,14 @@ $`e_\ell`$, so $`x_p + x_\ell \ne x_{p'} + x_\ell`$ forces $`x_p \ne x_{p'}`$.
 Hence all $`r(r - 1) + 1`$ point edges must receive pairwise distinct labels,
 showing that no common list of size $`r(r - 1)`$ can succeed.
 
-**Proof of Corollary 1.** Given a finite family $`\mathcal{F}`$ of distinct
+*Proof of Corollary 1.* Given a finite family $`\mathcal{F}`$ of distinct
 finite sets with every element belonging to at most $`r`$ sets, define a
 hypergraph $`H`$ whose vertices are the sets $`S \in \mathcal{F}`$ and whose
 edges are indexed by the ground elements $`a`$, with edge
 $`e_a = \{S \in \mathcal{F} : a \in S\}`$. (Elements occurring in the same
-permits by giving them separate variables.) Every edge has size at most $`r`$,
-two sets $`S, T \in \mathcal{F}`$ share an edge precisely when
+sets give repeated edges, which Theorem 1 permits by giving them separate
+variables.) Every edge has size at most $`r`$, two sets
+$`S, T \in \mathcal{F}`$ share an edge precisely when
 $`S \cap T \ne \varnothing`$, and no two distinct sets are twins because the
 sets in $`\mathcal{F}`$ are distinct. Applying Theorem 1 to $`H`$ yields labels
 $`x_a \in L(a)`$ distinguishing $`b_S + \sum_{a \in S} x_a`$ across all
