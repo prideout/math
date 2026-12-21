@@ -71,7 +71,7 @@ theorem card_orthogonal (u : Point F) :
       induction p using Projectivization.ind with
       | h v hv =>
       rw [Projectivization.map_mk, orthogonal_mk]
-      exact LinearMap.mem_ker.mp v.2⟩
+      exact LinearMap.mem_ker.mp v.property⟩
   have hf : Function.Bijective f := by
     refine ⟨fun p p' h ↦ Projectivization.map_injective _ hι (congrArg Subtype.val h), ?_⟩
     rintro ⟨v, hv⟩
@@ -85,10 +85,10 @@ theorem card_orthogonal (u : Point F) :
 abbrev Flag := {pl : Point F × Point F // pl.1.orthogonal pl.2}
 
 /-- The point edge of `p`: the flags whose point is `p`. -/
-def pointEdge (p : Point F) : Set (Flag F) := {v | v.1.1 = p}
+def pointEdge (p : Point F) : Set (Flag F) := {v | v.val.1 = p}
 
 /-- The line edge of `l`: the flags whose line is `l`. -/
-def lineEdge (l : Point F) : Set (Flag F) := {v | v.1.2 = l}
+def lineEdge (l : Point F) : Set (Flag F) := {v | v.val.2 = l}
 
 /-- The flag hypergraph of the projective plane over `F`. -/
 def flags : Hypergraph (Flag F) where
@@ -107,16 +107,16 @@ theorem lineEdge_mem (l : Point F) : lineEdge F l ∈ (flags F).edgeSet :=
 theorem ncard_pointEdge (p : Point F) : (pointEdge F p).ncard = Nat.card F + 1 := by
   rw [← Nat.card_coe_set_eq, ← card_orthogonal F p]
   exact Nat.card_congr
-    { toFun v := ⟨v.1.1.2, by rcases v with ⟨⟨⟨a, l⟩, h⟩, rfl⟩; exact orthogonal_comm.mp h⟩
-      invFun l := ⟨⟨(p, l.1), orthogonal_comm.mp l.2⟩, rfl⟩
+    { toFun v := ⟨v.val.val.2, by rcases v with ⟨⟨⟨a, l⟩, h⟩, rfl⟩; exact orthogonal_comm.mp h⟩
+      invFun l := ⟨⟨(p, l.val), orthogonal_comm.mp l.property⟩, rfl⟩
       left_inv := by rintro ⟨⟨⟨a, l⟩, h⟩, rfl⟩; rfl
       right_inv _ := rfl }
 
 theorem ncard_lineEdge (l : Point F) : (lineEdge F l).ncard = Nat.card F + 1 := by
   rw [← Nat.card_coe_set_eq, ← card_orthogonal F l]
   exact Nat.card_congr
-    { toFun v := ⟨v.1.1.1, by rcases v with ⟨⟨⟨a, l⟩, h⟩, rfl⟩; exact h⟩
-      invFun p := ⟨⟨(p.1, l), p.2⟩, rfl⟩
+    { toFun v := ⟨v.val.val.1, by rcases v with ⟨⟨⟨a, l⟩, h⟩, rfl⟩; exact h⟩
+      invFun p := ⟨⟨(p.val, l), p.property⟩, rfl⟩
       left_inv := by rintro ⟨⟨⟨p, a⟩, h⟩, rfl⟩; rfl
       right_inv _ := rfl }
 
@@ -131,10 +131,10 @@ omit [Finite F] in
 /-- Any two distinct flags are separated by an edge. -/
 theorem flags_separated {u v : Flag F} (h : u ≠ v) :
     ∃ e ∈ (flags F).edgeSet, ¬(u ∈ e ↔ v ∈ e) := by
-  by_cases hp : u.1.1 = v.1.1
-  · have hl : u.1.2 ≠ v.1.2 := fun hl ↦ h (Subtype.ext (Prod.ext hp hl))
-    exact ⟨lineEdge F u.1.2, lineEdge_mem F _, fun hiff ↦ hl (hiff.mp rfl).symm⟩
-  · exact ⟨pointEdge F u.1.1, pointEdge_mem F _, fun hiff ↦ hp (hiff.mp rfl).symm⟩
+  by_cases hp : u.val.1 = v.val.1
+  · have hl : u.val.2 ≠ v.val.2 := fun hl ↦ h (Subtype.ext (Prod.ext hp hl))
+    exact ⟨lineEdge F u.val.2, lineEdge_mem F _, fun hiff ↦ hl (hiff.mp rfl).symm⟩
+  · exact ⟨pointEdge F u.val.1, pointEdge_mem F _, fun hiff ↦ hp (hiff.mp rfl).symm⟩
 
 /-- A point edge is never a line edge, since every point lies on at least two lines. -/
 theorem pointEdge_ne_lineEdge (p l : Point F) : pointEdge F p ≠ lineEdge F l := by
@@ -144,8 +144,8 @@ theorem pointEdge_ne_lineEdge (p l : Point F) : pointEdge F p ≠ lineEdge F l :
     have := Finite.one_lt_card (α := F)
     omega
   obtain ⟨a, b, hab⟩ := exists_pair_ne {m : Point F // m.orthogonal p}
-  have key (m : {m : Point F // m.orthogonal p}) : m.1 = l := by
-    have hm : (⟨(p, m.1), orthogonal_comm.mp m.2⟩ : Flag F) ∈ pointEdge F p := rfl
+  have key (m : {m : Point F // m.orthogonal p}) : m.val = l := by
+    have hm : (⟨(p, m.val), orthogonal_comm.mp m.property⟩ : Flag F) ∈ pointEdge F p := rfl
     rw [h] at hm
     exact hm
   exact hab (Subtype.ext ((key a).trans (key b).symm))
@@ -154,9 +154,9 @@ variable [Fintype (Flag F)]
 
 /-- Every flag lies in exactly one point edge and one line edge. -/
 theorem color_flags (x : (flags F).edgeSet → ℝ) (v : Flag F) :
-    color (flags F) x v = x ⟨_, pointEdge_mem F v.1.1⟩ + x ⟨_, lineEdge_mem F v.1.2⟩ := by
+    color (flags F) x v = x ⟨_, pointEdge_mem F v.val.1⟩ + x ⟨_, lineEdge_mem F v.val.2⟩ := by
   classical
-  rw [color, Fintype.sum_eq_add ⟨_, pointEdge_mem F v.1.1⟩ ⟨_, lineEdge_mem F v.1.2⟩
+  rw [color, Fintype.sum_eq_add ⟨_, pointEdge_mem F v.val.1⟩ ⟨_, lineEdge_mem F v.val.2⟩
     fun h ↦ pointEdge_ne_lineEdge F _ _ (congrArg Subtype.val h)]
   · exact congrArg₂ (· + ·) (ite_eq_left rfl) (ite_eq_left rfl)
   · rintro ⟨e, he⟩ ⟨hp, hl⟩
@@ -179,7 +179,7 @@ theorem exists_eq_color (S : Finset ℝ) (hS : #S ≤ (Nat.card F + 1) * Nat.car
     let u : Flag F := ⟨(p, l), orthogonal_cross_left hne⟩
     let v : Flag F := ⟨(p', l), orthogonal_cross_right hne⟩
     refine h u v ⟨lineEdge F l, lineEdge_mem F l, rfl, rfl⟩
-      (fun e ↦ hne (congrArg (fun w : Flag F ↦ w.1.1) e)) ?_
+      (fun e ↦ hne (congrArg (fun w : Flag F ↦ w.val.1) e)) ?_
     rw [color_flags, color_flags]
     exact congrArg (· + _) (congrArg Subtype.val hpp')
   have hcard := Nat.card_le_card_of_injective g hg

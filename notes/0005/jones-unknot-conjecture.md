@@ -1,7 +1,7 @@
 # The Jones Unknot Conjecture
 
 - [Introduction](#introduction)
-- [Carmi and Cohen's proposed proof](#carmi-and-cohens-proposed-proof)
+- [Carmi and Cohen's flawed proof](#carmi-and-cohens-flawed-proof)
 - [References](#references)
 - [Lean formalization](#lean-formalization)
 
@@ -64,9 +64,10 @@ contrasts are known:
   $`\mathrm{span}\,V_K \ge m + 3`$ for $`m \ge 3`$, and
   $`\mathrm{span}\,V_K \ge m + 6`$ if $`V_K(-1) = 1`$ as well.
 
-## Carmi and Cohen's proposed proof
+## Carmi and Cohen's flawed proof
 
-Carmi and Cohen [9] proposed a proof of the conjecture based on the
+A proposed proof by Carmi and Cohen [9] fails: a trefoil counterexample refutes
+both its clasp move and its central degree bound. Their argument rests on the
 two-crossing skein relation
 
 ```math
@@ -92,7 +93,7 @@ exposes two obstructions:
 *Figure 1. The move drawn in [9, p. 46] goes from (a) to (b); switching only
 the leftmost blue self-crossing in (a) gives (c).*
 
-- **The clasp move.** In [9, p. 46], the move drawn from (a) to (b) switches
+- **Flawed clasp move.** In [9, p. 46], the move drawn from (a) to (b) switches
   all four clasp crossings and reverses the orientation of the blue loop,
   leaving the same link up to isotopy rather than switching a single twist
   crossing as in (c). At $`t = -1`$, diagrams (a) and (b) both evaluate to

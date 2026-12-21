@@ -265,29 +265,38 @@ $`C(r) = r(r - 1) + 1`$.
 
 ## Lean formalization
 
-**Status:** Complete for Theorem 1 and Corollary 1 (verified end-to-end with no
-`sorry`); the projective-plane sharpness construction is not formalized.
+**Status:** Complete (verified end-to-end with no `sorry`).
 
-[`lean/Hypergraph123.lean`](../../lean/Hypergraph123.lean) proves the dense
-reduction (`exists_choice_of_dense`), Theorem 1 (`strong_list`), and
-Corollary 1 (`distinguish_intersecting`), using the affine forms lemma from
-[`lean/Antimagic.lean`](../../lean/Antimagic.lean) and the permanent theorem in
-[`lean/Saxton`](../../lean/Saxton).
+[`lean/StrongWeighting.lean`](../../lean/StrongWeighting.lean) proves
+Theorem 1 (`strong_list_multi`), Corollary 1 (`distinguish_intersecting_sets`),
+and the sharpness of the bound for projective planes (`strong_list_sharp`). It
+uses the dense reduction in
+[`lean/Hypergraph123.lean`](../../lean/Hypergraph123.lean), the affine forms
+lemma from [`lean/Antimagic.lean`](../../lean/Antimagic.lean), and the
+permanent theorem in [`lean/Saxton`](../../lean/Saxton).
 
 ```lean
-/-- The strong weighting conjecture with lists of size r(r−1)+1 and vertex offsets.
-No two distinct vertices in an edge may have the same set of incident edges. -/
-theorem strong_list (rank : ∀ e ∈ H.edgeSet, e.ncard ≤ r)
-    (noTwins : ∀ u v, H.Adj u v → u ≠ v → ∃ e ∈ H.edgeSet, ¬(u ∈ e ↔ v ∈ e))
-    (b : α → ℝ) (L : H.edgeSet → Finset ℝ) (length : ∀ e, r * (r - 1) < #(L e)) :
-    ∃ x : H.edgeSet → ℝ, (∀ e, x e ∈ L e) ∧
-      ∀ u v, H.Adj u v → u ≠ v → b u + color H x u ≠ b v + color H x v
+/-- Theorem 1, for edges `e : E` with vertex sets `F e`, possibly repeated. -/
+theorem strong_list_multi {V E : Type} [Fintype E] [DecidableEq V] {r : ℕ}
+    (F : E → Finset V) (rank : ∀ e, #(F e) ≤ r)
+    (noTwins : ∀ e, ∀ u ∈ F e, ∀ v ∈ F e, u ≠ v → ∃ f, ¬(u ∈ F f ↔ v ∈ F f))
+    (b : V → ℝ) (L : E → Finset ℝ) (length : ∀ e, r * (r - 1) < #(L e)) :
+    ∃ x : E → ℝ, (∀ e, x e ∈ L e) ∧ ∀ e, ∀ u ∈ F e, ∀ v ∈ F e, u ≠ v →
+      b u + ∑ f with u ∈ F f, x f ≠ b v + ∑ f with v ∈ F f, x f
 
-/-- A list version of Grytczuk's Conjecture 14 (arXiv:2003.02887).
-Any two distinct intersecting members of a family of sets must have different sums. -/
-theorem distinguish_intersecting {α : Type} [Finite α] [DecidableEq α]
+/-- Corollary 1. -/
+theorem distinguish_intersecting_sets {α : Type} [DecidableEq α] {r : ℕ}
     (𝓕 : Finset (Finset α)) (degree : ∀ a, #{s ∈ 𝓕 | a ∈ s} ≤ r)
     (b : Finset α → ℝ) (L : α → Finset ℝ) (length : ∀ a, r * (r - 1) < #(L a)) :
     ∃ x : α → ℝ, (∀ a, x a ∈ L a) ∧ ∀ s ∈ 𝓕, ∀ t ∈ 𝓕, (s ∩ t).Nonempty → s ≠ t →
       b s + ∑ a ∈ s, x a ≠ b t + ∑ a ∈ t, x a
+
+/-- Sharpness: the flag hypergraph of a projective plane of order `r - 1`. -/
+theorem strong_list_sharp {r : ℕ} (hr : IsPrimePow (r - 1)) :
+    ∃ (α : Type) (_ : Fintype α) (H : Hypergraph α),
+      (∀ e ∈ H.edgeSet, e.ncard = r) ∧
+      (∀ u v, H.Adj u v → u ≠ v → ∃ e ∈ H.edgeSet, ¬(u ∈ e ↔ v ∈ e)) ∧
+      ∀ S : Finset ℝ, #S ≤ r * (r - 1) →
+        ¬∃ x : H.edgeSet → ℝ, (∀ e, x e ∈ S) ∧
+          ∀ u v, H.Adj u v → u ≠ v → color H x u ≠ color H x v
 ```
