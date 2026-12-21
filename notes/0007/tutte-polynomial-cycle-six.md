@@ -339,10 +339,13 @@ cycle of length at least $`6`$ if and only if $`H`$ does. $`\square`$
 
 ## Lean formalization
 
-[`lean/Tutte.lean`](../../lean/Tutte.lean) formalizes the statement of
-Theorem 1 (`TutteDetectsCycleSix`), together with machine-checked proofs of
-small-order non-existence and the four-vertex weighted multigraph lemma
-(Lemma 5):
+**Status:** Complete (verified end-to-end with no `sorry`).
+
+[`lean/Tutte.lean`](../../lean/Tutte.lean) proves Theorem 1
+(`tutteDetectsCycleSix`), with all supporting lemmas in
+[`lean/Tutte`](../../lean/Tutte). The formal proof works with the cycle matroid
+of a graph rather than its blocks, and proves the irreducibility theorem of
+Merino, de Mier, and Noy from scratch instead of citing it. The statement:
 
 ```lean
 /-- Graphic rank on the entire vertex type, including isolated vertices. -/
@@ -368,4 +371,6 @@ of length at least `6`. -/
 def TutteDetectsCycleSix : Prop :=
   ∀ (V W : Type) [Finite V] [Finite W] (G : SimpleGraph V) (H : SimpleGraph W),
     tutte G = tutte H → (hasLongCycle G ↔ hasLongCycle H)
+
+theorem tutteDetectsCycleSix : TutteDetectsCycleSix
 ```

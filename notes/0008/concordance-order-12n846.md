@@ -339,12 +339,21 @@ odd characteristic. $`\square`$
 
 ## Lean formalization
 
+**Status:** Partial (statement of Theorem 1 and proof of the linear-algebraic
+obstruction only; no `sorry`).
+
 [`lean/Concordance.lean`](../../lean/Concordance.lean) formalizes the
 topological statement of Theorem 1 (`InfiniteTopologicalOrder12n846`) via a
 polygonal representative of $`\#^m(12n_{846})`$ in $`\mathbb{R}^4_+`$, and
 gives a complete machine-checked proof of the linear-algebraic coset-parity
 obstruction (`no_orthogonal_coset_parity_pair`) for arbitrary odd finite fields
-and subgroups avoiding $`-1`$:
+and subgroups avoiding $`-1`$.
+
+**Not formalized:** Theorem 1 itself is not proved in Lean—the Kirk–Livingston
+twisted Alexander slice theorem, Lemma 1 (the finite-field norm test), Lemma 2
+(the five-fold branched cover homology), and Lemmas 3–4 (the $`55 \times 55`$
+twisted Alexander determinant computation, verified in Python) are not
+formalized.
 
 ```lean
 /-- A locally flat slice disk in the closed upper half-space of `ℝ⁴` bounding

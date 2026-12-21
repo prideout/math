@@ -228,8 +228,12 @@ respectively. Every choice fails at one leaf.
 
 ## Lean formalization
 
-[`lean/List123.lean`](../../lean/List123.lean) proves `list123` and
-`list123_with_offsets` using [`lean/Saxton`](../../lean/Saxton).
+**Status:** Complete for Theorems 1 and 2 (verified end-to-end with no
+`sorry`); Theorem 3 (the claw-free graph generalization) is not formalized.
+
+[`lean/List123.lean`](../../lean/List123.lean) proves Theorem 1 (`list123`)
+and Theorem 2 (`list123_with_offsets`) using the formalized permanent theorem
+in [`lean/Saxton`](../../lean/Saxton).
 
 ```lean
 theorem list123_with_offsets {V : Type} [Fintype V] (G : SimpleGraph V)

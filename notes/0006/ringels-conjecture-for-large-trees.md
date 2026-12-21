@@ -695,9 +695,14 @@ theorem. $`\blacksquare`$
 
 ## Lean formalization
 
-The statement of the theorem and a proof of Lemma 1 are formalized in
-[`lean/Ringel.lean`](../../lean/Ringel.lean). The existence of rainbow copies is
-not formalized.
+**Status:** Partial (statement and Lemma 1 only; no `sorry`).
+
+[`lean/Ringel.lean`](../../lean/Ringel.lean) formalizes the statement of the
+main theorem (`RingelForLargeTrees`) and proves Lemma 1
+(`IsRainbow.isDecomposition` and `ringelForLargeTrees_of_rainbow`), reducing
+the theorem to the existence of rainbow copies. The main body of Montgomery,
+Pokrovskiy, and Sudakov's proof—Lemmas 2–11 and the probabilistic/absorber
+construction of rainbow copies—is not formalized.
 
 ```lean
 /-- The copies `T.map (f i)` of `T` decompose `G`: no two of them share an edge,

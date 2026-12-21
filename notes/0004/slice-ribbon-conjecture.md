@@ -2,6 +2,7 @@
 
 - [Introduction](#introduction)
 - [References](#references)
+- [Lean formalization](#lean-formalization)
 
 ## Introduction
 
@@ -162,3 +163,7 @@ gives an embedded disk.
    [arXiv:2512.21825](https://arxiv.org/abs/2512.21825).
 10. Trevor Oliveira-Smith, "A Dunfield–Gong 4-sphere is standard," preprint
     (2026), [arXiv:2603.23717](https://arxiv.org/abs/2603.23717).
+
+## Lean formalization
+
+**Status:** Not formalized. There is no Lean formalization for this note yet.

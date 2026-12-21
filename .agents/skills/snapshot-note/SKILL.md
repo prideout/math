@@ -24,8 +24,9 @@ to skip Finder. Tell the user the path and what is inside.
 The zip has a single folder, `lean`, and no PDF. The folder has:
 
 - The files in the repo's `lean` folder that the note links to, and the files of this
-  repo that they import. Code by other authors, in subfolders of `lean`, keeps its own
-  `LICENSE` and `README.md`.
+  repo that they import. A subfolder of `lean` with a `LICENSE` holds code by another
+  author, which keeps its own `LICENSE` and `README.md`. Other subfolders hold modules
+  of the notes, such as `lean/Tutte`, under the license of this repo.
 - A `lakefile.toml` that lists only those, the pinned versions of Lean and Mathlib, and
   the license of the code. Mathlib is not included.
 - `README.md`, with a link to the note, the date, the commit, and how to check the code.

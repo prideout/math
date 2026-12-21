@@ -25,3 +25,7 @@ globs = ["Saxton.+"]
 
 [lean_lib.leanOptions]
 weak.linter.mathlibStandardSet = false # not written for Mathlib's linters
+
+[[lean_lib]]
+name = "NoteParts" # helper modules of notes whose Lean code spans several files
+globs = ["FourBraid.*", "Tutte.*"]

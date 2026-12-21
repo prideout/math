@@ -268,9 +268,19 @@ denominator above, improving the bound by another three. $`\square`$
 
 ## Lean formalization
 
-[`lean/Jones.lean`](../../lean/Jones.lean) gives the statement in terms of
-braids up to Markov equivalence and proves the clasp calculation and span
-bounds.
+**Status:** Partial (no `sorry`). [`lean/Jones.lean`](../../lean/Jones.lean)
+formalizes the statement of the open conjecture (`JonesUnknotConjecture`) in
+terms of braids up to Markov equivalence and the Kauffman bracket
+(`jonesPoly`), along with the algebraic cores of the clasp calculation
+(`twist_difference`, `clasp_difference`, `trefoil_difference`,
+`crossing_eq_of_bounded`) and the span lower bounds (`span_lower_bound`,
+`first_order_bound`, `higher_order_bound`).
+
+**Not formalized:** The open conjecture itself; the link between `jonesPoly`
+and the clasp diagram's skein recurrences (taken as hypotheses in the algebraic
+lemmas); the explicit degree-bound counterexample ($`q = 2L + 11`$) to
+Proposition 5.12(G2); and the topological divisibility and crossing-number
+inputs needed to apply the span bounds directly to `jonesPoly`.
 
 ```lean
 /-- A braid word on `n + 1` strands. -/

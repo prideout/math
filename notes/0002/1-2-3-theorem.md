@@ -3,6 +3,7 @@
 - [Introduction](#introduction)
 - [History and related problems](#history-and-related-problems)
 - [References](#references)
+- [Lean formalization](#lean-formalization)
 
 ## Introduction
 
@@ -88,3 +89,7 @@ Two closely related variants modify the rules of the game:
    Mathematicae Graph Theory* **34**(4) (2014), 769–799.
 5. Kecai Deng, "Regular graphs are universally 3-edge-weightable," preprint
    (2026), [arXiv:2602.06659](https://arxiv.org/abs/2602.06659).
+
+## Lean formalization
+
+**Status:** Not formalized. There is no Lean formalization for this note yet.

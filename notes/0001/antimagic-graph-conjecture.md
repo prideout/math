@@ -620,9 +620,13 @@ from any lists of size $`m + 1`$ for all offsets.
 
 ## Lean formalization
 
-All theorems proved in this note are formalized and verified with no `sorry` in
+**Status:** Complete for all theorems proved in this note (verified with no
+`sorry`). The Antimagic Graph Conjecture itself is open (statement only), and
+the surveyed literature results and Python enumeration of trees up to $`11`$
+vertices are not formalized.
+
 [`lean/Antimagic.lean`](../../lean/Antimagic.lean) (using the permanent theorem
-in [`lean/Saxton`](../../lean/Saxton)):
+in [`lean/Saxton`](../../lean/Saxton)) formalizes and proves:
 
 - **Conjecture and basic properties:** `AntimagicConjecture`,
   `not_isAntimagic_completeGraph_two`, `sum_vertexSum_of_isAntimagicLabeling`,

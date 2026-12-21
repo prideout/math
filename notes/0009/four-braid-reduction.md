@@ -821,15 +821,20 @@ $`V_K(t) = P_K(t, x - x^{-1})`$. $`\square`$
 
 ## Lean formalization
 
-[`lean/FourBraid.lean`](../../lean/FourBraid.lean) states both theorems for
-closed braids up to Markov equivalence. In it, the HOMFLY-PT and Jones
-polynomials are any functions that satisfy the skein relation and equal $`1`$
-on the unknot.
+**Status:** Complete (verified end-to-end with no `sorry`).
 
-It proves Theorem 1 from Theorem 2 (`jonesIffHomflyOnFourBraids`), with no
-gaps. The proof covers Lemma 1, the trace formula (2), the
-Morton–Franks–Williams bound (1), Squier's form, Lemma 2, and the writhe bound
-$`|w| < 17`$. The proof of Theorem 2 itself is not formalized.
+[`lean/FourBraid.lean`](../../lean/FourBraid.lean) proves both Theorem 1
+(`jonesIffHomflyOnFourBraids`) and Theorem 2 (`tenthRootWritheResidues`), with
+all supporting lemmas in [`lean/FourBraid`](../../lean/FourBraid). It works
+with closed braids up to Markov equivalence, characterizing the HOMFLY-PT and
+Jones polynomials axiomatically as any Markov-invariant functions satisfying
+the skein relation and taking the value $`1`$ on the unknot (without
+constructing them from scratch).
+
+The formal proof of Theorem 2 differs from the one above in a few details. It
+treats negative writhes with the inverse braid rather than the mirror image,
+and it gets a primitive eigenvector from the fact that $`\mathcal{O}`$ is a
+principal ideal domain rather than from the rounding argument.
 
 ```lean
 /-- A link invariant of closed braids that equals `1` on the unknot and
@@ -857,6 +862,7 @@ def TenthRootWritheResidues : Prop :=
         eval₂ (Int.castRingHom ℂ) x (V b) = 1 →
           writhe b % 20 ∈ ({1, 3, 17, 19} : Set ℤ)
 
-theorem jonesIffHomflyOnFourBraids (h2 : TenthRootWritheResidues) :
-    JonesIffHomflyOnFourBraids
+theorem tenthRootWritheResidues : TenthRootWritheResidues
+
+theorem jonesIffHomflyOnFourBraids : JonesIffHomflyOnFourBraids
 ```

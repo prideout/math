@@ -32,7 +32,7 @@ from render_note import ROOT, find_note  # noqa: E402
 
 LEAN_DIR = ROOT / "lean"
 PROJECT_FILES = ["lakefile.toml", "lake-manifest.json", "lean-toolchain", "LICENSE"]
-LIBRARY_FILES = ["LICENSE", "README.md"]  # Required in every subfolder of the lean folder.
+LIBRARY_FILES = ["LICENSE", "README.md"]  # Required in every subfolder by another author.
 
 
 def lean_files(note: Path) -> list[Path]:
@@ -60,21 +60,34 @@ def lean_files(note: Path) -> list[Path]:
     return sorted(found)
 
 
-def split_files(files: list[Path]) -> tuple[list[str], list[Path]]:
-    """The names of the files directly in the lean folder, and the subfolders with the others.
+def folder_of(file: Path) -> Path:
+    """The subfolder of the lean folder that a file is in, or the lean folder itself."""
+    parts = file.relative_to(LEAN_DIR).parts
+    return LEAN_DIR / parts[0] if len(parts) > 1 else LEAN_DIR
 
-    A subfolder is a library by another author, with its own license.
+
+def is_by_other_author(folder: Path) -> bool:
+    """A subfolder with a license of its own holds a library by another author.
+
+    Other subfolders hold modules of this repo's notes, under this repo's license.
     """
-    names = [f.name for f in files if f.parent == LEAN_DIR]
-    folders = {LEAN_DIR / f.relative_to(LEAN_DIR).parts[0] for f in files if f.parent != LEAN_DIR}
-    return names, sorted(folders)
+    return folder != LEAN_DIR and (folder / "LICENSE").is_file()
+
+
+def split_files(files: list[Path]) -> tuple[list[Path], list[Path]]:
+    """This repo's own files, and the subfolders with code by other authors."""
+    own = [f for f in files if not is_by_other_author(folder_of(f))]
+    folders = sorted({folder_of(f) for f in files if is_by_other_author(folder_of(f))})
+    return own, folders
 
 
 def lake_config(files: list[Path]) -> str:
-    """This repo's Lake configuration, with only the libraries and roots that the files need."""
-    names, folders = split_files(files)
-    modules = [name.removesuffix(".lean") for name in names]
+    """This repo's Lake configuration, with only the libraries and modules that the files need."""
+    own, folders = split_files(files)
+    modules = [f.stem for f in own if f.parent == LEAN_DIR]
+    parts = sorted({folder_of(f).name for f in own if f.parent != LEAN_DIR})
     roots = "roots = [" + ", ".join(f'"{m}"' for m in modules) + "]"
+    globs = "globs = [" + ", ".join(f'"{name}.*"' for name in parts) + "]"
     text = (LEAN_DIR / "lakefile.toml").read_text(encoding="utf-8")
     start, *libraries = re.split(r"^(?=\[\[lean_lib\]\])", text, flags=re.MULTILINE)
     kept = []
@@ -84,10 +97,16 @@ def lake_config(files: list[Path]) -> str:
             kept.append(re.sub(r"^roots\s*=\s*\[[^\]]*\].*$", lambda _: roots, library, flags=re.MULTILINE))
         elif LEAN_DIR / config["name"] in folders:
             kept.append(library)
+        elif parts and not any(is_by_other_author(LEAN_DIR / g.split(".")[0]) for g in config["globs"]):
+            kept.append(re.sub(r"^globs\s*=\s*\[[^\]]*\]", lambda _: globs, library, flags=re.MULTILINE))
     text = (start + "".join(kept)).rstrip() + "\n"
     result = tomllib.loads(text).get("lean_lib", [])
-    if [lib["roots"] for lib in result if "roots" in lib] != [modules] or len(result) != 1 + len(folders):
-        sys.exit("Expected lakefile.toml to have one lean_lib with a list of roots, and one for each subfolder.")
+    expected = 1 + len(folders) + (1 if parts else 0)
+    if [lib["roots"] for lib in result if "roots" in lib] != [modules] or len(result) != expected:
+        sys.exit(
+            "Expected lakefile.toml to have one lean_lib with a list of roots, one for each subfolder"
+            " by another author, and one for the subfolders of the notes."
+        )
     return text
 
 
@@ -119,7 +138,8 @@ def readme(note: Path, files: list[Path]) -> str:
     heading = re.search(r"^# (.+)$", note.read_text(encoding="utf-8"), flags=re.MULTILINE)
     title = heading[1] if heading else note.stem
     url = github_url(note)
-    names, folders = split_files(files)
+    own, folders = split_files(files)
+    names = [f.relative_to(LEAN_DIR).as_posix() for f in own]
     changed = git("status", "--porcelain", "--", *files, *folders, *(LEAN_DIR / c for c in PROJECT_FILES))
     source = "uncommitted changes to commit" if changed else "commit"
     text = f"""\

@@ -133,7 +133,11 @@ To check a file, render it with GitHub's renderer and read the TeX inside each
 # Lean
 
 Keep a note's Lean file in `lean/` (no symlinks in the note's folder) and link
-to it directly from the Markdown, e.g. `../../lean/List123.lean`.
+to it directly from the Markdown, e.g. `../../lean/List123.lean`. Long Lean code
+can be split into a top module, e.g. `lean/Tutte.lean`, which the note links to,
+and modules in a subfolder of the same name, e.g. `lean/Tutte/Basic.lean`. Add
+each such subfolder to the globs of the `NoteParts` library in
+`lean/lakefile.toml`.
 
 Use mathlib to the fullest extent possible; don't re-define things if they are
 already in mathlib.
