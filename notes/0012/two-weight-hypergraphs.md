@@ -66,7 +66,7 @@ $`\{1, 2\}`$ becomes a $`2`$-coloring of the vertices of an $`r`$-regular
 graph in which every open neighborhood sees both colors (Figure 1), connecting
 the problem to Thomassen's theorem for $`r \ge 4`$ [1].
 
-![Dual 2-regular interpretation of twin-free 2-weight weak weightings](figure1.svg)
+![Dual 3-regular interpretation of twin-free 2-weight weak weightings](figure1.svg)
 
 *Figure 1. When every vertex has degree $`2`$, twin-freeness makes the dual a
 simple $`r`$-regular graph; a $`\{1, 2\}`$-weak weighting is a $`2`$-coloring

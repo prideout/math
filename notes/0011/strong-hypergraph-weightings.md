@@ -44,9 +44,11 @@ whenever distinct vertices $`u, v`$ share an edge.*
 For $`r = 2`$, $`r(r - 1) + 1 = 3`$ recovers the List 1-2-3 Conjecture with
 arbitrary vertex offsets; for $`r = 3`$, lists of size $`7`$ suffice. The bound
 $`r(r - 1) + 1`$ is sharp whenever $`r - 1`$ is a prime power: the point-line
-incidence hypergraph of a projective plane of order $`r - 1`$ has
-$`r(r - 1) + 1`$ points, every two of which share a line, forcing all
-$`r(r - 1) + 1`$ point edges to take distinct labels (Figure 1).
+incidence hypergraph of a projective plane of order $`r - 1`$—whose vertices
+are the incident point-line *flags* and whose edges correspond to points and
+lines—has $`r(r - 1) + 1`$ point edges, every two of which meet a common line
+edge, forcing all $`r(r - 1) + 1`$ point edges to take distinct labels
+(Figure 1).
 
 ![The Fano plane incidence hypergraph and its 7 point edges](figure1.svg)
 
@@ -105,10 +107,10 @@ form is nonzero whenever*
 2|S| \le c\,|D(S)| \qquad \text{for every subfamily } S.
 ```
 
-*Proof.* By the weighted permanent theorem of Wu and Yang [2, Theorem 1.2], the
-product of the linear parts of the forms contains a monomial with nonzero
-coefficient in which every variable has exponent at most $`c`$. This monomial
-survives in the top degree of the product of the affine forms, and Alon's
+*Proof.* By the weighted permanent theorem of Wu and Yang [2, Theorem 1.2]
+(independently Davis [5]), the product of the linear parts of the forms
+contains a monomial with nonzero coefficient in which every variable has
+exponent at most $`c`$. This monomial survives in the top degree of the product of the affine forms, and Alon's
 Combinatorial Nullstellensatz [3, Theorem 1.2] produces a choice from lists of
 size $`c + 1`$ where the product is nonzero. $`\square`$
 
@@ -263,10 +265,14 @@ $`C(r) = r(r - 1) + 1`$.
 4. Jarosław Grytczuk, "[From the 1-2-3 Conjecture to the Riemann
    Hypothesis][grytczuk]," Section 5 (2020),
    [arXiv:2003.02887](https://arxiv.org/abs/2003.02887).
+5. Cinna Davis, "[A logarithmic period for the Saxton–Yu permanent
+   conjecture][davis]," online manuscript, written argument by OpenAI Codex
+   (2026).
 
 [bdfh]: https://arxiv.org/pdf/1511.04569v2#page=3
 [alon]: https://web.math.princeton.edu/~nalon/PDFS/null2.pdf#page=2
 [grytczuk]: https://arxiv.org/pdf/2003.02887#page=10
+[davis]: https://itsdavis.com/solved-conjectures/results/saxton-yu/proof/
 
 ## Lean formalization
 

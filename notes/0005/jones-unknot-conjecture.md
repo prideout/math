@@ -35,7 +35,7 @@ $`V_K(t) = t^{-2} - t^{-1} + 1 - t + t^2`$. Mirroring a knot replaces $`t`$ by
 $`t^{-1}`$, so the negative trefoil has $`t^{-1} + t^{-3} - t^{-4}`$ (showing
 that $`V_K`$ distinguishes the trefoil from its mirror image), while the
 figure-eight polynomial is symmetric. Every knot satisfies $`V_K(1) = 1`$,
-$`V_K'(1) = 0`$, and $`V_K(e^{2\pi i/3}) = 1`$ [10], so $`1 - V_K(t)`$ is
+$`V_K'(1) = 0`$, and $`V_K(e^{2\pi i/3}) = 1`$ [1, 10], so $`1 - V_K(t)`$ is
 always divisible by $`(1 - t)^2(1 + t + t^2)`$.
 
 The conjecture remains open in general, though several partial results and
@@ -101,8 +101,8 @@ the leftmost blue self-crossing in (a) gives (c).*
   [bracket calculation](../../scripts/0005/check_clasps.py)).
 - **Failure of the degree bound.** By the skein relation, increasing the signed
   twist sum from $`k - 2`$ to $`k`$ changes the all-positive clasped polynomial
-  by $`t^k (t - 1)^2 (P_1 - P_{-1})`$, where $`P_1`$ and $`P_{-1}`$ are the two
-  resolutions of the base crossing. Hence a degree bound independent of $`L`$
+  by $`t^k (t - 1)^2 (P_1 - P_{-1})`$, where $`P_1`$ and $`P_{-1}`$ are the
+  Jones polynomials for the positive and negative signs at the base crossing. Hence a degree bound independent of $`L`$
   holds if and only if $`P_1 = P_{-1}`$ already—the crossing-change equality
   the proof seeks to establish. On the trefoil exterior
   ($`P_1 = t + t^3 - t^4`$, $`P_{-1} = 1`$), for every odd $`L \ge 5`$ the

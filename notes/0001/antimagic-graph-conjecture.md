@@ -22,8 +22,8 @@ $`\ell : E \to \{1, 2, \dots, m\}`$ is a bijection and $`s_\ell`$ is injective
 on $`V`$—that is, $`s_\ell(u) \neq s_\ell(v)`$ for all distinct $`u, v \in V`$.
 A graph that admits an antimagic labeling is called **antimagic**.
 
-> **Antimagic Graph Conjecture** (Hartsfield and Ringel, 1990). *Every finite
-> connected simple graph not isomorphic to $`K_2`$ is antimagic.*
+**Antimagic Graph Conjecture** (Hartsfield and Ringel, 1990). *Every finite
+connected simple graph not isomorphic to $`K_2`$ is antimagic.*
 
 Less formally: the edges of any connected graph other than $`K_2`$ can be
 numbered from $`1`$ to $`m`$, using each integer once, so that no two vertices
@@ -145,8 +145,9 @@ sequence $`(1, 3, 5, 6, 4, 2)`$ ([Figure 3(b)](figure3.svg)), and in general:
 - The two shared endpoints have the odd sums $`1 + 2 = 3`$ and
   $`(2k - 1) + 2k = 4k - 1 \ge 7`$.
 
-The four residue classes are pairwise disjoint and monotonic within each arc,
-so every cycle $`C_n`$ ($`n \ge 3`$) is antimagic.
+The three residue classes ($`0`$, $`2`$, and $`3 \pmod 4`$) are pairwise
+disjoint, the two shared endpoints satisfy $`3 < 4k - 1`$, and the sums are
+monotonic within each arc, so every cycle $`C_n`$ ($`n \ge 3`$) is antimagic.
 
 Decomposing a graph into trails and separating vertex sums by size and parity
 extends to all regular graphs: **every $`k`$-regular graph with $`k \ge 2`$ is
@@ -220,7 +221,7 @@ throughout):
 | Trees with at most one vertex of degree $`2`$ | Antimagic | [3], [4] |
 | Caterpillars | Antimagic | [10] |
 | Graphs with $`\delta(G) \ge c \log n`$ | Antimagic | [2] |
-| Connected graphs with $`d_{\mathrm{avg}}(G) \ge d_0`$ | Antimagic | [9] |
+| Graphs with $`d_{\mathrm{avg}}(G) \ge d_0`$ | Antimagic | [9] |
 | Graphs with $`\delta(G) \ge 7`$ | Antimagic (preprint) | [14] |
 | Connected graphs with at least $`10795`$ vertices | Antimagic (preprint) | [13] |
 | All other connected graphs, including small trees | Open | |
@@ -256,11 +257,11 @@ Jahanbekam, Larsen, and Rorabaugh [18] proved $`k = \lfloor 4n/3 \rfloor`$. The
 theorem below improves this bound for connected graphs and decreases with
 average degree.
 
-> **Theorem 1.** *Let $`G`$ be a connected graph with $`n \ge 3`$ vertices and
-> $`m`$ edges, and let $`k`$ be an integer with $`km \ge n(n - 1)`$. Then for
-> all lists $`L(e)`$ of at least $`m + k`$ real numbers and all real vertex
-> offsets $`b_v`$, there exist pairwise distinct labels $`x_e \in L(e)`$ such
-> that the sums $`b_v + s(v)`$ are pairwise distinct.*
+**Theorem 1.** *Let $`G`$ be a connected graph with $`n \ge 3`$ vertices and
+$`m`$ edges, and let $`k`$ be an integer with $`km \ge n(n - 1)`$. Then for
+all lists $`L(e)`$ of at least $`m + k`$ real numbers and all real vertex
+offsets $`b_v`$, there exist pairwise distinct labels $`x_e \in L(e)`$ such
+that the sums $`b_v + s(v)`$ are pairwise distinct.*
 
 Since $`G`$ is connected, $`m \ge n - 1`$, so $`k = n`$ always satisfies
 $`km \ge n(n - 1)`$. Denser graphs need fewer extra labels: average degree
@@ -274,11 +275,11 @@ $`|L(e)| > d_e`$ for every $`e`$, then $`P(x) \neq 0`$ for some choice
 $`x_e \in L(e)`$. Second, a recent permanent theorem finds such a monomial in a
 product of linear forms:
 
-> **Permanent theorem** (Wu and Yang [15]; independently Davis [19]). *Let
-> $`\ell_1, \dots, \ell_r`$ be real linear forms, and let $`c`$ be a positive
-> integer. If every nonempty subfamily of $`j \ge 1`$ forms together involves
-> at least $`2j/c`$ variables, then the product $`\ell_1 \cdots \ell_r`$ has a
-> monomial with nonzero coefficient in which every exponent is at most $`c`$.*
+**Permanent theorem** (Wu and Yang [15]; independently Davis [19]). *Let
+$`\ell_1, \dots, \ell_r`$ be real linear forms, and let $`c`$ be a positive
+integer. If every nonempty subfamily of $`j \ge 1`$ forms together involves
+at least $`2j/c`$ variables, then the product $`\ell_1 \cdots \ell_r`$ has a
+monomial with nonzero coefficient in which every exponent is at most $`c`$.*
 
 (Wu and Yang's result allows variable-specific exponent caps; here we use the
 uniform case.)
@@ -408,11 +409,11 @@ nonvanishing evaluation is $`\prod_{e \in E(T)} x_e^m`$. Denote its coefficient
 in $`P_T(x)`$ by $`c(T)`$ (well defined up to sign, independent of the chosen
 orderings of $`E(T)`$ and $`V(T)`$).
 
-> **Lemma 2.** *Let $`G`$ be a connected graph with $`m`$ edges containing a
-> spanning tree $`T`$ with $`c(T) \neq 0`$. Then for all lists $`L(e)`$ of at
-> least $`m + 1`$ real numbers and all real offsets $`b_v`$, there exist
-> pairwise distinct labels $`x_e \in L(e)`$ such that the sums $`b_v + s(v)`$
-> are pairwise distinct.*
+**Lemma 2.** *Let $`G`$ be a connected graph with $`m`$ edges containing a
+spanning tree $`T`$ with $`c(T) \neq 0`$. Then for all lists $`L(e)`$ of at
+least $`m + 1`$ real numbers and all real offsets $`b_v`$, there exist
+pairwise distinct labels $`x_e \in L(e)`$ such that the sums $`b_v + s(v)`$
+are pairwise distinct.*
 
 *Proof.* Let $`n = |V(G)|`$, so $`T`$ has $`m_T = n - 1`$ edges and
 $`E(G) \setminus E(T)`$ has $`m - m_T`$ edges. Greedily choose pairwise
@@ -441,11 +442,11 @@ $`\square`$
 
 *Figure 5. $`|c(T)|`$ for the trees with $`4`$ and $`5`$ vertices.*
 
-> **Theorem 3.** *Let $`G`$ be a graph with $`m`$ edges and an odd number
-> $`n \ge 3`$ of vertices having a universal vertex (a vertex adjacent to all
-> other vertices). Then for all lists $`L(e)`$ of at least $`m + 1`$ real
-> numbers and all real offsets $`b_v`$, there exist pairwise distinct labels
-> $`x_e \in L(e)`$ such that the sums $`b_v + s(v)`$ are pairwise distinct.*
+**Theorem 3.** *Let $`G`$ be a graph with $`m`$ edges and an odd number
+$`n \ge 3`$ of vertices having a universal vertex (a vertex adjacent to all
+other vertices). Then for all lists $`L(e)`$ of at least $`m + 1`$ real
+numbers and all real offsets $`b_v`$, there exist pairwise distinct labels
+$`x_e \in L(e)`$ such that the sums $`b_v + s(v)`$ are pairwise distinct.*
 
 (Wong and Zhu [17] proved that two extra labels suffice for graphs with a
 universal vertex; we do not claim that Theorem 3 is new.)
@@ -517,8 +518,8 @@ Notice that $`c(K_{1, m}) = 0`$ for odd $`m`$ (even $`n`$), even though
 $`K_{1, m}`$ has no edge-reversing automorphism for $`m \ge 3`$. The next lemma
 identifies the main structural reason $`c(T)`$ vanishes for even-$`n`$ trees.
 
-> **Lemma 4.** *If a tree $`T`$ admits an automorphism that swaps the two
-> endpoints of some edge, then $`c(T) = 0`$.*
+**Lemma 4.** *If a tree $`T`$ admits an automorphism that swaps the two
+endpoints of some edge, then $`c(T) = 0`$.*
 
 *Proof.* Let $`\varphi`$ be an automorphism of $`T`$ swapping the endpoints of
 an edge $`e_0 = u_0 v_0`$, and let $`\sigma_V`$ and $`\sigma_E`$ be the

@@ -59,8 +59,8 @@ for every edge $`uv \in E`$.
 
 Wong and Zhu call this property *$`(1,3)`$-choosability*, since each vertex
 has one prescribed value and each edge has three choices. Theorem 1 is the
-case of zero offsets. Viewing the edges of $`G`$ as vertices led us to a
-likely generalization to claw-free graphs (Theorem 3).
+case of zero offsets. Viewing the edges of $`G`$ as vertices also yields a
+generalization to claw-free graphs (Theorem 3).
 
 ## Proof sketch
 
@@ -238,14 +238,14 @@ for simplicity).
 neighborhood sum at the right vertex equals its forbidden value $`4`$. Changing
 the top label from $`1`$ to $`2`$ gives the valid labeling in (b).*
 
-*Proof idea.* Maximize $`|F|-|N(F)|`$ over vertex sets $`F`$, where $`N(F)`$
+*Proof.* Maximize $`|F|-|N(F)|`$ over vertex sets $`F`$, where $`N(F)`$
 is the set of all neighbors of vertices in $`F`$. As in Figure 4, discarding
 the vertices of $`F`$ with a neighbor in $`F`$ leaves an independent set $`I`$
 that still attains the maximum. Since $`H`$ is claw-free, each vertex has at
 most two neighbors in $`I`$. We can therefore label $`N(I)`$ greedily to
 satisfy the inequalities at $`I`$. For any vertex set $`S`$ disjoint from
 $`I`$, maximality gives $`|N(S) \setminus N(I)| \ge |S|`$, so the affine
-forms lemma handles the rest.
+forms lemma handles the rest. $`\square`$
 
 ## References
 

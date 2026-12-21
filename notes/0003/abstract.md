@@ -4,5 +4,5 @@ so that adjacent vertices have different sums of incident labels. As Wong and
 Zhu conjectured, this remains true with a prescribed real offset added to each
 vertex sum. We satisfy the inequalities on a matching greedily. Wu and Yang's
 weighted permanent theorem and Alon's Combinatorial Nullstellensatz give the
-remaining labels. We also sketch an extension to weighted neighborhood sums
-on claw-free graphs.
+remaining labels. We also extend the result to weighted neighborhood sums on
+claw-free graphs.

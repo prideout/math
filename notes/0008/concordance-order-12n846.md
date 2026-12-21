@@ -300,8 +300,8 @@ Every summand is even, so the total is even. On the other hand, each coordinate
 functional in the class of $`L_0`$ is nonzero on all $`q^{d-1}`$ points of the
 hyperplane (an **odd** contribution since $`q`$ is odd), whereas any functional
 linearly independent of $`L_0`$ is nonzero on $`(q - 1) q^{d-2}`$ points (an
-**even** contribution, for $`d \ge 2`$). Thus every proportionality class has
-even size (at least $`2`$). Because the coordinate functionals span $`W^\vee`$,
+**even** contribution for $`d \ge 2`$, while no such functional exists when
+$`d = 1`$). Thus every proportionality class has even size (at least $`2`$). Because the coordinate functionals span $`W^\vee`$,
 there are at least $`d`$ classes, giving $`2d \le m`$. Equality leaves no room
 for zero coordinates or classes of size $`\ge 4`$, forcing exactly $`d`$
 classes of size $`2`$ whose representatives form a basis of $`W^\vee`$.

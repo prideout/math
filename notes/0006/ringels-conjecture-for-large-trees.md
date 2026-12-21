@@ -39,7 +39,7 @@ want.
 
 ![A rainbow tree in K_9, its translate by 1, and K_9](figure1.svg)
 
-*Figure 1: (a) a rainbow copy of a tree with 4 edges; (b) its translate by 1;
+*Figure 1. (a) a rainbow copy of a tree with 4 edges; (b) its translate by 1;
 (c) the 9 translates form $`K_9`$.*
 
 Some trees have an obvious rainbow copy:
@@ -103,7 +103,7 @@ flowchart TD
     L1[Lemma 1: translates] --> T
 ```
 
-*Figure 2: The structure of the proof.*
+*Figure 2. The structure of the proof.*
 
 ## Rainbow copies
 
@@ -481,7 +481,7 @@ $`i \ge j`$.
 
 ![A switcher for three colors](figure3.svg)
 
-*Figure 3: A switcher that absorbs (a) $`c_1`$ or (b) $`c_3`$.*
+*Figure 3. A switcher that absorbs (a) $`c_1`$ or (b) $`c_3`$.*
 
 *Case (B).* A single request $`(x, y)`$ is enough. Describe a path from $`x`$ to
 $`y`$ by its steps in $`\mathbb{Z}_N`$. For $`2 \le i \le d`$, let

@@ -43,9 +43,9 @@ and replace three alternate vertices by groups of $`r - 1`$ *twins* (vertices
 belonging to the same edges), enlarging each incident edge to size $`r`$
 (Figure 1). Each edge has only two neighboring edges, and their labels are the
 sole contributions distinguishing its degree-$`2`$ vertices from one another,
-so adjacent edges along the cycle must receive different labels. In particular,
-the three alternate edges around the cycle must receive three pairwise distinct
-labels, ruling out any common two-element list.
+so the two edges neighboring any given edge must receive different labels. Thus
+the three alternate edges in each parity class around the cycle must receive
+pairwise distinct labels, ruling out any common two-element list.
 
 ![Twin 6-cycle obstruction for 3-uniform weak weightings](figure1.svg)
 
@@ -117,11 +117,11 @@ is nonzero whenever*
 2|S| \le c\,|D(S)| \qquad \text{for every subfamily } S.
 ```
 
-*Proof.* By the weighted permanent theorem of Wu and Yang [2, Theorem 1.2], the
-expansion condition $`2|S| \le c\,|D(S)|`$ guarantees that the product of the
-linear parts of the forms contains a monomial with nonzero coefficient in which
-every variable has exponent at most $`c`$. This monomial has maximum total
-degree, so adding constant terms to the forms does not alter its coefficient in
+*Proof.* By the weighted permanent theorem of Wu and Yang [2, Theorem 1.2]
+(independently Davis [5]), the expansion condition $`2|S| \le c\,|D(S)|`$
+guarantees that the product of the linear parts of the forms contains a
+monomial with nonzero coefficient in which every variable has exponent at most
+$`c`$. This monomial has maximum total degree, so adding constant terms to the forms does not alter its coefficient in
 the product of the affine forms. Since every list has size $`c + 1`$, Alon's
 Combinatorial Nullstellensatz [3, Theorem 1.2] supplies a valid choice from the
 lists making the product—and hence every form—nonzero. $`\square`$
@@ -396,10 +396,14 @@ This contradicts the failure of $`R`$ and proves Theorem 3. $`\square`$
    "[The 1-2-3 conjecture for hypergraphs][kkp],"
    *Journal of Graph Theory* **85** (2017), 706–715. Numbering follows the
    arXiv version.
+5. Cinna Davis, "[A logarithmic period for the Saxton–Yu permanent
+   conjecture][davis]," online manuscript, written argument by OpenAI Codex
+   (2026).
 
 [bdfh]: https://arxiv.org/pdf/1511.04569v2#page=3
 [alon]: https://web.math.princeton.edu/~nalon/PDFS/null2.pdf#page=2
 [kkp]: https://arxiv.org/pdf/1308.0611#page=10
+[davis]: https://itsdavis.com/solved-conjectures/results/saxton-yu/proof/
 
 ## Lean formalization
 
