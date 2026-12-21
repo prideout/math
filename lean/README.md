@@ -12,7 +12,7 @@ lake build
 Each note has one module in this folder, listed under `roots` in `lakefile.toml`.
 A long formalization keeps its other modules in a subfolder of the same name,
 such as [`Tutte`](Tutte). [`Hypergraph123.lean`](Hypergraph123.lean) has the
-code that notes 0010 to 0012 share. The folder [`Saxton`](Saxton/README.md) has
+code that notes 0010 to 0013 share. The folder [`Saxton`](Saxton/README.md) has
 code by Cinna Davis that `Antimagic.lean` and `List123.lean` use, under its own
 license.
 
@@ -28,3 +28,4 @@ license.
 | [`WeakWeighting.lean`](WeakWeighting.lean) | [0010 — Weak List Weightings of Uniform Hypergraphs](../notes/0010/weak-hypergraph-weightings.md) |
 | [`StrongWeighting.lean`](StrongWeighting.lean) | [0011 — Strong List Weightings of Hypergraphs and Intersecting Set Families](../notes/0011/strong-hypergraph-weightings.md) |
 | [`TwoWeight.lean`](TwoWeight.lean) | [0012 — Two-Weight Weak Weightings for Twin-Free Hypergraphs](../notes/0012/two-weight-hypergraphs.md) |
+| [`TwinFreeWeighting.lean`](TwinFreeWeighting.lean) | [0013 — Two Weights Suffice for Twin-Free Hypergraphs](../notes/0013/twin-free-two-weights.md) |

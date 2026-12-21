@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["ortools"]
 # ///
-"""Check the computations in workbook/graceful-tree-conjecture.md. Takes about a minute.
+"""Check the computations in workbook/labeling-conjectures.md. Takes about a minute.
 
 Needs gentreeg and geng from nauty ("brew install nauty") and compiles search.cpp. The searches
 are exhaustive. Trees are lists of parents, with -1 for the root.

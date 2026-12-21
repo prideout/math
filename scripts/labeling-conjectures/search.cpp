@@ -1,4 +1,4 @@
-// Exhaustive searches for workbook/graceful-tree-conjecture.md, started by check_graceful.py.
+// Exhaustive searches for workbook/labeling-conjectures.md, started by check_graceful.py.
 //
 //   search bipartite   trees on stdin: excess of the smallest bipartite range, and a labeling
 //   search gracious    trees on stdin: a gracious labeling, and the inner vertices that have

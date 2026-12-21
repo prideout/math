@@ -1,4 +1,4 @@
-# Attack Plan: The Graceful Tree Conjecture
+# Attack Plan: Tree Labeling Conjectures
 
 - [Where to start](#where-to-start)
 - [Variants and status](#variants-and-status)
@@ -632,15 +632,15 @@ trees with at most 14 vertices.
 
 ## Reproducing the checks
 
-[`check_graceful.py`](../scripts/graceful-tree-conjecture/check_graceful.py)
+[`check_graceful.py`](../scripts/labeling-conjectures/check_graceful.py)
 reproduces all the computations that this entry reports as ours. It needs
 `gentreeg` and `geng` from nauty, compiles
-[`search.cpp`](../scripts/graceful-tree-conjecture/search.cpp), and takes about
+[`search.cpp`](../scripts/labeling-conjectures/search.cpp), and takes about
 45 seconds on a Mac with eleven cores.
 
 ```sh
 brew install nauty
-uv run scripts/graceful-tree-conjecture/check_graceful.py
+uv run scripts/labeling-conjectures/check_graceful.py
 ```
 
 It runs the procedure of Theorem 1 and the completion of Theorem 2 from every

@@ -17,6 +17,7 @@ the collection using a mix of frontier AI models.
 | 0010 | **Weak List Weightings of Uniform Hypergraphs** [[md]](notes/0010/weak-hypergraph-weightings.md) [[pdf]](notes/0010/paper.pdf) | Proven here\* |
 | 0011 | **Strong List Weightings of Hypergraphs and Intersecting Set Families** [[md]](notes/0011/strong-hypergraph-weightings.md) [[pdf]](notes/0011/paper.pdf) | Proven here\* |
 | 0012 | **Two-Weight Weak Weightings for Twin-Free Hypergraphs** [[md]](notes/0012/two-weight-hypergraphs.md) [[pdf]](notes/0012/paper.pdf) | Proven here |
+| 0013 | **Two Weights Suffice for Twin-Free Hypergraphs** [[md]](notes/0013/twin-free-two-weights.md) | Proven here |
 
 \*Starred proofs lean heavily on Wu and Yang's weighted permanent theorem
 (2026) and Alon's Combinatorial Nullstellensatz (1999).

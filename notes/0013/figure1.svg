@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="290" viewBox="0 0 340 290" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">
+<title>A weak weighting of the array hypergraph</title>
+<rect x="80.0" y="58.0" width="202.0" height="40" rx="20" fill="#316DCA" fill-opacity="0.10" stroke="#316DCA" stroke-width="2"/>
+<text x="62.0" y="83.0" fill="#316DCA" font-size="15" font-weight="600">1</text>
+<rect x="80.0" y="112.0" width="202.0" height="40" rx="20" fill="#D96B27" fill-opacity="0.10" stroke="#D96B27" stroke-width="2"/>
+<text x="62.0" y="137.0" fill="#D96B27" font-size="15" font-weight="600">2</text>
+<rect x="80.0" y="166.0" width="202.0" height="40" rx="20" fill="#D96B27" fill-opacity="0.10" stroke="#D96B27" stroke-width="2"/>
+<text x="62.0" y="191.0" fill="#D96B27" font-size="15" font-weight="600">2</text>
+<rect x="80.0" y="220.0" width="202.0" height="40" rx="20" fill="#316DCA" fill-opacity="0.10" stroke="#316DCA" stroke-width="2"/>
+<text x="62.0" y="245.0" fill="#316DCA" font-size="15" font-weight="600">1</text>
+<rect x="80.0" y="58.0" width="40" height="202.0" rx="20" fill="#D96B27" fill-opacity="0.10" stroke="#D96B27" stroke-width="2"/>
+<text x="100.0" y="46.0" fill="#D96B27" font-size="15" font-weight="600">2</text>
+<rect x="134.0" y="58.0" width="40" height="202.0" rx="20" fill="#316DCA" fill-opacity="0.10" stroke="#316DCA" stroke-width="2"/>
+<text x="154.0" y="46.0" fill="#316DCA" font-size="15" font-weight="600">1</text>
+<rect x="188.0" y="58.0" width="40" height="202.0" rx="20" fill="#316DCA" fill-opacity="0.10" stroke="#316DCA" stroke-width="2"/>
+<text x="208.0" y="46.0" fill="#316DCA" font-size="15" font-weight="600">1</text>
+<rect x="242.0" y="58.0" width="40" height="202.0" rx="20" fill="#D96B27" fill-opacity="0.10" stroke="#D96B27" stroke-width="2"/>
+<text x="262.0" y="46.0" fill="#D96B27" font-size="15" font-weight="600">2</text>
+<circle cx="100.0" cy="78.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="100.0" y="82.6" fill="#6E7781" font-size="13" font-weight="600">3</text>
+<circle cx="154.0" cy="78.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="154.0" y="82.6" fill="#6E7781" font-size="13" font-weight="600">2</text>
+<circle cx="208.0" cy="78.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="208.0" y="82.6" fill="#6E7781" font-size="13" font-weight="600">2</text>
+<circle cx="262.0" cy="78.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="262.0" y="82.6" fill="#6E7781" font-size="13" font-weight="600">3</text>
+<circle cx="100.0" cy="132.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="100.0" y="136.6" fill="#6E7781" font-size="13" font-weight="600">4</text>
+<circle cx="154.0" cy="132.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="154.0" y="136.6" fill="#6E7781" font-size="13" font-weight="600">3</text>
+<circle cx="208.0" cy="132.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="208.0" y="136.6" fill="#6E7781" font-size="13" font-weight="600">3</text>
+<circle cx="262.0" cy="132.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="262.0" y="136.6" fill="#6E7781" font-size="13" font-weight="600">4</text>
+<circle cx="100.0" cy="186.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="100.0" y="190.6" fill="#6E7781" font-size="13" font-weight="600">4</text>
+<circle cx="154.0" cy="186.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="154.0" y="190.6" fill="#6E7781" font-size="13" font-weight="600">3</text>
+<circle cx="208.0" cy="186.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="208.0" y="190.6" fill="#6E7781" font-size="13" font-weight="600">3</text>
+<circle cx="262.0" cy="186.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="262.0" y="190.6" fill="#6E7781" font-size="13" font-weight="600">4</text>
+<circle cx="100.0" cy="240.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="100.0" y="244.6" fill="#6E7781" font-size="13" font-weight="600">3</text>
+<circle cx="154.0" cy="240.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="154.0" y="244.6" fill="#6E7781" font-size="13" font-weight="600">2</text>
+<circle cx="208.0" cy="240.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="208.0" y="244.6" fill="#6E7781" font-size="13" font-weight="600">2</text>
+<circle cx="262.0" cy="240.0" r="12" fill="white" stroke="#6E7781" stroke-width="1.8"/>
+<text x="262.0" y="244.6" fill="#6E7781" font-size="13" font-weight="600">3</text>
+</svg>

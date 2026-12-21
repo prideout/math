@@ -17,7 +17,7 @@ rev = "v4.37.0-rc2"
 
 [[lean_lib]]
 name = "Notes"
-roots = ["Antimagic", "List123", "Jones", "Ringel", "Tutte", "Concordance", "FourBraid", "Hypergraph123", "WeakWeighting", "StrongWeighting", "TwoWeight"] # top-level note modules (and shared helpers)
+roots = ["Antimagic", "List123", "Jones", "Ringel", "Tutte", "Concordance", "FourBraid", "Hypergraph123", "WeakWeighting", "StrongWeighting", "TwoWeight", "TwinFreeWeighting"] # top-level note modules (and shared helpers)
 
 [[lean_lib]]
 name = "Saxton" # by Cinna Davis, used by Antimagic and List123

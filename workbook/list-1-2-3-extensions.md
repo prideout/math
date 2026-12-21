@@ -13,6 +13,9 @@
 - [Reducing to the 3-core](#reducing-to-the-3-core)
 - [Five independent cycles](#five-independent-cycles)
 - [Ten independent cycles](#ten-independent-cycles)
+- [A cut criterion for arbitrary lists](#a-cut-criterion-for-arbitrary-lists)
+- [Using the edges of a maximum cut](#using-the-edges-of-a-maximum-cut)
+- [Complete multipartite graphs](#complete-multipartite-graphs)
 - [Verification](#verification)
 - [References](#references)
 
@@ -37,7 +40,12 @@ to two. The [density argument](#a-density-bound-for-list-1-2) covers
 maximum average degree below $`28/9`$. The [3-core argument][core]
 covers cliques and cubic components with arbitrary additions of
 vertices having at most two earlier neighbors. It also lets us verify
-the conjecture for [up to ten independent cycles][ten].
+the conjecture for [up to ten independent cycles][ten]. A different
+[cut criterion][cuts] covers some dense graphs, including every clique
+with a matching removed. On any graph, [a maximum cut][maxcut] supplies
+enough edge variables to handle all inequalities within the two sides.
+There is also a direct [maximization argument][multipartite] for all
+complete multipartite graphs.
 
 First, two questions of Bennett, Dudek, Frieze and Helenius [1, Conjectures
 1.6 and 1.5] yield to the affine forms lemma from the proof of List 1-2-3.
@@ -1434,6 +1442,221 @@ least three have a certificate of the rooted forest form? A positive
 answer would imply List 1-2 without a cycle bound. A negative answer
 would only rule out this particular route.
 
+## A cut criterion for arbitrary lists
+
+Write $`e(A)`$ for the number of edges inside $`A`$ and $`e(A,B)`$ for
+the number between disjoint sets $`A,B`$.
+
+**Theorem 6.** The polynomial $`P_G`$ has a nonzero squarefree coefficient
+if, for every pair of disjoint vertex sets,
+
+```math
+e(A,B)-e(A)-e(B)\le |A|+|B|. \tag{2}
+```
+
+Thus the List 1-2 Conjecture holds for these graphs. In particular, we
+may delete a matching of any size from a clique. Indeed, in a clique
+the left side is
+
+```math
+\frac{|A|+|B|-(|A|-|B|)^2}{2}.
+```
+
+Deleting a matching increases this by at most $`(|A|+|B|)/2`$. The
+criterion also covers line graphs of simple graphs. Partition the edges
+of a line graph into the cliques on the edges incident to each original
+vertex. Each line graph vertex belongs to two of these cliques. Summing
+the clique bound gives (2).
+
+### A span of products
+
+Here is the fact from zonotopal algebra that we need [12, Theorem 4.10].
+We give a short proof using all directions. For a list $`X`$ of linear
+forms in $`z`$, let $`\mathcal P(X)`$ be the real span of all products
+of sublists, including the empty product. Write $`\deg_a f`$ for the
+degree in $`t`$ of $`f(z+ta)`$, with $`z`$ still indeterminate.
+
+**Lemma.** $`f\in\mathcal P(X)`$ if and only if in every direction $`a`$,
+
+```math
+\deg_a f\le \#\{\ell\in X:\ell(a)\ne0\}.
+```
+
+*Proof.* Each product satisfies the bounds. For the converse discard
+zero forms and induct on the length of $`X`$. An empty list allows
+only constants. Remove one form $`\ell`$, leaving $`Y`$. Restrict to
+the hyperplane $`\ell=0`$. In directions parallel to this hyperplane,
+the degree cannot increase and $`\ell`$ contributed nothing to the
+bound. By induction the restriction is a combination of products from
+the restricted list $`Y`$. Lift these same products to a polynomial
+$`g\in\mathcal P(Y)`$. Then $`f-g=\ell h`$. In each direction with
+$`\ell(a)\ne0`$, division lowers the degree by one. In the remaining
+directions it leaves the degree unchanged. Thus $`h`$ satisfies the
+bounds for $`Y`$. Induction gives $`h\in\mathcal P(Y)`$, as required.
+$`\square`$
+
+### Pairing a polynomial with itself
+
+Put
+
+```math
+D_G(z)=\prod_{ij\in E}(z_i-z_j), \qquad
+X_G=(z_i:i\in V)\ \cup\ (z_i+z_j:ij\in E).
+```
+
+Use the real inner product
+$`\langle f,g\rangle=(g(\partial)f)(0)`$, in which distinct monomials
+are orthogonal and $`\langle z^\alpha,z^\alpha\rangle=\prod_i\alpha_i!`$.
+The squarefree coefficients of $`P_G`$ are exactly the pairings of
+$`D_G`$ with products of $`m`$ members of $`X_G`$ taken without
+replacement. This follows by taking one derivative per selected variable
+in $`P_G`$. In particular, if $`D_G\in\mathcal P(X_G)`$, at least one
+pairing is nonzero since $`\langle D_G,D_G\rangle>0`$.
+
+The directional degree of $`D_G`$ counts the edges with $`a_i\ne a_j`$.
+Compare this with the number of nonzero members of $`X_G`$ at $`a`$.
+An edge contributes equally to the two counts unless its endpoint
+values are equal or opposite and nonzero. Group the vertices with
+each absolute value $`r>0`$ into $`A_r=\{i:a_i=r\}`$ and
+$`B_r=\{i:a_i=-r\}`$. The first count minus the second is
+
+```math
+\sum_{r>0}\big(e(A_r,B_r)-e(A_r)-e(B_r)-|A_r|-|B_r|\big),
+```
+
+where we sum over absolute values present. By (2) this is nonpositive.
+The lemma proves Theorem 6. Conversely, directions with entries in
+$`\{0,1,-1\}`$ show that (2) is necessary for this particular span
+membership. It is stronger than goodness. For example, $`K_{3,3}`$
+is cubic but its two parts violate (2). $`\square`$
+
+## Using the edges of a maximum cut
+
+**Theorem 7.** Let $`B`$ be the edges crossing a maximum cut of any
+finite simple graph and let $`H`$ be the spanning graph of all other
+edges. Fix the vertex labels and the labels on $`H`$ arbitrarily.
+From any two-element real lists on $`B`$, we can choose labels making
+the sums different on every edge of $`H`$.
+
+*Proof.* Write $`\delta_F(U)`$ for the edges of $`F`$ with exactly
+one endpoint in $`U`$. Flipping all vertices of $`U`$ to the other
+side of the cut gives
+
+```math
+|\delta_H(U)|\le|\delta_B(U)| \qquad (U\subseteq V).
+```
+
+Take any direction $`a`$. Sum these inequalities over the level sets
+$`\{i:a_i=c\}`$ of $`a`$. Each edge with unequal endpoint values
+is counted twice. Thus $`D_H`$ satisfies the directional bounds for
+the list $`(z_i-z_j:ij\in B)`$. By the lemma it is a combination
+of products of these differences taken without replacement.
+
+Negate the variables on one side of the cut. Each edge of $`H`$
+lies within one side, so $`D_H`$ changes only by an overall sign.
+Each difference on $`B`$ becomes a sum up to sign. Pairing with
+$`D_H`$ now gives a nonzero squarefree coefficient using only edges
+of $`B`$. The fixed labels affect only lower degrees. Apply the
+Combinatorial Nullstellensatz. $`\square`$
+
+### When parity settles the crossing edges
+
+For example, suppose the vertex lists have odd integer gaps and
+the lists on $`B`$ have even integer gaps. All offsets and all lists
+on $`H`$ can be arbitrary reals. First fix the labels on $`H`$ and
+temporarily use the lower labels on $`B`$. Choose the vertex labels
+to make the floors of the sums even on one side and odd on the other.
+Changing labels on $`B`$ preserves those parities. Theorem 7 finishes
+all remaining comparisons.
+
+In general Theorem 7 leaves the comparisons on $`B`$ open. Even on
+a triangle, two crossing edges with lists $`\{0,1\}`$ and all fixed
+labels zero illustrate the difficulty. The third edge requires the
+crossing labels to differ, which forces a tie on a crossing edge. Here
+we need the freedom to change some of the fixed labels too.
+
+## Complete multipartite graphs
+
+**Theorem 8.** The List 1-2 Conjecture holds for every complete
+multipartite graph, with no restriction on the number or sizes of
+its parts. Wong, Yang and Zhu [13, Theorem 3.1] treat the case where
+at most two parts have more than one vertex.
+
+*Proof.* Write $`s_v`$ for the total at $`v`$. On an $`n`$-vertex
+graph choose the labels and a numbering $`v_1,\ldots,v_n`$ jointly
+to maximize
+
+```math
+\sum_{i=1}^n c_i s_{v_i},
+\qquad c_i=i-\frac{n+1}{2}-\frac14.
+```
+
+For fixed labels, a maximizing numbering puts the totals in
+nondecreasing order, with complete freedom within ties. For fixed
+numbering, the coefficient of a vertex label is $`c_i`$ and that of
+an edge label is $`c_i+c_j`$. Each positive coefficient forces the
+larger label and each negative one forces the smaller.
+
+Suppose adjacent vertices have equal totals. Put them in consecutive
+positions $`i,i+1`$. Swapping them keeps the same labels optimal.
+Consequently no label coefficient can change sign.
+
+The shift by a quarter ensures that for $`k=n+1-i`$,
+
+```math
+c_i<-c_k=c_i+\tfrac12<c_{i+1}.
+```
+
+If $`k=i`$ or $`k=i+1`$, then $`c_i<0<c_{i+1}`$, so a vertex
+coefficient changes sign. Otherwise $`v_k`$ is adjacent to at least
+one of the two vertices, since they belong to different parts. On
+that edge the coefficient switches between $`-1/2`$ and $`1/2`$.
+Both cases are impossible. $`\square`$
+
+On an arbitrary graph the same argument rules out a tie on any edge
+whose endpoints together see every other vertex. For a general tied
+edge the vertex at position $`k`$ could be adjacent to neither endpoint.
+
+### A sufficient condition using transfers
+
+Here is a version with no prescribed ordering. Seek a finite nonempty
+set $`R\subset\mathbb R^V`$ with the following property. For every
+$`r\in R`$ and every edge $`uv`$ there is another $`r'\in R`$ with
+
+```math
+r'-r=t(\mathbf e_u-\mathbf e_v)
+```
+
+such that some form $`\ell\in X_G`$ takes strictly opposite signs at
+$`r,r'`$. Here $`\mathbf e_u`$ is a coordinate vector, and the forms
+are the coordinates and the sums of adjacent coordinates.
+
+This suffices for List 1-2. Maximize $`\sum r_v s_v`$ over the choices
+of labels and $`r\in R`$. If $`s_u=s_v`$ the transfer leaves this value
+unchanged, but switching the label for $`\ell`$ then strictly increases
+it. In fact we can take a separate threshold $`b_\ell`$ for each form,
+requiring $`\ell(r)-b_\ell`$ to switch sign. Just subtract
+$`\sum_\ell b_\ell w_\ell`$ from the objective, where $`w_\ell`$ is
+the corresponding label. This still leaves the objective unchanged
+under the transfer with labels fixed.
+
+The permutations in Theorem 8 work with thresholds zero. To swap
+nonconsecutive positions $`i<j`$, the same $`-c_k`$ lies strictly
+between $`c_i`$ and $`c_j`$. The property also survives attaching a
+leaf $`w`$ at $`u`$. Start with each old vector extended by a zero at
+$`w`$ and add either sign of $`\varepsilon(\mathbf e_w-\mathbf e_u)`$.
+For the old edges transfer with the perturbation fixed. All the old
+strict sign changes survive for small enough $`\varepsilon>0`$, by
+finiteness. For $`uw`$ just flip the perturbation, using threshold
+zero at $`w`$.
+
+For given thresholds and a finite set of candidates there is an exact
+test. For each edge $`uv`$, group vectors that agree off $`u,v`$ and
+have the same $`r_u+r_v`$. With no form at its threshold, delete a
+whole group if the signs are constant on it. Keep repeating for all
+edges. No possible family can lose a vector this way, and at termination
+any nonempty remainder works.
+
 ## Verification
 
 [`lean/Hypergraph123.lean`][lean] imports the affine forms lemma from
@@ -1451,8 +1674,8 @@ namespace `LittleGrasshopper.Hypergraph123`, `exists_choice_of_dense`
 formalizes the reduction, `weak_list123` and `strong_list` prove Theorems
 1 and 2, and `distinguish_intersecting` proves the dual form. The arguments
 about sharpness, offsets in weak weightings, arbitrary signs, two weights
-and Theorems 3 and 4 are handwritten. Theorem 5 also uses the finite
-calculation above.
+and Theorems 3, 4 and 6–8 are handwritten. Theorem 5 also uses the
+finite calculation above.
 
 ## References
 
@@ -1482,6 +1705,11 @@ calculation above.
     choosability][wlg]," preprint (2024).
 11. Tsai-Lien Wong and Xuding Zhu, "[Total weight choosability of
     d-degenerate graphs][degenerate]," arXiv version (2015).
+12. Olga Holtz and Amos Ron, "[Zonotopal algebra][zonotopal],"
+    *Advances in Mathematics* **227** (2011), 847–894.
+13. Tsai-Lien Wong, Daqing Yang and Xuding Zhu, "[List total weighting
+    of graphs][wyz]," *Fete of Combinatorics and Computer Science*,
+    Bolyai Society Mathematical Studies **20** (2010), 337–353.
 
 [note]: ../notes/0003/list-1-2-3-conjecture.md
 [two]: #two-weights-without-twins
@@ -1489,6 +1717,9 @@ calculation above.
 [versions]: two-weights-without-twins.md#two-element-lists
 [core]: #reducing-to-the-3-core
 [ten]: #ten-independent-cycles
+[cuts]: #a-cut-criterion-for-arbitrary-lists
+[maxcut]: #using-the-edges-of-a-maximum-cut
+[multipartite]: #complete-multipartite-graphs
 [check12]: ../scripts/0003/check_list12.cpp
 [nauty]: https://pallini.di.uniroma1.it/
 [small]: #two-weights-with-small-intersections
@@ -1506,3 +1737,5 @@ calculation above.
 [lll]: https://yufeizhao.com/pm/6.pdf#page=3
 [wlg]: https://arxiv.org/abs/2403.01492
 [degenerate]: https://arxiv.org/pdf/1510.00809#page=13
+[zonotopal]: https://arxiv.org/pdf/0708.2632#page=28
+[wyz]: https://www.math.nsysu.edu.tw/~zhu/papers/total-weight-choosability/list-total-weighting-WYZ.pdf#page=7
