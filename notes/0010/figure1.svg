@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="330" viewBox="0 0 800 330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">
+<title>3-uniform twin 6-cycle with a valid weak weighting from 1, 2, 3</title>
+<path d="M 389.1 75.4 A 18.0 18.0 0 0 1 407.3 44.5 L 509.4 89.5 A 18.0 18.0 0 0 1 511.2 121.6 L 486.9 135.6 A 18.0 18.0 0 0 1 467.1 134.4 L 389.1 75.4 Z" fill="#316DCA" fill-opacity="0.10" stroke="#316DCA" stroke-width="2.2" stroke-opacity="0.85"/>
+<text x="472.0" y="45.3" fill="#316DCA" font-size="16" font-weight="600">1</text>
+<path d="M 460.1 122.2 A 18.0 18.0 0 0 1 468.9 104.4 L 493.2 90.4 A 18.0 18.0 0 0 1 520.1 108.0 L 508.0 219.0 A 18.0 18.0 0 0 1 472.2 219.2 L 460.1 122.2 Z" fill="#D96B27" fill-opacity="0.10" stroke="#D96B27" stroke-width="2.2" stroke-opacity="0.85"/>
+<text x="544.0" y="170.0" fill="#D96B27" font-size="16" font-weight="600">1</text>
+<path d="M 483.1 200.4 A 18.0 18.0 0 0 1 500.7 231.5 L 410.6 297.5 A 18.0 18.0 0 0 1 382.0 283.0 L 382.0 255.0 A 18.0 18.0 0 0 1 393.0 238.4 L 483.1 200.4 Z" fill="#316DCA" fill-opacity="0.10" stroke="#316DCA" stroke-width="2.2" stroke-opacity="0.85"/>
+<text x="472.0" y="294.7" fill="#316DCA" font-size="16" font-weight="600">2</text>
+<path d="M 299.3 231.5 A 18.0 18.0 0 0 1 316.9 200.4 L 407.0 238.4 A 18.0 18.0 0 0 1 418.0 255.0 L 418.0 283.0 A 18.0 18.0 0 0 1 389.4 297.5 L 299.3 231.5 Z" fill="#D96B27" fill-opacity="0.10" stroke="#D96B27" stroke-width="2.2" stroke-opacity="0.85"/>
+<text x="328.0" y="294.7" fill="#D96B27" font-size="16" font-weight="600">2</text>
+<path d="M 279.9 108.0 A 18.0 18.0 0 0 1 306.8 90.4 L 331.1 104.4 A 18.0 18.0 0 0 1 339.9 122.2 L 327.8 219.2 A 18.0 18.0 0 0 1 292.0 219.0 L 279.9 108.0 Z" fill="#316DCA" fill-opacity="0.10" stroke="#316DCA" stroke-width="2.2" stroke-opacity="0.85"/>
+<text x="256.0" y="170.0" fill="#316DCA" font-size="16" font-weight="600">3</text>
+<path d="M 392.7 44.5 A 18.0 18.0 0 0 1 410.9 75.4 L 332.9 134.4 A 18.0 18.0 0 0 1 313.1 135.6 L 288.8 121.6 A 18.0 18.0 0 0 1 290.6 89.5 L 392.7 44.5 Z" fill="#D96B27" fill-opacity="0.10" stroke="#D96B27" stroke-width="2.2" stroke-opacity="0.85"/>
+<text x="328.0" y="45.3" fill="#D96B27" font-size="16" font-weight="600">3</text>
+<circle cx="400.0" cy="61.0" r="11" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="400.0" y="65.5" fill="#6E7781" font-size="13" font-weight="600">4</text>
+<circle cx="477.9" cy="120.0" r="11" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="477.9" y="124.5" fill="#6E7781" font-size="13" font-weight="600">2</text>
+<circle cx="502.2" cy="106.0" r="11" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="502.2" y="110.5" fill="#6E7781" font-size="13" font-weight="600">2</text>
+<text x="550.4" y="96.0" fill="#6E7781" font-size="13">twins</text>
+<circle cx="490.1" cy="217.0" r="11" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="490.1" y="221.5" fill="#6E7781" font-size="13" font-weight="600">3</text>
+<circle cx="400.0" cy="255.0" r="11" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="400.0" y="259.5" fill="#6E7781" font-size="13" font-weight="600">4</text>
+<circle cx="400.0" cy="283.0" r="11" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="400.0" y="287.5" fill="#6E7781" font-size="13" font-weight="600">4</text>
+<circle cx="309.9" cy="217.0" r="11" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="309.9" y="221.5" fill="#6E7781" font-size="13" font-weight="600">5</text>
+<circle cx="322.1" cy="120.0" r="11" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="322.1" y="124.5" fill="#6E7781" font-size="13" font-weight="600">6</text>
+<circle cx="297.8" cy="106.0" r="11" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="297.8" y="110.5" fill="#6E7781" font-size="13" font-weight="600">6</text>
+</svg>

@@ -17,7 +17,7 @@ rev = "v4.37.0-rc2"
 
 [[lean_lib]]
 name = "Notes"
-roots = ["Antimagic", "List123", "Jones", "Ringel", "Tutte", "Concordance", "FourBraid"] # one module per note
+roots = ["Antimagic", "List123", "Jones", "Ringel", "Tutte", "Concordance", "FourBraid", "Hypergraph123", "WeakWeighting", "StrongWeighting", "TwoWeight"] # one module per note
 
 [[lean_lib]]
 name = "Saxton" # by Cinna Davis, used by Antimagic and List123
@@ -28,4 +28,4 @@ weak.linter.mathlibStandardSet = false # not written for Mathlib's linters
 
 [[lean_lib]]
 name = "NoteParts" # helper modules of notes whose Lean code spans several files
-globs = ["FourBraid.*", "Tutte.*"]
+globs = ["FourBraid.*", "Tutte.*", "WeakWeighting.*", "StrongWeighting.*", "TwoWeight.*"]

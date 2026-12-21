@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">
+<title>Fano plane with 7 distinct point-edge labels</title>
+<line x1="400.0" y1="40.0" x2="510.9" y2="232.0" stroke="#6E7781" stroke-width="2.4"/>
+<line x1="510.9" y1="232.0" x2="289.1" y2="232.0" stroke="#6E7781" stroke-width="2.4"/>
+<line x1="289.1" y1="232.0" x2="400.0" y2="40.0" stroke="#6E7781" stroke-width="2.4"/>
+<line x1="400.0" y1="40.0" x2="400.0" y2="232.0" stroke="#6E7781" stroke-width="2.4"/>
+<line x1="510.9" y1="232.0" x2="344.6" y2="136.0" stroke="#6E7781" stroke-width="2.4"/>
+<line x1="289.1" y1="232.0" x2="455.4" y2="136.0" stroke="#6E7781" stroke-width="2.4"/>
+<circle cx="400.0" cy="168.0" r="64.0" fill="none" stroke="#D96B27" stroke-width="2.6"/>
+<circle cx="400.0" cy="40.0" r="15" fill="white" stroke="#316DCA" stroke-width="2.6"/>
+<text x="400.0" y="45.5" fill="#316DCA" font-size="15" font-weight="600">1</text>
+<circle cx="510.9" cy="232.0" r="15" fill="white" stroke="#316DCA" stroke-width="2.6"/>
+<text x="510.9" y="237.5" fill="#316DCA" font-size="15" font-weight="600">2</text>
+<circle cx="289.1" cy="232.0" r="15" fill="white" stroke="#316DCA" stroke-width="2.6"/>
+<text x="289.1" y="237.5" fill="#316DCA" font-size="15" font-weight="600">3</text>
+<circle cx="400.0" cy="232.0" r="15" fill="white" stroke="#316DCA" stroke-width="2.6"/>
+<text x="400.0" y="237.5" fill="#316DCA" font-size="15" font-weight="600">4</text>
+<circle cx="344.6" cy="136.0" r="15" fill="white" stroke="#316DCA" stroke-width="2.6"/>
+<text x="344.6" y="141.5" fill="#316DCA" font-size="15" font-weight="600">5</text>
+<circle cx="455.4" cy="136.0" r="15" fill="white" stroke="#316DCA" stroke-width="2.6"/>
+<text x="455.4" y="141.5" fill="#316DCA" font-size="15" font-weight="600">6</text>
+<circle cx="400.0" cy="168.0" r="15" fill="white" stroke="#316DCA" stroke-width="2.6"/>
+<text x="400.0" y="173.5" fill="#316DCA" font-size="15" font-weight="600">7</text>
+</svg>

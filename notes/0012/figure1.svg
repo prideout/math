@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="270" viewBox="0 0 800 270" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">
+<title>Degree-2 twin-free hypergraph and its 3-regular dual</title>
+<path d="M 200.7 83.8 A 16.5 16.5 0 0 1 229.3 83.8 L 258.7 134.8 A 16.5 16.5 0 0 1 244.4 159.5 L 185.6 159.5 A 16.5 16.5 0 0 1 171.3 134.8 L 200.7 83.8 Z" fill="#316DCA" fill-opacity="0.11" stroke="#316DCA" stroke-width="2.1"/>
+<text x="215.0" y="131.0" fill="#316DCA" font-size="14" font-weight="600">1</text>
+<path d="M 213.6 75.6 A 16.5 16.5 0 0 1 216.4 75.6 L 267.9 79.8 A 16.5 16.5 0 0 1 266.5 112.8 L 163.5 112.8 A 16.5 16.5 0 0 1 162.1 79.8 L 213.6 75.6 Z" fill="#D96B27" fill-opacity="0.11" stroke="#D96B27" stroke-width="2.1"/>
+<text x="215.0" y="60.0" fill="#D96B27" font-size="14" font-weight="600">2</text>
+<path d="M 252.2 88.0 A 16.5 16.5 0 0 1 281.4 103.3 L 259.4 150.0 A 16.5 16.5 0 0 1 258.0 152.4 L 228.6 194.9 A 16.5 16.5 0 0 1 200.7 177.2 L 252.2 88.0 Z" fill="#D96B27" fill-opacity="0.11" stroke="#D96B27" stroke-width="2.1"/>
+<text x="287.0" y="174.0" fill="#D96B27" font-size="14" font-weight="600">2</text>
+<path d="M 148.6 103.3 A 16.5 16.5 0 0 1 177.8 88.0 L 229.3 177.2 A 16.5 16.5 0 0 1 201.4 194.9 L 172.0 152.4 A 16.5 16.5 0 0 1 170.6 150.0 L 148.6 103.3 Z" fill="#316DCA" fill-opacity="0.11" stroke="#316DCA" stroke-width="2.1"/>
+<text x="143.0" y="174.0" fill="#316DCA" font-size="14" font-weight="600">1</text>
+<circle cx="215.0" cy="92.0" r="10.5" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="215.0" y="96.2" fill="#6E7781" font-size="12" font-weight="600">3</text>
+<circle cx="244.4" cy="143.0" r="10.5" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="244.4" y="147.2" fill="#6E7781" font-size="12" font-weight="600">3</text>
+<circle cx="185.6" cy="143.0" r="10.5" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="185.6" y="147.2" fill="#6E7781" font-size="12" font-weight="600">2</text>
+<circle cx="266.5" cy="96.3" r="10.5" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="266.5" y="100.5" fill="#6E7781" font-size="12" font-weight="600">4</text>
+<circle cx="215.0" cy="185.4" r="10.5" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="215.0" y="189.6" fill="#6E7781" font-size="12" font-weight="600">3</text>
+<circle cx="163.5" cy="96.3" r="10.5" fill="white" stroke="#6E7781" stroke-width="2"/>
+<text x="163.5" y="100.5" fill="#6E7781" font-size="12" font-weight="600">3</text>
+<text x="215.0" y="250" fill="#6E7781" font-size="15">(a) Twin-free 3-uniform hypergraph</text>
+<line x1="362" y1="126" x2="438" y2="126" stroke="#6E7781" stroke-width="2.2"/>
+<path d="M 444 126 L 434 121 L 434 131 Z" fill="#6E7781"/>
+<path d="M 356 126 L 366 121 L 366 131 Z" fill="#6E7781"/>
+<text x="400" y="114" fill="#6E7781" font-size="13">dual</text>
+<line x1="585.0" y1="134.0" x2="585.0" y2="48.0" stroke="#6E7781" stroke-width="2.4"/>
+<line x1="585.0" y1="134.0" x2="661.0" y2="180.0" stroke="#6E7781" stroke-width="2.4"/>
+<line x1="585.0" y1="134.0" x2="509.0" y2="180.0" stroke="#6E7781" stroke-width="2.4"/>
+<line x1="585.0" y1="48.0" x2="661.0" y2="180.0" stroke="#6E7781" stroke-width="2.4"/>
+<line x1="585.0" y1="48.0" x2="509.0" y2="180.0" stroke="#6E7781" stroke-width="2.4"/>
+<line x1="661.0" y1="180.0" x2="509.0" y2="180.0" stroke="#6E7781" stroke-width="2.4"/>
+<circle cx="585.0" cy="134.0" r="14" fill="white" stroke="#316DCA" stroke-width="2.8"/>
+<text x="585.0" y="139.0" fill="#316DCA" font-size="15" font-weight="600">1</text>
+<circle cx="585.0" cy="48.0" r="14" fill="white" stroke="#D96B27" stroke-width="2.8"/>
+<text x="585.0" y="53.0" fill="#D96B27" font-size="15" font-weight="600">2</text>
+<circle cx="661.0" cy="180.0" r="14" fill="white" stroke="#D96B27" stroke-width="2.8"/>
+<text x="661.0" y="185.0" fill="#D96B27" font-size="15" font-weight="600">2</text>
+<circle cx="509.0" cy="180.0" r="14" fill="white" stroke="#316DCA" stroke-width="2.8"/>
+<text x="509.0" y="185.0" fill="#316DCA" font-size="15" font-weight="600">1</text>
+<text x="585.0" y="250" fill="#6E7781" font-size="15">(b) Dual 3-regular graph K<tspan dy="3" font-size="11">4</tspan></text>
+</svg>
