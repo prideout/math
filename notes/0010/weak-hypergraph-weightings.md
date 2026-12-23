@@ -26,12 +26,11 @@ vertex sums—that is, every edge $`e \in E`$ contains two vertices $`u, v \in e
 with $`s(u) \ne s(v)`$. When $`r = 2`$, $`H`$ is an ordinary graph and a weak
 weighting simply separates the endpoints of every edge.
 
-Bennett, Dudek, Frieze, and Helenius [1, Conjecture 1.6] conjectured that every
-$`r`$-uniform hypergraph ($`r \ge 3`$) without isolated edges admits a weak
-weighting from $`\{1, 2, 3\}`$; Kalkowski, Karoński, and Pfender [4, Conjecture
-10] posed the $`3`$-uniform case. For $`r = 2`$, the same statement is the 1-2-3
-Conjecture for graphs. We prove the stronger list version for every
-$`r \ge 2`$.
+It was conjectured in [[1, Conjecture 1.6]][ref] that every $`r`$-uniform
+hypergraph ($`r \ge 3`$) without isolated edges admits a weak weighting from
+$`\{1, 2, 3\}`$; the $`3`$-uniform case was posed in [[4, Conjecture 10]][ref].
+For $`r = 2`$, the same statement is the 1-2-3 Conjecture for graphs. We prove
+the stronger list version for every $`r \ge 2`$.
 
 **Theorem 1.** *Let $`H = (V, E)`$ be a finite $`r`$-uniform hypergraph
 ($`r \ge 2`$) with no isolated edge. Given a list $`L(e)`$ of three distinct
@@ -74,8 +73,8 @@ $`3`$-uniform hypergraphs (triples) and $`4`$ for $`4`$-uniform hypergraphs
 ## Proof sketch
 
 All three theorems rest on a single algebraic tool: an **affine forms lemma**
-combining the Wu–Yang weighted permanent theorem [2] with Alon's Combinatorial
-Nullstellensatz [3].
+combining the weighted permanent theorem [[2]][ref] with the Combinatorial
+Nullstellensatz [[3]][ref].
 
 1. **Positive three-element lists (Theorem 1).** Any edge containing a
    degree-$`1`$ vertex is automatically non-monochromatic when labels are
@@ -117,14 +116,15 @@ is nonzero whenever*
 2|S| \le c\,|D(S)| \qquad \text{for every subfamily } S.
 ```
 
-*Proof.* By the weighted permanent theorem of Wu and Yang [2, Theorem 1.2]
-(independently Davis [5]), the expansion condition $`2|S| \le c\,|D(S)|`$
+*Proof.* By the weighted permanent theorem [[2, Theorem 1.2]][ref]
+(independently [[5]][ref]), the expansion condition $`2|S| \le c\,|D(S)|`$
 guarantees that the product of the linear parts of the forms contains a
 monomial with nonzero coefficient in which every variable has exponent at most
-$`c`$. This monomial has maximum total degree, so adding constant terms to the forms does not alter its coefficient in
-the product of the affine forms. Since every list has size $`c + 1`$, Alon's
-Combinatorial Nullstellensatz [3, Theorem 1.2] supplies a valid choice from the
-lists making the product—and hence every form—nonzero. $`\square`$
+$`c`$. This monomial has maximum total degree, so adding constant terms to the
+forms does not alter its coefficient in the product of the affine forms. Since
+every list has size $`c + 1`$, the Combinatorial Nullstellensatz
+[[3, Theorem 1.2]][ref] supplies a valid choice from the lists making the
+product—and hence every form—nonzero. $`\square`$
 
 ## Positive three-element lists
 
@@ -337,8 +337,8 @@ requirement a variable appearing in its sum so that each variable is assigned at
 most $`r - 1`$ times. Because every coefficient in every requirement's linear
 part is $`+1`$, the resulting monomial in the product of the linear parts cannot
 cancel with any other term.
-Alon's Combinatorial Nullstellensatz [3, Theorem 1.2] therefore yields valid
-labels from lists of size $`r`$.
+The Combinatorial Nullstellensatz [[3, Theorem 1.2]][ref] therefore yields
+valid labels from lists of size $`r`$.
 
 **Step 2: Separating the groups of a nonsimple test.** Consider the bipartite
 incidence graph $`B`$ between the tests in $`R`$ and the variables in
@@ -400,6 +400,7 @@ This contradicts the failure of $`R`$ and proves Theorem 3. $`\square`$
    conjecture][davis]," online manuscript, written argument by OpenAI Codex
    (2026).
 
+[ref]: #references
 [bdfh]: https://arxiv.org/pdf/1511.04569v2#page=3
 [alon]: https://web.math.princeton.edu/~nalon/PDFS/null2.pdf#page=2
 [kkp]: https://arxiv.org/pdf/1308.0611#page=10

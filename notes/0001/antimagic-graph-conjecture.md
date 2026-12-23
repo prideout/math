@@ -22,8 +22,8 @@ $`\ell : E \to \{1, 2, \dots, m\}`$ is a bijection and $`s_\ell`$ is injective
 on $`V`$—that is, $`s_\ell(u) \neq s_\ell(v)`$ for all distinct $`u, v \in V`$.
 A graph that admits an antimagic labeling is called **antimagic**.
 
-**Antimagic Graph Conjecture** (Hartsfield and Ringel, 1990). *Every finite
-connected simple graph not isomorphic to $`K_2`$ is antimagic.*
+**Antimagic Graph Conjecture** [[1]][ref]. *Every finite connected simple graph
+not isomorphic to $`K_2`$ is antimagic.*
 
 Less formally: the edges of any connected graph other than $`K_2`$ can be
 numbered from $`1`$ to $`m`$, using each integer once, so that no two vertices
@@ -99,11 +99,11 @@ Lemma 4—are formally verified in
 
 ### Paths, cycles, and regular graphs
 
-Hartsfield and Ringel introduced antimagic graphs in *Pearls in Graph Theory*
-(1990) [1], proving the conjecture for paths $`P_n`$ ($`n \ge 3`$), cycles
-$`C_n`$, wheels $`W_n`$, and complete graphs $`K_n`$ ($`n \ge 3`$). A recurring
-idea is to walk along a trail so that adjacent edge labels produce vertex sums
-separated by parity or congruence class.
+Antimagic graphs were introduced in [[1]][ref], which proved the conjecture for
+paths $`P_n`$ ($`n \ge 3`$), cycles $`C_n`$, wheels $`W_n`$, and complete
+graphs $`K_n`$ ($`n \ge 3`$). A recurring idea is to walk along a trail so that
+adjacent edge labels produce vertex sums separated by parity or congruence
+class.
 
 **Paths $`P_n`$ ($`n \ge 3`$).** Let $`m = n - 1 \ge 2`$ be the number of
 edges, ordered along the path from one end to the other.
@@ -151,10 +151,9 @@ monotonic within each arc, so every cycle $`C_n`$ ($`n \ge 3`$) is antimagic.
 
 Decomposing a graph into trails and separating vertex sums by size and parity
 extends to all regular graphs: **every $`k`$-regular graph with $`k \ge 2`$ is
-antimagic**. Cranston (2009) [5] proved the bipartite case; Cranston, Liang,
-and Zhu (2015) [6] proved odd $`k`$; and Bérczi, Bernáth, and Vizer (2015) [7]
-and Chang, Liang, Pan, and Zhu (2016) [8] independently settled the remaining
-non-bipartite even-$`k`$ case.
+antimagic**. The bipartite case was proved in [[5]][ref], odd $`k`$ in
+[[6]][ref], and the remaining non-bipartite even-$`k`$ case independently in
+[[7]][ref] and [[8]][ref].
 
 ### Trees
 
@@ -175,62 +174,60 @@ vertices of degree $`2`$. In a tree $`T`$ with $`m`$ edges:
 Both trees in [Figure 4](figure4.svg) have $`10`$ vertices and $`9`$ edges. In
 [Figure 4(a)](figure4.svg), no vertex has degree $`2`$; placing $`8, 9`$ on the
 two internal edges and $`1, \dots, 7`$ on the pendant edges cleanly separates
-the leaf sums $`\{1, \dots, 7\}`$ from the internal sums $`\{11, 24, 27\}`$.
-Kaplan, Lev, and Roditty (2009) [3] and Liang, Wong, and Zhu (2014) [4] proved
-that **every tree other than $`K_2`$ with at most one vertex of degree $`2`$ is
-antimagic**.
+the leaf sums $`\{1, \dots, 7\}`$ from the internal sums $`\{11, 24, 27\}`$. It
+is known that **every tree other than $`K_2`$ with at most one vertex of degree
+$`2`$ is antimagic** [[3]][ref], [[4]][ref].
 
 The spider $`S_{3,3,3}`$ in [Figure 4(b)](figure4.svg) has six vertices of
 degree $`2`$. Labeling its legs $`(1, 2, 4)`$, $`(3, 5, 7)`$, and $`(6, 8, 9)`$
 outward from the center gives the sorted sums
 $`(3, 4, 6, 7, 8, 9, 10, 12, 14, 17)`$ at vertices of degrees
-$`(2, 1, 2, 1, 2, 1, 3, 2, 2, 2)`$, interleaved across degrees. Lozano, Mora,
-Seara, and Tey (2021) [10] proved that **caterpillars** (trees whose non-leaf
-vertices form a path) other than $`K_2`$ are antimagic, allowing arbitrarily
-many degree-$`2`$ vertices; $`S_{3,3,3}`$ is not a caterpillar.
+$`(2, 1, 2, 1, 2, 1, 3, 2, 2, 2)`$, interleaved across degrees. **Caterpillars**
+(trees whose non-leaf vertices form a path) other than $`K_2`$ are also
+antimagic [[10]][ref], allowing arbitrarily many degree-$`2`$ vertices;
+$`S_{3,3,3}`$ is not a caterpillar.
 
 ### Dense and large graphs
 
 Four results handle graphs with large degree or large order:
 
-1. **Logarithmic minimum degree** (Alon, Kaplan, Lev, Roditty, and Yuster,
-   2004) [2]. There is an absolute constant $`c > 0`$ such that every
-   $`n`$-vertex graph with minimum degree $`\delta(G) \ge c \log n`$ is
-   antimagic, proved via probabilistic methods and analytic number theory. The
-   same paper establishes the conjecture for complete multipartite graphs other
-   than $`K_2`$ and for graphs with maximum degree $`\Delta(G) \ge n - 2`$.
-2. **Constant average degree** (Eccles, 2016) [9]. There is an absolute
-   constant $`d_0`$ (specifically $`d_0 = 4182`$) such that every graph with
-   average degree $`d_{\mathrm{avg}}(G) = 2|E|/|V| \ge d_0`$, no $`K_2`$
-   component, and at most one isolated vertex is antimagic.
-3. **Minimum degree seven** (Deng and Yu, December 2026 preprint) [14]. Every
-   graph with $`\delta(G) \ge 7`$ is antimagic, even when an arbitrary real
-   offset is added to each vertex sum.
-4. **Large order** (Gao and Shan, December 2026 preprint) [13]. Every connected
-   graph with at least $`10795`$ vertices is antimagic, with no degree
-   assumption. If verified, this leaves only finitely many graphs open, though
-   far too many for brute-force search.
+1. **Logarithmic minimum degree** [[2]][ref]. There is an absolute constant
+   $`c > 0`$ such that every $`n`$-vertex graph with minimum degree
+   $`\delta(G) \ge c \log n`$ is antimagic, proved via probabilistic methods
+   and analytic number theory. The same paper establishes the conjecture for
+   complete multipartite graphs other than $`K_2`$ and for graphs with maximum
+   degree $`\Delta(G) \ge n - 2`$.
+2. **Constant average degree** [[9]][ref]. There is an absolute constant
+   $`d_0`$ (specifically $`d_0 = 4182`$) such that every graph with average
+   degree $`d_{\mathrm{avg}}(G) = 2|E|/|V| \ge d_0`$, no $`K_2`$ component, and
+   at most one isolated vertex is antimagic.
+3. **Minimum degree seven** [[14]][ref]. Every graph with $`\delta(G) \ge 7`$
+   is antimagic, even when an arbitrary real offset is added to each vertex
+   sum.
+4. **Large order** [[13]][ref]. Every connected graph with at least $`10795`$
+   vertices is antimagic, with no degree assumption. If verified, this leaves
+   only finitely many graphs open, though far too many for brute-force search.
 
 The table below summarizes the status of the conjecture ($`K_2`$ excluded
 throughout):
 
 | Graphs | Status | References |
 | :----- | :----- | :--------- |
-| Paths, cycles, wheels, complete graphs | Antimagic | [1] |
-| $`k`$-regular graphs, $`k \ge 2`$ | Antimagic | [5], [6], [7], [8] |
-| Trees with at most one vertex of degree $`2`$ | Antimagic | [3], [4] |
-| Caterpillars | Antimagic | [10] |
-| Graphs with $`\delta(G) \ge c \log n`$ | Antimagic | [2] |
-| Graphs with $`d_{\mathrm{avg}}(G) \ge d_0`$ | Antimagic | [9] |
-| Graphs with $`\delta(G) \ge 7`$ | Antimagic (preprint) | [14] |
-| Connected graphs with at least $`10795`$ vertices | Antimagic (preprint) | [13] |
+| Paths, cycles, wheels, complete graphs | Antimagic | [[1]][ref] |
+| $`k`$-regular graphs, $`k \ge 2`$ | Antimagic | [[5]][ref], [[6]][ref], [[7]][ref], [[8]][ref] |
+| Trees with at most one vertex of degree $`2`$ | Antimagic | [[3]][ref], [[4]][ref] |
+| Caterpillars | Antimagic | [[10]][ref] |
+| Graphs with $`\delta(G) \ge c \log n`$ | Antimagic | [[2]][ref] |
+| Graphs with $`d_{\mathrm{avg}}(G) \ge d_0`$ | Antimagic | [[9]][ref] |
+| Graphs with $`\delta(G) \ge 7`$ | Antimagic (preprint) | [[14]][ref] |
+| Connected graphs with at least $`10795`$ vertices | Antimagic (preprint) | [[13]][ref] |
 | All other connected graphs, including small trees | Open | |
 
 A well-known cousin drops the bijection onto $`\{1, \dots, m\}`$, allows
 repeated labels from $`\{1, 2, 3\}`$, and asks only that *adjacent* vertices
-have distinct sums. This is the **1-2-3 Theorem**, conjectured by Karoński,
-Łuczak, and Thomason (2004) [11] and proved by Keusch (2024) [12]; its
-list-coloring generalization is the **List 1-2-3 Conjecture**.
+have distinct sums. This is the **1-2-3 Theorem**, conjectured in [[11]][ref]
+and proved in [[12]][ref]; its list-coloring generalization is the **List 1-2-3
+Conjecture**.
 
 ## Labels from lists
 
@@ -250,12 +247,11 @@ a collision. Thus at least one extra label ($`k \ge 1`$) is necessary in
 general.
 
 For labels in $`\{1, \dots, m + k\}`$ and arbitrary offsets on connected
-$`n`$-vertex graphs ($`n \ge 3`$), Hefetz [20] proved $`k = 2n - 4`$, and Wong
-and Zhu [17] improved this to $`k = \lceil 3n/2 \rceil - 2`$. For arbitrary
-lists (assuming no $`K_1`$ or $`K_2`$ component), Berikkyzy, Brandt,
-Jahanbekam, Larsen, and Rorabaugh [18] proved $`k = \lfloor 4n/3 \rfloor`$. The
-theorem below improves this bound for connected graphs and decreases with
-average degree.
+$`n`$-vertex graphs ($`n \ge 3`$), $`k = 2n - 4`$ was proved in [[20]][ref] and
+improved to $`k = \lceil 3n/2 \rceil - 2`$ in [[17]][ref]. For arbitrary lists
+(assuming no $`K_1`$ or $`K_2`$ component), $`k = \lfloor 4n/3 \rfloor`$ was
+proved in [[18]][ref]. The theorem below improves this bound for connected
+graphs and decreases with average degree.
 
 **Theorem 1.** *Let $`G`$ be a connected graph with $`n \ge 3`$ vertices and
 $`m`$ edges, and let $`k`$ be an integer with $`km \ge n(n - 1)`$. Then for
@@ -268,21 +264,21 @@ $`km \ge n(n - 1)`$. Denser graphs need fewer extra labels: average degree
 $`d`$ allows $`k = \lceil 2(n - 1)/d \rceil`$, and $`K_n`$ requires only
 $`k = 2`$.
 
-The proof combines two algebraic ingredients. First, Alon's **Combinatorial
-Nullstellensatz** [16]: if a polynomial $`P`$ of total degree $`d`$ contains a
-degree-$`d`$ monomial $`\prod_e x_e^{d_e}`$ with nonzero coefficient, and
-$`|L(e)| > d_e`$ for every $`e`$, then $`P(x) \neq 0`$ for some choice
-$`x_e \in L(e)`$. Second, a recent permanent theorem finds such a monomial in a
-product of linear forms:
+The proof combines two algebraic ingredients. First, the **Combinatorial
+Nullstellensatz** [[16]][ref]: if a polynomial $`P`$ of total degree $`d`$
+contains a degree-$`d`$ monomial $`\prod_e x_e^{d_e}`$ with nonzero
+coefficient, and $`|L(e)| > d_e`$ for every $`e`$, then $`P(x) \neq 0`$ for
+some choice $`x_e \in L(e)`$. Second, a recent permanent theorem finds such a
+monomial in a product of linear forms:
 
-**Permanent theorem** (Wu and Yang [15]; independently Davis [19]). *Let
+**Permanent theorem** ([[15]][ref]; independently [[19]][ref]). *Let
 $`\ell_1, \dots, \ell_r`$ be real linear forms, and let $`c`$ be a positive
 integer. If every nonempty subfamily of $`j \ge 1`$ forms together involves
 at least $`2j/c`$ variables, then the product $`\ell_1 \cdots \ell_r`$ has a
 monomial with nonzero coefficient in which every exponent is at most $`c`$.*
 
-(Wu and Yang's result allows variable-specific exponent caps; here we use the
-uniform case.)
+(The result of [[15]][ref] allows variable-specific exponent caps; here we use
+the uniform case.)
 
 ### Proof of Theorem 1
 
@@ -386,9 +382,10 @@ at least $`m + k - 1 \ge 2n - 2 \ge 4t - 2 \ge 2t`$. $`\square`$
 
 ## One extra label
 
-Wong and Zhu [17] asked whether two extra labels ($`k = 2`$) suffice for every
-connected graph other than $`K_2`$ with arbitrary offsets, and whether one extra
-label ($`k = 1`$) suffices whenever $`n`$ is odd. The permanent theorem alone
+It was asked in [[17]][ref] whether two extra labels ($`k = 2`$) suffice for
+every connected graph other than $`K_2`$ with arbitrary offsets, and whether
+one extra label ($`k = 1`$) suffices whenever $`n`$ is odd. The permanent
+theorem alone
 cannot prove this for sparse graphs: applied to all linear forms of a tree, its
 condition $`km \ge n(n - 1)`$ forces $`k \ge n`$. Instead, we can inspect a
 single polynomial coefficient directly.
@@ -448,8 +445,8 @@ other vertices). Then for all lists $`L(e)`$ of at least $`m + 1`$ real
 numbers and all real offsets $`b_v`$, there exist pairwise distinct labels
 $`x_e \in L(e)`$ such that the sums $`b_v + s(v)`$ are pairwise distinct.*
 
-(Wong and Zhu [17] proved that two extra labels suffice for graphs with a
-universal vertex; we do not claim that Theorem 3 is new.)
+(Two extra labels were shown to suffice for graphs with a universal vertex in
+[[17]][ref]; we do not claim that Theorem 3 is new.)
 
 *Proof.* By Lemma 2, it suffices to compute $`c(K_{1, m})`$ for the star on
 $`n = m + 1`$ vertices, where $`m \ge 2`$ is even. Label the leaves
@@ -462,8 +459,8 @@ P_{K_{1, m}}(x) = \Delta(x)^2 \prod_{i = 1}^{m} (\sigma - x_i),
 \qquad \Delta(x) = \prod_{1 \le i < j \le m} (x_i - x_j).
 ```
 
-We evaluate $`c(K_{1, m}) = [x_1^m \cdots x_m^m]\, P_{K_{1, m}}(x)`$ using
-Alon's multivariate coefficient formula [16] (iterated univariate Lagrange
+We evaluate $`c(K_{1, m}) = [x_1^m \cdots x_m^m]\, P_{K_{1, m}}(x)`$ using the
+multivariate coefficient formula [[16]][ref] (iterated univariate Lagrange
 interpolation): for any polynomial $`P \in \mathbb{C}[x_1, \dots, x_m]`$ of
 total degree at most $`m^2`$ and any set $`\Omega \subset \mathbb{C}`$ of size
 $`m + 1`$,
@@ -617,6 +614,7 @@ from any lists of size $`m + 1`$ for all offsets.
 20. Dan Hefetz, "Anti-magic graphs via the Combinatorial NullStellenSatz,"
     *Journal of Graph Theory* **50**(4) (2005), 263–272.
 
+[ref]: #references
 [davis]: https://itsdavis.com/solved-conjectures/results/saxton-yu/proof/
 
 ## Lean formalization

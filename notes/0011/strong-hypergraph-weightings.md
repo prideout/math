@@ -25,14 +25,13 @@ vertex sums. Two distinct vertices are *twins* if they belong to exactly the
 same edges; twins always have equal sums $`s(u) = s(v)`$, so no edge may
 contain twins if a strong weighting (with zero offsets) is to exist.
 
-Bennett, Dudek, Frieze, and Helenius [1, Conjecture 1.5] conjectured that for
-every $`r \ge 3`$ there is a constant $`w(r)`$ such that every $`r`$-uniform
-hypergraph without twins admits a strong weighting from
-$`\{1, \dots, w(r)\}`$. They showed that $`w(r)`$ must be at least
-$`r(r - 1) + 1`$ whenever $`r - 1`$ is a prime power [1, Theorem 1.1]. We prove
-that $`w(r) = r(r - 1) + 1`$ always suffices, in a stronger list version with
-arbitrary real offsets, edges of size at most $`r`$, and twins allowed as long
-as no edge contains both.
+It was conjectured in [[1, Conjecture 1.5]][ref] that for every $`r \ge 3`$
+there is a constant $`w(r)`$ such that every $`r`$-uniform hypergraph without
+twins admits a strong weighting from $`\{1, \dots, w(r)\}`$, and shown there
+that $`w(r)`$ must be at least $`r(r - 1) + 1`$ whenever $`r - 1`$ is a prime
+power [[1, Theorem 1.1]][ref]. We prove that $`w(r) = r(r - 1) + 1`$ always
+suffices, in a stronger list version with arbitrary real offsets, edges of size
+at most $`r`$, and twins allowed as long as no edge contains both.
 
 **Theorem 1.** *Let $`H = (V, E)`$ be a finite hypergraph whose edges all have
 size at most $`r`$ ($`r \ge 2`$), such that no edge contains a pair of twins.
@@ -56,7 +55,7 @@ edge, forcing all $`r(r - 1) + 1`$ point edges to take distinct labels
 hypergraph whose seven point edges must all receive distinct labels.*
 
 Dualizing the incidence relation—swapping vertices and edges—immediately
-resolves Grytczuk's Conjecture 14 on distinguishing intersecting sets [4].
+resolves Conjecture 14 of [[4]][ref] on distinguishing intersecting sets.
 
 **Corollary 1.** *Let $`\mathcal{F}`$ be a finite family of distinct finite
 sets in which every element belongs to at most $`r`$ sets ($`r \ge 2`$). Given
@@ -72,12 +71,12 @@ b_S + \sum_{a \in S} x_a \ne b_T + \sum_{a \in T} x_a
 
 ## Proof sketch
 
-1. **Affine forms lemma and dense reduction.** The Wu–Yang weighted permanent
-   theorem [2] and Alon's Combinatorial Nullstellensatz [3] solve any system of
-   real affine forms from lists of size $`c + 1`$ if $`2|S| \le c\,|D(S)|`$ for
-   every subfamily $`S`$. Taking an inclusion-minimal failing subfamily $`R`$
-   yields a *dense* obstruction: $`2|R| > c\,|D(R)|`$, and every variable in
-   $`D(R)`$ appears in at least $`c + 1`$ forms of $`R`$.
+1. **Affine forms lemma and dense reduction.** The weighted permanent theorem
+   [[2]][ref] and the Combinatorial Nullstellensatz [[3]][ref] solve any system
+   of real affine forms from lists of size $`c + 1`$ if $`2|S| \le c\,|D(S)|`$
+   for every subfamily $`S`$. Taking an inclusion-minimal failing subfamily
+   $`R`$ yields a *dense* obstruction: $`2|R| > c\,|D(R)|`$, and every variable
+   in $`D(R)`$ appears in at least $`c + 1`$ forms of $`R`$.
 2. **Separating internal and external pairs.** Set $`c = r(r - 1)`$ and form
    one affine form $`b_u + s(u) - b_v - s(v)`$ per unordered pair $`uv`$ sharing
    an edge. In a minimal failing family $`R`$, call a vertex *internal* if all
@@ -107,12 +106,13 @@ form is nonzero whenever*
 2|S| \le c\,|D(S)| \qquad \text{for every subfamily } S.
 ```
 
-*Proof.* By the weighted permanent theorem of Wu and Yang [2, Theorem 1.2]
-(independently Davis [5]), the product of the linear parts of the forms
+*Proof.* By the weighted permanent theorem [[2, Theorem 1.2]][ref]
+(independently [[5]][ref]), the product of the linear parts of the forms
 contains a monomial with nonzero coefficient in which every variable has
-exponent at most $`c`$. This monomial survives in the top degree of the product of the affine forms, and Alon's
-Combinatorial Nullstellensatz [3, Theorem 1.2] produces a choice from lists of
-size $`c + 1`$ where the product is nonzero. $`\square`$
+exponent at most $`c`$. This monomial survives in the top degree of the product
+of the affine forms, and the Combinatorial Nullstellensatz
+[[3, Theorem 1.2]][ref] produces a choice from lists of size $`c + 1`$ where
+the product is nonzero. $`\square`$
 
 **Lemma 2** (Dense minimal counterexample). *If a finite system of affine forms
 fails to have a solution from lists of size $`c + 1`$, then an
@@ -220,7 +220,7 @@ and completes the proof. $`\square`$
 ## Sharpness and the dual form
 
 **Sharpness.** Suppose $`q = r - 1`$ is a prime power, and let $`\Pi`$ be the
-projective plane of order $`q`$ [1, Theorem 1.1]. It has
+projective plane of order $`q`$ [[1, Theorem 1.1]][ref]. It has
 $`q^2 + q + 1 = r(r - 1) + 1`$ points and as many lines, with $`r`$ points per
 line and $`r`$ lines through each point. Form an $`r`$-uniform hypergraph
 $`H`$ whose vertices are the *flags*, the incident point-line pairs
@@ -249,7 +249,7 @@ sets in $`\mathcal{F}`$ are distinct. Applying Theorem 1 to $`H`$ yields labels
 $`x_a \in L(a)`$ distinguishing $`b_S + \sum_{a \in S} x_a`$ across all
 distinct intersecting pairs $`S, T \in \mathcal{F}`$. $`\square`$
 
-This settles Grytczuk's Conjecture 14 [4, Section 5] with the explicit bound
+This settles Conjecture 14 of [[4, Section 5]][ref] with the explicit bound
 $`C(r) = r(r - 1) + 1`$.
 
 ## References
@@ -269,6 +269,7 @@ $`C(r) = r(r - 1) + 1`$.
    conjecture][davis]," online manuscript, written argument by OpenAI Codex
    (2026).
 
+[ref]: #references
 [bdfh]: https://arxiv.org/pdf/1511.04569v2#page=3
 [alon]: https://web.math.princeton.edu/~nalon/PDFS/null2.pdf#page=2
 [grytczuk]: https://arxiv.org/pdf/2003.02887#page=10

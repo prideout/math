@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="256" viewBox="0 0 700 256" font-family="Helvetica, Arial, sans-serif">
+<title>Three cevians, and the densities for a comet</title>
+<polygon points="40.0,200.0 40.0,35.0 205.0,35.0" fill="#F6F8FA" stroke="#57606A" stroke-width="1.4"/>
+<line x1="205.0" y1="35.0" x2="40.0" y2="145.0" stroke="#316DCA" stroke-width="2.4"/>
+<circle cx="40.0" cy="145.0" r="3.6" fill="#316DCA"/>
+<text x="141.0" y="95.0" fill="#316DCA" font-size="12" font-weight="700" text-anchor="middle">I</text>
+<line x1="40.0" y1="200.0" x2="95.0" y2="35.0" stroke="#CF222E" stroke-width="2.4"/>
+<circle cx="95.0" cy="35.0" r="3.6" fill="#CF222E"/>
+<text x="99.3" y="62.1" fill="#CF222E" font-size="12" font-weight="700" text-anchor="middle">II</text>
+<line x1="40.0" y1="35.0" x2="95.0" y2="145.0" stroke="#D96B27" stroke-width="2.4"/>
+<circle cx="95.0" cy="145.0" r="3.6" fill="#D96B27"/>
+<text x="104.3" y="134.6" fill="#D96B27" font-size="12" font-weight="700" text-anchor="middle">III</text>
+<text x="34.0" y="215.0" fill="#57606A" font-size="11" font-weight="400" text-anchor="middle">(0, 0)</text>
+<text x="36.0" y="27.0" fill="#57606A" font-size="11" font-weight="400" text-anchor="middle">(0, 1)</text>
+<text x="205.0" y="27.0" fill="#57606A" font-size="11" font-weight="400" text-anchor="middle">(1, 1)</text>
+<text x="97.0" y="27.0" fill="#57606A" font-size="11" font-weight="400" text-anchor="middle">(c, 1)</text>
+<text x="21.0" y="149.0" fill="#57606A" font-size="11" font-weight="400" text-anchor="middle">(0, c)</text>
+<text x="118.0" y="156.0" fill="#57606A" font-size="11" font-weight="400" text-anchor="middle">(c, c)</text>
+<text x="122.5" y="242.0" fill="#24292F" font-size="13" font-weight="600" text-anchor="middle">(a) Cevians</text>
+<rect x="270.0" y="70.0" width="55.0" height="130.0" fill="#316DCA" fill-opacity="0.18"/>
+<rect x="325.0" y="167.5" width="110.0" height="32.5" fill="#316DCA" fill-opacity="0.18"/>
+<rect x="325.0" y="70.0" width="110.0" height="97.5" fill="#D96B27" fill-opacity="0.18"/>
+<line x1="270.0" y1="70.0" x2="435.0" y2="70.0" stroke="#24292F" stroke-width="2"/>
+<line x1="270.0" y1="200.0" x2="443.0" y2="200.0" stroke="#24292F" stroke-width="1.5"/>
+<line x1="270.0" y1="200.0" x2="270.0" y2="60.0" stroke="#24292F" stroke-width="1.5"/>
+<text x="270.0" y="216.0" fill="#57606A" font-size="11" font-weight="400" text-anchor="middle">0</text>
+<text x="325.0" y="216.0" fill="#57606A" font-size="12" font-weight="600" text-anchor="middle">c</text>
+<text x="435.0" y="216.0" fill="#57606A" font-size="11" font-weight="400" text-anchor="middle">1</text>
+<text x="260.0" y="74.0" fill="#57606A" font-size="11" font-weight="400" text-anchor="middle">1</text>
+<text x="297.5" y="139.0" fill="#316DCA" font-size="12" font-weight="600" text-anchor="middle">A</text>
+<text x="380.0" y="122.8" fill="#D96B27" font-size="12" font-weight="600" text-anchor="middle">B</text>
+<text x="352.5" y="242.0" fill="#24292F" font-size="13" font-weight="600" text-anchor="middle">(b) Labels</text>
+<rect x="500.0" y="70.0" width="55.0" height="130.0" fill="#6E40C9" fill-opacity="0.18"/>
+<rect x="555.0" y="167.5" width="110.0" height="32.5" fill="#6E40C9" fill-opacity="0.18"/>
+<rect x="555.0" y="70.0" width="110.0" height="97.5" fill="#1A7F37" fill-opacity="0.18"/>
+<line x1="500.0" y1="70.0" x2="665.0" y2="70.0" stroke="#24292F" stroke-width="2"/>
+<line x1="500.0" y1="200.0" x2="673.0" y2="200.0" stroke="#24292F" stroke-width="1.5"/>
+<line x1="500.0" y1="200.0" x2="500.0" y2="60.0" stroke="#24292F" stroke-width="1.5"/>
+<text x="500.0" y="216.0" fill="#57606A" font-size="11" font-weight="400" text-anchor="middle">0</text>
+<text x="555.0" y="216.0" fill="#57606A" font-size="12" font-weight="600" text-anchor="middle">c</text>
+<text x="665.0" y="216.0" fill="#57606A" font-size="11" font-weight="400" text-anchor="middle">1</text>
+<text x="490.0" y="74.0" fill="#57606A" font-size="11" font-weight="400" text-anchor="middle">1</text>
+<text x="527.5" y="139.0" fill="#6E40C9" font-size="12" font-weight="600" text-anchor="middle">leaf</text>
+<text x="610.0" y="122.8" fill="#1A7F37" font-size="12" font-weight="600" text-anchor="middle">hub edges</text>
+<text x="582.5" y="242.0" fill="#24292F" font-size="13" font-weight="600" text-anchor="middle">(c) Lengths</text>
+</svg>

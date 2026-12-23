@@ -15,7 +15,7 @@ edge shares a vertex with another edge. Give each edge $`e`$ a list $`L(e)`$ of
 three distinct real numbers. For a choice of labels $`x_e \in L(e)`$, write
 $`s(v) = \sum_{e \ni v} x_e`$ for the sum of the labels at $`v`$.
 
-**Theorem 1** (List 1-2-3 Conjecture [1]). One can choose labels with
+**Theorem 1** (List 1-2-3 Conjecture [[1]][ref]). One can choose labels with
 $`s(u) \neq s(v)`$ for all $`uv \in E`$.
 
 This can be viewed as a two-step game:
@@ -53,13 +53,13 @@ Figure 2 shows a larger example in which every edge has a different list.
 edge have sum $`1`$. Changing the upper left label from $`1`$ to $`2`$ gives
 the valid labeling in (b).*
 
-**Theorem 2** (Wong–Zhu Conjecture [2]). Given a real offset $`b_v`$ at each
-vertex $`v`$, one can choose the labels so that $`b_u + s(u) \neq b_v + s(v)`$
-for every edge $`uv \in E`$.
+**Theorem 2** ([[2]][ref]). Given a real offset $`b_v`$ at each vertex $`v`$,
+one can choose the labels so that $`b_u + s(u) \neq b_v + s(v)`$ for every edge
+$`uv \in E`$.
 
-Wong and Zhu call this property *$`(1,3)`$-choosability*, since each vertex
-has one prescribed value and each edge has three choices. Theorem 1 is the
-case of zero offsets. Viewing the edges of $`G`$ as vertices also yields a
+In [[2]][ref], this property is called *$`(1,3)`$-choosability*, since each
+vertex has one prescribed value and each edge has three choices. Theorem 1 is
+the case of zero offsets. Viewing the edges of $`G`$ as vertices also yields a
 generalization to claw-free graphs (Theorem 3).
 
 ## Proof sketch
@@ -105,20 +105,20 @@ them together involve at least $`k`$ distinct variables. Given a list of three
 distinct real numbers for each variable, one can choose from the lists so
 that all the forms are nonzero.
 
-*Proof.* We want $`P=\prod_i f_i`$ to be nonzero at some choice from the
-lists. By Alon's Combinatorial Nullstellensatz [3, Theorem 1.2], it suffices
-to find a monomial of maximum total degree in $`P`$ with nonzero coefficient
-and every exponent smaller than the corresponding list size, here three.
+*Proof.* We want $`P=\prod_i f_i`$ to be nonzero at some choice from the lists.
+By the Combinatorial Nullstellensatz [[3, Theorem 1.2]][ref], it suffices to
+find a monomial of maximum total degree in $`P`$ with nonzero coefficient and
+every exponent smaller than the corresponding list size, here three.
 
 Assume $`r>0`$, since otherwise $`P=1`$. Let $`\ell_i`$ be the linear part of
 $`f_i`$. The terms of degree $`r`$ in $`P`$ come from $`\prod_i \ell_i`$, since
 using any constant term lowers the degree.
 
-Apply Wu and Yang's weighted permanent theorem [4, Theorem 1.2] to the
-$`\ell_i`$ with all powers $`p_i=1`$ and all exponent bounds $`c_j=2`$. For
-$`k`$ forms involving $`m`$ variables, its hypothesis becomes $`2m \ge 2k`$.
-It gives a monomial in $`\prod_i \ell_i`$ with nonzero coefficient and every
-exponent at most two, as required. $`\square`$
+Apply the weighted permanent theorem [[4, Theorem 1.2]][ref] to the $`\ell_i`$
+with all powers $`p_i=1`$ and all exponent bounds $`c_j=2`$. For $`k`$ forms
+involving $`m`$ variables, its hypothesis becomes $`2m \ge 2k`$. It gives a
+monomial in $`\prod_i \ell_i`$ with nonzero coefficient and every exponent at
+most two, as required. $`\square`$
 
 ## Proof of Theorems 1 and 2
 
@@ -161,9 +161,9 @@ The lemma now supplies the labels outside $`D`$ that make every remaining
 form nonzero. This proves Theorem 2, and setting $`b_v=0`$ for every $`v`$
 gives Theorem 1. $`\square`$
 
-The [Lean proof](../../lean/List123.lean) uses Davis's independent proof of
-the Saxton–Yu permanent theorem [5]. It establishes the exponent bound for
-the product of *all* the differences, including those on the matching,
+The [Lean proof](../../lean/List123.lean) uses the independent proof of the
+Saxton–Yu permanent theorem in [[5]][ref]. It establishes the exponent bound
+for the product of *all* the differences, including those on the matching,
 before choosing any labels.
 
 ## Claw-free graphs
@@ -263,6 +263,7 @@ forms lemma handles the rest. $`\square`$
    conjecture][davis]," online manuscript, written argument by OpenAI Codex
    (2026).
 
+[ref]: #references
 [alon]: https://web.math.princeton.edu/~nalon/PDFS/null2.pdf#page=2
 [davis]: https://itsdavis.com/solved-conjectures/results/saxton-yu/proof/
 

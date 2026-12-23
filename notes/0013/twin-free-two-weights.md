@@ -33,10 +33,10 @@ necessarily receive identical sums under every labeling. We call $`H`$
 finite twin-free $`r`$-uniform hypergraph has a weak weighting with labels in
 $`\{1, 2\}`$.
 
-This proves Conjecture 12 of Kalkowski, Karoński, and Pfender [1]. In other
-words, once the uniformity $`r`$ is sufficiently large, twins are the only
-obstruction to weakly weighting an $`r`$-uniform hypergraph with two labels; no
-restriction on vertex degrees or edge intersections is needed.
+This proves Conjecture 12 of [[1]][ref]. In other words, once the uniformity
+$`r`$ is sufficiently large, twins are the only obstruction to weakly weighting
+an $`r`$-uniform hypergraph with two labels; no restriction on vertex degrees or
+edge intersections is needed.
 
 As a simple example, let the vertices be the cells of an $`r \times r`$ array,
 and let the edges be its rows and columns. Each cell lies in one row and one
@@ -137,8 +137,8 @@ undecided edges can never undo it:
    classes C and D cannot simply drop nearby class-A constraints; instead, they
    reserve edges with disjoint class-A neighborhoods.
 5. **Stage 2** (Lemmas 6 and 7) fixes $`R_1 \setminus R_2`$ and settles all pair
-   tests at once: Bang's sign lemma yields fractional labels in $`[1, 2]`$ with
-   large separation, and Beck–Fiala rounding converts them to $`\{1, 2\}`$.
+   tests at once: a sign lemma [[5]][ref] yields fractional labels in $`[1, 2]`$
+   with large separation, and rounding [[3]][ref] converts them to $`\{1, 2\}`$.
 6. **Later stages** (Lemma 8) fix $`R_j \setminus R_{j+1}`$ for
    $`j = 2, 3, \ldots`$, settling separated sets in doubly exponential degree
    bands by anticoncentration and the Lovász local lemma.
@@ -463,11 +463,11 @@ $`T_{j + 1} = T_j^2`$. The labeling proceeds according to this schedule:
 
 To construct $`R_2, R_3, \ldots`$ deterministically without losing uniformity
 (and later to round fractional labels for the pair tests), we use a classic
-rounding theorem of Beck and Fiala.
+rounding theorem [[3]][ref].
 
-**Lemma 3** (Beck and Fiala [3]). Let $`\mathcal{X}`$ be a finite family of
-subsets of a finite set $`Y`$ such that every element of $`Y`$ belongs to at
-most $`\Delta`$ members of $`\mathcal{X}`$. Given weights $`|\omega_f| \le 1`$
+**Lemma 3** [[3]][ref]. Let $`\mathcal{X}`$ be a finite family of subsets of a
+finite set $`Y`$ such that every element of $`Y`$ belongs to at most $`\Delta`$
+members of $`\mathcal{X}`$. Given weights $`|\omega_f| \le 1`$
 and fractional values $`z_f \in [0, 1]`$ for $`f \in Y`$, there exist
 $`y_f \in \{0, 1\}`$ such that $`y_f = z_f`$ whenever $`z_f \in \{0, 1\}`$ and
 
@@ -549,10 +549,10 @@ r^{72} \bigl( r^{46} \cdot r^{-140} + r^{104} \cdot 2 \mathrm{e}^{-r^2 / 12} \bi
   = r^{-22} + 2 r^{176} \mathrm{e}^{-r^2 / 12} \le \tfrac14.
 ```
 
-By the Lovász local lemma [2, Corollary 6.1.10], there is a choice of $`R_1`$
-avoiding all bad events. Summing the bounds over the chunks and remainder of
-each tracked set $`X`$ gives (3) for $`j = 1`$ with error term at most
-$`2 r^2`$.
+By the Lovász local lemma [[2, Corollary 6.1.10]][ref], there is a choice of
+$`R_1`$ avoiding all bad events. Summing the bounds over the chunks and
+remainder of each tracked set $`X`$ gives (3) for $`j = 1`$ with error term at
+most $`2 r^2`$.
 
 *Constructing $`R_{j + 1}`$ from $`R_j`$.* Given $`R_j`$, apply Lemma 3 on the
 ground set $`Y = R_j`$ to the family of sets $`X \cap R_j`$ for all $`X`$ of the
@@ -584,13 +584,13 @@ $`w \ge 0`$,
 \tag{4}
 ```
 
-Indeed, in Erdős's proof [4], for any half-open interval $`[u, u + \delta)`$,
-the subsets of terms taking their larger value that land $`\xi`$ inside
-$`[u, u + \delta)`$ form an antichain (adding a larger value shifts $`\xi`$ by
-at least $`\delta`$). By Sperner's theorem, the probability is at most
-$`2^{-h} \binom{h}{\lfloor h / 2 \rfloor} \le 1 / \sqrt{h}`$. Covering
-$`[a, a + w]`$ by $`1 + \lfloor w / \delta \rfloor`$ such half-open intervals
-gives (4).
+Indeed, by the antichain proof [[4]][ref], for any half-open interval
+$`[u, u + \delta)`$, the subsets of terms taking their larger value that land
+$`\xi`$ inside $`[u, u + \delta)`$ form an antichain (adding a larger value
+shifts $`\xi`$ by at least $`\delta`$). By Sperner's theorem, the probability
+is at most $`2^{-h} \binom{h}{\lfloor h / 2 \rfloor} \le 1 / \sqrt{h}`$.
+Covering $`[a, a + w]`$ by $`1 + \lfloor w / \delta \rfloor`$ such half-open
+intervals gives (4).
 
 ## The first stage
 
@@ -862,10 +862,10 @@ Lemma 5. $`\square`$
 
 With the labels on $`E \setminus R_1`$ now fixed, we settle all pair tests using
 the edges in $`R_1 \setminus R_2`$. We first pick continuous labels in
-$`[1, 2]`$ with a large separation margin via Bang's sign lemma, and then round
-them to $`\{1, 2\}`$ using Lemma 3.
+$`[1, 2]`$ with a large separation margin via Lemma 6, and then round them to
+$`\{1, 2\}`$ using Lemma 3.
 
-**Lemma 6** (Bang [5]). Let $`u_1, \ldots, u_m`$ be nonzero vectors in a real
+**Lemma 6** [[5]][ref]. Let $`u_1, \ldots, u_m`$ be nonzero vectors in a real
 inner product space, and let $`c_i \in \mathbb{R}`$ and $`w_i > 0`$ for each
 $`i`$. Set $`\lambda_i = w_i / |u_i|^2`$. Then there exist signs
 $`\varepsilon_i \in \{-1, 1\}`$ such that
@@ -1009,9 +1009,10 @@ $`f`$ affects a test $`U \subseteq e`$, then $`f`$ shares a vertex $`v`$ with
 $`e`$; since $`e`$ satisfies (1) with $`t_e < T^2`$, we have $`d_v \le 2 T^2`$,
 so $`f`$ affects at most $`2 r T^2`$ tests in this stage. Every test therefore
 shares an edge with at most $`2(M + 1) T^2 \cdot 2 r T^2 \le T^5`$ others. Since
-$`T^5 \cdot T^{-200} \le \frac14`$, the Lovász local lemma [2, Corollary 6.1.10]
-guarantees a labeling of $`R_j \setminus R_{j + 1}`$ that passes every test in
-this stage simultaneously. $`\square`$
+$`T^5 \cdot T^{-200} \le \frac14`$, the Lovász local lemma
+[[2, Corollary 6.1.10]][ref] guarantees a labeling of
+$`R_j \setminus R_{j + 1}`$ that passes every test in this stage
+simultaneously. $`\square`$
 
 **Proof of Theorem 1.** Fix $`R_1 \supset R_2 \supset \cdots`$ from Lemma 4.
 Apply Lemma 5 to label $`E \setminus R_1`$, then Lemma 7 to label
@@ -1139,6 +1140,7 @@ simultaneously. $`\blacksquare`$
    reproduced in Keith Ball, "[The plank problem for symmetric bodies][ball],"
    Lemma 3.
 
+[ref]: #references
 [kkp]: https://arxiv.org/pdf/1308.0611#page=11
 [lll]: https://yufeizhao.com/pm/6.pdf#page=3
 [bf]: https://doi.org/10.1016/0166-218X(81)90022-6

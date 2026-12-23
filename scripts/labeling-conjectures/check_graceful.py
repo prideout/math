@@ -10,9 +10,10 @@ are exhaustive. Trees are lists of parents, with -1 for the root.
 """
 
 import random
-from collections import Counter, deque
+from collections import Counter, defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
-from itertools import combinations
+from fractions import Fraction
+from itertools import combinations, pairwise
 from math import isqrt
 from pathlib import Path
 from subprocess import PIPE, run
@@ -110,6 +111,146 @@ def check_theorems(trees):
     print(f"Theorems 1 and 2: {count} labelings and completions, and 99 comets")
 
 
+# --- The exact range for comets (Theorem 3) ---
+
+def corner(w, hooked=False):
+    """Pairs (x, y) with distinct small sums, where x and y run through 0, ..., w - 1. If the
+    corner is hooked, then w is even, and x takes the value w instead of w - 1."""
+    if hooked:
+        return ([(2 * j, w - 1 - j) for j in range(w // 2 + 1)]
+                + [(2 * j + 1, w // 2 - 2 - j) for j in range(w // 2 - 1)])
+    return ([(2 * j, (w - 1) // 2 - j) for j in range((w + 1) // 2)]
+            + [(2 * j + 1, w - 1 - j) for j in range(w // 2)])
+
+
+def split(start, sizes):
+    """Pair up four adjacent intervals from the outside in, and then the two elements that are left
+    in the middle of the first two. Return the lower ends by difference."""
+    lower = defaultdict(list)
+    lower[(sizes[0] + sizes[1]) // 2].append(start + sizes[0] // 2)
+    for size in sizes:
+        for i in range(size // 2):
+            lower[size - 1 - 2 * i].append(start + i)
+        start += size
+    return lower
+
+
+def best_comet(k):
+    """A bipartite labeling of the k-comet with the smallest range."""
+    e = k // 3 + (k % 12 == 11)
+    b, hooked = 2 * (e // 4), e % 4 == 3
+    s, t, sizes = [(b, b, (b + 1, b - 1, b, b)), (b, b + 1, (b + 1, b + 1, b, b)),
+                   (b + 1, b + 1, (b + 1, b + 1, b + 2, b)),
+                   (b + 2, b + 1, (b + 3, b + 1, b + 2, b))][e % 4]
+    w2 = 2 * t if hooked else min(2 * t + 1, k - e)
+    w1 = k - e - w2
+    c, q = s + w1, k + e - 1
+    legs = corner(w1) + [(k - x, q - y) for x, y in corner(w2, hooked)]
+    lower = split(w1, sizes) if e else {}
+    for u in [*range(-s, 0), *range(1, t), t + hooked] if e else []:
+        y = lower[abs(u)].pop()
+        legs.append((c + u, y if u > 0 else y - u))
+    assert len(legs) == k and not any(lower.values()) and k + q + 1 == 2 * k + e
+    return [c] + [2 * k + e - y for _, y in legs] + [x for x, _ in legs], 2 * k + e
+
+
+def can_split(differences):
+    """Can consecutive integers be split into pairs with these differences? Exhaustive."""
+    differences = sorted(differences, reverse=True)
+    size = 2 * len(differences)
+
+    def place(i, used):
+        return i == len(differences) or any(
+            place(i + 1, used | 1 << a | 1 << a + differences[i])
+            for a in range(size - differences[i])
+            if not (used >> a | used >> a + differences[i]) & 1)
+
+    return place(0, 0)
+
+
+def check_comets():
+    for k in range(1, 301):
+        check_bipartite(comet(k), *best_comet(k))
+    for e in range(1, 9):
+        found = any(can_split([*range(1, n + 1), *range(1, e - n + 1)]) for n in range(e + 1))
+        assert found == (e % 4 != 3)
+    print("Comets: range 2k + floor(k / 3) for k <= 300, and one more if k = 11 mod 12")
+
+
+# --- Densities for arbitrary trees (Proposition 11) ---
+
+def density_solution(beta, n, extra, exact):
+    """The measures b * mu and l as lists of (interval, mass), the inner edges as (I, J, L, number),
+    and the number of inner edges that count towards the part above one. If exact, q = w - 2."""
+    b, w = 2 * beta, 2 + 2 * beta + extra
+    q = w - 2 if exact else 7 * w / 6 - 2
+    if b >= 4:
+        return [((0, q), b)], [((0, q), extra)], [((0, 2), (0, q), (0, 2 + q), 2 + b - n)], 0
+    g, e = beta / (2 + beta), (2 + b - n) / 2
+    S, size, center = (2 * g, q - 2 * g), q - 4 * g, (1 - g, 1 + g)
+    if n == 0:
+        lower, first = [((0, 1 + g), e * (1 - g))], 2 * g * e
+    else:
+        t = max(0, 1 - 1 / beta)
+        lower = [((0, 1 + g), t * (1 + g)), ((g, 1), (1 - t) * (1 - g))]
+        first = t * (size - 7 * extra / 6 + 2 * g)
+        if exact:
+            first = 2 * g * beta * t / size * (size + 2 * g)
+    edges = [(center, S, (1 + g, 1 + q - g), first)]
+    for (u, v), number in lower:
+        edges.append(((0, 1 - g), (0, 2 * g), (u, v), number))
+        edges.append(((1 + g, 2), (q - 2 * g, q), (2 + q - v, 2 + q - u), number))
+    rest = 2 * g * e - first
+    if not exact:
+        edges.append((center, S, (1 + 2 * g, 1 + q - 2 * g), rest))
+    ends = [((0, 2 * g), 2 * g), ((q - 2 * g, q), 2 * g)]
+    return ends + [(S, 2 * beta * g)], [(S, extra)], edges, rest if exact else 0
+
+
+def density(parts):
+    """Add up uniform measures (interval, mass). Return the steps as pairs (length, density)."""
+    parts = [part for part in parts if part[1]]
+    cuts = sorted({end for interval, _ in parts for end in interval})
+    return [(t - s, sum(mass / (v - u) for (u, v), mass in parts if u <= s and t <= v))
+            for s, t in pairwise(cuts)]
+
+
+def check_density_solution(beta, n, extra, exact):
+    b, w = 2 * beta, 2 + 2 * beta + extra
+    mu, aside, edges, above = density_solution(beta, n, extra, exact)
+    assert above >= 0 and all(number >= 0 for *_, number in edges)
+    for I, J, L, number in edges:
+        if number:
+            lengths = [v - u for u, v in (I, J, L)]
+            assert sum(I) + sum(J) == sum(L) and 2 * max(lengths) <= sum(lengths)
+    inner = 2 + b - n
+    x = [(I, number) for I, _, _, number in edges] + [(edges[0][0], above)]
+    y = [(J, number) for _, J, _, number in edges] + [(edges[0][1], above)]
+    assert all(d == inner / 2 for _, d in density(x)) and sum(k for k, _ in density(x)) == 2
+    assert all(d == 0 for _, d in density(y + [(J, -mass * inner / b) for J, mass in mu]))
+    assert all(d <= 1 for _, d in density(mu + aside))
+    hub = [((1 + u, 1 + v), mass * n / b) for (u, v), mass in mu]
+    hub += [((1 + u, 1 + v), mass) for (u, v), mass in aside]
+    sums = density([(L, number) for _, _, L, number in edges] + hub)
+    above += sum(k * (d - 1) for k, d in sums if d > 1)
+    assert above <= (w / 6 if exact else 0)
+    assert sum(k for k, _ in sums) <= (w if exact else 7 * w / 6)
+
+
+def check_densities():
+    count = 0
+    for i in range(1, 401):
+        beta = Fraction(i, 100)
+        cases = [(Fraction(0), Fraction(0)), (min(Fraction(2), 2 * beta), Fraction(0))]
+        if beta >= 1:
+            cases += [(Fraction(2), Fraction(k, 30)) for k in (1, 3, 10, 30, 60, 100, 300, 3000)]
+        for n, extra in cases:
+            for exact in (False, True):
+                check_density_solution(beta, n, extra, exact)
+                count += 1
+    print(f"Densities: {count} cases of Proposition 11")
+
+
 # --- Constraint programs, for single trees ---
 
 def solve(model, values=()):
@@ -165,26 +306,6 @@ def has_small_deficit(parent):
         model.add(sum(having[d]) + missing[d - 1] >= 1)
     model.add(sum(missing) <= 1)
     return solve(model) is not None
-
-
-def comet_labels(k, N):
-    """A bipartite labeling of the k-comet into [0, N], found and then checked."""
-    for p in (k, k + 1):
-        model, q = cp_model.CpModel(), N - 1 - p
-        c = model.new_int_var(p // 2 - 1, p // 2, "")
-        x = [model.new_int_var(0, p, "") for _ in range(k)]
-        y = [model.new_int_var(0, q, "") for _ in range(k)]
-        model.add_all_different(x + [c])
-        model.add_all_different(y)
-        model.add_all_different([c + b for b in y] + [a + b for a, b in zip(x, y)])
-        for a, b in zip(y, y[1:]):
-            model.add(a < b)
-        if found := solve(model, [c] + x + y):
-            c, x, y = found[0], found[1:k + 1], found[k + 1:]
-            assert len({c, *x}) == k + 1 and len(set(y)) == k and max(c, *x) + max(y) < N
-            assert len({c + b for b in y} | {a + b for a, b in zip(x, y)}) == 2 * k
-            return True
-    return False
 
 
 # --- Van Bussel's exceptional trees of diameter four ---
@@ -294,17 +415,16 @@ def main():
         def fits(k, N):
             return run([search, "comet", str(k), str(N)], stdout=PIPE, check=True).stdout == b"1\n"
 
-        bound = {k: -((2 - 7 * k) // 3) for k in range(2, 19)}
-        too_small = {k: pool.submit(fits, k, bound[11] if k == 11 else bound[k] - 1)
-                     for k in range(3, 12)}
+        too_small = {k: pool.submit(fits, k, best_comet(k)[1] - 1) for k in range(3, 12)}
         relaxed = {n: start("relaxed", n) for n in range(4, 9)}
         bipartite = {n: start("bipartite", n) for n in range(4, 17)}
         rooted = {n: start("rooted", n) for n in range(4, 17)}
         gracious = {n: start("gracious", n) for n in range(4, 15)}
-        comets = {k: pool.submit(comet_labels, k, bound[k] + (k == 11)) for k in bound}
 
         check_two_k4()
         check_theorems(trees)
+        check_comets()
+        check_densities()
 
         def lines(jobs):
             return [line for job in jobs for line in job.result().splitlines()]
@@ -368,8 +488,7 @@ def main():
             print(f"Label 0 at inner vertices, n = {n}: {len(failures)} exceptions, all in D")
 
         assert not any(job.result() for job in too_small.values())
-        assert all(job.result() for job in comets.values())
-        print("Comets: the bound is attained for 2 <= k <= 18, except that k = 11 needs one more")
+        print("Comets: no smaller range for 3 <= k <= 11")
 
 
 if __name__ == "__main__":

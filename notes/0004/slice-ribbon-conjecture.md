@@ -35,15 +35,15 @@ passes cleanly through the interior of another sheet, like a ribbon threaded
 through a slit.
 
 Every ribbon knot is slice by definition, since a ribbon disk is a special kind
-of slice disk. The **Slice-Ribbon Conjecture**, posed by Fox (1962) [1],
-asserts that the converse also holds:
+of slice disk. The **Slice-Ribbon Conjecture** [[1]][ref] asserts that the
+converse also holds:
 
 ```math
 K \text{ is slice} \iff K \text{ is ribbon}.
 ```
 
 The conjecture remains open in general, though it has been proved for several
-classes of knots—most notably by Lisca (2007) [3] for all two-bridge knots.
+classes of knots—most notably for all two-bridge knots [[3]][ref].
 
 ![The trefoil and the stevedore knot](figure1.svg)
 
@@ -52,8 +52,8 @@ classes of knots—most notably by Lisca (2007) [3] for all two-bridge knots.
 A remarkable obstruction to being slice comes from a purely algebraic invariant,
 the Alexander polynomial $`\Delta(t)`$:
 
-**Fox–Milnor Theorem** (Fox and Milnor, 1966) [2]. If a knot is slice, its
-Alexander polynomial factors as
+**Fox–Milnor Theorem** [[2]][ref]. If a knot is slice, its Alexander polynomial
+factors as
 
 ```math
 \Delta(t) = \pm t^k f(t) f(t^{-1})
@@ -138,32 +138,32 @@ gives an embedded disk.
 
 ## Recent progress and candidate counterexamples
 
-Most concordance invariants—including Fox–Milnor [2], Tristram–Levine
+Most concordance invariants—including Fox–Milnor [[2]][ref], Tristram–Levine
 signatures, and Heegaard Floer invariants—obstruct sliceness itself, so they
 vanish on every smoothly slice knot and cannot distinguish a hypothetical
 non-ribbon slice knot from a ribbon knot. Recent work has focused on structured
 families where ribbonness is unusually rigid:
 
-- **Fibered knots and $`0`$-surgery.** Gompf, Scharlemann, and Thompson [4]
-  connected fibered potential counterexamples to the Generalized Property R
-  Conjecture and Andrews–Curtis moves. Baker [5] proved that either fibered
-  knots supporting the tight contact structure are unique in their smooth
-  concordance class, or there is a fibered counterexample to the Slice-Ribbon
-  Conjecture. Abe and Tagami [6] further analyzed fibered knots sharing the
-  same $`0`$-surgery and constructed fibered candidate counterexamples.
+- **Fibered knots and $`0`$-surgery.** Fibered potential counterexamples were
+  connected to the Generalized Property R Conjecture and Andrews–Curtis moves
+  in [[4]][ref]. It was shown in [[5]][ref] that either fibered knots
+  supporting the tight contact structure are unique in their smooth concordance
+  class, or there is a fibered counterexample to the Slice-Ribbon Conjecture.
+  Fibered knots sharing the same $`0`$-surgery were further analyzed in
+  [[6]][ref], which constructed fibered candidate counterexamples.
 - **Cables of fibered knots.** The $`(2, 1)`$-cable of the figure-eight knot,
   known not to be ribbon, stood for decades as a leading potential
-  counterexample until Dai, Kang, Mallick, Park, and Stoffregen [7] proved via
-  involutive Heegaard Floer homology that it is not smoothly slice. Hom and
-  Park [8] extended ribbon obstructions to iterated cables of fibered knots,
-  isolating new candidate families.
-- **Large-scale searches and homotopy $`4`$-spheres.** Dunfield and Gong [9]
-  searched prime knots through $`19`$ crossings using ribbon concordances and
-  slice obstructions, finding over $`1.6`$ million ribbon knots alongside
-  potential slice knots constructed in homotopy $`4`$-spheres. Oliveira-Smith
-  [10] proved by handle calculus that one such Dunfield–Gong homotopy
-  $`4`$-sphere is standard, establishing smooth sliceness in $`B^4`$ for a
-  fibered knot whose ribbon status remains open.
+  counterexample until involutive Heegaard Floer homology was used to show it
+  is not smoothly slice [[7]][ref]. Ribbon obstructions were extended to
+  iterated cables of fibered knots in [[8]][ref], isolating new candidate
+  families.
+- **Large-scale searches and homotopy $`4`$-spheres.** A search of prime knots
+  through $`19`$ crossings using ribbon concordances and slice obstructions
+  found over $`1.6`$ million ribbon knots alongside potential slice knots
+  constructed in homotopy $`4`$-spheres [[9]][ref]. Handle calculus was then
+  used to prove that one of these homotopy $`4`$-spheres is standard
+  [[10]][ref], establishing smooth sliceness in $`B^4`$ for a fibered knot
+  whose ribbon status remains open.
 
 ## References
 
@@ -193,6 +193,8 @@ families where ribbonness is unusually rigid:
    [arXiv:2512.21825](https://arxiv.org/abs/2512.21825).
 10. Trevor Oliveira-Smith, "A Dunfield–Gong 4-sphere is standard," preprint
     (2026), [arXiv:2603.23717](https://arxiv.org/abs/2603.23717).
+
+[ref]: #references
 
 ## Lean formalization
 

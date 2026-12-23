@@ -25,10 +25,10 @@ overlap, to form a complete graph. The numbers are forced: $`K_{2n+1}`$ has
 $`\binom{2n+1}{2} = n(2n+1)`$ edges, and each copy of $`T`$ has $`n`$ of them.
 The copies may share vertices, but not edges.
 
-Ringel [2] conjectured in 1963 that this holds for every $`n \ge 1`$. The
-theorem is due to Montgomery, Pokrovskiy, and Sudakov [1], and Keevash and
-Staden [3] proved a more general statement by a different method. Both results
-are for large $`n`$ only, and the full conjecture is open.
+Ringel's conjecture [[2]][ref] asserts that this holds for every $`n \ge 1`$.
+The theorem above was proved in [[1]][ref], and a more general statement was
+proved by a different method in [[3]][ref]. Both results are for large $`n`$
+only, and the full conjecture is open.
 
 The copies can be chosen to be very symmetric. Let the vertices of $`K_{2n+1}`$
 be the integers modulo $`2n+1`$, and color the edge $`xy`$ by its *cyclic
@@ -49,14 +49,14 @@ Some trees have an obvious rainbow copy:
   $`n, n-1, \ldots, 1`$.
 
 Both examples only use the vertices $`0, \ldots, n`$. Such a rainbow copy is
-called a *graceful labeling*, and whether every tree has one is also open [4].
-The theorem is more accessible because $`T`$ has $`n+1`$ vertices and may use
-any of $`2n+1`$ positions. There is no such slack for colors: every color must
-be used exactly once.
+called a *graceful labeling*, and whether every tree has one is also open
+[[4]][ref]. The theorem is more accessible because $`T`$ has $`n+1`$ vertices
+and may use any of $`2n+1`$ positions. There is no such slack for colors: every
+color must be used exactly once.
 
 ## Proof sketch
 
-The proof follows the strategy of [1]. It finds a rainbow copy of $`T`$.
+The proof follows the strategy of [[1]][ref]. It finds a rainbow copy of $`T`$.
 
 1. **Reduction.** The translates of a rainbow copy decompose $`K_{2n+1}`$ (Lemma
    1).
@@ -214,18 +214,18 @@ Constants implied by $`O`$ and $`\Omega`$ may depend on $`k`$. "With high
 probability" means with probability tending to 1, uniformly over all trees with
 $`n`$ edges.
 
-**Lemma 4** (Pippenger–Spencer [5]). Let $`r`$ be fixed and $`L \to \infty`$. An
+**Lemma 4** [[5]][ref]. Let $`r`$ be fixed and $`L \to \infty`$. An
 $`r`$-uniform hypergraph with $`O(N)`$ vertices and $`e`$ edges, in which every
 vertex is in at most $`L`$ edges and every pair of vertices is in $`o(L)`$
 edges, has a matching with at least $`e/L - o(N)`$ edges. Repeated edges are
 allowed.
 
 Dummy vertices and edges make such a hypergraph nearly regular, and then the
-theorem in [5] colors its edges with $`(1 + o(1))L`$ matchings. One of these has
-at least the average number of the original edges.
+theorem in [[5]][ref] colors its edges with $`(1 + o(1))L`$ matchings. One of
+these has at least the average number of the original edges.
 
-**Concentration.** McDiarmid's bounded differences inequality [6] holds for
-independent choices and for random permutations. If $`O(n)`$ such choices
+**Concentration.** McDiarmid's bounded differences inequality [[6]][ref] holds
+for independent choices and for random permutations. If $`O(n)`$ such choices
 determine a number, and each choice changes it by $`O(D)`$, then it is within
 $`\delta n D`$ of its mean, except with probability $`e^{-\Omega(\delta^2 n)}`$.
 
@@ -446,7 +446,7 @@ the unused palette $`Q`$ at random into
 The colors in $`F`$ are *flexible*: the completion will use $`kt`$ of them, but
 we do not control which ones. The other $`b`$ colors must then be absorbed.
 
-**Lemma 9** (Montgomery [7]). If $`b`$ is large, there is a bipartite graph with
+**Lemma 9** [[7]][ref]. If $`b`$ is large, there is a bipartite graph with
 parts $`L`$ and $`Y \cup Y'`$ and maximum degree at most 100, where $`|L| = 3b`$
 and $`|Y| = |Y'| = 2b`$, such that for every $`b`$-element set
 $`Y'' \subseteq Y'`$ there is a perfect matching between $`L`$ and
@@ -693,6 +693,8 @@ theorem. $`\blacksquare`$
    Mathematics* **356** (2019), Article 106793.
    [arXiv:1810.03299](https://arxiv.org/abs/1810.03299)
 
+[ref]: #references
+
 ## Lean formalization
 
 **Status:** Partial (statement and Lemma 1 only; no `sorry`).
@@ -700,9 +702,9 @@ theorem. $`\blacksquare`$
 [`lean/Ringel.lean`](../../lean/Ringel.lean) formalizes the statement of the
 main theorem (`RingelForLargeTrees`) and proves Lemma 1
 (`IsRainbow.isDecomposition` and `ringelForLargeTrees_of_rainbow`), reducing
-the theorem to the existence of rainbow copies. The main body of Montgomery,
-Pokrovskiy, and Sudakov's proof—Lemmas 2–11 and the probabilistic/absorber
-construction of rainbow copies—is not formalized.
+the theorem to the existence of rainbow copies. The main body of the proof in
+[[1]][ref]—Lemmas 2–11 and the probabilistic/absorber construction of rainbow
+copies—is not formalized.
 
 ```lean
 /-- The copies `T.map (f i)` of `T` decompose `G`: no two of them share an edge,

@@ -37,17 +37,17 @@ Less formally, taking connected sums of a knot with itself can sometimes cancel
 knottedness in four dimensions: for instance, the figure-eight knot is not
 slice, yet the connected sum of two copies of it is ribbon, giving it
 concordance order $`2`$. Determining whether a low-crossing knot has finite or
-infinite concordance order is often subtle. In her thesis on the concordance
-orders of knots up to $`12`$ crossings, Collins [1, §§8.1–8.2] left
-$`12n_{846}`$ undetermined, singling out the large character prime $`q = 701`$
-in its five-fold branched cover as the main computational obstacle; the smooth
-question was also listed in Donatone, Kegel, Lewark, and Truöl [4, p. 12].
-Theorem 1 settles both the topological and smooth orders at once.
+infinite concordance order is often subtle. In a study of the concordance orders
+of knots up to $`12`$ crossings [[1, §§8.1–8.2]][ref], $`12n_{846}`$ was left
+undetermined, with the large character prime $`q = 701`$ in its five-fold
+branched cover singled out as the main computational obstacle; the smooth
+question was also listed in [[4, p. 12]][ref]. Theorem 1 settles both the
+topological and smooth orders at once.
 
 ## Proof sketch
 
-We combine the Kirk–Livingston twisted Alexander slice obstruction [2, 3] with
-a finite-field reduction and a pure linear-algebraic parity argument that rules
+We combine the twisted Alexander slice obstruction [[2]][ref], [[3]][ref] with a
+finite-field reduction and a pure linear-algebraic parity argument that rules
 out all $`m \ge 1`$ simultaneously:
 
 1. **Five-fold branched cover (Lemma 2).** From the Wirtinger presentation of
@@ -61,9 +61,9 @@ out all $`m \ge 1`$ simultaneously:
    $`\ell \equiv -1 \pmod{701}`$, reducing $`\mathbb{Z}[\zeta_{701}]`$ into the
    quadratic field $`L = \mathbb{F}_{2803}[\iota]/(\iota^2 + 1)`$ turns complex
    conjugation into the Frobenius map $`x \mapsto x^\ell`$. At a norm-one root
-   $`r \in L \setminus \{1\}`$, any twisted Alexander polynomial that is a
-   Kirk–Livingston norm $`f \cdot f^*`$ (up to units and powers of $`t - 1`$)
-   must have **even** multiplicity at $`t = r`$.
+   $`r \in L \setminus \{1\}`$, any twisted Alexander polynomial that is a norm
+   $`f \cdot f^*`$ (up to units and powers of $`t - 1`$) must have **even**
+   multiplicity at $`t = r`$.
 3. **Finite determinant calculation (Lemmas 3 and 4).** On $`J_m = \#^m K`$,
    the localized twisted Alexander polynomial factors into one $`55 \times 55`$
    determinant $`D(c_i, d_i)`$ per summand. An exact calculation over the
@@ -93,11 +93,11 @@ $`\chi : G \to \mathbb{F}_q`$ defines a twisted coefficient system
 $`\Lambda_\chi`$ on $`X_p`$ whose first homology order (up to units of
 $`\Lambda`$) is the twisted Alexander polynomial $`\Delta_\chi`$.
 
-**Theorem** (Kirk–Livingston [2, Theorem 6.2]; Herald–Kirk–Livingston [3,
-Theorem 8.1]). *If $`J`$ is topologically slice, there is a deck-invariant
-subgroup $`A \subset G`$ equal to its own orthogonal complement under the
-nonsingular linking form $`G \times G \to \mathbb{Q}/\mathbb{Z}`$ such that for
-every character $`\chi : G \to \mathbb{F}_q`$ vanishing on $`A`$,*
+**Theorem** ([[2, Theorem 6.2]][ref]; [[3, Theorem 8.1]][ref]). *If $`J`$ is
+topologically slice, there is a deck-invariant subgroup $`A \subset G`$ equal
+to its own orthogonal complement under the nonsingular linking form
+$`G \times G \to \mathbb{Q}/\mathbb{Z}`$ such that for every character
+$`\chi : G \to \mathbb{F}_q`$ vanishing on $`A`$,*
 
 ```math
 \Delta_\chi = \lambda t^j f \cdot f^* \cdot (t - 1)^e
@@ -337,6 +337,8 @@ odd characteristic. $`\square`$
    knot has infinite concordance order](https://arxiv.org/abs/2606.30422v2),"
    preprint (2026), p. 12.
 
+[ref]: #references
+
 ## Lean formalization
 
 **Status:** Partial (statement of Theorem 1 and proof of the linear-algebraic
@@ -349,11 +351,11 @@ gives a complete machine-checked proof of the linear-algebraic coset-parity
 obstruction (`no_orthogonal_coset_parity_pair`) for arbitrary odd finite fields
 and subgroups avoiding $`-1`$.
 
-**Not formalized:** Theorem 1 itself is not proved in Lean—the Kirk–Livingston
-twisted Alexander slice theorem, Lemma 1 (the finite-field norm test), Lemma 2
-(the five-fold branched cover homology), and Lemmas 3–4 (the $`55 \times 55`$
-twisted Alexander determinant computation, verified in Python) are not
-formalized.
+**Not formalized:** Theorem 1 itself is not proved in Lean—the twisted
+Alexander slice theorem [[2]][ref], [[3]][ref], Lemma 1 (the finite-field norm
+test), Lemma 2 (the five-fold branched cover homology), and Lemmas 3–4 (the
+$`55 \times 55`$ twisted Alexander determinant computation, verified in Python)
+are not formalized.
 
 ```lean
 /-- A locally flat slice disk in the closed upper half-space of `ℝ⁴` bounding

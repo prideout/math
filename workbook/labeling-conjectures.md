@@ -6,6 +6,7 @@
 - [A range of three halves](#a-range-of-three-halves)
 - [Completing to a graceful tree](#completing-to-a-graceful-tree)
 - [A barrier for bipartite labelings](#a-barrier-for-bipartite-labelings)
+- [Every tree comes close to the barrier](#every-tree-comes-close-to-the-barrier)
 - [Zero at a chosen vertex](#zero-at-a-chosen-vertex)
 - [Repeated vertex labels](#repeated-vertex-labels)
 - [Gracious labelings](#gracious-labelings)
@@ -41,38 +42,59 @@ other labelings of trees. The main points are:
    $`\lfloor (3m-1)/2 \rfloor`$ edges. This answers a question of Okechukwu [6].
 3. Labelings of this kind keep the two sides of the tree apart, and those
    cannot get below $`7m/6`$ in general
-   ([Theorem 3](#a-barrier-for-bipartite-labelings)).
-4. On trees with at most 16 vertices, one extra label is always enough to put
+   ([Theorem 3](#a-barrier-for-bipartite-labelings)). The trees behind this
+   barrier are comets, and we find the
+   [exact smallest range](#the-exact-range-for-comets) for each of them.
+4. For large trees, $`7/6`$ is the right constant. Every tree with $`m`$ edges
+   has a bipartite labeling with range $`7m/6 + o(m)`$, and one with labels
+   $`0, \ldots, m`$ and $`5m/6 - o(m)`$ distinct lengths
+   ([Theorem 8](#every-tree-comes-close-to-the-barrier)). The proof is new and
+   needs an independent check.
+5. On trees with at most 16 vertices, one extra label is always enough to put
    $`0`$ at [any chosen vertex](#zero-at-a-chosen-vertex).
-5. Two copies of $`K_4`$ joined by an edge answer another question of Van
+6. Two copies of $`K_4`$ joined by an edge answer another question of Van
    Bussel [in the negative](#repeated-vertex-labels).
-6. Every tree is also conjectured to have a
+7. Every tree is also conjectured to have a
    [*gracious* labeling](#gracious-labelings), which is stronger than a graceful
-   one. The barrier in point 3 does not apply to these labelings, and point 4
+   one. The barrier in point 3 does not apply to these labelings, and point 5
    still holds for them on trees with at most 14 vertices.
+8. For large graphs, gracious labelings waste only $`o(m)`$ labels
+   ([Theorem 12](#an-asymptotic-theorem)). This holds for all trees, and also
+   for many graphs with cycles, such as bipartite planar graphs without vertices
+   of very high degree. The proof is in [Note 0014][n14]. It is new and needs an
+   independent check.
+9. Two preprints from December 2026 claim that every sufficiently large tree is
+   graceful. If so, then a second question of Van Bussel, on vertex-relaxed
+   labelings, [has a positive answer](#the-asymptotic-claims).
 
-We have not found points 2, 3 and 5 in the literature, but the search was not
-exhaustive, and the area is moving fast. The question that we would try next is
-[Question A](#open-questions): is $`7m/6`$ the truth for bipartite labelings?
+Peng and Wu [31] have an earlier and weaker form of the barrier in point 3, with
+$`25m/24`$. We have not found points 2, 4, 6, 8 and 9, the constant $`7/6`$, or
+the exact range for comets in the literature, but the search was not exhaustive,
+and the area is moving fast. The next step is to have the proofs of Theorems 8
+and 12 checked. After that, we would try what is left of
+[Question A](#open-questions): is the excess at most $`m/6 + O(1)`$, and is
+there a bound that is explicit for every $`m`$?
 
 ## Variants and status
 
 Each variant gives up one of the requirements. The bounds are for every tree
-with $`m`$ edges. We checked the proof in [5], but [7] and [9] are recent
+with $`m`$ edges. We checked the proof in [5], but [7], [9] and [31] are recent
 preprints that we did not check.
 
 | Variant | What is relaxed | Best bound for all $`m`$ | Large $`m`$ |
 | :--- | :--- | :--- | :--- |
-| Range-relaxed | Labels up to $`N \ge m`$ | $`N \le \lfloor (3m-1)/2 \rfloor`$ [5] | $`N \le m + o(m)`$ [7] |
+| Range-relaxed | Labels up to $`N \ge m`$ | $`N \le \lfloor (3m-1)/2 \rfloor`$ [5] | $`N \le m + o(m)`$ [7], [31] |
 | Edge-relaxed | Lengths may repeat | At least $`5m/7`$ lengths [8] | $`(1 - o(1))\,m`$ lengths [2] |
 | Vertex-relaxed | Labels may repeat | More than $`(m+1)/2`$ labels [1] | |
 | Supertree | $`T`$ is part of a graceful tree | $`\lfloor (3m-1)/2 \rfloor`$ edges, Theorem 2 | $`m + o(m)`$ edges [9] |
+| Range-relaxed, gracious | Labels up to $`N \ge m`$ | $`N \le \lfloor (3m-1)/2 \rfloor`$, Theorem 1 | $`N \le m + o(m)`$, Theorem 12 |
 
 Two variants ask for more than a graceful labeling:
 
 - A *bipartite* labeling is one in which every label on one side of the
   bipartition is smaller than every label on the other side. A graceful one is
-  an *$`\alpha`$-labeling*. Not every tree has one.
+  an *$`\alpha`$-labeling*. Not every tree has one. Theorem 8 says how close a
+  large tree can come in general.
 - A tree is *0-rotatable* if every vertex has label $`0`$ in some graceful
   labeling. Not every tree is.
 
@@ -86,12 +108,23 @@ What is known about the conjecture itself, as of December 2026:
 | At least $`(1-\varepsilon)m`$ lengths for all large trees (Letzter, Pokrovskiy, Williams [2]) | Published |
 | All but an exponentially small proportion of trees are 0-rotatable (Dumas [11]) | Preprint, with a Lean proof |
 | At most $`10^{-1500}m`$ vertices that are not leaves is enough (Liu [12]) | Preprint, with a Lean proof |
-| Range $`m + o(m)`$ for all trees (Toosi [7]) | Preprint |
+| Range $`m + O(m^{5/6} \sqrt{\log m})`$ for all trees (Toosi [7]) | Preprint |
+| Range $`m + o(m)`$ for all trees, with $`0`$ at any chosen vertex (Peng, Wu [31]) | Preprint |
 | All sufficiently large trees (Younso [13]) | Preprint, "no human verification" |
+| All sufficiently large trees (Folz [30]) | Preprint, with a Lean proof |
+| At most $`c \sqrt{m}`$ leaves is enough for an $`\alpha`$-labeling (Folz [30]) | Preprint, with a Lean proof |
 
-The last four are preprints from December 2026 that were developed with
+The last seven rows are from preprints of December 2026 that were developed with
 substantial help from AI systems. We have not checked them, and we did not
-rebuild the Lean proofs. Nothing below depends on them.
+rebuild the Lean proofs. For [30], we only read the Lean statement and searched
+the source for `sorry` and for added axioms, and found none. Nothing below
+depends on these preprints, except where we say so.
+
+We also searched two large collections of AI-assisted proofs. The catalogue of
+the `openai/math` repository [34] has nothing on labelings of trees, as of its
+update of December 19, 2026. Cinna Davis's repository [35] has an open issue on
+the graceful tree conjecture, whose last entry, from December 14, reports no new
+theorem.
 
 ## Rosa's hierarchy
 
@@ -129,8 +162,9 @@ Each labeling in the table is also one of the kind below it.
 Van Bussel [1, Theorem 1] labeled a tree level by level and got a range of
 $`2m - \mathrm{diam}(T)`$. He asked if $`(2 - \varepsilon)m`$ is possible for a
 fixed $`\varepsilon > 0`$. Toosi [5] gives $`\varepsilon = 1/2`$ with a greedy
-procedure. We checked the proof, and record it in a form that also controls
-where the two extreme labels go.
+procedure. For lobsters, Barrientos and Krop [32] already had
+$`(3m - \mathrm{diam}(T))/2`$. We checked the proof in [5], and record it in a
+form that also controls where the two extreme labels go.
 
 **Theorem 1** (Toosi). *Let $`uv`$ be an edge of a tree $`T`$ with $`m`$ edges,
 and let $`a`$ be the number of vertices on the same side of the bipartition as
@@ -176,8 +210,8 @@ edges and of the child edges are, after adding one, the lower and upper Wythoff
 sequences. The excess $`M - m`$ is then exactly
 $`\lfloor \varphi k \rfloor - k \approx 0.309\,m`$, where $`\varphi`$ is the
 golden ratio. This is almost twice the smallest possible excess of a bipartite
-labeling of the comet, which is about $`m/6`$ in all the cases that we computed
-[below](#a-barrier-for-bipartite-labelings).
+labeling of the comet, which is $`\lfloor k/3 \rfloor`$ or
+$`\lfloor k/3 \rfloor + 1`$ by the result [below](#the-exact-range-for-comets).
 
 ## Completing to a graceful tree
 
@@ -262,12 +296,13 @@ $`(p + 1) + q \ge 2k - 1 + (p+1)/3 \ge (7k-2)/3`$. $`\square`$
 
 The counting of $`r`$ is the bound for non-attacking queens on a triangular
 board, which Brinkmann et al. [15, Theorem 3.1] use for the related result about
-repeated lengths below.
+repeated lengths below. Peng and Wu [31] use the same counting to show that the
+range is at least $`(25/24 - o(1))\,m`$.
 
-By computer, the bound $`\lceil (7k-2)/3 \rceil`$ is attained for
-$`2 \le k \le 18`$, with one exception: for $`k = 11`$ the smallest range is
-$`26`$, not $`25`$. For all trees with at most 16 vertices, define the
-*bipartite excess* as the smallest range of a bipartite labeling, minus $`m`$.
+The bound $`\lceil (7k-2)/3 \rceil`$ is attained unless
+$`k \equiv 11 \pmod{12}`$, as we show [below](#the-exact-range-for-comets). For
+all trees with at most 16 vertices, define the *bipartite excess* as the
+smallest range of a bipartite labeling, minus $`m`$.
 
 | Vertices | Trees | Excess 0 | Excess 1 | Excess 2 |
 | ---: | ---: | ---: | ---: | ---: |
@@ -292,9 +327,509 @@ $`\alpha`$-deficit in [15, Appendix A]. We also checked that all 15 trees with
 excess $`2`$ have deficit at least $`2`$. So excess and deficit are equal for
 every tree with at most 16 vertices. The $`k`$-comet has deficit
 $`\lfloor k/3 \rfloor`$ by Rosa and Širáň (see [15, Theorem 3.1]), and this is
-also $`\lceil (7k-2)/3 \rceil - 2k`$. So the two agree for $`2 \le k \le 18`$,
-except that for $`k = 11`$ the excess is $`4`$ and the deficit is $`3`$. We know
-no reason for either inequality in general.
+also $`\lceil (7k-2)/3 \rceil - 2k`$. So for comets, excess and deficit differ
+only if $`k \equiv 11 \pmod{12}`$, and then by one. The first case is
+$`k = 11`$, with excess $`4`$ and deficit $`3`$. We do not know if the deficit
+of a tree can be larger than its excess.
+
+### The exact range for comets
+
+**Theorem 3, exact form.** *For every $`k \ge 1`$, the smallest range of a
+bipartite range-relaxed labeling of the $`k`$-comet is
+$`2k + \lfloor k/3 \rfloor`$, except that it is $`2k + \lfloor k/3 \rfloor + 1`$
+if $`k \equiv 11 \pmod{12}`$.*
+
+So the excess of a comet is equal to its $`\alpha`$-deficit
+$`\lfloor k/3 \rfloor`$, or larger by one if $`k \equiv 11 \pmod{12}`$. Comets
+cannot give a better barrier than $`7m/6`$.
+
+The range in Theorem 3 is an integer, so it is at least
+$`\lceil (7k-2)/3 \rceil = 2k + \lfloor k/3 \rfloor`$. It remains to show that
+this is not attained if $`k \equiv 11 \pmod{12}`$, and to construct the
+labelings. We use the notation in the proof of Theorem 3. A leg of the comet is
+a pair $`(x, y)`$, which stands for a leaf $`x`$ and a middle vertex $`y`$. It
+has the sums $`c + y`$ and $`x + y`$.
+
+*Proof of the obstruction.* Let $`k = 3e + 2`$, and suppose that the range is
+$`2k + e = (7k-2)/3`$. Let $`r_1`$ and $`r_2`$ be the numbers of leaf edges with
+sums below $`c`$ and above $`c + q`$. By the proof of Theorem 3,
+
+```math
+2k + e \ge p + q + 1 \ge p + 2k - r_1 - r_2 \ge p + 2k - \frac{2(p+1)}{3}
+       \ge \frac{7k-2}{3}.
+```
+
+All of these are equalities. So $`p = k`$, $`3r_1 = 2c + 1`$ and
+$`3r_2 = 2(k - c) + 1`$. Then $`r_1`$ and $`r_2`$ are odd,
+$`r_1 + r_2 = 2e + 2`$, and $`q = 4e + 1`$. Moreover, every
+$`x \in \{0, \ldots, k\}`$ is a label, and every sum in $`\{c, \ldots, c + q\}`$
+occurs. Equality in the counting of $`r_1`$ means that the $`r_1`$ edges use
+precisely the numbers $`0, \ldots, r_1 - 1`$ on both sides. By symmetry, the
+$`r_2`$ edges use the largest $`r_2`$ numbers on both sides.
+
+Let $`n_i = (r_i - 1)/2`$, so that $`n_1 + n_2 = e`$. The other $`e`$ leaves
+have $`x = c + u`$ with $`-n_1 \le u \le n_2`$ and $`u \ne 0`$. Their neighbors
+have $`y`$ in the interval $`J = \{r_1, \ldots, q - r_2\}`$ of $`2e`$ integers.
+The sum of such an edge is $`c + y'`$ with $`y' = y + u`$. It is not the sum of
+an edge at the center, so no middle vertex has the number $`y'`$, and hence
+$`y' \in J`$. Different edges have different $`y'`$. So the $`e`$ pairs
+$`\{y, y'\}`$ partition $`J`$, and their differences are $`1, \ldots, n_1`$ and
+$`1, \ldots, n_2`$.
+
+Exactly $`e`$ elements of $`J`$ are odd. A pair with an odd difference contains
+one of them, and a pair with an even difference contains none or two. So the
+number of even differences, $`\lfloor n_1/2 \rfloor + \lfloor n_2/2 \rfloor`$,
+is even. But if $`e \equiv 3 \pmod 4`$, then one of $`n_1`$ and $`n_2`$ is even
+and the other is odd, and this number is $`(e-1)/2`$, which is odd. This is the
+case $`k \equiv 11 \pmod{12}`$. $`\square`$
+
+*Proof of the construction.* The proof above shows what to look for: two corners
+that are filled as well as possible, and a partition of an interval into pairs.
+A *corner* of size $`w`$ consists of the pairs
+
+```math
+(2j,\; \lceil w/2 \rceil - 1 - j) \text{ for } 0 \le 2j < w, \qquad
+(2j + 1,\; w - 1 - j) \text{ for } 0 < 2j + 1 < w.
+```
+
+Both coordinates run through $`0, \ldots, w - 1`$. The sums in the first group
+are consecutive and less than $`w`$. Those in the second group are
+$`w, \ldots, w + \lfloor w/2 \rfloor - 1`$. So all the sums are distinct, and
+they are less than $`w + s`$ if $`w \le 2s + 1`$.
+
+Now let $`e = s + t`$, and choose sizes $`w_1 \le 2s + 1`$ and
+$`w_2 \le 2t + 1`$. Let
+
+```math
+k = e + w_1 + w_2, \qquad c = s + w_1, \qquad q = k + e - 1.
+```
+
+Take the following legs:
+
+- The pairs $`(x, y)`$ of a corner of size $`w_1`$. Their sums are less than
+  $`c`$.
+- The pairs $`(k - x, q - y)`$ for a corner of size $`w_2`$. Their sums are
+  larger than $`c + q`$, since $`x + y < t + w_2 = k - c`$.
+- For $`-s \le u \le t`$ and $`u \ne 0`$, the pair $`(c + u, y)`$, where
+  $`\{y, y + u\}`$ runs through a partition of the interval
+  $`J = \{w_1, \ldots, q - w_2\}`$ of $`2e`$ integers into pairs.
+
+The leaves and the center use each of $`0, \ldots, k`$ once. The third group has
+the sums $`c + (y + u)`$, and $`y + u`$ is not the number of a middle vertex. So
+all $`2k`$ sums are distinct, and the range is at most $`k + q + 1 = 2k + e`$.
+
+For this, we need to partition $`2e`$ consecutive integers into pairs with the
+differences $`1, \ldots, s`$ and $`1, \ldots, t`$. Pair up intervals from the
+outside in. An interval of $`2i`$ integers gives the differences
+$`1, 3, \ldots, 2i - 1`$. An interval of $`2i + 1`$ integers gives
+$`2, 4, \ldots, 2i`$, and its middle element is left over. Put two intervals of
+the second kind next to each other, of sizes $`2i + 1`$ and $`2i' + 1`$. The two
+middle elements form one more pair, with difference $`i + i' + 1`$. So two
+intervals of each kind are enough:
+
+| $`e`$ | $`s, t`$ | Even differences, up to | Middle pair | Odd differences, up to |
+| :--- | :--- | :--- | :--- | :--- |
+| $`4b`$ | $`2b, 2b`$ | $`2b`$ and $`2b - 2`$ | $`2b`$ | $`2b - 1`$ and $`2b - 1`$ |
+| $`4b + 1`$ | $`2b, 2b + 1`$ | $`2b`$ and $`2b`$ | $`2b + 1`$ | $`2b - 1`$ and $`2b - 1`$ |
+| $`4b + 2`$ | $`2b + 1, 2b + 1`$ | $`2b`$ and $`2b`$ | $`2b + 1`$ | $`2b + 1`$ and $`2b - 1`$ |
+
+(If $`e = 0`$, then $`J`$ is empty.) Thus, if $`e \not\equiv 3 \pmod 4`$, a
+range of at most $`2k + e`$ is possible whenever $`e \le k \le 3e + 2`$.
+
+- If $`e = \lfloor k/3 \rfloor \not\equiv 3 \pmod 4`$, this is the claim.
+- If $`k \equiv 11 \pmod{12}`$, use $`e = \lfloor k/3 \rfloor + 1`$, which is
+  divisible by $`4`$.
+- The remaining cases are $`k = 3e`$ and $`k = 3e + 1`$ with $`e = 4b + 3`$.
+
+In the remaining cases, let $`s = 2b + 2`$ and $`t = 2b + 1`$. Let $`w_1`$ be
+$`2s`$ or $`2s + 1`$, and $`w_2 = 2t`$. Replace the corner of size $`w_2`$ by
+the *hooked* corner
+
+```math
+(2j,\; 2t - 1 - j) \text{ for } 0 \le j \le t, \qquad
+(2j + 1,\; t - 2 - j) \text{ for } 0 \le j \le t - 2.
+```
+
+Here $`y`$ still runs through $`0, \ldots, 2t - 1`$, but $`x`$ takes the value
+$`2t`$ instead of $`2t - 1`$. The sums are $`2t - 1, \ldots, 3t - 1`$ and
+$`t - 1, \ldots, 2t - 3`$. They are distinct and less than $`t + w_2`$. In the
+third group, $`u = t + 1`$ now takes the place of $`u = t`$. So $`J`$ has to be
+partitioned with the differences $`1, \ldots, 2b + 2`$ and
+$`1, \ldots, 2b, 2b + 2`$. The even ones are $`2, \ldots, 2b + 2`$ and
+$`2, \ldots, 2b`$, with $`2b + 2`$ for the middle pair. The odd ones are
+$`1, \ldots, 2b + 1`$ and $`1, \ldots, 2b - 1`$. $`\square`$
+
+**Example.** For $`k = 3`$, we have $`e = 1`$, $`s = 0`$, $`t = 1`$, $`w_1 = 0`$
+and $`w_2 = 2`$. The center gets $`0`$, and the legs, from the middle vertex to
+the leaf, get $`4, 3`$ and $`5, 2`$ and $`7, 1`$. The lengths are $`4, 5, 7`$ at
+the center and $`1, 3, 6`$ at the leaves.
+
+## Every tree comes close to the barrier
+
+**Theorem 8.** *For every $`\varepsilon > 0`$, every tree with a sufficiently
+large number $`m`$ of edges has*
+
+1. *a bipartite range-relaxed labeling with range at most
+   $`(7/6 + \varepsilon)\,m`$, and*
+2. *a bipartite labeling with labels $`0, \ldots, m`$ and at least
+   $`(5/6 - \varepsilon)\,m`$ distinct lengths.*
+
+Comets show that neither constant can be improved. For part 1 this is Theorem 3,
+and for part 2 it is the $`\alpha`$-deficit $`\lfloor k/3 \rfloor`$ of the
+$`k`$-comet. Part 1 answers [Question A](#open-questions) up to the lower-order
+term. In part 2, Rosa and Širáň [8] proved that $`5m/7`$ distinct lengths are
+always possible, and that about $`5m/6`$ is the most one can guarantee. The
+second number is believed to be the right one [37]. Bonnington and Širáň [37]
+proved this for trees of maximum degree three, but we found no proof for all
+trees.
+
+**Status.** The proof below is ours. It has not been reviewed or formalized. It
+gives no explicit bound on $`m`$.
+
+As in Theorem 3, we use numbers $`x`$ for the vertices on the lower side $`A`$,
+and labels $`M - y`$ for those on the upper side $`B`$. The lengths are distinct
+if and only if the sums $`x + y`$ of the edges are. The proof has three steps:
+
+1. Cut the tree at a few vertices into pieces of bounded size.
+2. Give every vertex of a piece a random real position, so that the expected
+   number of labels and the expected number of sums per unit of length are at
+   most one.
+3. Turn the positions into labels with a theorem on matchings in hypergraphs.
+
+The constants $`7/6`$ and $`5/6`$ come from the second step.
+
+### Cutting the tree
+
+Let $`K`$ be a large constant, and root the tree $`T`$ at a vertex $`r`$.
+
+**Lemma 9.** *If $`m`$ is large enough, then there is a set $`H`$ of at most
+$`3m/K`$ vertices with $`r \in H`$, such that every component of $`T - H`$ has
+at most $`K`$ vertices and contains the parent of at most one vertex in $`H`$.*
+
+*Proof.* Go through the vertices from the leaves up. If the part that hangs at
+$`v`$, including $`v`$, has more than $`K`$ vertices, then put $`v`$ into $`H`$
+and cut this part off. This happens at most $`(m+1)/K`$ times. Then add $`r`$,
+and the lowest common ancestor of every two vertices in $`H`$. This at most
+doubles the number. If a component contains the parents of two vertices in
+$`H`$, then it also contains their lowest common ancestor, a contradiction.
+$`\square`$
+
+We call the vertices in $`H`$ *hubs*, and the components *pieces*. Every piece
+hangs by its top vertex from a hub. So $`T`$ has the inner edges of the pieces,
+one *hub edge* for each piece, and fewer than $`|H|`$ *extra edges*, which join
+a hub to its parent.
+
+First take all the pieces that hang from hubs in $`A`$, and let $`a`$ be the
+number of their vertices in $`A`$. If there are more than $`a`$ of these pieces,
+then set aside pieces with a single vertex until $`a`$ are left. This is
+possible, because every other piece has a vertex in $`A`$. Let $`\lambda`$ be
+the number of pieces that are set aside, $`n`$ the number of the others, and
+$`b`$ the number of vertices of the others in $`B`$. Then
+
+```math
+0 \le n \le \min(a, b), \qquad \text{and } \lambda = 0 \text{ unless } n = a.
+```
+
+The pieces have $`a + b - n`$ inner edges. Their structure does not matter in
+the next step, only these numbers.
+
+### Densities
+
+**Lemma 10.** *Let $`I`$, $`J`$ and $`L`$ be intervals. Suppose that the
+midpoint of $`L`$ is the sum of the midpoints of $`I`$ and $`J`$, and that none
+of the three lengths is larger than the sum of the other two. Then there are
+random numbers $`x`$ and $`y`$ such that $`x`$ is uniform on $`I`$, $`y`$ is
+uniform on $`J`$, and $`x + y`$ is uniform on $`L`$.*
+
+*Proof.* Let $`S`$ be a uniform random point on the unit sphere in
+$`\mathbb{R}^3`$. By a theorem of Archimedes, $`\langle S, v \rangle`$ is
+uniform on $`[-|v|, |v|]`$ for every vector $`v`$. By the condition on the
+lengths, there are vectors $`u`$ and $`v`$ such that $`|u|`$, $`|v|`$ and
+$`|u + v|`$ are half the lengths of $`I`$, $`J`$ and $`L`$. Take
+$`\langle S, u \rangle`$ and $`\langle S, v \rangle`$, and add the midpoints.
+$`\square`$
+
+We write $`I \times J \to L`$ for this pair $`(x, y)`$. Now scale the positions
+so that $`a = 2`$.
+
+**Proposition 11.** *Let $`b > 0`$, $`\lambda \ge 0`$ and
+$`0 \le n \le \min(2, b)`$, with $`\lambda = 0`$ unless $`n = 2`$. Let
+$`w = 2 + b + \lambda`$ and $`q = 7w/6 - 2`$. There are a probability measure
+$`\mu`$ on $`[0, q]`$, a measure $`\ell`$ on $`[0, q]`$ with total mass
+$`\lambda`$, and a random pair $`(x, y)`$, such that $`x`$ is uniform on
+$`[0, 2]`$, $`y`$ has the distribution $`\mu`$, and the following holds.*
+
+- *Labels: the measure $`b\mu + \ell`$ has density at most one.*
+- *Sums: let $`\sigma`$ be the distribution of $`x + y`$, and translate
+  $`n\mu + \ell`$ by one. Then the sum of $`(2 + b - n)\,\sigma`$ and this
+  translate has density at most one.*
+
+*If $`q = w - 2`$ instead, then there are $`\mu`$, $`\ell`$ and $`(x, y)`$ with
+the first property, and the part of the density in the second one that is above
+one has an integral of at most $`w/6`$.*
+
+This is what we need for the pieces above. Put their hubs at $`x = 1`$. The
+positions of the vertices in $`B`$ are distributed as $`\mu`$, or as
+$`\ell/\lambda`$ if they are set aside, and those of the vertices in $`A`$ are
+uniform on $`[0, 2]`$. In each piece, choose the position of the top vertex
+first. Then go down, and choose the position of each vertex by the distribution
+of $`(x, y)`$, given the position of its parent. So every inner edge is
+distributed as $`(x, y)`$. The second property counts the sums of the inner
+edges and of the hub edges. All sums are at most $`2 + q`$, which is $`7w/6`$ or
+$`w`$, and the pieces have $`w`$ vertices in this scale.
+
+*Proof.* Let $`\beta = b/2`$. For $`\lambda = 0`$, we choose the same $`\mu`$
+for every $`n`$. The density in the second property is then linear in $`n`$ if
+we mix the pairs $`(x, y)`$ accordingly, and its part above one is convex. So it
+is enough to look at $`n = 0`$ and $`n = \min(2, b)`$.
+
+*Case $`b \ge 4`$.* Let $`\mu`$ and $`\ell`$ be uniform, and take
+$`[0, 2] \times [0, q] \to [0, 2 + q]`$. The density of the sums is largest for
+$`n = 2`$, where it is at most
+
+```math
+\frac{b}{2 + q} + \frac{2 + \lambda}{q}.
+```
+
+If $`q = 7w/6 - 2`$, this is at most one if and only if
+$`7w^2 - 84w + 72b \ge 0`$. The left side is at least $`72b - 252 > 0`$. If
+$`q = w - 2`$, the part above one has the integral $`2 - 2b/w`$. This is at most
+$`w/6`$, since $`w^2 - 12w + 12b \ge 12b - 36 > 0`$.
+
+*Case $`b < 4`$.* Let
+
+```math
+g = \frac{\beta}{2 + \beta} < \frac12, \qquad S = [2g,\, q - 2g], \qquad
+\Lambda = |S| = q - 4g.
+```
+
+Let $`b\mu`$ have density one on the two *ends* $`[0, 2g]`$ and $`[q - 2g, q]`$,
+and spread the remaining mass $`b - 4g = 2\beta g`$ evenly over $`S`$. Spread
+$`\ell`$ evenly over $`S`$ as well. The pair $`(x, y)`$ combines $`[0, 1 - g]`$
+with the lower end, $`[1 + g, 2]`$ with the upper end, and $`[1 - g, 1 + g]`$
+with $`S`$. This is consistent, because $`2g/b = (1 - g)/2`$. There are
+$`e = (2 + b - n)/2`$ inner edges for each unit of $`x`$. We only describe the
+lower end, since the upper end is its image under
+$`(x, y) \mapsto (2 - x, q - y)`$. Note that $`1 + g = (1 + \beta)(1 - g)`$.
+
+*The case $`n = 0`$.* Take $`[0, 1 - g] \times [0, 2g] \to [0, 1 + g]`$ and
+$`[1 - g, 1 + g] \times S \to [1 + g, 1 + q - g]`$. Here $`e = 1 + \beta`$, so
+the sums at the lower end have density $`e(1 - g)/(1 + g) = 1`$. The intervals
+for the two ends and the middle partition $`[0, 2 + q]`$. The total mass is
+$`2 + b = w \le 2 + q`$, so the density in the middle is at most one as well.
+
+*The case $`n = \min(2, b)`$.* Let $`t = \max(0,\, 1 - 1/\beta) \le 1/2`$. Then
+$`n/b = 1 - t`$ and $`e = 1 + t\beta = 1/(1 - t)`$. At the lower end, use
+
+- $`[0, 1 - g] \times [0, 2g] \to [0, 1 + g]`$ with density $`t`$ for the sums,
+  and
+- $`[0, 1 - g] \times [0, 2g] \to [g, 1]`$ with density $`1 - t`$ for the sums.
+
+Lemma 10 applies to the second kind because $`g \le 1/2`$. This is the correct
+number of edges, since $`t(1 + g) + (1 - t)(1 - g) = (1 + t\beta)(1 - g)`$. The
+hub edges add the density $`1 - t`$ on $`[1, 1 + 2g]`$. So the density is at
+most one up to $`1 + 2g`$, and at most $`1 - t`$ between $`1 + g`$ and
+$`1 + 2g`$. In the middle, there are $`2ge`$ inner edges. Use
+
+- $`[1 - g, 1 + g] \times S \to [1 + g, 1 + q - g]`$ with some density
+  $`t' \le t`$ for the sums, and
+- $`[1 - g, 1 + g] \times S \to 1 + S`$ for the remaining edges.
+
+The hub edges, including those of the pieces that are set aside, add the mass
+$`2g\beta(1 - t) + \lambda`$ on $`1 + S`$. It remains to choose $`t'`$, and to
+bound the total mass on $`1 + S`$.
+
+*The range $`q = 7w/6 - 2`$, with $`\lambda = 0`$.* Let $`t' = t`$. Note that
+$`3(2 + \beta)\Lambda = 7\beta^2 + 3\beta + 2`$ and
+$`3(2 + \beta) \cdot 2g = 6\beta`$.
+
+- If $`\beta \le 1`$, then $`t = 0`$. The mass on $`1 + S`$ is $`2g + 2g\beta`$.
+  This is at most $`\Lambda`$ if and only if $`(1 - \beta)(2 - \beta) \ge 0`$,
+  which is true.
+- If $`\beta \ge 1`$, then $`2g\beta - t(\Lambda + 2g)`$ edges remain for the
+  second kind. This is not negative if and only if
+  $`\beta^3 + 2\beta^2 - 7\beta - 2 \le 0`$. The left side is convex, and it is
+  $`-6`$ at $`\beta = 1`$ and $`0`$ at $`\beta = 2`$. The mass on $`1 + S`$ is
+  $`t\Lambda + 2g\beta - t(\Lambda + 2g) + 2g = 2g(1 + \beta - t)`$. This is at
+  most $`\Lambda`$ if and only if $`(\beta - 1)(\beta + 4) \ge 0`$.
+
+In both cases $`\Lambda \ge 2g`$, so Lemma 10 applies to the second kind.
+
+*The range $`q = 7w/6 - 2`$, with $`\lambda > 0`$.* Then $`n = 2`$ and
+$`\beta \ge 1`$. Let $`\Lambda_0`$ be the length of $`S`$ for $`\lambda = 0`$,
+so that $`\Lambda = \Lambda_0 + 7\lambda/6`$. Choose $`t'`$ by
+$`t'(\Lambda + 2g) = t(\Lambda_0 + 2g)`$. Then the numbers of edges of the two
+kinds do not depend on $`\lambda`$, and the mass on $`1 + S`$ grows by
+$`\lambda + t'\Lambda - t\Lambda_0`$, where
+
+```math
+t'\Lambda - t\Lambda_0
+  = \frac{2gt\,(\Lambda - \Lambda_0)}{\Lambda + 2g}
+  = \frac{7\lambda}{6} \cdot \frac{2gt}{\Lambda + 2g} \le \frac{\lambda}{6}.
+```
+
+The last step uses $`14gt \le \Lambda_0 + 2g`$. This is equivalent to
+$`7\beta^2 - 33\beta + 44 \ge 0`$, which holds for every $`\beta`$. So the mass
+grows by at most $`7\lambda/6`$, and it is still at most $`\Lambda`$.
+
+*The range $`q = w - 2`$.* Now $`\Lambda = 2g\beta + \lambda`$. The hub edges
+leave room for the mass $`2g\beta t`$ on $`1 + S`$. Take
+$`t' = 2g\beta t/\Lambda \le t`$, and any pair with the correct distributions of
+$`x`$ and $`y`$ for the remaining edges. In the worst case, all the remaining
+edges count towards the part above one. Their number is
+
+```math
+2ge - t'(\Lambda + 2g) = 2g(e - t\beta) - \frac{4g^2 t\beta}{\Lambda}
+  = 2g - \frac{4g^2 t\beta}{\Lambda} \ge 0.
+```
+
+We have to show that this is at most $`w/6 = (1 + \beta)/3 + \lambda/6`$. If
+$`\beta \le 1`$, then $`\lambda = 0`$, and $`2g \le (1 + \beta)/3`$ is again the
+inequality $`(1 - \beta)(2 - \beta) \ge 0`$. If $`\beta \ge 1`$, then
+$`t\beta = \beta - 1 \le 1`$, and
+
+```math
+2g - \frac{1 + \beta}{3} = \frac{(\beta - 1)(2 - \beta)}{3(2 + \beta)}
+  \le \frac{\beta - 1}{9}.
+```
+
+On the other hand, $`g \ge 1/3`$ and $`\lambda = \Lambda - 2g\beta`$ give
+
+```math
+\frac{4g^2(\beta - 1)}{\Lambda} + \frac{\lambda}{6}
+  \ge (\beta - 1)\left(\frac{4g^2}{\Lambda} + \frac{\Lambda}{6}
+      - \frac{g\beta}{3}\right)
+  \ge (\beta - 1)\left(\frac{4g}{\sqrt 6} - \frac{2g}{3}\right)
+  \ge \frac{\beta - 1}{9}. \qquad \square
+```
+
+For comets, $`\beta = 1`$, $`g = 1/3`$ and $`n = 2`$. Then the mass on $`1 + S`$
+is exactly $`\Lambda`$, and the positions have the shape of the
+[exact solution](#the-exact-range-for-comets): two corners, and an interval in
+the middle where half of the numbers are used.
+
+**Both kinds of hubs.** For the pieces that hang from hubs in $`B`$, use the
+same construction with $`x`$ and $`y`$ exchanged. Place it after the first one:
+if the first one uses $`[0, a] \times [0, q_1]`$ for the positions, then the
+second one starts at $`(a, q_1)`$. All sums of the first one are at most
+$`a + q_1`$, and all sums of the second one are larger. So the ranges add up,
+and the total range is $`7/6`$ times the number of vertices in the pieces, or
+equal to this number. (If all the pieces are set aside, let $`\ell`$ be uniform
+and put the hubs at $`0`$.)
+
+### Rounding
+
+Pippenger and Spencer [38] proved the following, here in the form for bounded
+edge sizes and repeated edges from [39, Section 2]. *For every $`k`$ and
+$`\varepsilon > 0`$ there is a $`\delta > 0`$ such that the edges of a
+hypergraph can be colored with $`(1 + \varepsilon)D`$ colors, with disjoint
+edges in each color, if every edge has at most $`k`$ vertices, every vertex is
+in at most $`D`$ edges, and every two vertices are together in at most
+$`\delta D`$ edges.* We use a weighted form. Suppose that the edges have
+nonnegative weights with sum $`W`$, that the total weight is at most $`1`$ at
+every vertex, and at most $`\delta/2`$ at every pair of vertices. *Then there
+are at least $`(1 - 2\varepsilon)W`$ disjoint edges.* To see this, repeat an
+edge of weight $`\omega`$ exactly $`\lfloor \omega D \rfloor`$ times for a very
+large $`D`$, and take the largest color class.
+
+*Proof of Theorem 8.* If one side has fewer than $`\varepsilon m/4`$ vertices,
+take it as $`A`$ in Theorem 1. This gives part 1. For part 2, use the same
+labeling with $`y_b \le (b - 1) + (a - 1)`$. At most $`a - 1`$ of the numbers
+$`y_i`$ are larger than $`b - 1`$. Move these vertices to unused numbers below
+$`b`$. The degrees in $`B`$ minus one add up to $`a - 1`$, so this affects at
+most $`2a`$ edges.
+
+Otherwise, choose constants
+$`\varepsilon \gg \rho \gg \tau \gg \tau' \gg \eta \gg 1/K`$, each sufficiently
+small in terms of the ones before it, and let $`m`$ be sufficiently large. Let
+$`\kappa = 100/(\rho K)`$. All claims about random choices below hold with
+probability close to one.
+
+1. **Slack.** Scale the positions of Proposition 11 back to the actual numbers
+   of vertices. For part 1, stretch them by the factor $`1 + \rho`$. For part 2,
+   leave out each piece with probability $`2\rho`$, and shrink the positions of
+   the others by the factor $`1 - \rho`$. Also for part 2, *drop* each inner
+   edge with a probability that depends on its sum, so that the sums that are
+   kept have density at most $`1 - \rho/2`$. By Proposition 11, at most $`m/6`$
+   edges are dropped on average. Now all densities are at most $`1 - \rho/2`$.
+2. **Hubs.** Reserve each number up to $`2m`$ with probability $`\rho/8`$, for
+   use as a sum. Insert an interval of length $`\kappa m`$ at the position of
+   the hubs in $`A`$, and move the larger positions up. Do the same for $`B`$.
+   Label the hubs from the root down by distinct numbers in these intervals, so
+   that the edges between two hubs have distinct reserved sums. This is
+   possible, since every interval of length $`\kappa m`$ contains at least
+   $`\rho \kappa m/10 = 10m/K`$ reserved numbers. At most $`2|H| \le 6m/K`$
+   choices are excluded.
+3. **Noise.** For the pieces at hubs in $`A`$, add a random number in
+   $`[0, \tau m]`$ to each $`y`$, and one in $`[0, \tau' m]`$ to each $`x`$, all
+   independent. Then round down. For the pieces at hubs in $`B`$, exchange the
+   roles of $`x`$ and $`y`$. Leave a gap of $`3\tau m`$ between the two
+   constructions. The sum of a hub edge and that of an inner edge get the same
+   noise, up to a much smaller term. So the noise replaces the densities in
+   Proposition 11 by their averages over intervals of length $`\tau m`$, up to
+   an error of $`O(\tau'/\tau)`$. All densities are at most $`1 - \rho/3`$.
+4. **Big hubs.** A hub $`h`$ is *big* if it has at least $`m^{9/10}`$ pieces.
+   There are at most $`2m^{1/10}`$ of them. Suppose that $`h \in A`$, and let
+   $`x(h)`$ be its label. The top vertices of its pieces use the numbers $`y`$
+   and $`y + x(h)`$ together, so we decide in advance which ones they are.
+   Divide the range of $`y`$ into blocks of length $`\eta m`$. In each block,
+   leave the last $`\kappa m`$ numbers free, and divide the others into
+   intervals, one for each big hub, in the order of the labels $`x(h)`$. Their
+   lengths are proportional to the expected numbers of top vertices in the
+   block. Move each top vertex to a random number in the interval of its hub in
+   the same block. This moves it by at most $`\eta m`$, which changes the
+   densities by a factor $`1 + O(\eta/\tau' + \kappa/\eta)`$. If $`y`$ is in the
+   interval of $`h`$, *mark* it with probability $`1 + \rho/8`$ times the
+   density of the top vertices at $`y`$. The map $`y \mapsto y + x(h)`$ is
+   increasing, so different marked numbers have different sums. We say that
+   these sums are *taken*.
+5. **Matching.** Consider the hypergraph whose vertices are the pieces that were
+   not left out, all numbers $`x`$ and $`y`$, all sums and, for part 2, a set of
+   $`(1/6 + \rho)\,m`$ *tokens*. An edge consists of a piece and distinct
+   numbers for its vertices, with these conditions:
+
+   - The top vertex has a marked number in the interval of its hub, if the hub
+     is big. No other vertex has a marked number.
+   - The sums of the inner edges that are kept, and of the hub edge if the hub
+     is not big, are distinct, neither taken nor reserved.
+   - If a hub hangs from the piece, then the sum of this extra edge is reserved,
+     and not yet used in step 2.
+   - Each edge of $`T`$ that is dropped comes with a token of its own.
+
+   The weight of an edge is the probability that steps 1 to 4 give these numbers
+   to the piece, with random tokens, divided by the probability that random
+   marks and reservations allow it. We leave out the few choices for which these
+   events are not independent of each other. Then the expected total weight is
+   $`1`$ at a piece, up to a small error, and at most $`1 - \rho/20`$ at the
+   other vertices. The total weight at a pair of vertices is $`O(m^{-1/10})`$:
+   the numbers in a piece have independent noise, and a hub that is not big has
+   fewer than $`m^{9/10}`$ pieces. So each mark and each reservation has a small
+   influence, and by the bounded differences inequality, all the total weights
+   are close to their expectations. By the theorem above, all but an arbitrarily
+   small proportion of the pieces can be labeled so that all the conditions hold
+   together.
+6. **The remaining vertices.** For part 1, fewer than $`\rho^4 m`$ vertices have
+   no label yet. Add $`\rho m`$ new numbers at the end of the range of $`x`$,
+   and of $`y`$. Go through the remaining vertices from the root down, and
+   choose new numbers such that the sums with the neighbors that already have a
+   label are unused and reserved. There are at most two such neighbors, the
+   parent and one hub. So there are at least $`\rho^3 m/100`$ possible numbers,
+   and only $`O(\rho^4 m)`$ of them are excluded. All sums are now distinct, and
+   the range is at most $`(7/6 + \varepsilon)\,m`$.
+
+   For part 2, the numbers used so far are less than $`|A|`$ for $`x`$, and less
+   than $`|B|`$ for $`y`$, since the positions were shrunk. Give the remaining
+   numbers to the remaining vertices in any order. The edges that were dropped
+   number at most $`(1/6 + \rho)\,m`$, and fewer than $`7\rho m`$ others have an
+   end that was labeled last. All other edges have distinct sums. $`\square`$
+
+By the reflection in Proposition 6, part 1 also gives every large tree distinct
+labels in $`0, \ldots, (7/6 + \varepsilon)\,m`$ for which all sums are distinct.
+
+**By computer,** we checked Proposition 11 in exact arithmetic for
+$`\beta = 1/100, 2/100, \ldots, 4`$, with both choices of $`q`$ and several
+values of $`\lambda`$. This covers the lengths and midpoints in Lemma 10, the
+distributions of $`x`$ and $`y`$, and the two properties.
 
 ## Zero at a chosen vertex
 
@@ -306,7 +841,9 @@ but only barely.
 **Theorem 1, rooted form.** *Every vertex of every tree has label $`0`$ in some
 range-relaxed labeling with range at most $`\lfloor (3m-1)/2 \rfloor`$.* Indeed,
 if the vertex is on the smaller side, take it as $`u`$. Otherwise, take it as
-$`v`$, with $`u`$ any neighbor, and replace $`f`$ by $`M - f`$.
+$`v`$, with $`u`$ any neighbor, and replace $`f`$ by $`M - f`$. For large $`m`$,
+Peng and Wu [31, Theorem 1.1] claim a range of
+$`m + O(m \log\log m / \log m)`$ with $`0`$ at any chosen vertex.
 
 The known exceptions to 0-rotatability start from a vertex with two neighbors,
 which have $`a \ge b \ge 1`$ leaves. Van Bussel (see [16, Theorem 2.54]) showed
@@ -324,7 +861,9 @@ the set of trees that consist of a tree in $`\mathcal{D}`$ and a path, possibly
 of length zero, attached at the center. In such a tree, the free end of the path
 cannot have label $`0`$ in a graceful labeling. Van Bussel showed that a tree of
 diameter at most four is 0-rotatable if and only if it is not in
-$`\mathcal{D}'`$, and conjectured the same for all trees [16, p. 23].
+$`\mathcal{D}'`$, and conjectured the same for all trees [16, p. 23]. A recent
+special case is due to Rofa [33]: a tree that consists of paths of length four
+with a common end is 0-rotatable.
 
 **Proposition 4.** *For a tree in $`\mathcal{D}'`$ with $`m`$ edges, the free
 end of the path has label $`0`$ in a range-relaxed labeling with range
@@ -433,6 +972,98 @@ with range $`m + 1`$ in which every vertex on one side is smaller than its
 neighbors. (For a leaf, this follows from its neighbor by the reflection in the
 proof of Proposition 4.) The labelings of the trees with a path of length zero
 in that proof do not have this property.
+
+### An asymptotic theorem
+
+A gracious labeling makes sense for every bipartite graph, not only for trees.
+[Note 0014][n14] proves the following.
+
+**Theorem 12.** *For every $`t \ge 3`$ and $`\varepsilon > 0`$ there are
+$`\eta > 0`$ and $`m_0`$ such that the following holds. Let $`G`$ be a connected
+bipartite graph with $`m \ge m_0`$ edges and no $`K_t`$ minor, in which any two
+vertices have at most $`\eta m`$ common neighbors. Then $`G`$ has a labeling
+with distinct lengths and range at most $`(1 + \varepsilon) m`$, and one with
+labels $`0, \ldots, m`$ and at least $`(1 - \varepsilon) m`$ distinct lengths.
+In both, every vertex on the lower side is smaller than its neighbors, and the
+smallest and the largest label are at any two given vertices on the correct
+sides.*
+
+For trees, the condition on common neighbors holds by itself, so there is no
+restriction on the degrees. Gluing graphs at a vertex shows that any list of
+nontrivial trees with $`m`$ edges in total has simultaneous cyclic packings into
+$`K_{2xN+1}`$ and $`K_{xN,xN}`$, for all $`N \ge (1 + \varepsilon) m`$ and
+$`x \ge 1`$.
+
+**Status.** The proof is ours. It has a complete Lean formalization,
+[`lean/Gracious.lean`](../lean/Gracious.lean), which also proves the theorems
+that the note cites. No expert has checked it. An earlier version of the note
+was only about trees, and its rounding step had a gap. The neighbors of the big
+hubs were moved to short intervals, where their density is close to one. But the
+other vertices had a positive density in the same intervals, so the total was
+larger than one. (For a comet, it is about $`3/2`$ in the middle of the range.)
+In the proof of [Theorem 8](#every-tree-comes-close-to-the-barrier), the big
+hubs share each block in proportion to their densities, so this problem does not
+occur there.
+
+**What is new in the proof.** Three ideas make the general case possible.
+
+- *One position for each side of a piece.* All vertices of a piece on the lower
+  side get nearly the same position $`X`$, and the others nearly the same
+  position $`Y`$. So the structure of the piece does not matter, and it can have
+  cycles. The proof of Theorem 8 walks down the piece instead, which only works
+  for trees.
+- *Three cevians.* Suppose that a piece has $`a`$ and $`b`$ vertices on the two
+  sides and $`e`$ inner edges, and that it is attached by $`s`$ edges to hubs at
+  $`0`$, and by $`s'`$ edges to hubs at $`1`$. Let $`M = e + s + s'`$. If
+  $`a + b \le M`$, and $`e^2 > ss'`$ or $`a + b \le s + s'`$, then there is a
+  mixture of uniform distributions on three cevians of the triangle
+  $`0 \le x \le y \le 1`$ with
+
+  $`\displaystyle a f_X + b f_Y \le M, \qquad e f_{Y - X} + s f_Y + s' f_{1 - X} \le M.`$
+- *Exceptions at the ends.* All vertices that cause trouble get labels close to
+  $`0`$ or to $`N`$. Their edges have lengths close to $`N`$, which the pieces
+  avoid.
+
+**Proposition 13.** *The second condition in the statement about cevians cannot
+be omitted. For $`a = b = 5`$, $`e = 2`$ and $`s = s' = 4`$, for every random
+pair $`0 \le X \le Y \le 1`$ one of the two sums exceeds $`cM`$ on a set of
+positive measure, for each $`c < 28/27`$.*
+
+*Proof.* Let $`u(x) = 6 \min(x, 1 - x)`$. Let $`v(z) = 5(\frac12 - z)`$ for
+$`z \le \frac12`$, and $`v(z) = 10(z - \frac12)`$ for $`z \ge \frac12`$. For
+all $`0 \le x \le y \le 1`$,
+
+```math
+5u(x) + 5u(y) + 2v(y - x) + 4v(y) + 4v(1 - x) \ge 35.
+```
+
+Indeed, the left side is linear in each of the regions that are given by the
+signs of $`x - \frac12`$, $`y - \frac12`$ and $`y - x - \frac12`$. It is
+$`20 - 30x + 30y`$ if $`y - x \ge \frac12`$, and constantly $`35`$ otherwise.
+Now suppose that both sums are at most $`cM = 10c`$ almost everywhere. Then the
+expected value of the left side for $`(X, Y)`$ is at most
+$`10c \int (u + v) = 10c\,(\frac32 + \frac{15}{8})`$. So
+$`c \ge 35 / 33.75 = 28/27`$. $`\square`$
+
+Every connected piece satisfies the condition, so this does no harm in the proof
+of Theorem 12.
+
+**Small graphs with cycles.** The excess is the smallest range of a labeling
+with distinct lengths in which every vertex on the lower side is smaller than
+its neighbors, minus $`m`$.
+
+| Graph | Excess |
+| :--- | :--- |
+| Cycles with $`4`$, $`8`$, $`12`$ edges | $`0`$ |
+| Cycles with $`6`$, $`10`$, $`14`$ edges | $`1`$ |
+| Grids $`2 \times 3`$, $`3 \times 3`$, $`3 \times 4`$, $`3 \times 5`$, $`4 \times 4`$, and the cube | $`0`$ |
+| $`k`$ paths of length $`3`$ with common ends, $`k = 2, \ldots, 8`$ | $`2, 2, 1, 1, 2, 2, 1`$ |
+| $`k`$ paths of length $`5`$ with common ends, $`k = 2, 3, 4`$ | $`2, 1, 1`$ |
+
+In the last two rows, the common ends must have the labels $`0`$ and $`N`$. An
+excess of $`0`$ is impossible there, since the length $`N = m`$ only occurs if
+the vertices labeled $`0`$ and $`m`$ are adjacent. For the cycles, the parity
+argument of Rosa [17] excludes $`0`$ if $`m \equiv 2 \pmod 4`$.
 
 ## Adjacent conjectures
 
@@ -554,9 +1185,11 @@ each vertex, and let $`P`$ consist of the new edges. $`\square`$
 
 Younso's preprint [13] claims that every sufficiently large tree is graceful. It
 says that it gives no effective cutoff, and that no human verification or
-complete formal proof is claimed. If it is correct, then finitely many trees
-remain, but with no known bound on their size. The conjecture would then still
-need one of the following.
+complete formal proof is claimed. Folz [30] gives a second proof, which builds
+on ideas from [13] and comes with a Lean formalization of the full statement. It
+also has no effective cutoff. If one of the proofs is correct, then finitely
+many trees remain, but with no known bound on their size. The conjecture would
+then still need one of the following.
 
 - **An effective version.** Liu's theorem [12] is explicit: in a
   counterexample with $`m`$ edges, more than $`10^{-1500} m`$ vertices are not
@@ -570,65 +1203,137 @@ The relaxed variants keep some independent interest too. The range $`m + o(m)`$
 in [7] is below $`2m`$ only for very large trees, and Theorem 3 shows that it
 needs labelings that are not bipartite.
 
+**What follows for the relaxations.** Suppose that every tree with at least
+$`n_0`$ vertices is graceful.
+
+- **Vertex-relaxed labelings.** Van Bussel asked for a constant
+  $`\varepsilon > 0`$ such that every tree with $`n`$ vertices has a
+  vertex-relaxed graceful labeling with at least $`(1/2 + \varepsilon)n`$
+  distinct labels [1, §5.1]. Then $`\varepsilon = 1/(2n_0)`$ works. If
+  $`n \ge n_0`$, a graceful labeling has $`n`$ distinct labels. If $`n < n_0`$,
+  there is a vertex-relaxed graceful labeling with more than $`n/2`$ distinct
+  labels [1, Theorem 2]. This is at least
+  $`(n+1)/2 = (1/2 + 1/(2n))\,n \ge (1/2 + \varepsilon)\,n`$. But no value of
+  $`n_0`$ is known, so this gives no value of $`\varepsilon`$ either.
+- **Bipartite labelings.** Graceful labelings are not bipartite in general, so
+  nothing follows for Questions A and D below. The two questions also only
+  depend on large trees, since any finite set of trees can be absorbed in the
+  constants. For trees with at most $`c \sqrt{m}`$ leaves, the
+  $`\alpha`$-labelings that Folz claims [30, Corollary 1.2] would settle
+  Question A.
+
+**How far from bipartite?** Folz [30, Theorem 1.1] claims more than
+gracefulness. If a large tree has $`f`$ leaves, then it has a graceful labeling
+and a cut between two consecutive labels such that all but $`O(f^2/m)`$ edges
+cross the cut. The labeling is bipartite if every edge does. For $`f`$ paths of
+nearly equal lengths with a common end, at least $`\min(f^2/m, m - f)/7 - 1`$
+edges do not cross [30, Proposition 17.1]. Theorem 3 is the corresponding
+obstruction if every edge has to cross, and the range is relaxed instead.
+
 ## Open questions
 
 **Question A.** *Does every tree have a bipartite range-relaxed labeling with
-range at most $`7m/6 + O(1)`$?* The best constant is between $`7/6`$ and
-$`3/2`$, by Theorems 1 and 3. There is a similar gap for the number of distinct
-lengths in a bipartite labeling with labels $`0, \ldots, m`$. Rosa and Širáň [8]
-showed that the guaranteed number is between $`5m/7`$ and about $`5m/6`$.
+range at most $`7m/6 + O(1)`$?* By Theorem 8, the range $`7m/6 + o(m)`$ is
+possible, and by Theorem 3 the constant $`7/6`$ cannot be improved. Comets
+[satisfy the stronger bound](#the-exact-range-for-comets), with an excess of at
+most $`m/6 + 1`$. The proof of Theorem 8 gives no useful error term. For a bound
+that holds for every $`m`$, we only have $`\lfloor (3m-1)/2 \rfloor`$ from
+Theorem 1. The same questions are open for the number of distinct lengths in a
+bipartite labeling with labels $`0, \ldots, m`$. There, the best bound for every
+$`m`$ is $`5m/7`$, by Rosa and Širáň [8].
 
 **Question B.** *How are the bipartite excess and the $`\alpha`$-deficit
-related? Is the deficit never larger than the excess?* They agree in all cases
-that we computed, except for the 11-comet.
+related? Is the deficit never larger than the excess?* They agree for all trees
+with at most 16 vertices. For comets, the excess is larger by one if
+$`k \equiv 11 \pmod{12}`$, and otherwise they agree. By Theorem 8, both are at
+most $`m/6 + o(m)`$.
 
 **Question C.** *Does every vertex of every tree have label $`0`$ in a
 range-relaxed labeling with range $`m + 1`$?* This follows from Van Bussel's
-conjecture by Proposition 4, but it could be easier.
+conjecture by Proposition 4, but it could be easier. Peng and Wu [31] claim the
+range $`m + o(m)`$.
 
 **Question D.** *Is there an order of the children, and a choice of the first
 edge, for which the greedy procedure of Theorem 1 has range at most
 $`(3/2 - \varepsilon)m`$ for every tree?* Toosi [5, Proposition 4] shows that a
 bad order can reach $`m + a - 1`$. The proof charges every rejection to a
-different child edge, and leaves the order completely free.
+different child edge, and leaves the order completely free. Theorem 8 is
+stronger for large trees, but its labelings do not come from a simple procedure.
 
 **Question E.** *Which connected graphs have a vertex-relaxed graceful labeling,
 but no graceful one? Is there a bipartite example, or one with at most one
-cycle?* The example in Proposition 5 has $`m = n + 5`$.
+cycle?* The example in Proposition 5 has $`m = n + 5`$. An example with at most
+one cycle would disprove the graceful tree conjecture or a conjecture of
+Truszczyński [36]: a connected graph with exactly one cycle is graceful, unless
+it is a cycle of length $`n \equiv 1, 2 \pmod 4`$. These cycles are not examples
+either. All their degrees are two, so the sum of the lengths would be even, but
+$`1 + \cdots + n`$ is odd.
 
 **Question F.** *Does every tree have a vertex-relaxed graceful labeling with at
 least $`(1/2 + \varepsilon)(m + 1)`$ distinct labels?* This is the remaining
-half of Van Bussel's question in [1, §5.1]. We have not found an elementary
-argument.
+half of Van Bussel's question in [1, §5.1]. The answer is yes if every
+sufficiently large tree is graceful, by the argument
+[above](#the-asymptotic-claims), but without a value for $`\varepsilon`$. We
+have not found an elementary argument, or one with an explicit $`\varepsilon`$.
+Van Bussel suggested about $`5/7`$ of the labels.
 
 **Question G.** *What range is enough for a labeling with distinct lengths in
 which every vertex on one side is smaller than its neighbors?* The gracious
-conjecture says $`m`$. Theorem 1 gives $`\lfloor (3m-1)/2 \rfloor`$. Can a
-simple procedure do better, if it does not separate the two sides?
+conjecture says $`m`$ for trees. By Theorem 12, the range $`m + o(m)`$ is
+possible. For a bound that holds for every $`m`$, we only have
+$`\lfloor (3m-1)/2 \rfloor`$ from Theorem 1. Can a simple procedure do better,
+if it does not separate the two sides?
 
 **Question H.** *Can the labelings in Question G always have label $`0`$ at a
 chosen vertex, with range $`m + 1`$? Which vertices cannot have label $`0`$ in a
 gracious labeling?* The first part is stronger than Question C. It holds for
-trees with at most 14 vertices.
+trees with at most 14 vertices. By Theorem 12, the range $`m + o(m)`$ is enough
+for large trees, even if the vertex with the largest label is given as well.
+
+**Question I.** *Is the condition on common neighbors in Theorem 12 necessary?*
+It is used once: a vertex next to two hubs of high degree has two lengths that
+are tied to its label. The graphs $`K_{2,r}`$ violate the condition, but they
+have $`\alpha`$-labelings. A natural test case is a bounded number of hubs on
+one side, where every set of three hubs has many common neighbors. If all the
+hubs are close to $`0`$, then the labels of these neighbors have to come from
+near-tilings of the integers by the three hub labels, for all triples at once.
+
+**Question J.** *Is the excess in Theorem 12 bounded for each $`t`$?* It can be
+positive for infinitely many graphs, since cycles with
+$`m \equiv 2 \pmod 4`$ edges need the range $`m + 1`$. The table
+[above](#an-asymptotic-theorem) has no excess larger than $`2`$. The proof gives
+no useful error term.
+
+**Question K.** *Is there a version of Theorem 8 for graphs with cycles?* The
+constant $`7/6`$ has to hold for comets. The first and the third idea in the
+proof of Theorem 12 do not depend on the structure of the pieces. But
+Proposition 11 is only about pieces that are attached to hubs on one side. In
+graphs with cycles, a piece can be attached to both.
 
 ## Next milestones
 
-1. **Improve the greedy order (Questions A and D).** Start with comets, where
-   the greedy excess with the center first is about $`0.309\,m`$ and the optimum
-   is about $`0.167\,m`$. Then try trees of diameter four.
-2. **Explain the 11-comet (Question B).** Equality in Theorem 3 forces
-   $`k \equiv 2 \pmod 3`$, and both triangles in the proof must be filled
-   perfectly. This works for $`k = 5, 8, 14, 17`$, but not for $`k = 11`$.
+1. **Check Theorem 8.** The step with the most details is the rounding. The
+   version in [Note 0014][n14] only needs second moments, and it has a Lean
+   proof. The proof of Theorem 8 might become shorter in the same way, and could
+   reuse the matching theorem in
+   [`lean/Gracious/Matching.lean`](../lean/Gracious/Matching.lean). If it holds
+   up, it should become a note of its own. Good first targets for Lean are Lemma
+   10 and Proposition 11.
+2. **Improve the greedy order (Question D).** Start with comets, where the
+   greedy excess with the center first is about $`0.309\,m`$ and the optimum is
+   about $`0.167\,m`$. Then try trees of diameter four. The densities in
+   Proposition 11 suggest which vertices should get small numbers.
 3. **Compute further.** Compare excess and deficit on trees with 17 to 20
    vertices, and look for other trees where they differ.
 4. **Formalize Theorem 2 in Lean.** Theorem 1 has a Lean proof in the source of
    [5]. Only the counting in the proof of Theorem 2 needs to be added.
-5. **Use gracious labelings (Questions G and H).** Look for a greedy procedure
+5. **Use gracious labelings (Questions G to J).** Look for a greedy procedure
    that beats the bound of Theorem 3 on comets, starting from the labelings in
    [19]. Describe the exceptions to label $`0`$, starting with diameter four.
 6. **Watch the claims.** Update the [status table](#variants-and-status) and the
-   [adjacent conjectures](#adjacent-conjectures) as [7], [12], [13] and [24] are
-   reviewed.
+   [adjacent conjectures](#adjacent-conjectures) as [7], [12], [13], [24], [30]
+   and [31] are reviewed. Building the Lean proof of [30] would be a useful
+   check, since Question F depends on it.
 
 ## Reproducing the checks
 
@@ -645,14 +1350,30 @@ uv run scripts/labeling-conjectures/check_graceful.py
 
 It runs the procedure of Theorem 1 and the completion of Theorem 2 from every
 edge, in both directions, of every tree with at most 11 vertices, and on 200
-larger random trees. The bounds for comets, the table of excesses, and the
-exceptions in Proposition 4 come from exhaustive searches. That an exceptional
-vertex cannot have label $`0`$ is also confirmed by a constraint solver, both
-for graceful and for gracious labelings. The script also applies the
-constructions of Propositions 6 and 7 to the labelings that it finds, for every
-tree with at most 14 vertices that has one of the required kind. Theorems 1 to 3
-and Propositions 4, 6 and 7 are proved by hand, and none of this is formalized
-here.
+larger random trees. It also builds the best labeling of the $`k`$-comet for
+$`k \le 300`$, confirms the parity obstruction for $`k = 11`$ and $`k = 23`$ by
+listing all partitions, and confirms by an exhaustive search that no smaller
+range is possible for $`3 \le k \le 11`$. It checks the densities of Proposition
+11 in exact arithmetic, but not the rounding in the proof of Theorem 8. The
+table of excesses and the exceptions in Proposition 4 come from exhaustive
+searches. That an exceptional vertex cannot have label $`0`$ is also confirmed
+by a constraint solver, both for graceful and for gracious labelings. The script
+also applies the constructions of Propositions 6 and 7 to the labelings that it
+finds, for every tree with at most 14 vertices that has one of the required
+kind. Theorems 1 to 3 and 8 and Propositions 4, 6, 7, 11 and 13 are proved by
+hand, and none of this is formalized here.
+
+The table of [small graphs with cycles](#an-asymptotic-theorem) has its own
+script,
+[`check_gracious_graphs.py`](../scripts/labeling-conjectures/check_gracious_graphs.py),
+which uses a constraint solver and takes about half a minute. The finite
+statements in [Note 0014][n14] are checked by
+[`check_lemmas.py`](../scripts/0014/check_lemmas.py).
+
+```sh
+uv run scripts/labeling-conjectures/check_gracious_graphs.py
+uv run scripts/0014/check_lemmas.py
+```
 
 ## References
 
@@ -735,3 +1456,37 @@ here.
 29. Edinah K. Gnang and Michael Peretzian Williams, "A proof of the
     Graham–Sloane conjecture," preprint (2022),
     [arXiv:2201.02240](https://arxiv.org/abs/2201.02240).
+30. Frederic Folz, "The graceful tree conjecture for large trees: a proof in
+    Lean with cut and counting bounds," preprint and Lean project (December 21,
+    2026), [GitHub](https://github.com/Altifina-Dev/graceful-tree-lean). We
+    looked at commit `d964fbc5`.
+31. Qian Peng and Peiwei Wu, "Quantitative range-relaxed graceful labelings and
+    range-relaxed $`0`$-rotatability of arbitrary trees," preprint (December 10,
+    2026),
+    [doi:10.5281/zenodo.25052577](https://doi.org/10.5281/zenodo.25052577).
+32. Christian Barrientos and Elliot Krop, "Improved bounds for relaxed graceful
+    trees," *Graphs and Combinatorics* **33** (2017), 287–305,
+    [arXiv:1402.0196](https://arxiv.org/abs/1402.0196).
+33. Rafael Rofa, "On the $`0`$-rotatability of regular spider trees of leg
+    length $`4`$," preprint (2026),
+    [arXiv:2611.29448](https://arxiv.org/abs/2611.29448).
+34. OpenAI, *Mathematics manuscript collection*, GitHub repository
+    [openai/math](https://github.com/openai/math) (2026).
+35. Cinna Davis, *Solved conjectures in combinatorics and number theory*, GitHub
+    repository (2026),
+    [issue 407](https://github.com/1337isnot1337/solved-conjectures/issues/407).
+36. Mirosław Truszczyński, "Graceful unicyclic graphs," *Demonstratio
+    Mathematica* **17**(2) (1984),
+    [doi:10.1515/dema-1984-0211](https://doi.org/10.1515/dema-1984-0211). Cited
+    from [18].
+37. C. Paul Bonnington and Jozef Širáň, "Bipartite labeling of trees with
+    maximum degree three," *Journal of Graph Theory* **31**(1) (1999), 7–15.
+    Cited from its abstract and [15].
+38. Nicholas Pippenger and Joel Spencer, "Asymptotic behavior of the chromatic
+    index for hypergraphs," *Journal of Combinatorial Theory, Series A* **51**
+    (1989), 24–42. Cited from [39].
+39. Dong Yeap Kang, Tom Kelly, Daniela Kühn, Abhishek Methuku and Deryk Osthus,
+    "Graph and hypergraph colouring via nibble methods: a survey" (2021),
+    [arXiv:2106.13733](https://arxiv.org/abs/2106.13733).
+
+[n14]: ../notes/0014/asymptotic-gracious-labelings.md

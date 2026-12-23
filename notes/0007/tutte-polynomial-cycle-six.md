@@ -26,9 +26,9 @@ allowed).
 $`T_G(x, y) = T_H(x, y)`$ in $`\mathbb{Z}[x, y]`$, then $`G`$ has a cycle of
 length at least $`6`$ if and only if $`H`$ does.
 
-This resolves the $`C_6`$ question posed in the closing discussion of Goodall,
-de Mier, Noble, and Noy [1, §4] (equivalently, excluding $`C_6`$ as a minor is
-determined by the Tutte polynomial).
+This resolves the $`C_6`$ question posed in the closing discussion of
+[[1, §4]][ref] (equivalently, excluding $`C_6`$ as a minor is determined by the
+Tutte polynomial).
 
 Less formally, the Tutte polynomial is a two-variable algebraic summary of how
 edge subsets split a graph into connected components. Non-isomorphic graphs can
@@ -66,11 +66,11 @@ characterization of 2-connected graphs of circumference at most $`5`$:
 
 1. **Reduce to 2-connected blocks.** Every cycle lies inside a single
    2-connected block, and $`T_G`$ factors as the product of its block Tutte
-   polynomials, each of which is irreducible in $`\mathbb{Q}[x, y]`$ [2]. Thus
-   $`T_G = T_H`$ matches the blocks of $`G`$ and $`H`$ with equal Tutte
-   polynomials. Blocks on at most $`5`$ vertices cannot contain a cycle of
-   length $`\ge 6`$, so it remains to test a single 2-connected graph $`J`$ on
-   $`n \ge 6`$ vertices.
+   polynomials, each of which is irreducible in $`\mathbb{Q}[x, y]`$
+   [[2]][ref]. Thus $`T_G = T_H`$ matches the blocks of $`G`$ and $`H`$ with
+   equal Tutte polynomials. Blocks on at most $`5`$ vertices cannot contain a
+   cycle of length $`\ge 6`$, so it remains to test a single 2-connected graph
+   $`J`$ on $`n \ge 6`$ vertices.
 2. **Characterize circumference $`\le 5`$ on a 2-connected block (Proposition
    1).** We prove that $`J`$ has no cycle of length $`\ge 6`$ if and only if
    $`m \ge 2n - 5`$, $`p(J) \ge n - 4`$, and $`c_6(J) = 0`$.
@@ -306,9 +306,9 @@ factors over the blocks:
 T_G(x, y) = \prod_{B\ \text{block}} T_B(x, y).
 ```
 
-By a theorem of Merino, de Mier, and Noy [2, Theorem 1 and Corollary 1], the
-Tutte polynomial of every connected matroid—and in particular of every block
-$`B`$—is irreducible in $`\mathbb{Q}[x, y]`$. (In brief: ear decomposition
+By [[2, Theorem 1 and Corollary 1]][ref], the Tutte polynomial of every
+connected matroid—and in particular of every block $`B`$—is irreducible in
+$`\mathbb{Q}[x, y]`$. (In brief: ear decomposition
 shows $`[x^1 y^0]T_B > 0`$, while the multiplicative transform
 $`P^*(t) = t^{\deg_y P} P(1 + t, 1 + t^{-1})`$ sends $`T_B`$ to $`(1 + t)^m`$;
 any nontrivial factorization $`T_B = PR`$ forces both $`P^*`$ and $`R^*`$ to
@@ -337,6 +337,8 @@ cycle of length at least $`6`$ if and only if $`H`$ does. $`\square`$
    Matroid](https://doi.org/10.1006/jctb.2001.2058)," *Journal of Combinatorial
    Theory, Series B* **83** (2001), 298–304.
 
+[ref]: #references
+
 ## Lean formalization
 
 **Status:** Complete (verified end-to-end with no `sorry`).
@@ -344,8 +346,8 @@ cycle of length at least $`6`$ if and only if $`H`$ does. $`\square`$
 [`lean/Tutte.lean`](../../lean/Tutte.lean) proves Theorem 1
 (`tutteDetectsCycleSix`), with all supporting lemmas in
 [`lean/Tutte`](../../lean/Tutte). The formal proof works with the cycle matroid
-of a graph rather than its blocks, and proves the irreducibility theorem of
-Merino, de Mier, and Noy from scratch instead of citing it. The statement:
+of a graph rather than its blocks, and proves the irreducibility theorem
+[[2]][ref] from scratch instead of citing it. The statement:
 
 ```lean
 /-- Graphic rank on the entire vertex type, including isolated vertices. -/

@@ -1,14 +1,14 @@
 # The Jones Unknot Conjecture
 
 - [Introduction](#introduction)
-- [A gap in the Carmi–Cohen proof](#a-gap-in-the-carmicohen-proof)
+- [A gap in a proposed proof](#a-gap-in-a-proposed-proof)
 - [References](#references)
 - [Lean formalization](#lean-formalization)
 
 ## Introduction
 
-The Jones polynomial [1] assigns to each oriented link $`L \subset S^3`$ a
-Laurent polynomial $`V_L(t) \in \mathbb{Z}[t^{1/2}, t^{-1/2}]`$ that is
+The Jones polynomial [[1]][ref] assigns to each oriented link $`L \subset S^3`$
+a Laurent polynomial $`V_L(t) \in \mathbb{Z}[t^{1/2}, t^{-1/2}]`$ that is
 invariant under ambient isotopy. It is uniquely determined by the normalization
 $`V_{\text{unknot}}(t) = 1`$ and the oriented skein relation
 
@@ -22,8 +22,8 @@ oriented smoothing (reconnecting the strands without crossing, respecting their
 directions). For a single-component knot $`K`$, the half-integer powers cancel
 and $`V_K(t) \in \mathbb{Z}[t, t^{-1}]`$.
 
-**Jones Unknot Conjecture** [2]. *If $`K \subset S^3`$ is an oriented knot with
-$`V_K(t) = 1`$, then $`K`$ is the unknot.*
+**Jones Unknot Conjecture** [[2]][ref]. *If $`K \subset S^3`$ is an oriented
+knot with $`V_K(t) = 1`$, then $`K`$ is the unknot.*
 
 Less formally, the conjecture asks whether the Jones polynomial detects the
 unknot: can any knotted circle in $`S^3`$ escape detection by having the same
@@ -35,8 +35,8 @@ $`V_K(t) = t^{-2} - t^{-1} + 1 - t + t^2`$. Mirroring a knot replaces $`t`$ by
 $`t^{-1}`$, so the negative trefoil has $`t^{-1} + t^{-3} - t^{-4}`$ (showing
 that $`V_K`$ distinguishes the trefoil from its mirror image), while the
 figure-eight polynomial is symmetric. Every knot satisfies $`V_K(1) = 1`$,
-$`V_K'(1) = 0`$, and $`V_K(e^{2\pi i/3}) = 1`$ [1, 10], so $`1 - V_K(t)`$ is
-always divisible by $`(1 - t)^2(1 + t + t^2)`$.
+$`V_K'(1) = 0`$, and $`V_K(e^{2\pi i/3}) = 1`$ [[1]][ref], [[10]][ref], so
+$`1 - V_K(t)`$ is always divisible by $`(1 - t)^2(1 + t + t^2)`$.
 
 The conjecture remains open in general, though several partial results and
 contrasts are known:
@@ -44,31 +44,30 @@ contrasts are known:
 - **Alternating knots.** The *span* of a Laurent polynomial is its largest
   exponent minus its smallest. For every knot, $`\mathrm{span}\,V_K \le c(K)`$,
   where $`c(K)`$ is the minimum number of crossings in a diagram. Equality
-  holds for alternating knots [3–5], which have a diagram alternating over and
-  under. Since every nontrivial knot has $`c(K) \ge 3`$, this settles the
-  conjecture for all alternating knots.
-- **Low crossing numbers.** Tuzun and Sikora [8] verified the conjecture
-  computationally for all knots with at most $`24`$ crossings.
+  holds for alternating knots [[3–5]][ref], which have a diagram alternating
+  over and under. Since every nontrivial knot has $`c(K) \ge 3`$, this settles
+  the conjecture for all alternating knots.
+- **Low crossing numbers.** The conjecture has been verified computationally
+  for all knots with at most $`24`$ crossings [[8]][ref].
 - **Failure for links.** The analogous statement does not hold for
-  multi-component links: Eliahou, Kauffman, and Thistlethwaite [6] constructed
-  infinite families of nontrivial links whose Jones polynomial equals that of
-  an unlink.
+  multi-component links: there exist infinite families of nontrivial links
+  whose Jones polynomial equals that of an unlink [[6]][ref].
 - **Khovanov homology.** Reduced Khovanov homology categorifies the Jones
   polynomial (recovering $`V_K`$ as a graded Euler characteristic) and does
-  detect the unknot, as proved by Kronheimer and Mrowka [7].
+  detect the unknot [[7]][ref].
 - **Order of vanishing at $`t = 1`$.** Whenever $`V_K \ne 1`$, the order of
   vanishing $`m`$ of $`V_K - 1`$ at $`t = 1`$ satisfies
   $`2 \le m < \mathrm{span}\,V_K \le c(K)`$, attained by the trefoil
   ($`1 - V = (1 - t)(1 - t^3)`$, $`m = 2`$, span $`3`$). Adapting a positive
-  power-series argument of Ichihara and Kishimoto [10, 11], one also gets
+  power-series argument [[10]][ref], [[11]][ref], one also gets
   $`\mathrm{span}\,V_K \ge m + 3`$ for $`m \ge 3`$, and
   $`\mathrm{span}\,V_K \ge m + 6`$ if $`V_K(-1) = 1`$ as well.
 
-## A gap in the Carmi–Cohen proof
+## A gap in a proposed proof
 
-A proposed proof by Carmi and Cohen [9] fails: a trefoil counterexample refutes
-both its clasp move and its central degree bound. Their argument rests on the
-two-crossing skein relation
+A proposed proof [[9]][ref] fails: a trefoil counterexample refutes both its
+clasp move and its central degree bound. The argument rests on the two-crossing
+skein relation
 
 ```math
 t^{-2} V_{++} - V_{+-} - V_{-+} + t^2 V_{--} = p^2 V_{00},
@@ -76,13 +75,13 @@ t^{-2} V_{++} - V_{+-} - V_{-+} + t^2 V_{--} = p^2 V_{00},
 
 where $`p = t^{1/2} - t^{-1/2}`$. Any nonempty minimal knot diagram contains
 two crossings encountered in alternating order $`u, v, u, v`$ along the knot,
-so their double smoothing $`00`$ is again a knot [9, Lemma 6.4]. If all four
-sign choices at $`u`$ and $`v`$ gave $`V = 1`$, the identity above would force
-$`V_{00} = (t^{1/2} + t^{-1/2})^2`$, giving $`V_{00}(1) = 4`$ rather than
+so their double smoothing $`00`$ is again a knot [[9, Lemma 6.4]][ref]. If all
+four sign choices at $`u`$ and $`v`$ gave $`V = 1`$, the identity above would
+force $`V_{00} = (t^{1/2} + t^{-1/2})^2`$, giving $`V_{00}(1) = 4`$ rather than
 $`1`$. To propagate $`V = 1`$ from one sign choice to all four, the preprint
 inserts an odd-length twist of $`L`$ crossings between two *clasps* and claims
-a bound on the degree in $`p`$ independent of $`L`$ [9, Theorem 5.6 and
-Proposition 5.12].
+a bound on the degree in $`p`$ independent of $`L`$
+[[9, Theorem 5.6 and Proposition 5.12]][ref].
 
 Testing this construction on the positive trefoil exterior (obtained by
 smoothing one crossing to leave the gray Hopf link in [Figure 1](figure1.svg))
@@ -90,26 +89,26 @@ exposes two obstructions:
 
 ![Three trefoil closures of the clasp construction](figure1.svg)
 
-*Figure 1. The move drawn in [9, p. 46] goes from (a) to (b); switching only
-the leftmost blue self-crossing in (a) gives (c).*
+*Figure 1. The move drawn in [[9, p. 46]][ref] goes from (a) to (b); switching
+only the leftmost blue self-crossing in (a) gives (c).*
 
-- **The clasp move.** In [9, p. 46], the move drawn from (a) to (b) switches
-  all four clasp crossings and reverses the orientation of the blue loop,
-  leaving the same link up to isotopy rather than switching a single twist
-  crossing as in (c). At $`t = -1`$, diagrams (a) and (b) both evaluate to
-  $`20`$, whereas (c) evaluates to $`4`$ (checked independently by a
+- **The clasp move.** In [[9, p. 46]][ref], the move drawn from (a) to (b)
+  switches all four clasp crossings and reverses the orientation of the blue
+  loop, leaving the same link up to isotopy rather than switching a single
+  twist crossing as in (c). At $`t = -1`$, diagrams (a) and (b) both evaluate
+  to $`20`$, whereas (c) evaluates to $`4`$ (checked independently by a
   [bracket calculation](../../scripts/0005/check_clasps.py)).
 - **Failure of the degree bound.** By the skein relation, increasing the signed
   twist sum from $`k - 2`$ to $`k`$ changes the all-positive clasped polynomial
   by $`t^k (t - 1)^2 (P_1 - P_{-1})`$, where $`P_1`$ and $`P_{-1}`$ are the
-  Jones polynomials for the positive and negative signs at the base crossing. Hence a degree bound independent of $`L`$
-  holds if and only if $`P_1 = P_{-1}`$ already—the crossing-change equality
-  the proof seeks to establish. On the trefoil exterior
-  ($`P_1 = t + t^3 - t^4`$, $`P_{-1} = 1`$), for every odd $`L \ge 5`$ the
-  unique largest $`p`$-degree among all $`2^{L+4}`$ sign choices is
-  $`2L + 11`$, attained in the all-positive state. Already $`L = 5`$ gives
-  degree $`21`$ above the claimed threshold $`3c(K) + 11 = 20`$, refuting
-  [9, Proposition 5.12(G2)].
+  Jones polynomials for the positive and negative signs at the base crossing.
+  Hence a degree bound independent of $`L`$ holds if and only if
+  $`P_1 = P_{-1}`$ already—the crossing-change equality the proof seeks to
+  establish. On the trefoil exterior ($`P_1 = t + t^3 - t^4`$, $`P_{-1} = 1`$),
+  for every odd $`L \ge 5`$ the unique largest $`p`$-degree among all
+  $`2^{L+4}`$ sign choices is $`2L + 11`$, attained in the all-positive state.
+  Already $`L = 5`$ gives degree $`21`$ above the claimed threshold
+  $`3c(K) + 11 = 20`$, refuting [[9, Proposition 5.12(G2)]][ref].
 
 ## References
 
@@ -143,6 +142,8 @@ the leftmost blue self-crossing in (a) gives (c).*
 11. Kazuhiro Ichihara and Kengo Kishimoto, "Purely cosmetic surgeries on knots
     with low-span Jones polynomials, II,"
     [arXiv:2610.10019](https://arxiv.org/abs/2610.10019) (2026).
+
+[ref]: #references
 
 ## Lean formalization
 

@@ -19,11 +19,10 @@ edges, and $`H`$ is *twin-free* if it has no pair of twins.
 
 On general $`r`$-uniform hypergraphs without isolated edges, three labels
 $`\{1, 2, 3\}`$ are necessary because of twin constructions (such as replacing
-alternate vertices of a $`6`$-cycle by groups of $`r - 1`$ twins). Kalkowski,
-Karoński, and Pfender [1, Conjecture 12] conjectured that eliminating twins
-allows dropping the third weight for large uniformity: *for all sufficiently
-large $`r`$, every twin-free $`r`$-uniform hypergraph has a weak weighting from
-$`\{1, 2\}`$.*
+alternate vertices of a $`6`$-cycle by groups of $`r - 1`$ twins). It was
+conjectured in [[1, Conjecture 12]][ref] that eliminating twins allows dropping
+the third weight for large uniformity: *for all sufficiently large $`r`$, every
+twin-free $`r`$-uniform hypergraph has a weak weighting from $`\{1, 2\}`$.*
 
 We prove this conjecture in two broad regimes: bounded vertex degree (even for
 arbitrary two-element real lists per edge), and arbitrary unbounded vertex
@@ -64,7 +63,7 @@ $`r`$-regular graph, since parallel edges would correspond to twins. Because a
 hyperedge's own label adds equally to all its vertices, a weak weighting from
 $`\{1, 2\}`$ becomes a $`2`$-coloring of the vertices of an $`r`$-regular
 graph in which every open neighborhood sees both colors (Figure 1), connecting
-the problem to Thomassen's theorem for $`r \ge 4`$ [1].
+the problem to Thomassen's theorem for $`r \ge 4`$ [[1]][ref].
 
 ![Dual 3-regular interpretation of twin-free 2-weight weak weightings](figure1.svg)
 
@@ -78,11 +77,12 @@ whose open neighborhoods are all bichromatic.*
    subtract one row from all others in the vertex-edge incidence matrix of $`e`$
    against $`E \setminus \{e\}`$. Twin-freeness ensures distinct original rows,
    forcing high rank $`k`$. Reserving $`k`$ pivot columns gives conditional bad
-   probability at most $`2^{-k}`$, so the symmetric Lovász local lemma [2]
-   yields part 1. To handle degrees up to $`r / (20 K^2)`$, we test equality on
-   a shrunken subset $`U_e \subseteq e`$ obtained by deleting rows hitting
-   low-weight columns, reducing the number of tests sharing a label, and prove
-   an inductive conditional probability bound in the style of the local lemma.
+   probability at most $`2^{-k}`$, so the symmetric Lovász local lemma
+   [[2]][ref] yields part 1. To handle degrees up to $`r / (20 K^2)`$, we test
+   equality on a shrunken subset $`U_e \subseteq e`$ obtained by deleting rows
+   hitting low-weight columns, reducing the number of tests sharing a label,
+   and prove an inductive conditional probability bound in the style of the
+   local lemma.
 2. **Candidate filtering and reserved labels (Theorem 2).** Under uniform
    random $`\{1, 2\}`$ labels, an edge $`e`$ can only be monochromatic if
    $`\min_{v \in e} \deg(v) \ge 2`$ and
@@ -135,7 +135,7 @@ $`e`$. Each edge $`f`$ participates in at most $`r(d - 1)`$ such events.
 Joining events that share a variable yields a dependency graph of maximum
 degree at most $`r^2(d - 1)^2`$. Since
 $`2^{-K} \cdot \mathrm{e}\bigl(1 + r^2(d - 1)^2\bigr) \le 1`$, the symmetric
-Lovász local lemma [2, Theorem 6.1.7] guarantees a labeling with no
+Lovász local lemma [[2, Theorem 6.1.7]][ref] guarantees a labeling with no
 monochromatic edge. $`\square`$
 
 ### Proof of Theorem 1, part 2
@@ -516,6 +516,7 @@ completing the induction for every $`r \ge 256`$. $`\square`$
 2. Yufei Zhao, [*Probabilistic Methods in Combinatorics*][lll], Chapter 6,
    Theorem 6.1.7.
 
+[ref]: #references
 [kkp]: https://arxiv.org/pdf/1308.0611#page=11
 [lll]: https://yufeizhao.com/pm/6.pdf#page=3
 

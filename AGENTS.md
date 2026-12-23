@@ -88,6 +88,14 @@ code, e.g. a formalization of the original statement, not the entire
 proof. The purpose of this section is mostly to provide a link to the
 corresponding code in `<root>/lean/...`.
 
+In the body of a note, avoid listing author names and publication years; use
+simple linkable reference numbers that jump to `## References`, e.g.
+`[[1]][ref]` (or `[[1, Theorem 1.2]][ref]`) with `[ref]: #references` defined
+at the bottom of `References`. Keep full author names and bibliographic details
+in `## References`. Standard eponyms that are the name of a mathematical
+object, conjecture, or theorem (such as *Jones polynomial* or *Lovász local
+lemma*) are fine.
+
 # Markdown math
 
 GitHub renders `$…$`, `` $`…`$ ``, `$$…$$` and ```` ```math ```` blocks, but it

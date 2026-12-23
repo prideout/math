@@ -12,8 +12,8 @@ isomorphic to $`K_2`$. For an edge labeling $`\ell : E \to \{1, 2, 3\}`$, write
 $`s_\ell(v) = \sum_{e \ni v} \ell(e)`$ for the sum of the labels of the edges
 incident to $`v`$.
 
-**1-2-3 Theorem** (Karoński–Łuczak–Thomason Conjecture [1]; Keusch [2]). There
-is an edge labeling $`\ell : E \to \{1, 2, 3\}`$ such that
+**1-2-3 Theorem** (conjectured in [[1]][ref]; proved in [[2]][ref]). There is
+an edge labeling $`\ell : E \to \{1, 2, 3\}`$ such that
 $`s_\ell(u) \neq s_\ell(v)`$ for every edge $`uv \in E`$.
 
 This can be viewed as a two-step game:
@@ -56,24 +56,24 @@ $`K_3`$, $`C_4`$, and $`K_4`$.*
 
 ## History and related problems
 
-Karoński, Łuczak, and Thomason posed the 1-2-3 Conjecture in 2004 [1], showing
-that $`\{1, 2, 3\}`$ works for every $`3`$-colorable graph and asking whether
-even a fixed finite set $`\{1, \dots, k\}`$ suffices for all graphs without
-$`K_2`$ components. Over the next several years, successive breakthroughs
-established constant bounds of $`k = 30`$, $`16`$, $`13`$, and finally $`5`$
-(see Seamone's survey [3]). That bound of $`5`$ stood for over a decade until
-Ralph Keusch proved the full theorem with $`k = 3`$ in 2024 [2].
+The 1-2-3 Conjecture was posed in [[1]][ref], showing that $`\{1, 2, 3\}`$
+works for every $`3`$-colorable graph and asking whether even a fixed finite
+set $`\{1, \dots, k\}`$ suffices for all graphs without $`K_2`$ components.
+Over the next several years, successive breakthroughs established constant
+bounds of $`k = 30`$, $`16`$, $`13`$, and finally $`5`$ (see the survey
+[[3]][ref]). That bound of $`5`$ stood for over a decade until the full theorem
+with $`k = 3`$ was proved in [[2]][ref].
 
 Two closely related variants modify the rules of the game:
 
-- **Total labelings (the 1-2 Conjecture [3, 4]).** If we may label both
-  vertices and edges from $`\{1, 2\}`$, adding each vertex's own label to the
-  sum of its incident edge labels, then two labels are conjectured to suffice
-  for *every* finite simple graph, including $`K_2`$.
-- **List edge-weighting [3, 5].** A harder game gives the adversary more power:
-  besides choosing the graph $`G`$, the adversary assigns each edge $`e`$ its
-  own list of three distinct real numbers, and we must choose each edge's label
-  from its given list.
+- **Total labelings (the 1-2 Conjecture [[3]][ref], [[4]][ref]).** If we may
+  label both vertices and edges from $`\{1, 2\}`$, adding each vertex's own
+  label to the sum of its incident edge labels, then two labels are conjectured
+  to suffice for *every* finite simple graph, including $`K_2`$.
+- **List edge-weighting [[3]][ref], [[5]][ref].** A harder game gives the
+  adversary more power: besides choosing the graph $`G`$, the adversary assigns
+  each edge $`e`$ its own list of three distinct real numbers, and we must
+  choose each edge's label from its given list.
 
 ## References
 
@@ -89,6 +89,8 @@ Two closely related variants modify the rules of the game:
    Mathematicae Graph Theory* **34**(4) (2014), 769–799.
 5. Kecai Deng, "Regular graphs are universally 3-edge-weightable," preprint
    (2026), [arXiv:2602.06659](https://arxiv.org/abs/2602.06659).
+
+[ref]: #references
 
 ## Lean formalization
 

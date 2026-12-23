@@ -13,11 +13,12 @@
 
 ## Introduction
 
-The Jones polynomial [1] assigns to each oriented knot $`K \subset S^3`$ a
-Laurent polynomial $`V_K(t) \in \mathbb{Z}[t, t^{-1}]`$ that is invariant under
-ambient isotopy and takes the value $`1`$ on the unknot.
+The Jones polynomial [[1]][ref] assigns to each oriented knot $`K \subset S^3`$
+a Laurent polynomial $`V_K(t) \in \mathbb{Z}[t, t^{-1}]`$ that is invariant
+under ambient isotopy and takes the value $`1`$ on the unknot.
 
-**Jones Unknot Conjecture** [2]. *If $`V_K(t) = 1`$, then $`K`$ is the unknot.*
+**Jones Unknot Conjecture** [[2]][ref]. *If $`V_K(t) = 1`$, then $`K`$ is the
+unknot.*
 
 This remains one of the central open problems in knot theory. By Alexander's
 theorem, every oriented knot can be presented as the *closure*
@@ -34,12 +35,11 @@ The Jones Unknot Conjecture is known for knots of braid index at most three,
 making four-strand braids the first open frontier. A natural way to probe this
 frontier is through the two-variable **HOMFLY-PT polynomial** $`P_K(v, z)`$, a
 stronger invariant that also equals $`1`$ on the unknot and recovers the Jones
-polynomial under the specialization $`V_K(t) = P_K(t, t^{1/2} - t^{-1/2})`$.
-Korzun, Lanina, and Sleptsov [3] constructed a one-parameter family of candidate
-nontrivial HOMFLY-PT polynomials specializing to $`V_K(t) = 1`$ and asked
-whether any closed four-braid knot can have trivial Jones polynomial while
-keeping a nontrivial HOMFLY-PT polynomial. We answer this question in the
-negative.
+polynomial under the specialization $`V_K(t) = P_K(t, t^{1/2} - t^{-1/2})`$. A
+one-parameter family of candidate nontrivial HOMFLY-PT polynomials specializing
+to $`V_K(t) = 1`$ was constructed in [[3]][ref], raising the question of whether
+any closed four-braid knot can have trivial Jones polynomial while keeping a
+nontrivial HOMFLY-PT polynomial. We answer this question in the negative.
 
 **Theorem 1.** *Let $`K \subset S^3`$ be an oriented knot of braid index at most
 four. Then $`V_K(t) = 1`$ if and only if $`P_K(v, z) = 1`$. Moreover, whenever
@@ -202,7 +202,7 @@ generators, the rightmost strand crosses only once and untwists by a
 Reidemeister I move, and repeating removes $`k`$ strands. Hence its value under
 $`\Phi`$ is $`v^{-k} ((v^{-1} - v) / z)^{3-k}`$. Since the reduction introduces
 no powers of $`v`$, multiplying back by $`v^w`$ gives the four-strand
-Morton–Franks–Williams bound [4] in our convention:
+Morton–Franks–Williams bound [[4]][ref] in our convention:
 
 ```math
 P_{\widehat{\beta}}(v, z) = \sum_{j=0}^{3} C_j(z)\, v^{w - 3 + 2j}. \qquad (1)
@@ -271,7 +271,7 @@ d = x + x^{-1}, \qquad g = d^2 - 1, \qquad f = d^4 - 3d^2 + 1.
 ```
 
 For a knot closure $`K = \widehat{\beta}`$, the Jones trace formula
-[5, Eq. (19)] states
+[[5, Eq. (19)]][ref] states
 
 ```math
 d\, V_K(t) = x^w (f + g \operatorname{tr} A + \operatorname{tr} B). \qquad (2)
@@ -312,8 +312,8 @@ $`V_K(\zeta)`$ unchanged while shifting $`w`$ by $`20j`$.
 ## A trace inequality
 
 Take $`|t| = 1`$ and set $`q = -t`$ and $`\rho = 1 - q`$. Whenever
-$`\rho \ne 0`$, the representation $`A`$ preserves Squier's Hermitian form [6]
-with matrix
+$`\rho \ne 0`$, the representation $`A`$ preserves Squier's Hermitian form
+[[6]][ref] with matrix
 
 ```math
 H = \frac{1}{\rho}
@@ -815,6 +815,7 @@ $`V_K(t) = P_K(t, x - x^{-1})`$. $`\square`$
    *Proceedings of the American Mathematical Society* **90** (1984),
    199–202.
 
+[ref]: #references
 [kls]: https://ems.press/journals/aihpd/articles/14299028
 [stoimenow]: https://stoimenov.net/stoimeno/homepage/papers/mwf.pdf#page=25
 [squier]: https://doi.org/10.1090/S0002-9939-1984-0727232-8
