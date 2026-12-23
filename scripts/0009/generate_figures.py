@@ -5,9 +5,9 @@
 # ///
 """Generate the SVG figures for Note 0009.
 
-Figure 1: Three closed four-braids (two unknots and a trefoil).
-Figure 2: Folding the four-braid of the stevedore knot 6_1 onto three strands.
-Figure 3: The oriented skein triple (L_+, L_-, L_0).
+Figure 1: The Jones polynomials of the two opening examples near t = -1.
+Figures 2–4 keep their original filenames (figure1.svg to figure3.svg).
+They show three closed four-braids, the fold and the oriented skein triple.
 
 All figures use transparent undercrossing gaps and colors legible on both light
 and dark GitHub themes.
@@ -24,6 +24,52 @@ BLUE = "#316DCA"
 ORANGE = "#D96B27"
 GRAY = "#6E7781"
 STROKE_W = 3.4
+
+
+def make_derivatives() -> None:
+    """Compare a double and a triple zero of V - 1 on the same scales."""
+    items = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} 265" '
+        f'width="{WIDTH}" height="265" fill="none" stroke-linecap="round" '
+        f'font-family="Helvetica,Arial,sans-serif" font-size="17">',
+        '<title>Jones polynomials near minus one</title>',
+        '<desc>At minus one the three-strand polynomial touches the line at '
+        'one from below. The four-strand polynomial crosses the same line '
+        'with a horizontal tangent.</desc>',
+    ]
+    for left, name, color in [(66, "J", BLUE), (461, "K", ORANGE)]:
+        def label(x, y, text, anchor="middle", ink=GRAY):
+            items.append(f'<text x="{x}" y="{y}" fill="{ink}" '
+                         f'text-anchor="{anchor}">{text}</text>')
+
+        items.append(f'<path d="M{left} 17 V223 H{left+310}" stroke="{GRAY}" '
+                     'stroke-width="1.3"/>')
+        items.append(f'<path d="M{left} 120 h310 M{left+155} 17 V223" '
+                     f'stroke="{GRAY}" stroke-dasharray="5 5" opacity=".75"/>')
+        for level, y in [("1.3", 30), ("1", 120), ("0.7", 210)]:
+            items.append(f'<path d="M{left-5} {y} h5" stroke="{GRAY}"/>')
+            label(left-11, y+6, level, "end")
+        for tick, x in [("−1.08", left), ("−1", left+155), ("−0.92", left+310)]:
+            items.append(f'<path d="M{x} 223 v5" stroke="{GRAY}"/>')
+            label(x, 249, tick)
+        label(left+233, 248, '<tspan font-style="italic">t</tspan>')
+        label(left+24, 53, f'<tspan font-size="22" font-style="italic">V'
+              f'<tspan dy="5" font-size="15">{name}</tspan>'
+              '<tspan dy="-5">(t)</tspan></tspan>', "start", color)
+        coords = []
+        for i in range(161):
+            t = -1 + (i - 80) / 1000
+            difference = -(t**4 - 1) * (t**6 - 1)
+            if name == "K":
+                difference *= -t**-6 * (t - 1) * (t*t - t + 1) * (t**4 - 1)
+            coords.append(f"{left + 310*i/160:.2f},{120-300*difference:.2f}")
+        items.append(f'<polyline points="{" ".join(coords)}" stroke="{color}" '
+                     'stroke-width="3.6" stroke-linejoin="round"/>')
+        items.append(f'<circle cx="{left+155}" cy="120" r="4.4" fill="{color}"/>')
+    items.append("</svg>")
+    path = OUT_DIR / "derivatives.svg"
+    path.write_text("\n".join(items) + "\n", encoding="utf-8")
+    print(path)
 
 
 def split_cubic(
@@ -415,6 +461,7 @@ def make_figure3() -> None:
 
 if __name__ == "__main__":
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    make_derivatives()
     make_figure1()
     make_figure2()
     make_figure3()

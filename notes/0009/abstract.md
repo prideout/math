@@ -1,16 +1,15 @@
-The Jones unknot conjecture asks whether the unknot is the only knot with Jones
-polynomial one. For knots of braid index at most four, we prove that the Jones
-polynomial equals one if and only if the stronger two-variable HOMFLY-PT
-polynomial equals one, and that every four-braid closing to such a knot has
-writhe $`\pm 1`$ or $`\pm 3`$. This answers a question of Korzun, Lanina, and
-Sleptsov and proves the Jones unknot conjecture for all knots of braid index at
-most four with nontrivial HOMFLY-PT polynomial, including every closed
-four-braid of absolute writhe at least five. Most of the writhe bound comes
-from a single root of unity: if a four-braid of writhe $`w`$ closes to a knot
-$`K`$ with $`V_K(\zeta) = 1`$ at a primitive tenth root of unity, then
-$`w \equiv \pm 1, \pm 3 \pmod{20}`$. We relate $`V_K`$ to the reduced Burau
-traces of the braid and its folded three-braid. A cubic discriminant inequality
-in the fifth cyclotomic field leaves seven cases up to mirroring, ruled out
-modulo the prime above five and by the signs of a Hermitian eigenvector norm.
-When $`V_K = 1`$, a second discriminant bound gives $`|w| \le 3`$, and the
-Morton–Franks–Williams bound determines $`P_K`$.
+After briefly reviewing polynomial and homological knot invariants and the
+current status of unknot detection, we study how much of the Jones polynomial at
+roots of unity is needed to detect the unknot on braids with few strands. On two
+strands the value at $`-1`$ suffices. On three strands no finite list of values
+suffices, yet $`V_K''(-1) = 0`$ characterizes the unknot. On four strands no
+finite list of values and derivatives suffices: for any positive integers
+$`N, r`$ we construct infinitely many knots of braid index exactly four with
+$`(t^N - 1)^r \mid V_K(t) - 1`$ and $`|V_K(4)|`$ unbounded. The three-strand
+proof tracks two diagonal monomials in the reduced Burau trace, while on four
+strands we iterate braid commutators that preserve the folded three-braid. We
+also prove that for knots of braid index at most four, the Jones polynomial
+equals one if and only if the HOMFLY-PT polynomial equals one, answering a
+question of Korzun, Lanina, and Sleptsov. The proof bounds the writhe using a
+cubic discriminant inequality and cyclotomic arithmetic at a primitive tenth
+root of unity.

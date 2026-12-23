@@ -15,6 +15,7 @@
 - [All bipartite graphs][bipartite]
 - [Allowing edges on the active side][active]
 - [Where the greedy construction can stop][greedy]
+- [Ties among largest offers][ties]
 - [Moving a missing total][missing]
 - [Two offset vectors][two-offsets]
 - [Decreasing the old contributions][decreasing]
@@ -116,7 +117,9 @@ a way to remove an independent set.
 We can [allow edges on the active side][active] at a cost of one
 extra choice or spare per earlier neighbor.
 For general graphs a [greedy construction][greedy] reduces the
-problem to breaking ties between equally large offers.
+problem to breaking ties between equally large offers. Random searches
+always found a [good way to break them][ties], though not by the rule
+of Deng and Qiu.
 There is also a [local extension rule][missing] for arbitrary
 real gaps. It lets us add a vertex while keeping every old label
 fixed when the pairs of possible totals at its neighbors form
@@ -164,7 +167,9 @@ We can even [prescribe residues](#prescribing-residues) modulo
 four when the odd-gap edges have minimum degree at least eight
 and the vertex gaps are odd.
 There is also a direct [maximization argument][multipartite] for all
-complete multipartite graphs. One possible route to the full conjecture
+complete multipartite graphs. Its [transfer version][transfers] gives
+a certificate that does not depend on the lists. Every connected graph
+on at most six vertices has one. One possible route to the full conjecture
 is a [parity question about orientations][parity]. There is a
 [stronger spanning question][integral-image] in every degree.
 The later bipartite arguments give alternative proofs for special
@@ -924,7 +929,7 @@ and offsets. The following bounds apply to a smallest counterexample.
   [complete multipartite][multipartite]. Some disjoint sets $`A,B`$
   satisfy $`e(A,B)>e(A)+e(B)+|A|+|B|`$, by [Theorem 6][cuts].
 
-Two questions would each settle the full problem.
+Four questions would each settle the full problem.
 
 1. **Can we add one vertex by a decreasing sequence?** In
    [Theorem 65][ordered-sequence] we can solve the old graph separately
@@ -941,6 +946,16 @@ Two questions would each settle the full problem.
    extra connectedness makes this a stronger demand than finding a
    squarefree coefficient. Failure of either test would still leave
    the original conjecture open.
+3. **Can we always break ties among largest offers?** In the
+   [descending greedy construction][ties] a stop needs two adjacent
+   pinned vertices with equal totals. Random searches always found a
+   run in which no two pinned vertices are ever adjacent. The tie rule
+   of Deng and Qiu fails, and no rule that sees only the current state
+   is known to work.
+4. **Does every graph have a transfer set?** A [transfer
+   set][transfers] is a finite set of coefficient vectors that settles
+   all lists on a graph at once. Every connected graph on at most six
+   vertices has one, but the boxes needed grow quickly.
 
 The common-gap results and [Theorems 70][match-cut] and
 [71][connected-unused] allow more variation in particular lists.
@@ -1733,6 +1748,152 @@ neighbor. Its total is zero.
 The proper solution above gives $`(4,3,2,1)`$ and meets both rules.
 So even perfect optimization of this objective can exclude all
 proper solutions.
+
+## Ties among largest offers
+
+The [greedy construction][greedy] can be loosened so that it stops only
+at two adjacent vertices that can no longer raise anything. In random
+searches some choice among equal offers always avoided even one such
+pair. The tie rule that Deng and Qiu [7] use for a common gap does not
+carry over to arbitrary gaps.
+
+### Offers that keep the vertex label low
+
+Keep the notation of the greedy construction. An offer at an
+unfinished vertex $`v`$ is now any
+
+```math
+T=p_v+\varepsilon b_v+\sum_{w\in W}a_{vw}<h_v,
+\qquad\varepsilon\in\{0,1\},
+```
+
+where $`W`$ is a set of unfinished neighbors with
+
+```math
+p_w+a_{vw}<\min(T,h_w)\quad(w\in W).
+```
+
+There is no spare neighbor, and the vertex label may stay low even
+when $`W`$ is nonempty. With $`\varepsilon=0`$ and $`W=\varnothing`$
+the offer is $`p_v`$ itself.
+
+Let $`T`$ be the largest offer. Every current total is an offer, so
+$`p_u\le T`$ at every unfinished $`u`$. Call $`u`$ *level* if
+$`p_u=T`$. If two level vertices are adjacent, stop with a failure.
+If some vertex is level, finish one of them unchanged. Otherwise
+finish any vertex at an offer equal to $`T`$, raising its vertex
+label if $`\varepsilon=1`$ and its edges to $`W`$.
+
+This keeps $`p_u<h_u`$. For $`w\in W`$ it is the displayed condition.
+Every other unfinished neighbor $`x`$ of the finished vertex has
+$`p_x\le T`$, and $`p_x=T`$ is impossible. Either no vertex is level,
+or the finished vertex was level and its neighbor $`x`$ is not. Each
+vertex therefore finishes strictly below every neighbor finished
+earlier, and a complete run gives a proper assignment.
+
+Call an unfinished vertex $`v`$ *pinned* if $`p_v+b_v\ge h_v`$.
+
+**Lemma.** If the process stops at an edge $`uv`$, then $`u`$ and
+$`v`$ are both pinned and have the same total.
+
+*Proof.* Both are level. If $`p_v+b_v<h_v`$, raising only the vertex
+label at $`v`$ is an offer above $`T`$. $`\square`$
+
+No vertex is pinned at the start. So it suffices to choose among the
+largest offers so that two pinned unfinished vertices are never
+adjacent. Call such a run *careful*.
+
+**Experimental check.** A depth-first search over the choices among
+largest offers found a careful run in every random instance with
+integer data. Each edge was present with probability 1, 3/4 or 1/2.
+One uniformly random choice at each tie got stuck in a small fraction
+of the instances, so the choice matters.
+
+| vertices | offsets | gaps | instances | random choice stuck |
+|---|---|---|---|---|
+| 5 | 0–2 | 1–2 | 15,000,000 | 80,383 |
+| 6 | 0–3 | 1–3 | 8,000,000 | 12,935 |
+| 7 | 0–4 | 1–4 | 2,400,000 | 1,464 |
+| 8 | 0–3 | 1–3 | 600,000 | 1,828 |
+
+Integer data are the hard case, since a stop needs an exact equality
+between two totals. Separate exploratory searches of about $`10^8`$
+instances on at most seven vertices also found a finishing run every
+time.
+
+**Question.** Does every instance have a careful run? A positive
+answer would prove the List 1-2 Conjecture, and so would the weaker
+statement that some run finishes.
+
+A careful run cannot be built one step at a time from an arbitrary
+state. Take a triangle $`012`$ with a pendant vertex $`3`$ at $`0`$.
+Let the current totals be $`p=(2,1,0,1)`$ and the vertex gaps
+$`b=(2,1,2,1)`$. Let $`a_{01}=a_{12}=a_{03}=2`$ and $`a_{02}=1`$.
+A finished vertex outside gives $`h_0=h_1=3`$, while
+$`h_2=h_3=+\infty`$. Only vertex $`0`$ is pinned. The largest offer is
+2, and vertex $`0`$ is level, so it must finish unchanged. Then
+$`h_1=h_2=h_3=2`$, and the adjacent vertices $`1`$ and $`2`$ are both
+pinned. The run still finishes, with $`1`$ and $`3`$ at 1 and then
+$`2`$ at 0. So an inductive proof needs an invariant that also
+restricts which states arise.
+
+In exploratory searches, restricting the choice to moves that leave
+the fewest pinned vertices still always allowed a finishing run. But
+not every such move works.
+
+### The tie rule of Deng and Qiu
+
+For a common gap, [Theorem 66][one-fixed] follows Deng and Qiu. At each
+color it takes an independent set maximizing the number of offers
+already missed. Here is the analogue in the descending process. A
+vertex *misses* a level $`T`$ if it had an offer equal to $`T`$ while
+$`T`$ was the largest offer, and was still unfinished when the largest
+offer dropped below $`T`$. Only finish a vertex that lies in some
+independent set of the vertices offering $`T`$ that contains every
+level vertex and maximizes the total number of misses.
+
+**Example.** Take $`K_7`$ on $`0,\ldots,6`$ without the edges $`02`$,
+$`25`$ and $`34`$. The edges $`05`$, $`12`$, $`13`$ and $`24`$ have
+gap 1 and all other edges gap 2. The vertex gaps are
+$`b=(1,2,1,1,2,1,1)`$, and the totals with every label low are
+$`(2,1,0,2,1,2,0)`$. Every run following the rule gets stuck.
+
+Vertices $`1`$ and $`6`$ can each reach 13 by raising everything, and
+the rule allows either. Say $`1`$ finishes at 13. Then $`6`$ is the
+only vertex that has missed a level, so it must take 12 before its
+neighbors. It reaches 12 only with its vertex label low and its edges
+to $`0,2,3,4,5`$ raised. Now the totals at $`0,2,3,4,5`$ are
+$`6,3,5,5,6`$, all with bound 12, and the largest offer is 11.
+
+The vertices offering 11 are $`0,3,4,5`$, and each has missed 12.
+Since $`34`$ is the only nonedge among them, the rule finishes $`3`$ and
+$`4`$. Vertex $`3`$ reaches 11 only with its vertex label low and its
+edges to $`0,2,5`$ raised. Vertex $`4`$ reaches 11 only with its
+vertex label high and its edges to $`0,5`$ raised. Afterwards $`0`$
+and $`5`$ both have total 10 and bound 11. Their vertex gaps are 1,
+and the edge $`05`$ has gap 1, so both are pinned and the process
+stops. If $`6`$ finishes first, then $`1`$ takes 12 and the same thing
+happens at 11.
+
+Another run succeeds. Finish $`1`$ at 13 by raising everything, and
+$`0`$ at 12 by raising its vertex label and its edges to $`3,4,5,6`$.
+Then finish $`3`$ at 11 by raising only its edges to $`2,5,6`$, and
+$`4`$ at 11 by raising its vertex label and its edges to $`5,6`$.
+Finally $`5`$, $`6`$ and $`2`$ finish at 10, 9 and 4 by raising their
+vertex labels. The totals are $`(12,13,4,11,11,10,9)`$.
+
+With a common gap each finished neighbor pays exactly one unit. Then
+the misses of a vertex measure both what it is owed and what it can
+absorb. Here vertices $`3`$ and $`4`$ have one miss each. But they
+reach 11 only by raising three and two edges, and both raise the edges
+to $`0`$ and $`5`$.
+
+In random searches on seven vertices the rule failed about once in
+$`2\times10^7`$ instances. In separate exploratory searches of about
+$`1.7\times10^7`$ instances each, it never failed when all edges have
+one gap, nor when each vertex gap is at least every incident edge gap,
+nor when it is at most every incident edge gap. It did fail with one
+common vertex gap and arbitrary edge gaps.
 
 ## Moving a missing total
 
@@ -4935,6 +5096,31 @@ have the same $`r_u+r_v`$. With no form at its threshold, delete a
 whole group if the signs are constant on it. Keep repeating for all
 edges. No possible family can lose a vector this way, and at termination
 any nonempty remainder works.
+
+Call a set with this property a *transfer set*. It does not mention
+the lists, so one transfer set settles all lists on its graph at once.
+Along a line in the direction $`\mathbf e_u-\mathbf e_v`$ the forms
+through $`u`$ increase, those through $`v`$ decrease, and the rest are
+constant. So the test keeps a line exactly when its remaining vectors
+do not all lie between the same two consecutive thresholds.
+
+**Experimental check.** Take the integer vectors in $`[-K,K]^V`$ with
+coordinate sum $`-2`$, threshold $`-1/2`$ on each coordinate and
+$`1/2`$ on each edge sum. Transfers keep the coordinate sum, so one
+sum suffices. The exact test leaves a transfer set on every connected
+graph with 3, 4, 5 or 6 vertices for $`K=3,3,4,12`$ respectively. On
+six vertices $`K=8`$ already covers 104 of the 112 graphs. With these
+parameters the next smaller box fails on some graph of each of the
+first three orders, and $`K=7`$ fails on six vertices. With $`K=3`$
+no coordinate sum and no pair of thresholds from
+$`\{\pm1/2,\pm3/2,\pm5/2\}`$ give a transfer set on all 5-vertex
+graphs. So the boxes grow with the order, at least while one threshold
+serves all coordinates and one serves all edge sums.
+
+**Question.** Does every graph have a transfer set? A positive answer
+would prove the List 1-2 Conjecture. Attaching a leaf preserves the
+property, as shown above, and so a smallest graph without one has
+minimum degree at least two.
 
 ## Orders on the totals of a bipartite graph
 
@@ -11486,6 +11672,39 @@ include tables of exact calculations. The moment checks in Theorems
 verifications through eleven and eight vertices respectively.
 The connected sets in Theorem 71 use a check through nine vertices.
 
+The experimental checks in [ties among largest offers][ties] and for
+[transfer sets][transfers] use [`check_greedy_ties.cpp`][check-ties]
+and [`check_transfers.cpp`][check-transfers]. The first checks the
+seven-vertex example and repeats the random searches in the table.
+The second runs the exact test on graphs from [`geng`][nauty]. From
+the repo root run
+
+```sh
+mkdir -p build
+clang++ -std=c++20 -O2 scripts/0003/check_greedy_ties.cpp \
+    -o build/check_greedy_ties
+build/check_greedy_ties example
+build/check_greedy_ties random 5 2 2 15000000 11
+build/check_greedy_ties random 6 3 3 8000000 14
+for seed in 21 22 23 24; do
+    build/check_greedy_ties random 7 4 4 600000 $seed
+done
+for seed in 31 32 33 34; do
+    build/check_greedy_ties random 8 3 3 150000 $seed
+done
+clang++ -std=c++20 -O2 scripts/0003/check_transfers.cpp \
+    -o build/check_transfers
+geng -qc 3 | build/check_transfers 3 -2 -1 1
+geng -qc 4 | build/check_transfers 3 -2 -1 1
+geng -qc 5 | build/check_transfers 4 -2 -1 1
+geng -qc 6 | build/check_transfers 8 -2 -1 1 | grep none | cut -d' ' -f1 |
+    build/check_transfers 12 -2 -1 1
+```
+
+The arguments of `check_transfers` are $`K`$, the coordinate sum, and
+twice the two thresholds. Each run prints the size of the remaining
+set for each graph. The last command takes about ten minutes.
+
 ## References
 
 1. Patrick Bennett, Andrzej Dudek, Alan Frieze and Laars Helenius,
@@ -11534,6 +11753,8 @@ The connected sets in Theorem 71 use a check through nine vertices.
 [bipartite]: #all-bipartite-graphs
 [active]: #allowing-edges-on-the-active-side
 [greedy]: #where-the-greedy-construction-can-stop
+[ties]: #ties-among-largest-offers
+[transfers]: #a-sufficient-condition-using-transfers
 [margin]: #a-margin-on-the-fixed-side
 [ten]: #ten-independent-cycles
 [cuts]: #a-cut-criterion-for-arbitrary-lists
@@ -11594,6 +11815,8 @@ The connected sets in Theorem 71 use a check through nine vertices.
 [several]: #several-vertices-of-indegree-zero
 [integral-image]: #an-integral-image-and-its-reduction-modulo-two
 [check12]: ../scripts/0003/check_list12.cpp
+[check-ties]: ../scripts/0003/check_greedy_ties.cpp
+[check-transfers]: ../scripts/0003/check_transfers.cpp
 [nauty]: https://pallini.di.uniroma1.it/
 [small]: #two-weights-with-small-intersections
 [total]: #the-list-1-2-conjecture

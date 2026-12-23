@@ -18,28 +18,28 @@ public import Mathlib.Logic.Relation
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-!
-# The Jones and HOMFLY-PT Unknot Conjectures Coincide on Four-Braids
+# How Many Jones Derivatives Detect the Unknot?
 
 Formalization of Note 0009. Links are closed braids up to Markov equivalence, and the
 HOMFLY-PT and Jones polynomials are characterized by the skein relation
 `v⁻¹ P₊ - v P₋ = z P₀` and `P(unknot) = 1`.
 
-1. **Statements:** `JonesIffHomflyOnFourBraids` (Theorem 1) and
-   `TenthRootWritheResidues` (Theorem 2).
+1. **Statements:** `JonesIffHomflyOnFourBraids` (Theorem 2) and
+   `TenthRootWritheResidues` (Theorem 3).
 2. **Lemma 1:** `IsHeckeTrace.eq_zero` reduces any cyclically invariant function on
    four-braid words that satisfies the braid and quadratic relations to its values on the
    eight increasing subwords of `σ₁σ₂σ₃`. Consequences: skein invariants are unique on four
    strands (`IsSkeinInvariant.unique_four`), the Jones trace formula (2) (`jones_trace`),
-   and the Morton–Franks–Williams bound (1) (`mfw`).
+   and the Morton–Franks–Williams bound (`mfw`).
 3. **Unitarity:** Squier's form is preserved by the Burau matrices and positive definite
    when `|1 + t|² > 2`, so their eigenvalues lie on the unit circle (`spectrum_three`,
    `spectrum_two`). Lemma 2 is `disc_nonpos`.
 4. **Writhe bound:** `abs_writhe_lt` shows `|w| < 17` for every four-braid knot with
    trivial Jones polynomial, by evaluating at `x = exp(2πi / 3w)`.
-5. **Theorem 1 from Theorem 2:** `jonesIffHomflyOnFourBraids_of` combines the writhe bound,
-   the residues of Theorem 2, and the four specializations `v = x^{±1}, x^{±2}` of (1).
+5. **Theorem 2 from Theorem 3:** `jonesIffHomflyOnFourBraids_of` combines the writhe bound,
+   the residues of Theorem 3, and the four specializations `v² = x^{±2}, x^{±4}`.
 
-Theorem 2 (the arithmetic of `ℤ[ζ₅]` modulo `1 - ζ₅`) is proved in the modules
+Theorem 3 (the arithmetic of `ℤ[ζ₅]` modulo `1 - ζ₅`) is proved in the modules
 `FourBraid.Cyclo` through `FourBraid.Cases`, and the module `FourBraid` puts the two together.
 -/
 
@@ -135,7 +135,7 @@ relation reads `t⁻¹ V₊ - t V₋ = (x - x⁻¹) V₀`. -/
 def IsJones (V : Braid → LaurentPolynomial ℤ) : Prop :=
   IsSkeinInvariant (jonesX ^ 2) (T 1 - T (-1)) V
 
-/-- **Theorem 1.** For a knot of braid index at most four, the Jones polynomial is `1`
+/-- **Theorem 2.** For a knot of braid index at most four, the Jones polynomial is `1`
 if and only if the HOMFLY-PT polynomial is `1`. In that case every four-braid closing
 to the knot has writhe `±1` or `±3`. -/
 def JonesIffHomflyOnFourBraids : Prop :=
@@ -143,7 +143,7 @@ def JonesIffHomflyOnFourBraids : Prop :=
     ∀ b : Braid, b.1 ≤ 3 → IsKnot b →
       (V b = 1 ↔ P b = 1) ∧ (b.1 = 3 → V b = 1 → writhe b ∈ ({-3, -1, 1, 3} : Set ℤ))
 
-/-- **Theorem 2.** If a four-braid of writhe `w` closes to a knot `K` and
+/-- **Theorem 3.** If a four-braid of writhe `w` closes to a knot `K` and
 `V_K(ζ) = 1` for a primitive tenth root of unity `ζ = x²`, then `w ≡ ±1, ±3 (mod 20)`. -/
 def TenthRootWritheResidues : Prop :=
   ∀ V : Braid → LaurentPolynomial ℤ, IsJones V →
@@ -1344,7 +1344,7 @@ private lemma pair_trace {r s : ℂ} (hr : ‖r‖ = 1) (hs : ‖s‖ = 1) (hrs 
   · rw [Complex.add_im]
     linarith [Complex.im_le_norm r, Complex.im_le_norm s]
 
-/-- The final contradiction in the proof of Theorem 1: with `1.98 < d ≤ 2` and
+/-- The final contradiction in the proof of Theorem 2: with `1.98 < d ≤ 2` and
 `u = exp(iπ/3)`, unitary matrices cannot satisfy the rescaled trace formula
 `g Z + (r + s) = d u² + f u`. -/
 theorem no_unitary_trace {d : ℝ} (hd : 198 / 100 < d) (hd' : d ≤ 2) {u a b c r s : ℂ}
@@ -1547,7 +1547,7 @@ noncomputable def mfwBasis (i : Fin 4) : Homfly := T (2 * (i : ℤ) - 3)
 
 private lemma T_mul_T (m n : ℤ) : (T m * T n : Homfly) = T (m + n) := (T_add m n).symm
 
-/-- **The Morton–Franks–Williams bound** (1) on four strands: `v^{-w} P` lies in the
+/-- **The Morton–Franks–Williams bound** on four strands: `v^{-w} P` lies in the
 `ℤ[z^±1]`-span of `v⁻³, v⁻¹, v, v³`. -/
 theorem mfw {P : Braid → Homfly} (hP : IsHomflyPT P) (w : List (Fin 3 × Bool)) :
     T (-writhe ⟨3, w⟩) * P ⟨3, w⟩ ∈
@@ -1705,7 +1705,7 @@ theorem cubic_unique (a : Fin 4 → ℝ) (m : Fin 4) (u : Fin 4 → ℝ) (hu : F
   simp only [Fin.val_inj, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, sub_eq_zero] at this
   rw [this]
 
-/-- Rewriting a specialization of (1) as a cubic in `u = v²`. -/
+/-- Rewriting a specialization of the MFW expansion as a cubic in `u = v²`. -/
 theorem spec_cubic {v : ℝ} (hv : v ≠ 0) (m : Fin 4) (a : Fin 4 → ℝ)
     (h : v ^ (3 - 2 * (m : ℤ)) * ∑ i, a i * v ^ (2 * (i : ℤ) - 3) = 1) :
     ∑ i, a i * (v ^ 2) ^ (i : ℕ) = (v ^ 2) ^ (m : ℕ) := by
@@ -1714,9 +1714,9 @@ theorem spec_cubic {v : ℝ} (hv : v ≠ 0) (m : Fin 4) (a : Fin 4 → ℝ)
 
 end Specialization
 
-section TheoremOne
+section TheoremTwo
 
-/-! ### Theorem 1 from Theorem 2 -/
+/-! ### Theorem 2 from Theorem 3 -/
 
 open LaurentPolynomial
 
@@ -1728,10 +1728,10 @@ private lemma sub_inv_ne_zero {x : ℝ} (hx : 2 ≤ x) : x - x⁻¹ ≠ 0 := by
   have := inv_lt_one_of_one_lt₀ (by linarith : (1 : ℝ) < x)
   linarith
 
-/-- If a four-braid knot of writhe `±1` or `±3` has trivial Jones polynomial, then its
-HOMFLY-PT polynomial is trivial: (1) and the four specializations `v = x^{±1}, x^{±2}`. -/
+/-- If a closed four-braid of writhe `±1` or `±3` has trivial Jones polynomial, then its
+HOMFLY-PT polynomial is trivial by the degree bound and four specializations. -/
 theorem homfly_eq_one {P : Braid → Homfly} {V : Braid → LaurentPolynomial ℤ}
-    (hP : IsHomflyPT P) (hV : IsJones V) {w : List (Fin 3 × Bool)} (hk : IsKnot ⟨3, w⟩)
+    (hP : IsHomflyPT P) (hV : IsJones V) {w : List (Fin 3 × Bool)}
     (h1 : V ⟨3, w⟩ = 1) (hW : writhe ⟨3, w⟩ ∈ ({-3, -1, 1, 3} : Set ℤ)) : P ⟨3, w⟩ = 1 := by
   obtain ⟨m, hm⟩ : ∃ m : Fin 4, writhe ⟨3, w⟩ = 3 - 2 * (m : ℤ) := by
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hW
@@ -1766,15 +1766,15 @@ theorem homfly_eq_one {P : Braid → Homfly} {V : Braid → LaurentPolynomial �
       intro v Q hQ hQ1
       apply spec_cubic v.ne_zero m
       rw [← hm, ← spec_mfw, ← hP', spec_eq hP hQ, hQ1]
-    let vs : Fin 4 → ℝˣ := ![(-xU⁻¹) ^ 2, xU⁻¹, xU, xU ^ 2]
+    -- Replacing x by -x⁻¹ fixes z and gives the reciprocal pair of roots in v².
+    let vs : Fin 4 → ℝˣ := ![(-xU⁻¹) ^ 2, xU⁻¹, -xU, xU ^ 2]
     have hvs : ∀ j, ∑ i, eval₂ (Int.castRingHom ℝ) z (c i) * ((vs j : ℝ) ^ 2) ^ (i : ℕ) =
         ((vs j : ℝ) ^ 2) ^ (m : ℕ) := by
       intro j
       fin_cases j
       · exact one _ _ ((hV.eval (-xU⁻¹)).of_eq (by rw [hzx']; simp; ring)) (by simp [h1])
       · exact one _ _ ((one_isSkeinInvariant xU⁻¹).of_eq (by rw [hzx']; simp)) rfl
-      · exact one _ _ ((compSign_isSkeinInvariant xU).of_eq (by rw [hzx']; simp))
-          (compSign_eq_one hk)
+      · exact one _ _ ((one_isSkeinInvariant (-xU)).of_eq (by rw [hzx']; simp; ring)) rfl
       · exact one _ _ ((hV.eval xU).of_eq hzx'.symm) (by simp [h1])
     refine cubic_unique _ m (fun j ↦ (vs j : ℝ) ^ 2) ?_ hvs i
     have ha : 0 < x⁻¹ := by positivity
@@ -1818,8 +1818,8 @@ theorem jones_eq_one {P : Braid → Homfly} {V : Braid → LaurentPolynomial ℤ
   rw [h1, map_one] at this
   rw [map_sub, ← this, map_one, sub_self]
 
-/-- **Theorem 1 from Theorem 2.** The writhe residues of Theorem 2, the writhe bound
-`|w| < 17`, and the Morton–Franks–Williams bound together give Theorem 1. -/
+/-- **Theorem 2 from Theorem 3.** The writhe residues of Theorem 3, the writhe bound
+`|w| < 17`, and the Morton–Franks–Williams bound together give Theorem 2. -/
 theorem jonesIffHomflyOnFourBraids_of (h2 : TenthRootWritheResidues) :
     JonesIffHomflyOnFourBraids := by
   intro P V hP hV b hb hk
@@ -1843,7 +1843,7 @@ theorem jonesIffHomflyOnFourBraids_of (h2 : TenthRootWritheResidues) :
   refine ⟨⟨fun h1 ↦ ?_, fun h1 ↦ ?_⟩, fun h3 h1 ↦ ?_⟩
   · rw [eV] at h1
     rw [eP]
-    exact homfly_eq_one hP hV hk3 h1 (wr w' hk3 h1)
+    exact homfly_eq_one hP hV h1 (wr w' hk3 h1)
   · rw [eP] at h1
     rw [eV]
     exact jones_eq_one hP hV h1
@@ -1851,6 +1851,6 @@ theorem jonesIffHomflyOnFourBraids_of (h2 : TenthRootWritheResidues) :
     subst h3
     exact wr w hk h1
 
-end TheoremOne
+end TheoremTwo
 
 end LittleGrasshopper.FourBraid

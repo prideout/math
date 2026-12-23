@@ -8,7 +8,7 @@ module
 public import FourBraid.Eigen
 
 /-!
-# Theorem 2
+# Theorem 3
 
 At `x` with `x²` a primitive tenth root of unity, the Jones trace formula of a four-braid knot
 with `V(x) = 1` becomes the identity (5) in `𝒪 = ℤ[q]`. Replacing the braid by its inverse

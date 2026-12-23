@@ -14,7 +14,7 @@ public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 # The ring `ℤ[q]` of fifth roots of unity
 
 The ring `𝒪 = 𝓞 ℚ(ζ₅)`, a principal ideal domain with integral power basis `1, q, q², q³`,
-and the ring homomorphisms out of it used in the proof of Theorem 2: the complex embeddings,
+and the ring homomorphisms out of it used in the proof of Theorem 3: the complex embeddings,
 complex conjugation, and reduction modulo `ρ = 1 - q`.
 -/
 

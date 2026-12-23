@@ -109,11 +109,18 @@ question of Korzun, Lanina and Sleptsov [4] about a counterexample with
 nonconstant $`P_K`$ on four strands. Whether either polynomial detects the
 unknot on four strands remains open.
 
-The [standalone draft](../notes/0009/four-braid-reduction.md) proves this
-reduction using one skein calculation for both polynomials. It applies the
-tenth-root congruence first, so the analytic estimate need only exclude
-$`|w|\ge17`$. Here we retain the independent estimate $`|w|\le5`$, the
-bracket calculation and the full table of discriminants.
+[Note 0009](../notes/0009/four-braid-reduction.md) proves this reduction
+as Theorem 2. It applies the tenth-root congruence first, so the analytic
+estimate need only exclude $`|w|\ge17`$. Here we retain the independent
+estimate $`|w|\le5`$, the bracket calculation and the full table of
+discriminants.
+
+Theorem 1 of the note treats Jones evaluations at roots of unity. On two
+strands the value at $`-1`$ detects the unknot. On three strands no finite
+list of values suffices, yet $`V_K''(-1)=0`$ characterizes the unknot.
+On four strands even a finite list of values and derivatives fails.
+[Below](#approximating-the-unknot) we also obtain uniform approximation
+on a semicircle.
 
 The proof uses two matrices of the same braid. One comes from the braid
 itself. The other comes from its *fold*, the three-braid obtained by
