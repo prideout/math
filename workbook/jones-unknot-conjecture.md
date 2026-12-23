@@ -1,5 +1,6 @@
 # The Jones Unknot Conjecture
 
+- [Progress on unknot detection](#progress-on-unknot-detection)
 - [The four-strand problem](#the-four-strand-problem)
 - [A writhe bound for four strands](#a-writhe-bound-for-four-strands)
 - [A tenth root of unity](#a-tenth-root-of-unity)
@@ -11,12 +12,89 @@
 - [What remains](#what-remains)
 - [References](#references)
 
-## The four-strand problem
+## Progress on unknot detection
 
 The Jones polynomial [1] of the unknot is $`1`$. Does $`V_K(t)=1`$ imply
 that a knot $`K\subset S^3`$ is the unknot [2]? This workbook accompanies
-[note 0005](../notes/0005/jones-unknot-conjecture.md). Here we pursue
-the question for closed braids.
+[note 0005](../notes/0005/jones-unknot-conjecture.md). The general
+question is open.
+
+Two computer-assisted arguments give actual unknot detection with
+unbounded crossing number.
+
+- [Planar diagrams](jones-planar-templates.md) with at most seven twist
+  regions, at arbitrary braid index. A region can be a single crossing
+  or a chain of crossings joined by bigons.
+- [Closed braids](jones-braid-powers.md) given by at most eight powers
+  of standard generators. Each power counts once, regardless of its
+  sign or magnitude.
+
+Both use a [reduction for any fixed twist number](jones-twist-regions.md).
+On a fixed diagram with adjustable twist boxes the equation $`V_K=1`$
+cuts out a finite union of affine lattices in the twist counts. On
+each lattice we can test finitely many specified knots to decide if
+they are **all** unknots. In the computations above, the groups of
+the links obtained by adding circles around the variable boxes give
+direct proofs for the whole lattices.
+
+There is also a [way to search for a counterexample][shape] by looking
+only at the Jones solutions. In full-twist coordinates every maximal
+family of unknots is given by fixing sums on disjoint sets of sites.
+A maximal affine family of Jones solutions of any other shape would
+disprove the conjecture.
+
+One [determinant obstruction][end] applies with arbitrarily many
+twists and sites. Cap both ends of every box to get circles, and
+make a graph with one vertex per circle and one edge per box.
+Suppose this graph is series-parallel with no cut of size one or two.
+In any nonconstant affine family of Jones solutions, some boxes
+must stay fixed. Capping just the varying boxes must leave a connected
+piece of the projection representing a link of determinant zero.
+In fact, when the cut condition holds, finding a Jones family in
+which [every box varies][parity] would already disprove the conjecture,
+even without the series-parallel hypothesis.
+
+For an arbitrary end graph with that cut condition, there is also
+a [test for isolated solutions][odd]. If every partial capping leaves
+only projection components of nonzero determinant, then $`V_K=1`$
+forces **every** absolute twist count to be at most $`3s^{s/2+1}`$
+on a template with $`s`$ sites.
+
+Two coefficient arguments work with arbitrarily many sites.
+
+- [Interlacing boxes](jones-interlacement.md). Suppose capping the
+  boxes gives one circle. Join the two marks of each box by a chord.
+  Make a graph by connecting chords whose endpoints alternate. If
+  this graph is a cycle or a tree with at most one vertex of degree
+  greater than two, two or more half twists of either sign at every
+  site force $`V_K\ne1`$. Further tests handle
+  [branching forests](jones-interlacement.md#a-stronger-forest-test),
+  cycles that meet at vertices and some single crossings. Attaching
+  [stars and squares](jones-interlacement.md#attaching-stars-and-squares)
+  gives examples with both extreme coefficients large even for trees.
+- [State circles](jones-state-coefficients.md). For **any diagram**,
+  suppose $m$ circles give zero factors in the usual extreme
+  coefficient. If at most $\nu$ disjoint pairs of those circles can
+  be joined by crossings, the first $`m-\nu`$ coefficients vanish.
+  A perfect matching sum computes the term at step $`m/2`$ for
+  even $m$. When the loops on each of these circles do not
+  interlace, [nonzero matching terms cannot cancel][same].
+  A [family of determinant-one knots][gaps] has $3h$
+  initial zeros followed by a coefficient of magnitude $`2^h`$ at
+  each end for $`h=1,2,4,8,\ldots`$. These knots admit no semiadequate
+  diagram and require unboundedly many twist regions. A
+  [polynomial-time algorithm](jones-coefficient-algorithm.md)
+  computes any fixed number of coefficients starting at step
+  $`\lceil m/2\rceil`$.
+
+[gaps]: jones-state-coefficients.md#determinant-one
+[same]: jones-state-coefficients.md#when-matchings-cannot-cancel
+
+The closed-braid approach below instead keeps the strand count fixed
+and allows arbitrary words. It gives a reduction to other polynomials
+and settles some cases on four strands.
+
+## The four-strand problem
 
 **Theorem.** If a four-braid closes to a knot with Jones polynomial $`1`$,
 then its writhe is $`\pm1`$ or $`\pm3`$. Consequently, for knots of braid
@@ -54,11 +132,29 @@ combination of the two traces.
 4. For folds given by a single generator power times a central braid,
    we reduce the lift to a word with alternating stretches. Comparing
    leading terms at zero and infinity gives unknot detection when there
-   are at most three stretches, each of arbitrary length.
+   are at most three stretches, each of arbitrary length. The
+   [height calculation][heights] also treats reduced lifts with up to
+   ten $`Y`$ letters, or [at most four nonzero powers][sparse] with
+   arbitrarily many $`Y`$ letters.
 
 The [writhe-five appendix](jones-writhe-five.md) records the earlier
 approach of constraining the fold first and then testing possible lifts.
 It includes a lift criterion at $`t=-1`$ valid for any odd writhe.
+
+The [five-strand argument](jones-five-braids.md) proves that a five-braid
+closing to a knot with Alexander polynomial $`1`$ has $`|w|\le4`$. Thus for
+braid index at most five,
+
+```math
+V_K=1\quad\text{and}\quad\Delta_K=1
+\quad\Longleftrightarrow\quad P_K=1.
+```
+
+With only $`V_K=1`$ we obtain $`|w+3\sigma_\zeta(K)|\le4`$ on five
+strands, where $`\zeta=e^{i\pi/3}`$ and $`\sigma_\zeta`$ is the
+Levine–Tristram signature, negative on the positive trefoil at $`-1`$.
+In this case a [finite image calculation][values] restricts
+$`\Delta_K(\zeta)`$ to $`1,4,-2,-5,-8`$ depending on writhe modulo twelve.
 
 A separate construction shows a limitation of tests at roots of unity.
 Even at braid index four one can match arbitrarily many derivatives
@@ -505,6 +601,12 @@ word $`W`$ after applying the signature constraint.
 | 3 | 1 | 3 |
 | 3 | 2 | 9 |
 
+For the last row the [mixed-fold calculation](jones-mixed-folds.md)
+excludes every $`W=L^p R^{p+9}`$. For two pairs of powers it reduces
+$`W=L^a R^b L^c R^e`$ to nineteen tuples up to cyclic shift and reversal.
+It uses angles where one power acts by a scalar to bound all four
+exponents before the finite check.
+
 For a single letter type the even $`k`$ formula adds
 $`\mathrm{sgn}(w-6k)`$ to the signature, giving the same four rows.
 In particular the fold $`L`$ is possible at writhe one, as seen from
@@ -703,6 +805,16 @@ $`u,v'`$ are even because the leading signs are positive. Consequently
 $`m=3(u-v')`$ is a multiple of six. This excludes all three possibilities
 $`1,-3,-5`$. $`\square`$
 
+### Heights of the lift
+
+The [height argument][heights] moves the powers of $`Y`$ to the right,
+turning each remaining factor into a power of $`Y^d U Y^{-d}`$.
+When $`\kappa=0`$ it forces $`\sum_i\epsilon_i=\pm1`$. When $`\kappa=1`$
+it gives two linear equations in the powers for each sign pattern.
+In both cases comparing moments of the exponents of the trace rules
+out every reduced word with $`k\ge5`$ and $`n\le10`$. There is also
+a [test for widely separated heights][gaps] at arbitrary length.
+
 ## Approximating the unknot
 
 How much can one infer from finitely many Taylor coefficients? Stanford
@@ -820,12 +932,47 @@ unknot, whereas $`|V_K(2)|>1`$ for large $`M`$. $`\square`$
 
 ## What remains
 
+The [twist-number reduction](jones-twist-regions.md) is uniform in the
+exponents, but the number of sites is unbounded. To settle the general
+case by this method we need an argument about arbitrary templates.
+The [eight-site calculation][eight] is incomplete.
+The finite calculations suggest studying when the affine identities
+force disks or annuli between twist circles. Even a theorem handling
+all positive-dimensional families would still leave the isolated
+solutions.
+
+One concrete problem is to decide whether the [forest sum][forest]
+can vanish identically on a graph with no one- or two-edge cut when
+all edge slopes are nonzero. Nonvanishing would extend the determinant
+obstruction beyond series-parallel graphs.
+
+The [state-circle approach](jones-state-coefficients.md) gives a
+restriction on every diagram of a possible counterexample. If the
+loops on each zero-factor circle do not interlace at either end,
+then at least one end must lack a perfect matching of nonzero
+weights. With interlacing loops, even two nonzero matchings can
+[cancel each other][cancel]. We can compute a fixed number of terms
+after the first $`\lceil m/2\rceil`$ forced zeros from $m$ zero factors.
+What is missing is a structural reason why enough terms must survive,
+or a way to simplify diagrams when they do not.
+
+[cancel]: jones-state-coefficients.md#a-cancellation-with-interlaced-loops
+
 At absolute writhe one and three, we still need to treat the mixed
-words in the [four rows](#restrictions-on-the-fold). For a fold given
+words in the [four rows](#restrictions-on-the-fold). Even the
+[nineteen two-pair cases](jones-mixed-folds.md) in the last row still
+allow lifts of arbitrary length. For a fold given
 by a single power times a full twist or its powers, the first unresolved
-case in (4) has five agreements. Each of the three surviving folds also
-admits a lift closing to the unknot, so a condition on the fold alone
-cannot settle these cases.
+case in (4) has five agreements, at least eleven letters $`Y^{\pm1}`$
+and at least five nonzero powers.
+Each of the three surviving folds admits a lift closing to the unknot,
+so a condition on the fold alone cannot settle these cases.
+
+For $`\kappa=1`$ the trace condition even gives an
+[integral unitary conjugacy][integral] to the matrix of an unknot
+braid. The remaining [orbit question][orbit] asks whether one can
+reach the fixed line of the normalized matrix by a word in the braid
+generators of the lift.
 
 For each remaining fold with matrix $`B`$ we need to understand all
 four-braid lifts satisfying the Laurent polynomial identity
@@ -836,8 +983,14 @@ g\,\mathrm{tr}\,A=t^{(1-w)/2}+t^{-(1+w)/2}-f-\mathrm{tr}\,B.
 
 Checking this at finitely many roots, even to high order, cannot by
 itself give unknot detection, as the approximation theorem illustrates.
-For braid index greater than four even the reduction to $`P_K=1`$ is
-missing.
+
+On five strands, reducing $`V_K=1`$ to $`P_K=1`$ is now equivalent to
+showing $`\Delta_K=1`$. A
+[failure of this implication](jones-five-braids.md#what-remains) requires
+Alexander span at least six. At $`|w|\ge6`$ it also requires an Alexander
+zero on the unit circle with argument strictly between zero and $`\pi/3`$.
+Even the joint reduction using both polynomials is open beyond five
+strands.
 
 ## References
 
@@ -871,3 +1024,15 @@ missing.
 
 [stanford]: https://msp.org/pjm/1996/174-1/pjm-v174-n1-p08-p.pdf
 [kalfagianni]: https://users.math.msu.edu/users/kalfagia/RTW4.pdf
+[shape]: jones-twist-regions.md#the-shape-of-the-solutions
+[eight]: jones-planar-templates.md#reproducing-the-calculation
+[end]: jones-end-graph.md
+[forest]: jones-end-graph.md#a-nonvanishing-test
+[parity]: jones-end-graph.md#a-parity-test-on-any-end-graph
+[odd]: jones-end-graph.md#capping-only-the-odd-slopes
+[heights]: jones-lift-heights.md
+[sparse]: jones-lift-heights.md#few-nonzero-powers
+[gaps]: jones-lift-heights.md#a-gap-criterion
+[integral]: jones-lift-heights.md#an-integral-conjugacy
+[orbit]: jones-lift-heights.md#the-remaining-orbit-question
+[values]: jones-five-braids.md#the-alexander-value

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The determinant-one annulus and its first doubling</title>
+  <desc id="desc">The first graph has two blue hexagonal rims and orange
+  paths. The second adds a reflected copy with exchanged colors, three
+  orange edges at position zero and two blue edges at position two.</desc>
+  <rect width="900" height="486" rx="12" fill="#fbfcfe"/>
+  <g fill="#1a2e40" font-family="Helvetica, Arial, sans-serif"
+     text-anchor="middle" font-size="18">
+    <path d="M450 64 V432" stroke="#d7e0ea" stroke-width="1.5"/>
+    <g fill="none" stroke="#ba481e" stroke-width="2.8">
+      <path d="M222 74 L222 160"/>
+      <path d="M368.36 158.5 L293.88 201.5"/>
+      <path d="M368.36 327.5 L331.12 306"/>
+      <path d="M331.12 306 L293.88 284.5"/>
+      <path d="M222 412 L222 326"/>
+      <path d="M75.64 327.5 L150.12 284.5"/>
+      <path d="M75.64 158.5 L100.47 172.83"/>
+      <path d="M100.47 172.83 L125.29 187.17"/>
+      <path d="M125.29 187.17 L150.12 201.5"/>
+    </g>
+    <g fill="none" stroke="#096d88" stroke-width="2.8">
+      <path d="M222 74 Q299.03 109.58 368.36 158.5"/>
+      <path d="M222 74 Q291.33 122.92 368.36 158.5"/>
+      <path d="M222 160 L293.88 201.5"/>
+      <path d="M368.36 158.5 Q376.06 243 368.36 327.5"/>
+      <path d="M368.36 158.5 Q360.66 243 368.36 327.5"/>
+      <path d="M293.88 201.5 L293.88 284.5"/>
+      <path d="M368.36 327.5 L222 412"/>
+      <path d="M293.88 284.5 L222 326"/>
+      <path d="M222 412 Q144.97 376.42 75.64 327.5"/>
+      <path d="M222 412 Q152.67 363.08 75.64 327.5"/>
+      <path d="M222 326 L150.12 284.5"/>
+      <path d="M75.64 327.5 L75.64 158.5"/>
+      <path d="M150.12 284.5 L150.12 201.5"/>
+      <path d="M75.64 158.5 L222 74"/>
+      <path d="M150.12 201.5 L222 160"/>
+    </g>
+    <circle cx="222" cy="74" r="4.65"/>
+    <circle cx="368.36" cy="158.5" r="4.65"/>
+    <circle cx="222" cy="160" r="4.65"/>
+    <circle cx="293.88" cy="201.5" r="4.65"/>
+    <circle cx="368.36" cy="327.5" r="4.65"/>
+    <circle cx="293.88" cy="284.5" r="4.65"/>
+    <circle cx="222" cy="412" r="4.65"/>
+    <circle cx="222" cy="326" r="4.65"/>
+    <circle cx="331.12" cy="306" r="4.65"/>
+    <circle cx="75.64" cy="327.5" r="4.65"/>
+    <circle cx="150.12" cy="284.5" r="4.65"/>
+    <circle cx="75.64" cy="158.5" r="4.65"/>
+    <circle cx="150.12" cy="201.5" r="4.65"/>
+    <circle cx="100.47" cy="172.83" r="4.65"/>
+    <circle cx="125.29" cy="187.17" r="4.65"/>
+    <text x="222" y="58">0</text>
+    <text x="387.41" y="153.5">1</text>
+    <text x="387.41" y="344.5">2</text>
+    <text x="222" y="440">3</text>
+    <text x="56.59" y="344.5">4</text>
+    <text x="56.59" y="153.5">5</text>
+    <text x="222" y="470" font-weight="bold">One annulus</text>
+    <g fill="none" stroke="#ba481e" stroke-width="2.8">
+      <path d="M678 50 L678 113"/>
+      <path d="M845.14 146.5 L790.58 178"/>
+      <path d="M845.14 339.5 L817.86 323.75"/>
+      <path d="M817.86 323.75 L790.58 308"/>
+      <path d="M678 436 L678 373"/>
+      <path d="M510.86 339.5 L565.42 308"/>
+      <path d="M510.86 146.5 L529.04 157"/>
+      <path d="M529.04 157 L547.23 167.5"/>
+      <path d="M547.23 167.5 L565.42 178"/>
+      <path d="M678 204 Q697.36 209.46 711.77 223.5"/>
+      <path d="M678 204 Q692.41 218.04 711.77 223.5"/>
+      <path d="M678 154 L755.08 198.5"/>
+      <path d="M711.77 223.5 Q716.72 243 711.77 262.5"/>
+      <path d="M711.77 223.5 Q706.82 243 711.77 262.5"/>
+      <path d="M755.08 198.5 L755.08 287.5"/>
+      <path d="M711.77 262.5 L678 282"/>
+      <path d="M755.08 287.5 L678 332"/>
+      <path d="M678 282 Q658.64 276.54 644.23 262.5"/>
+      <path d="M678 282 Q663.59 267.96 644.23 262.5"/>
+      <path d="M678 332 L600.92 287.5"/>
+      <path d="M644.23 262.5 L644.23 223.5"/>
+      <path d="M600.92 287.5 L600.92 198.5"/>
+      <path d="M644.23 223.5 L678 204"/>
+      <path d="M600.92 198.5 L678 154"/>
+      <path d="M678 113 Q692 133.5 678 154"/>
+      <path d="M678 113 Q664 133.5 678 154"/>
+      <path d="M678 113 L678 154"/>
+    </g>
+    <g fill="none" stroke="#096d88" stroke-width="2.8">
+      <path d="M678 50 Q765.42 91.58 845.14 146.5"/>
+      <path d="M678 50 Q757.72 104.92 845.14 146.5"/>
+      <path d="M678 113 L790.58 178"/>
+      <path d="M845.14 146.5 Q852.84 243 845.14 339.5"/>
+      <path d="M845.14 146.5 Q837.44 243 845.14 339.5"/>
+      <path d="M790.58 178 L790.58 308"/>
+      <path d="M845.14 339.5 L678 436"/>
+      <path d="M790.58 308 L678 373"/>
+      <path d="M678 436 Q590.58 394.42 510.86 339.5"/>
+      <path d="M678 436 Q598.28 381.08 510.86 339.5"/>
+      <path d="M678 373 L565.42 308"/>
+      <path d="M510.86 339.5 L510.86 146.5"/>
+      <path d="M565.42 308 L565.42 178"/>
+      <path d="M510.86 146.5 L678 50"/>
+      <path d="M565.42 178 L678 113"/>
+      <path d="M678 204 L678 154"/>
+      <path d="M711.77 223.5 L755.08 198.5"/>
+      <path d="M711.77 262.5 L733.43 275"/>
+      <path d="M733.43 275 L755.08 287.5"/>
+      <path d="M678 282 L678 332"/>
+      <path d="M644.23 262.5 L600.92 287.5"/>
+      <path d="M644.23 223.5 L629.79 215.17"/>
+      <path d="M629.79 215.17 L615.36 206.83"/>
+      <path d="M615.36 206.83 L600.92 198.5"/>
+      <path d="M790.58 308 Q769.53 303.47 755.08 287.5"/>
+      <path d="M790.58 308 Q776.13 292.03 755.08 287.5"/>
+    </g>
+    <circle cx="678" cy="50" r="4.65"/>
+    <circle cx="845.14" cy="146.5" r="4.65"/>
+    <circle cx="678" cy="113" r="4.65"/>
+    <circle cx="790.58" cy="178" r="4.65"/>
+    <circle cx="845.14" cy="339.5" r="4.65"/>
+    <circle cx="790.58" cy="308" r="4.65"/>
+    <circle cx="678" cy="436" r="4.65"/>
+    <circle cx="678" cy="373" r="4.65"/>
+    <circle cx="817.86" cy="323.75" r="4.65"/>
+    <circle cx="510.86" cy="339.5" r="4.65"/>
+    <circle cx="565.42" cy="308" r="4.65"/>
+    <circle cx="510.86" cy="146.5" r="4.65"/>
+    <circle cx="565.42" cy="178" r="4.65"/>
+    <circle cx="529.04" cy="157" r="4.65"/>
+    <circle cx="547.23" cy="167.5" r="4.65"/>
+    <circle cx="678" cy="204" r="4.65"/>
+    <circle cx="711.77" cy="223.5" r="4.65"/>
+    <circle cx="678" cy="154" r="4.65"/>
+    <circle cx="755.08" cy="198.5" r="4.65"/>
+    <circle cx="711.77" cy="262.5" r="4.65"/>
+    <circle cx="755.08" cy="287.5" r="4.65"/>
+    <circle cx="678" cy="282" r="4.65"/>
+    <circle cx="678" cy="332" r="4.65"/>
+    <circle cx="733.43" cy="275" r="4.65"/>
+    <circle cx="644.23" cy="262.5" r="4.65"/>
+    <circle cx="600.92" cy="287.5" r="4.65"/>
+    <circle cx="644.23" cy="223.5" r="4.65"/>
+    <circle cx="600.92" cy="198.5" r="4.65"/>
+    <circle cx="629.79" cy="215.17" r="4.65"/>
+    <circle cx="615.36" cy="206.83" r="4.65"/>
+    <text x="678" y="34">0</text>
+    <text x="864.2" y="356.5">2</text>
+    <text x="678" y="470" font-weight="bold">First doubling</text>
+    <g font-weight="bold">
+      <path d="M182 226 h46" stroke="#ba481e" stroke-width="3.5"/>
+      <text x="247" y="232" fill="#ba481e">A</text>
+      <path d="M182 260 h46" stroke="#096d88" stroke-width="3.5"/>
+      <text x="247" y="266" fill="#096d88">B</text>
+    </g>
+  </g>
+</svg>
