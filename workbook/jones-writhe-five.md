@@ -44,15 +44,15 @@ For $`x=e^{i\theta}`$, set $`t=x^2`$, $`d=x+x^{-1}`$, $`g=d^2-1`$ and
 $`f=d^4-3d^2+1`$. We use the trace formula
 
 ```math
-d V_K(t)=x^w(f+g\operatorname{tr} A+\operatorname{tr} B). \qquad (1)
+d V_K(t)=x^w(f+g\,\mathrm{tr}\,A+\mathrm{tr}\,B). \qquad (1)
 ```
 
 On $`0<\theta<\pi/4`$, $`A`$ is unitary in a basis with Gram matrix
 $`G`$ having diagonal $`d`$, adjacent entries one and other entries zero.
-Thus for $`z=\operatorname{tr} A`$ and $`u=\det A=(-t)^w`$ we have
+Thus for $`z=\mathrm{tr}\,A`$ and $`u=\det A=(-t)^w`$ we have
 
 ```math
-D(z,u)=|z|^4-8\operatorname{Re}(\bar u z^3)+18|z|^2-27\le0. \qquad (2)
+D(z,u)=|z|^4-8\,\mathrm{Re}(\bar u z^3)+18|z|^2-27\le0. \qquad (2)
 ```
 
 The same test applies after multiplication by a unit scalar, with the
@@ -63,7 +63,7 @@ trace and determinant adjusted accordingly.
 Suppose now that $`w=5`$ and $`V_K=1`$. We first show that the signature
 $`\sigma(K)`$, the signature of a symmetrized Seifert matrix, is zero.
 
-Let $`a=\operatorname{tr} A`$ and $`b=\operatorname{tr} B`$. Since
+Let $`a=\mathrm{tr}\,A`$ and $`b=\mathrm{tr}\,B`$. Since
 $`b=-t^5\bar b`$, combining (1) with its complex conjugate eliminates
 $`b`$. The reduced Burau formula [1, (2.4)] then gives the symmetric
 Alexander polynomial
@@ -107,7 +107,7 @@ If the letter counts are $`p,q`$ then $`6k+p-q=5`$.
 For $`p,q>0`$, Erle's signature formula [4, Theorem 2.6] gives
 $`q-p-4k=2k-5`$, so $`k=2`$ or $`3`$. For a single letter type the
 signature is still $`2k-5`$ for odd $`k`$, and for even $`k`$ one adds
-$`\operatorname{sgn}(5-6k)`$. Only $`F^3R^{13}`$ survives in this case.
+$`\mathrm{sgn}(5-6k)`$. Only $`F^3R^{13}`$ survives in this case.
 
 In the reduced Burau representation $`F`$ acts by $`t^3 I`$. At
 $`t=-1`$ the matrices of $`L,R`$ are
@@ -189,9 +189,9 @@ Multiply the Burau matrices of $`L,R`$ by $`i/x,-ix`$, respectively, to
 obtain determinant-one matrices $`U,V`$. Then
 
 ```math
-\operatorname{tr}U=\operatorname{tr}V=r,\qquad
-\operatorname{tr}(UV)=r^2-1,\qquad
-m=(-1)^{k+1}\operatorname{tr} W(U,V).
+\mathrm{tr}\,U=\mathrm{tr}\,V=r,\qquad
+\mathrm{tr}(UV)=r^2-1,\qquad
+m=(-1)^{k+1}\,\mathrm{tr}\,W(U,V).
 ```
 
 Suppose $`W=L^aR^bL^cR^e`$, allowing zero exponents for one pair. Write
@@ -248,7 +248,7 @@ For a simple eigenvalue $`e^{i\psi}`$ of $`A`$ passing through $`1`$,
 with eigenvector $`v`$, the half-jump thus has sign
 
 ```math
--\operatorname{sgn}(\psi')\operatorname{sgn}(v^*Gv).
+-\mathrm{sgn}(\psi')\,\mathrm{sgn}(v^*Gv).
 ```
 
 Indeed the jump form in [5] is $`v^*\Omega A'v`$. Differentiating the
@@ -283,7 +283,7 @@ Differentiate $`\det(I-A)=x^5d(d^2-2)\Delta_K`$ at this root. Canceling
 $`x^5`$ gives
 
 ```math
-\psi'(2\operatorname{Re}E-h)=d(d^2-2)\Delta_K'.
+\psi'(2\,\mathrm{Re}\,E-h)=d(d^2-2)\Delta_K'.
 ```
 
 Both the parenthesis and the right side are negative, so $`\psi'>0`$.
@@ -291,7 +291,7 @@ This would give another negative jump, proving the claim.
 
 ### A long power is necessary
 
-Suppose $`k=3`$, so $`m=\operatorname{tr}W(U,V)`$. Evaluate at the
+Suppose $`k=3`$, so $`m=\mathrm{tr}\,W(U,V)`$. Evaluate at the
 second root. The trace of a word in two determinant-one matrices depends
 only on the three traces above, by Cayley–Hamilton. We can therefore use
 the following real matrices, which have those traces. Choose $`h>1`$
@@ -532,7 +532,7 @@ three-braid of odd writhe $`w`$. By a *lift* we mean a four-braid
 folding to it. Write $`B=B(-1)`$ for its two-dimensional matrix, and put
 
 ```math
-D=2-\operatorname{tr}B,\quad
+D=2-\mathrm{tr}\,B,\quad
 J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
 Q(u)=u B J u^T,\quad \eta=(-1)^{(w-3)/2}.
 ```
@@ -581,7 +581,7 @@ Expanding the block determinant gives
 \det(I-A)=2s(Dz+Q(u))+O(s^2)
 ```
 
-since $`\operatorname{adj}(I-B)B=B-I`$. For a knot this coefficient
+since $`\mathrm{adj}(I-B)B=B-I`$. For a knot this coefficient
 is $`2\eta V_K(-1)`$. Indeed, the Burau formula gives
 $`\det(I-A)=t^{(w-3)/2}(1+t)(1+t^2)\Delta_K`$, and the symmetric
 Alexander and Jones polynomials agree at $`-1`$ by their skein relations.
@@ -616,12 +616,12 @@ obstruction invisible to the unitary trace test.
 
 More generally, a mixed word $`W`$ cannot be a proper power. Otherwise
 $`W=H^n`$ with $`n>1`$ odd by writhe. Let $`C`$ be the matrix of $`H`$
-at $`-1`$, so $`\operatorname{tr} C>2`$. Put $`E=(-1)^k C`$, so that
+at $`-1`$, so $`\mathrm{tr}\,C>2`$. Put $`E=(-1)^k C`$, so that
 $`B=E^n`$. Writing $`n=2j+1`$, the matrix
 
 ```math
 E^{-j}+\cdots+I+\cdots+E^j
-=\left(1+\sum_{i=1}^j\operatorname{tr}(E^i)\right)I
+=\left(1+\sum_{i=1}^j\,\mathrm{tr}(E^i)\right)I
 ```
 
 is an integer scalar of absolute value greater than one, since the
@@ -636,7 +636,7 @@ Of the $`24`$ three-pair classes with $`k=2`$ passing (2), fifteen fail
 residues for these small primes and gives the following witnesses for
 the rest. The middle column lists the exponents in $`L^aR^bL^cR^dL^eR^f`$.
 
-| $`\operatorname{tr}B`$ | $`(a,b,c,d,e,f)`$ | $`u`$ |
+| $`\mathrm{tr}\,B`$ | $`(a,b,c,d,e,f)`$ | $`u`$ |
 | ---: | :--- | :--- |
 | 184 | $`(1,1,2,3,1,7)`$ | $`(0,3)`$ |
 | 244 | $`(1,2,1,3,2,6)`$ | $`(3,-1)`$ |
@@ -668,11 +668,11 @@ kernel. For larger $`\theta`$ its signature is $`(2,1)`$. Each generator
 still preserves the form, by the same matrix identity as before.
 We follow the eigenline that is the kernel at $`t=i`$.
 
-Write $`a=\operatorname{tr}A`$ as predicted by (1) and put
+Write $`a=\mathrm{tr}\,A`$ as predicted by (1) and put
 
 ```math
 F(v)=\frac{\det(e^{2iv}I-A)}{2x^5e^{3iv}}
-=\cos(3v-5\theta)-\operatorname{Re}(ax^{-5}e^{iv}).
+=\cos(3v-5\theta)-\mathrm{Re}(ax^{-5}e^{iv}).
 ```
 
 The characteristic polynomial formula holds by continuation. For

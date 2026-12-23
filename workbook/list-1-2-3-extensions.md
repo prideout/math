@@ -2464,7 +2464,7 @@ order of increasing indegree. The two copies of $`\prod_{i\in S}z_i`$
 in the pairing turn the factorial weight into
 
 ```math
-\left(\prod_{j=0}^{n-1}j!\right)\prod_{i\in S}\operatorname{rank}(i).
+\left(\prod_{j=0}^{n-1}j!\right)\prod_{i\in S}\,\mathrm{rank}(i).
 ```
 
 An order contributes its permutation sign, with an additional
@@ -2481,7 +2481,7 @@ Exchanging partners in $`M`$ changes two signs. Thus all
 $`2^k k! l!`$ survivors contribute with the same sign.
 
 Up to a fixed sign the shuffle of the two subsequences contributes
-$`(-1)^{\sum_{i\in S}\operatorname{rank}(i)}`$. After summing over
+$`(-1)^{\sum_{i\in S}\,\mathrm{rank}(i)}`$. After summing over
 the rank sets, the only factor still in question is therefore
 
 ```math
@@ -4022,8 +4022,8 @@ other positions.
 **Proposition.** Every $`\alpha\in W`$ has at least
 
 ```math
-\tfrac12\max\big(\operatorname{rank} A,\ |O|,\
-                       \operatorname{rank}(A+B)\big)
+\tfrac12\max\big(\mathrm{rank}\,A,\ |O|,\
+                       \mathrm{rank}(A+B)\big)
 ```
 
 odd entries. For instance on $`K_8`$ it needs at least four. The
@@ -4135,7 +4135,7 @@ $`\alpha\in W`$,
 ```math
 \#\{i:\alpha_i\text{ odd}\}
 +\#\{i:\lfloor\alpha_i/2\rfloor\text{ odd}\}
-\ \ge\ \operatorname{rank} L.
+\ \ge\ \mathrm{rank}\,L.
 ```
 
 To see this, use a ring with one square-zero variable $`u_{ij}`$ per
@@ -5568,7 +5568,7 @@ control its own comparison.
 It suffices that every $`F\subseteq E(G)`$ satisfies
 
 ```math
-\sum_k \operatorname{rank} M_k[F,:]\ge |F|. \tag{5}
+\sum_k\,\mathrm{rank}\,M_k[F,:]\ge |F|. \tag{5}
 ```
 
 Indeed, for each edge we can choose one of its rows, in one of the
@@ -6123,7 +6123,7 @@ $`k`$ such that
 
 ```math
 p(z_1^2,\ldots,z_n^2)\in
-\operatorname{span}\left\{
+\mathrm{span}\,\left\{
   \prod_{ij\in F}(z_i+z_j): F\subseteq E(G),\ |F|=2k
 \right\}.
 ```
@@ -6823,7 +6823,7 @@ First pair $`z^gD`$ with $`z^gL`$. Write $`s_i=g_i+1`$. The result
 after division is
 
 ```math
-2+\operatorname{tr}\prod_i M_{s_i},\qquad
+2+\mathrm{tr}\,\prod_i M_{s_i},\qquad
 M_s=\begin{pmatrix}1&-1/s\\ {}s+1&-1\end{pmatrix}. \tag{12}
 ```
 
@@ -6872,11 +6872,11 @@ so $`W_{k+3}=(5W_{k+1}+W_k)/6`$. Thus it suffices to take
 $`W_0,W_1,W_2`$ for each $`j`$, and their multiples by $`-1/2`$.
 
 Without a chord all $`s_i`$ are two or three. The minimum of
-$`\operatorname{tr}(M_j P)`$ over the twelve choices of $`P`$ is
+$`\mathrm{tr}(M_j P)`$ over the twelve choices of $`P`$ is
 $`-1`$ for either $`j=2,3`$. With a chord, the expression to check is
 
 ```math
-2+\operatorname{tr}(M_x P M_{y-1}Q')
+2+\mathrm{tr}(M_x P M_{y-1}Q')
  -(1,-1/x)(P+Q')\binom{1}{y}.
 ```
 

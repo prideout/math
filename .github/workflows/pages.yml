@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - README.md
+      - notes/*/abstract.md
+      - notes/*/metadata.toml
       - scripts/build_pages.py
       - .github/workflows/pages.yml
   workflow_dispatch:
@@ -28,8 +30,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
       - name: Build site
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: python3 scripts/build_pages.py --out _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

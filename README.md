@@ -1,7 +1,7 @@
 A collection of mathematical notes and proofs on topics that interest me. Many
 include figures, animations, and Lean formalizations. Every note is wrapped to
 80 columns and formatted for GitHub's Markdown renderer. I generated and refined
-the collection using a mix of frontier AI models.
+these notes using a mix of frontier AI models.
 
 | # | Note | Status |
 | :- | :--- | :----- |

@@ -131,6 +131,12 @@ How to write math:
 - In a table cell, write `|` inside math as `\|`.
 - On a line that has math, write a literal dollar sign as `\$`.
 - Never use `\(…\)` or `\[…\]`.
+- Never use `\operatorname`: GitHub shows an error instead of the formula. Write
+  `\mathrm{tr}\,A`, `2\,\mathrm{Re}(z)`, with `\,` where the space should be.
+  Also blocked are `\DeclareMathOperator`, `\phantom`, `\hphantom`,
+  `\vphantom`, `\colorbox`, `\fcolorbox`, `\definecolor`, `\mathchoice`,
+  `\unicode`, and a few rarer macros. This happens in the browser, so neither
+  the check below nor the `render-note` skill reports it; use `grep`.
 - Keep each inline formula on one line when wrapping to 80 columns; let the
   line run long rather than break inside a formula.
 

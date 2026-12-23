@@ -106,8 +106,8 @@ The argument proceeds in four steps:
    span at most $`3`$ with four distinct roots ($`v^2 = t^{\pm 1}, t^{\pm 2}`$),
    forcing $`P_K(v, z) = 1`$. Thus Theorem 1 reduces to showing $`|w| \le 3`$.
 2. **Two traces and a cubic discriminant inequality.** The same skein reduction
-   expresses $`V_K(t)`$ linearly in $`\operatorname{tr} A`$ and
-   $`\operatorname{tr} B`$. On the unit circle $`|t| = 1`$, both matrices
+   expresses $`V_K(t)`$ linearly in $`\mathrm{tr}\,A`$ and
+   $`\mathrm{tr}\,B`$. On the unit circle $`|t| = 1`$, both matrices
    preserve Squier's Hermitian form $`H`$, which is positive definite whenever
    $`|x + x^{-1}| > \sqrt{2}`$. For any $`3 \times 3`$ unitary matrix, the
    normalized discriminant $`D(Z, u)`$ of its characteristic polynomial is
@@ -274,12 +274,12 @@ For a knot closure $`K = \widehat{\beta}`$, the Jones trace formula
 [[5, Eq. (19)]][ref] states
 
 ```math
-d\, V_K(t) = x^w (f + g \operatorname{tr} A + \operatorname{tr} B). \qquad (2)
+d\, V_K(t) = x^w (f + g\,\mathrm{tr}\,A + \mathrm{tr}\,B). \qquad (2)
 ```
 
 To verify (2) and all signs directly, compare
 $`\Phi_1(\beta) = -d (-x)^{-w} V_{\widehat{\beta}}(t)`$ with
-$`\Phi_2(\beta) = f + g \operatorname{tr} A + \operatorname{tr} B`$ on all
+$`\Phi_2(\beta) = f + g\,\mathrm{tr}\,A + \mathrm{tr}\,B`$ on all
 four-braids. Both are cyclically invariant and satisfy the quadratic relation
 $`\sigma_i^2 = (1 - t)\sigma_i + t`$—for $`\Phi_1`$ by the Jones skein relation
 $`t^{-1} V_+ - t V_- = (x - x^{-1}) V_0`$, and for $`\Phi_2`$ because each
@@ -291,7 +291,7 @@ $`\Phi_1 = d^{4-k} x^{-k}`$. Direct matrix multiplication confirms the same
 value for $`\Phi_2`$ using the traces below (writing $`ij`$ for
 $`\sigma_i\sigma_j`$ and $`123`$ for $`\sigma_1\sigma_2\sigma_3`$):
 
-| Word | $`\operatorname{tr} A`$ | $`\operatorname{tr} B`$ |
+| Word | $`\mathrm{tr}\,A`$ | $`\mathrm{tr}\,B`$ |
 | :--- | ---: | ---: |
 | Empty | $`3`$ | $`2`$ |
 | $`1, 2, 3`$ | $`2 - t`$ | $`1 - t`$ |
@@ -346,7 +346,7 @@ characteristic polynomial is $`X^3 - Z X^2 + u \bar{Z} X - u`$, and its
 discriminant divided by $`u^2`$ is*
 
 ```math
-D(Z, u) = |Z|^4 - 8\operatorname{Re}(\bar{u} Z^3) + 18|Z|^2 - 27. \qquad (3)
+D(Z, u) = |Z|^4 - 8\,\mathrm{Re}(\bar{u} Z^3) + 18|Z|^2 - 27. \qquad (3)
 ```
 
 *If the Hermitian form is positive definite, then*
@@ -358,7 +358,7 @@ D(Z, u) \le 0. \qquad (4)
 *Proof.* Since $`M^* H M = H`$, taking determinants gives $`|u|^2 = 1`$, and
 $`M^{-1} = H^{-1} M^* H`$ is similar to $`M^*`$ and therefore has trace
 $`\bar{Z}`$. The second elementary symmetric function of the eigenvalues is
-$`u \operatorname{tr}(M^{-1}) = u \bar{Z}`$, giving the stated characteristic
+$`u\,\mathrm{tr}(M^{-1}) = u \bar{Z}`$, giving the stated characteristic
 polynomial, whose cubic discriminant divided by $`u^2`$ expands to (3). When
 $`H`$ is positive definite, $`M`$ is unitarily diagonalizable with eigenvalues
 $`a, b, c`$ of modulus $`1`$. Then $`\overline{a - b} = -(a - b)/(ab)`$, and
@@ -399,7 +399,7 @@ normalize both matrices to determinant $`1`$ by setting
 
 ```math
 M = q^{-2w} A, \qquad N = q^{2w} B, \qquad
-a = \operatorname{tr} M, \qquad b = \operatorname{tr} N.
+a = \mathrm{tr}\,M, \qquad b = \mathrm{tr}\,N.
 ```
 
 Here $`g = 1 - s`$ (with inverse $`g^{-1} = 2 + s`$) and $`f = -2s`$. Dividing
@@ -536,8 +536,8 @@ for $`1`$ or $`-1`$. Completing it to a basis of determinant $`1`$ over
 $`\mathbb{F}_5`$ and lifting that change of basis to a braid conjugation puts
 $`N \bmod \rho`$ in the form $`\pm T^n`$. Since $`(UL)^3 = -I`$, injectivity
 forces $`N = \pm U^n`$. Direct calculation gives
-$`\operatorname{tr}(U^{\pm 1}) = -\varphi`$ and
-$`\operatorname{tr}(U^{\pm 2}) = s`$, whence
+$`\mathrm{tr}(U^{\pm 1}) = -\varphi`$ and
+$`\mathrm{tr}(U^{\pm 2}) = s`$, whence
 
 ```math
 N \equiv
@@ -555,7 +555,7 @@ $`M`$, and write $`D = D(a, 1)`$ for its discriminant.
 
 **Case $`b = -2`$.** Unitarity forces $`N = -I`$. Adding multiples of $`r`$ to
 $`e_1, e_2`$ puts $`M \bmod \rho`$ into block diagonal form
-$`\operatorname{diag}(-I, 1)`$ in the resulting basis with last vector $`r`$.
+$`\mathrm{diag}(-I, 1)`$ in the resulting basis with last vector $`r`$.
 The upper $`2 \times 2`$ block of $`M`$ now has the form $`-I + \rho E`$ and
 still satisfies (6): in $`M^* S M = S`$, the lower-left block of $`M`$ and the
 last row and column of the transformed $`S`$ all vanish modulo $`\rho`$, so
@@ -673,10 +673,10 @@ $`H`$-orthogonal complement of $`v`$, this adjugate is $`h`$ times the
 $`H`$-orthogonal projection onto $`v`$:
 
 ```math
-\operatorname{adj}(\lambda I - M) = \frac{h}{\rho m}\, v v^* S. \qquad (8)
+\mathrm{adj}(\lambda I - M) = \frac{h}{\rho m}\, v v^* S. \qquad (8)
 ```
 
-Multiply both sides on the right by $`\operatorname{adj} S`$. Since
+Multiply both sides on the right by $`\mathrm{adj}\,S`$. Since
 $`\det S = \rho(\rho^2 + 2q) = s q \rho`$, the matrix $`(h s q / m) v v^*`$
 has entries in $`\mathcal{O}`$. By primitivity of $`v`$, the entries of
 $`v v^*`$ generate the unit ideal, and $`s q`$ is a unit in $`\mathcal{O}`$.
@@ -717,7 +717,7 @@ $`\rho`$. Because $`-I - M`$ is block lower triangular modulo $`\rho`$ with
 diagonal blocks $`T^n - I`$ and $`-2`$, its adjugate induces
 
 ```math
--2\operatorname{adj}(T^n - I) = 2n E_{12},
+-2\,\mathrm{adj}(T^n - I) = 2n E_{12},
 ```
 
 where $`E_{12}`$ is the matrix unit with $`1`$ in the top-right entry. On the
@@ -786,7 +786,7 @@ $`1.98 < d \le 2`$, we obtain $`0 < X \le 1/2`$ and
 
 Thus $`Y / X > 5/2 > \sqrt{3}`$, so $`\pi/3 < \arg Z < \pi/2`$. It follows that
 $`2\pi/3 < \arg(\bar{u} Z^3) < 7\pi/6`$, making
-$`\operatorname{Re}(\bar{u} Z^3) < 0`$. Already $`18|Z|^2 > 18 Y^2 > 27`$, so
+$`\mathrm{Re}(\bar{u} Z^3) < 0`$. Already $`18|Z|^2 > 18 Y^2 > 27`$, so
 (3) gives $`D(Z, u) > 0`$, contradicting (4).
 
 Hence every four-braid closing to $`K`$ has $`|w| \le 3`$, i.e.,

@@ -95,7 +95,7 @@ Burau matrix of this folded braid. In our convention the Jones trace
 formula [4, Secs. 2.3–2.4] reads
 
 ```math
-d V_K(t)=x^w(f+g\operatorname{tr} A+\operatorname{tr} B). \qquad (1)
+d V_K(t)=x^w(f+g\,\mathrm{tr}\,A+\mathrm{tr}\,B). \qquad (1)
 ```
 
 Here is a way to check the normalization and unitarity. For $`A`$, take
@@ -140,7 +140,7 @@ eigenvalues $`a,b,c`$, the characteristic polynomial is
 $`X^3-zX^2+u\bar z X-u`$. Its discriminant divided by $`u^2`$ is
 
 ```math
-D(z,u)=|z|^4-8\operatorname{Re}(\bar u z^3)+18|z|^2-27
+D(z,u)=|z|^4-8\,\mathrm{Re}(\bar u z^3)+18|z|^2-27
       =-|(a-b)(b-c)(c-a)|^2\le0. \qquad (2)
 ```
 
@@ -214,7 +214,7 @@ $`s`$ to $`-\varphi`$. Normalize both matrices to have determinant one,
 
 ```math
 M=q^{-2w}A,\quad N=q^{2w}B,\qquad
-a=\operatorname{tr}M,\quad b=\operatorname{tr}N.
+a=\mathrm{tr}\,M,\quad b=\mathrm{tr}\,N.
 ```
 
 Since $`d^2=2-s`$, $`g=1-s`$ and $`f=-2s`$, (1) becomes
@@ -294,7 +294,7 @@ $`N=\epsilon I+\rho C`$. Preservation of the leading block of $`S`$
 modulo $`\rho^2`$ gives $`JC=C^T J`$ modulo $`\rho`$, since
 $`\bar\rho\equiv-\rho\pmod{\rho^2}`$. Hence $`C`$ reduces to a scalar.
 The same conclusion holds for the upper block of $`M`$ in any basis
-where $`M`$ reduces to $`\operatorname{diag}(\epsilon I,1)`$ with
+where $`M`$ reduces to $`\mathrm{diag}(\epsilon I,1)`$ with
 last vector $`r`$. The last row and column of $`S`$ in this basis
 vanish modulo $`\rho`$, so the other blocks do not enter the equation.
 
@@ -326,7 +326,7 @@ three strands lifts $`-I`$ to $`-I`$. Injectivity gives the stated choices.
 ### Two cases from first-order terms
 
 **Case $`b=-2`$.** Here $`N=-I`$. Adjust $`e_1,e_2`$ by multiples of
-$`r`$ so that $`M`$ reduces to $`\operatorname{diag}(-I,1)`$. By the
+$`r`$ so that $`M`$ reduces to $`\mathrm{diag}(-I,1)`$. By the
 first-order observation there is some $`y=-1+\rho c`$ for which the upper
 two-by-two block of $`yI-M`$ vanishes modulo $`\rho^2`$. Its off-diagonal
 blocks vanish modulo $`\rho`$. Thus $`p(y)`$ is divisible by $`\rho^4`$
@@ -394,11 +394,11 @@ leaving the $`\lambda`$-line positive. The other embedding is definite.
 The eigenprojection gives
 
 ```math
-\operatorname{adj}(\lambda I-M)
+\mathrm{adj}(\lambda I-M)
  =\frac{p'(\lambda)}{\rho m}\,v v^*S.
 ```
 
-Multiplying by $`\operatorname{adj} S`$ on the right and using
+Multiplying by $`\mathrm{adj}\,S`$ on the right and using
 $`\det S=s q\rho`$ shows $`m\mid p'(\lambda)`$, since $`s q`$ is a unit
 and the entries of $`v v^*`$ generate the unit ideal. Hence
 $`(m m')^2\mid\mathcal N(p'(\lambda))`$. By positivity and the table,
@@ -411,7 +411,7 @@ modulo $`\rho`$. Thus $`m\equiv\pm1`$, a nonzero square in $`\mathbb F_5`$.
 - For $`b=\varphi`$, the quotient action is $`-T^n`$ with $`n=\pm1`$.
   The image of $`v`$ in the quotient is $`(c,0)`$ with $`c\ne0`$ since
   $`\lambda=-1`$. On the quotient the adjugate of $`-I-M`$ induces
-  $`-2\operatorname{adj}(T^n-I)=2n E_{12}`$, where $`E_{12}`$ is the
+  $`-2\,\mathrm{adj}(T^n-I)=2n E_{12}`$, where $`E_{12}`$ is the
   matrix unit. But $`p'(-1)/\rho\equiv1`$, so the eigenprojection
   formula gives $`-c^2 E_{12}/m`$ using $`J`$. This would make
   $`m\equiv-c^2/(2n)`$, again a nonsquare.
@@ -463,7 +463,7 @@ the unknot.
 
 *Proof.* Folding preserves writhe. By the theorem and mirroring we have
 $`w=3`$. The half twist has trace zero in dimension two, so (1) gives
-$`\operatorname{tr}A=-t`$. Since $`\det A=-t^3`$, the characteristic
+$`\mathrm{tr}\,A=-t`$. Since $`\det A=-t^3`$, the characteristic
 polynomial in (2) is $`(X+t)(X^2+t^2)`$. Hence $`A^4=t^4 I`$. This holds
 on an arc of the unit circle and thus as a Laurent polynomial identity.
 
@@ -482,7 +482,7 @@ a power of the half twist, or $`F^k W`$ for a nonempty word $`W`$ in
 $`L,R`$. Write $`p,q`$ for the letter counts. Then $`w=6k+p-q`$.
 
 At $`t=-1`$, $`F`$ acts by $`-I`$ and $`L,R`$ by the two positive
-elementary shears. Thus $`|\operatorname{tr} B(-1)|\ge 2+pq`$. Indeed,
+elementary shears. Thus $`|\mathrm{tr}\,B(-1)|\ge 2+pq`$. Indeed,
 expanding each shear as the identity plus a matrix unit gives one for
 each mixed pair and all further terms are nonnegative.
 
@@ -506,7 +506,7 @@ word $`W`$ after applying the signature constraint.
 | 3 | 2 | 9 |
 
 For a single letter type the even $`k`$ formula adds
-$`\operatorname{sgn}(w-6k)`$ to the signature, giving the same four rows.
+$`\mathrm{sgn}(w-6k)`$ to the signature, giving the same four rows.
 In particular the fold $`L`$ is possible at writhe one, as seen from
 $`\sigma_1\sigma_2\sigma_3^{-1}`$. Periodic folds of odd writhe are
 covered by the half-twist proposition.
@@ -594,7 +594,7 @@ $`C=1+q+q^{-1}`$. The folded trace is $`(-q^3)^\kappa(1+q^m)`$.
 By (1) the required three-dimensional trace is
 
 ```math
-\operatorname{tr} A=
+\mathrm{tr}\,A=
 \begin{cases}
 C & \kappa=0,\\[2pt]
 -q^2 & \kappa=1.
@@ -630,7 +630,7 @@ Each block, apart from the first diagonal power, is of the form
 ```math
 H_j=G D(u_1) G\cdots D(u_{r_j-1})G
 =\begin{pmatrix}A_j&E_j\\F_j&B_j\end{pmatrix},\qquad
-D(u)=\operatorname{diag}(q^u,1).
+D(u)=\mathrm{diag}(q^u,1).
 ```
 
 Here $`r_j`$ counts the letters $`Y^{\pm1}`$ in the stretch, and each
@@ -716,7 +716,7 @@ $`\epsilon>0`$. There are knots of braid index exactly four for which
 $`V_K-1`$ vanishes to order at least $`r`$ at each prescribed root and
 
 ```math
-\max_{|t|=1,\ \operatorname{Re}t\ge0}|V_K(t)-1|<\epsilon.
+\max_{|t|=1,\ \mathrm{Re}\,t\ge0}|V_K(t)-1|<\epsilon.
 ```
 
 Among these knots $`|V_K(2)|`$ is unbounded. They can all be chosen with
@@ -767,7 +767,7 @@ giving
 
 ```math
 V_K-1=\frac{t(t^2+t+1)}{t+1}
-\operatorname{tr}\big((A(\gamma)-I)A(\delta)\big).
+\,\mathrm{tr}\big((A(\gamma)-I)A(\delta)\big).
 ```
 
 The extra order covers the pole at $`-1`$. On the open right semicircle
@@ -797,14 +797,14 @@ intermediate scalar $`\ell_i T^{\pm1}e_j`$ is nonzero for
 $`i,j\in\{1,3\}`$. The trace closes the product with the scalar
 $`\ell_3 A(\delta)e_1=-4/3`$ by the signs of the first and last powers.
 Thus if $`N`$ is the reduced word length in $`X,Y`$, then
-$`2^{-MN}\operatorname{tr}A(\gamma\delta)`$ tends to a nonzero limit.
+$`2^{-MN}\,\mathrm{tr}\,A(\gamma\delta)`$ tends to a nonzero limit.
 This proves the assertion about $`V_K(2)`$.
 
 Finally the *braid index* is the fewest strands needed to present the
 knot. A knot of index at most three has a three-braid presentation, by
 adding strands if needed. For its even writhe $`w`$ the analogue of (1)
-is $`V_K=x^w(t+t^{-1}+\operatorname{tr}B)`$. Here
-$`x^{-w}\operatorname{tr}B`$ is real near $`\theta=0`$ by unitarity and
+is $`V_K=x^w(t+t^{-1}+\mathrm{tr}\,B)`$. Here
+$`x^{-w}\,\mathrm{tr}\,B`$ is real near $`\theta=0`$ by unitarity and
 determinant one after scaling. Taking imaginary parts of $`x^{-2w}V_K`$
 and using $`V_K=1+O(\theta^4)`$ gives
 
@@ -831,7 +831,7 @@ For each remaining fold with matrix $`B`$ we need to understand all
 four-braid lifts satisfying the Laurent polynomial identity
 
 ```math
-g\operatorname{tr} A=t^{(1-w)/2}+t^{-(1+w)/2}-f-\operatorname{tr} B.
+g\,\mathrm{tr}\,A=t^{(1-w)/2}+t^{-(1+w)/2}-f-\mathrm{tr}\,B.
 ```
 
 Checking this at finitely many roots, even to high order, cannot by
