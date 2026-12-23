@@ -32,6 +32,7 @@ Coding agents can use these skills. For example, ask for "a snapshot of note 6".
 | [`render-note`](.agents/skills/render-note/SKILL.md) | Open a note in the browser as GitHub renders it |
 | [`pdf-note`](.agents/skills/pdf-note/SKILL.md) | Typeset a note as a PDF with LaTeX |
 | [`snapshot-note`](.agents/skills/snapshot-note/SKILL.md) | Bundle the Lean code of a note into a zip that builds on its own |
+| [`update-pages`](.agents/skills/update-pages/SKILL.md) | Update the `gh-pages` index from `README.md` |
 
 ## Tooling
 
