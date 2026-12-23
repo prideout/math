@@ -22,32 +22,3 @@ these notes using a mix of frontier AI models.
 
 \*Starred proofs lean heavily on Wu and Yang's weighted permanent theorem
 (2026) and Alon's Combinatorial Nullstellensatz (1999).
-
-## Skills
-
-Coding agents can use these skills. For example, ask for "a snapshot of note 6".
-
-| Skill | Purpose |
-| :---- | :------ |
-| [`render-note`](.agents/skills/render-note/SKILL.md) | Open a note in the browser as GitHub renders it |
-| [`pdf-note`](.agents/skills/pdf-note/SKILL.md) | Typeset a note as a PDF with LaTeX |
-| [`snapshot-note`](.agents/skills/snapshot-note/SKILL.md) | Bundle the Lean code of a note into a zip that builds on its own |
-
-## Tooling
-
-- **Figures:** Regenerate figures for a note with `uv`, e.g.
-  `uv run scripts/0001/generate_figures.py`. Note 0004 also needs Blender in
-  `/Applications`, and its animations have their own scripts,
-  `generate_animation.py` and `generate_critical_points.py`, which take ten
-  minutes or more each.
-- **Formalizations:** Build the Lean 4 library in [`lean/`](lean/) with
-  `(cd lean && lake build)`.
-- **GitHub Pages:** Preview the generated site index locally with
-  `uv run scripts/build_pages.py --serve`.
-
-## License
-
-The code in [`lean/`](lean/LICENSE), [`scripts/`](scripts/LICENSE), and
-[`.agents/`](.agents/LICENSE) is under the Apache 2.0 license, except for
-[`lean/Saxton/`](lean/Saxton/README.md), which is by Cinna Davis and under the
-MIT license. The licenses do not cover the notes or their figures.

@@ -848,32 +848,11 @@ def read_note_extras(rel_path: str | None) -> tuple[str | None, str | None]:
 
 
 def parse_readme(readme_text: str, repo_url: str, branch: str) -> tuple[str, list[NoteRow], list[str]]:
-    """Parse intro paragraph, notes table, and footnotes from README.md."""
-    top = re.split(r"^##\s+", readme_text, maxsplit=1, flags=re.MULTILINE)[0]
-    lines = top.splitlines()
-
-    table_start = None
-    for i, line in enumerate(lines):
-        if line.lstrip().startswith("|"):
-            table_start = i
-            break
-    if table_start is None:
-        sys.exit("No Markdown table found before the first ## heading in README.md.")
-
-    table_end = table_start
-    while table_end < len(lines) and lines[table_end].lstrip().startswith("|"):
-        table_end += 1
-
-    before_blocks = [
-        block.strip()
-        for block in re.split(r"\n\s*\n", "\n".join(lines[:table_start]).strip())
-        if block.strip() and not block.lstrip().startswith("#")
-    ]
-    if not before_blocks:
-        sys.exit("No introductory paragraph found before the table in README.md.")
-    intro = " ".join(line.strip() for line in before_blocks[0].splitlines())
-
-    table_lines = lines[table_start:table_end]
+    """Parse README.md, which is an intro paragraph, the notes table, and any footnotes."""
+    blocks = [block.splitlines() for block in re.split(r"\n\s*\n", readme_text.strip())]
+    if len(blocks) < 2 or not blocks[1][0].startswith("|"):
+        sys.exit("README.md should start with an introductory paragraph and then the notes table.")
+    intro, table_lines, *footnotes = blocks
     if len(table_lines) < 3:
         sys.exit("Notes table in README.md has no data rows.")
     rows: list[NoteRow] = []
@@ -897,14 +876,7 @@ def parse_readme(readme_text: str, repo_url: str, branch: str) -> tuple[str, lis
             )
         )
 
-    after_text = "\n".join(lines[table_end:]).strip()
-    footnotes = [
-        " ".join(line.strip() for line in block.splitlines())
-        for block in re.split(r"\n\s*\n", after_text)
-        if block.strip()
-    ]
-
-    return intro, rows, footnotes
+    return " ".join(intro), rows, [" ".join(footnote) for footnote in footnotes]
 
 
 def build_json_ld(rows: list[NoteRow], site_url: str, repo_url: str, branch: str) -> str:
