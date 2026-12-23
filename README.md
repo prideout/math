@@ -32,7 +32,6 @@ Coding agents can use these skills. For example, ask for "a snapshot of note 6".
 | [`render-note`](.agents/skills/render-note/SKILL.md) | Open a note in the browser as GitHub renders it |
 | [`pdf-note`](.agents/skills/pdf-note/SKILL.md) | Typeset a note as a PDF with LaTeX |
 | [`snapshot-note`](.agents/skills/snapshot-note/SKILL.md) | Bundle the Lean code of a note into a zip that builds on its own |
-| [`update-pages`](.agents/skills/update-pages/SKILL.md) | Update the `gh-pages` index from `README.md` |
 
 ## Tooling
 
@@ -43,6 +42,8 @@ Coding agents can use these skills. For example, ask for "a snapshot of note 6".
   minutes or more each.
 - **Formalizations:** Build the Lean 4 library in [`lean/`](lean/) with
   `(cd lean && lake build)`.
+- **GitHub Pages:** Preview the generated site index locally with
+  `uv run scripts/build_pages.py --serve`.
 
 ## License
 

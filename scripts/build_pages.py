@@ -3,9 +3,9 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Update the gh-pages orphan branch's index.html from README.md.
+"""Build or preview the GitHub Pages index from README.md.
 
-Usage: update_pages.py [--write PATH] [--serve] [--port PORT] [--push]
+Usage: build_pages.py [--out DIR] [--serve] [--port PORT]
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 import html
 import http.server
-import mimetypes
+import os
 import re
 import subprocess
 import sys
@@ -22,9 +22,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import quote
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
 README_PATH = ROOT / "README.md"
-BRANCH = "gh-pages"
+DEFAULT_OUT = ROOT / "build" / "pages"
 DEFAULT_REPO = "https://github.com/prideout/math"
 
 
@@ -331,25 +331,20 @@ PAGE_TEMPLATE = """\
 """
 
 
-def git(*args: str, input_bytes: bytes | None = None, check: bool = True) -> subprocess.CompletedProcess[bytes]:
-    result = subprocess.run(
-        ["git", "-C", str(ROOT), *args],
-        input=input_bytes,
-        capture_output=True,
-    )
-    if check and result.returncode != 0:
-        err = (result.stderr or result.stdout).decode("utf-8", errors="replace").strip()
-        sys.exit(f"git {' '.join(args)} failed:\n{err}")
-    return result
-
-
 def github_repo() -> str:
     """The HTTPS URL of this repository on GitHub."""
-    result = git("remote", "get-url", "origin", check=False)
+    if env_repo := os.environ.get("GITHUB_REPOSITORY"):
+        server = os.environ.get("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
+        return f"{server}/{env_repo}"
+    result = subprocess.run(
+        ["git", "-C", str(ROOT), "remote", "get-url", "origin"],
+        capture_output=True,
+        text=True,
+    )
     if result.returncode == 0:
         remote = re.fullmatch(
             r"(?:git@github\.com:|ssh://git@github\.com/|https://github\.com/)(.+?)(?:\.git)?/?",
-            result.stdout.decode().strip(),
+            result.stdout.strip(),
         )
         if remote:
             return f"https://github.com/{remote[1]}"
@@ -357,10 +352,16 @@ def github_repo() -> str:
 
 
 def default_branch() -> str:
-    """The default branch name from origin/HEAD, falling back to main."""
-    result = git("symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD", check=False)
+    """The branch name for blob links, defaulting to main."""
+    if env_branch := os.environ.get("GITHUB_REF_NAME"):
+        return env_branch
+    result = subprocess.run(
+        ["git", "-C", str(ROOT), "symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD"],
+        capture_output=True,
+        text=True,
+    )
     if result.returncode == 0:
-        ref = result.stdout.decode().strip()
+        ref = result.stdout.strip()
         if ref.startswith("origin/"):
             return ref.removeprefix("origin/")
     return "main"
@@ -429,13 +430,11 @@ def split_table_row(line: str) -> list[str]:
 
 def parse_note_cell(cell: str, repo_url: str, branch: str) -> tuple[str, str]:
     """Extract (title, href) from a README Note cell."""
-    # Expected README format: **Title** [[md]](notes/0001/foo.md)
     m = re.search(r"\*\*(.+?)\*\*\s*(?:\[\[md\]\]|\[md\])\(([^)\s]+)\)", cell)
     if m:
         title = smart_quotes(unescape_markdown(m.group(1).strip()))
         return title, resolve_href(m.group(2).strip(), repo_url, branch)
 
-    # Fallback: [Title](notes/0001/foo.md) or **[Title](...)**
     m = re.search(r"\[([^\]]+)\]\(([^)\s]+)\)", cell)
     if m:
         title = smart_quotes(unescape_markdown(m.group(1).strip()))
@@ -446,11 +445,9 @@ def parse_note_cell(cell: str, repo_url: str, branch: str) -> tuple[str, str]:
 
 def parse_readme(readme_text: str, repo_url: str, branch: str) -> tuple[str, list[NoteRow], list[str]]:
     """Parse intro paragraph, notes table, and footnotes from README.md."""
-    # Stop at the first ## heading (e.g. ## Skills).
     top = re.split(r"^##\s+", readme_text, maxsplit=1, flags=re.MULTILINE)[0]
     lines = top.splitlines()
 
-    # Locate the pipe table.
     table_start = None
     for i, line in enumerate(lines):
         if line.lstrip().startswith("|"):
@@ -463,7 +460,6 @@ def parse_readme(readme_text: str, repo_url: str, branch: str) -> tuple[str, lis
     while table_end < len(lines) and lines[table_end].lstrip().startswith("|"):
         table_end += 1
 
-    # Opening paragraph: first non-empty, non-heading block before the table.
     before_blocks = [
         block.strip()
         for block in re.split(r"\n\s*\n", "\n".join(lines[:table_start]).strip())
@@ -473,7 +469,6 @@ def parse_readme(readme_text: str, repo_url: str, branch: str) -> tuple[str, lis
         sys.exit("No introductory paragraph found before the table in README.md.")
     intro = " ".join(line.strip() for line in before_blocks[0].splitlines())
 
-    # Table rows (skip header + alignment separator).
     table_lines = lines[table_start:table_end]
     if len(table_lines) < 3:
         sys.exit("Notes table in README.md has no data rows.")
@@ -487,7 +482,6 @@ def parse_readme(readme_text: str, repo_url: str, branch: str) -> tuple[str, lis
         status = smart_quotes(unescape_markdown(cells[2]))
         rows.append(NoteRow(number=number, title=title, href=href, status=status))
 
-    # Optional footnotes after the table, before the first ## heading.
     after_text = "\n".join(lines[table_end:]).strip()
     footnotes = [
         " ".join(line.strip() for line in block.splitlines())
@@ -533,91 +527,41 @@ def build_html(readme_text: str, repo_url: str, branch: str) -> tuple[str, int]:
     return page, len(rows)
 
 
-def update_branch(index_html: str) -> tuple[bool, str]:
-    """Commit .nojekyll and index.html onto the gh-pages orphan branch.
+def serve_live(port: int, repo_url: str, branch: str) -> None:
+    """Serve the generated index.html live from README.md on every request."""
 
-    Returns (changed, commit_sha).
-    """
-    index_bytes = index_html.encode("utf-8")
-    parent_res = git("rev-parse", "--verify", "--quiet", f"refs/heads/{BRANCH}", check=False)
-    parent_sha = parent_res.stdout.decode().strip() if parent_res.returncode == 0 else None
-
-    if parent_sha:
-        desired_index = git("hash-object", "--stdin", input_bytes=index_bytes).stdout.decode().strip()
-        desired_nojekyll = git("hash-object", "--stdin", input_bytes=b"").stdout.decode().strip()
-        tree_entries = git("ls-tree", parent_sha).stdout.decode().splitlines()
-        if tree_entries == [
-            f"100644 blob {desired_nojekyll}\t.nojekyll",
-            f"100644 blob {desired_index}\tindex.html",
-        ]:
-            return False, parent_sha
-
-    nojekyll_blob = git("hash-object", "-w", "--stdin", input_bytes=b"").stdout.decode().strip()
-    index_blob = git("hash-object", "-w", "--stdin", input_bytes=index_bytes).stdout.decode().strip()
-    tree_spec = (
-        f"100644 blob {nojekyll_blob}\t.nojekyll\n"
-        f"100644 blob {index_blob}\tindex.html\n"
-    ).encode("utf-8")
-    tree_sha = git("mktree", input_bytes=tree_spec).stdout.decode().strip()
-
-    if parent_sha:
-        commit_sha = git(
-            "commit-tree", tree_sha, "-p", parent_sha, "-m", "Update GitHub Pages index from README"
-        ).stdout.decode().strip()
-    else:
-        commit_sha = git(
-            "commit-tree", tree_sha, "-m", "Add GitHub Pages index"
-        ).stdout.decode().strip()
-
-    git("update-ref", f"refs/heads/{BRANCH}", commit_sha)
-    return True, commit_sha
-
-
-def serve_branch(port: int) -> None:
-    """Serve files directly from the gh-pages branch over HTTP."""
-
-    class GitBranchHandler(http.server.BaseHTTPRequestHandler):
-        def _resolve(self) -> tuple[bytes, str] | None:
-            parsed = urllib.parse.urlsplit(self.path)
-            rel_path = parsed.path.lstrip("/")
-            if not rel_path or rel_path.endswith("/"):
-                rel_path += "index.html"
-            proc = git("show", f"{BRANCH}:{rel_path}", check=False)
-            if proc.returncode != 0:
-                self.send_error(404, f"Not found in {BRANCH}: {rel_path}")
+    class LivePagesHandler(http.server.BaseHTTPRequestHandler):
+        def _render(self) -> bytes | None:
+            path = urllib.parse.urlsplit(self.path).path
+            if path not in ("/", "/index.html"):
+                self.send_error(404)
                 return None
-            content_type, _ = mimetypes.guess_type(rel_path)
-            if content_type is None:
-                content_type = "application/octet-stream"
-            if content_type.startswith("text/"):
-                content_type += "; charset=utf-8"
-            return proc.stdout, content_type
+            page, _ = build_html(README_PATH.read_text(encoding="utf-8"), repo_url, branch)
+            return page.encode("utf-8")
 
         def do_HEAD(self) -> None:
-            resolved = self._resolve()
-            if resolved is None:
+            data = self._render()
+            if data is None:
                 return
-            data, content_type = resolved
             self.send_response(200)
-            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
 
         def do_GET(self) -> None:
-            resolved = self._resolve()
-            if resolved is None:
+            data = self._render()
+            if data is None:
                 return
-            data, content_type = resolved
             self.send_response(200)
-            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(data)
 
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", port), GitBranchHandler)
-    print(f"Serving branch '{BRANCH}' at http://127.0.0.1:{port}/", flush=True)
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", port), LivePagesHandler)
+    print(f"Serving live preview of README.md at http://127.0.0.1:{port}/", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
@@ -625,16 +569,16 @@ def serve_branch(port: int) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Update the gh-pages branch from README.md.")
+    parser = argparse.ArgumentParser(description="Build or preview the GitHub Pages index from README.md.")
     parser.add_argument(
-        "--write",
+        "--out",
         type=Path,
-        metavar="PATH",
-        help="Write the generated HTML to PATH instead of updating gh-pages.",
+        default=DEFAULT_OUT,
+        metavar="DIR",
+        help=f"Output directory for index.html and .nojekyll (default: {DEFAULT_OUT.relative_to(ROOT)}).",
     )
-    parser.add_argument("--serve", action="store_true", help="Serve gh-pages locally after updating.")
+    parser.add_argument("--serve", action="store_true", help="Serve a live preview directly from README.md.")
     parser.add_argument("--port", type=int, default=8000, help="Port for --serve (default: 8000).")
-    parser.add_argument("--push", action="store_true", help="Push gh-pages to origin after updating.")
     args = parser.parse_args()
 
     if not README_PATH.is_file():
@@ -642,26 +586,16 @@ def main() -> None:
 
     repo_url = github_repo()
     branch = default_branch()
-    page, count = build_html(README_PATH.read_text(encoding="utf-8"), repo_url, branch)
-
-    if args.write:
-        args.write.parent.mkdir(parents=True, exist_ok=True)
-        args.write.write_text(page, encoding="utf-8")
-        print(f"Wrote {args.write} ({count} notes).")
-        return
-
-    changed, sha = update_branch(page)
-    if changed:
-        print(f"Updated {BRANCH} ({count} notes) at {sha[:7]}.")
-    else:
-        print(f"{BRANCH} is already up to date ({count} notes, {sha[:7]}).")
-
-    if args.push:
-        git("push", "origin", BRANCH)
-        print(f"Pushed {BRANCH} to origin.")
 
     if args.serve:
-        serve_branch(args.port)
+        serve_live(args.port, repo_url, branch)
+        return
+
+    page, count = build_html(README_PATH.read_text(encoding="utf-8"), repo_url, branch)
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "index.html").write_text(page, encoding="utf-8")
+    (args.out / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"Built {args.out / 'index.html'} ({count} notes).")
 
 
 if __name__ == "__main__":
