@@ -910,6 +910,46 @@ On a connected graph with $`n`$ vertices and $`m`$ edges we have only
 $`n+m`$ variables. The bound already fails on the full product when
 $`m\ge n+2`$.
 
+### Where the full problem stands
+
+The arbitrary-list case is still open here. With the smaller choices
+absorbed into offsets, we have one positive increment per vertex and
+per edge. A solution must work for **every** choice of these increments
+and offsets. The following bounds apply to a smallest counterexample.
+
+- It is connected, has at least twelve vertices and has a vertex of
+  degree at least five, by [Theorem 53][eleven] and [Theorem 17][four].
+  Its 3-core has a component on at least eleven vertices.
+- It is neither [bipartite][bipartite] nor
+  [complete multipartite][multipartite]. Some disjoint sets $`A,B`$
+  satisfy $`e(A,B)>e(A)+e(B)+|A|+|B|`$, by [Theorem 6][cuts].
+
+Two questions would each settle the full problem.
+
+1. **Can we add one vertex by a decreasing sequence?** In
+   [Theorem 65][ordered-sequence] we can solve the old graph separately
+   after each change of offset by minimality. The missing step is to
+   choose those solutions together so the old contributions never
+   increase at the neighbors and we can raise the next edge at a
+   neighbor with largest current total among the remaining ones.
+   The proof only needs a weaker ordering at two specific values.
+2. **Can we lift a coefficient through one vertex deletion?** The
+   [inclusion after Theorem 31](#a-question-about-deleting-one-vertex)
+   would preserve a rooted forest certificate at every step. A
+   different sufficient condition is [equation (28)][connected-unused]
+   on every connected graph. It passes through nine vertices. The
+   extra connectedness makes this a stronger demand than finding a
+   squarefree coefficient. Failure of either test would still leave
+   the original conjecture open.
+
+The common-gap results and [Theorems 70][match-cut] and
+[71][connected-unused] allow more variation in particular lists.
+There is no reduction here from arbitrary increments to those cases.
+One intermediate target with unrestricted lists is all 3-degenerate
+graphs. The [path question][paths] addresses this for graphs of
+minimum degree three with no cut vertex. Another approach uses
+[squares in characteristic two](#a-question-about-squares).
+
 ## One fixed label for a common gap
 
 **Theorem 66.** Suppose all vertex and edge lists have a common gap
@@ -1660,6 +1700,39 @@ The largest offer is 3. If we take it at vertex 3, raising the edge
 to 0, the remaining pair gets stuck at 2. Instead finish vertex 1
 at 3 by raising only its vertex label. Now finish vertex 0 at 2
 and vertex 3 at 1.
+
+### Maximizing the final totals can still leave a tie
+
+Consider a direct extension of the [spare edge rule][bipartite].
+Require that on every high edge one endpoint strictly beats the
+other and has its vertex label high. Require also that each vertex
+with high label beats some neighbor on a low edge. Maximize the
+list of **all** totals sorted in nonincreasing order.
+
+On the same $`K_4`$ this maximum is $`(4,3,3,0)`$. Indeed, raise the
+three vertex labels with initial total one and the two edges from
+one of those vertices to the other two. The remaining vertex is a
+spare neighbor for all three.
+
+To see optimality, a high vertex has at most two high edges. A
+vertex with low label cannot attain the maximum on a high edge.
+Thus four is the largest possible total, and attaining it needs
+two high edges and a lower neighbor on the third. Two vertices
+at four could use neither kind of edge between them.
+
+With one four, consider two threes. The vertex starting at zero
+cannot be one of them. It would need two high edges and a spare,
+or three high edges, and the edge to the other three can serve
+none of these purposes. The two threes must both have high vertex
+labels, since only one neighbor can beat them and they need two
+increments apiece. Their spare edges must go to the vertex starting
+at zero. Their high edges therefore both go to the four. This
+leaves no high edge at the last vertex, which also has no lower
+neighbor. Its total is zero.
+
+The proper solution above gives $`(4,3,2,1)`$ and meets both rules.
+So even perfect optimization of this objective can exclude all
+proper solutions.
 
 ## Moving a missing total
 
@@ -6041,6 +6114,60 @@ and $`2N-2`$ is even. In the sum only the monomial with every
 other exponent two can contribute, by summing powers in the field
 and using the total degree.
 
+### A question about squares
+
+Here is a way to use several coefficients together. Work over
+$`\mathbb F_2`$ modulo $`z_i^4`$ at every vertex. Let $`W_k(G)`$
+consist of the homogeneous multilinear polynomials $`p`$ of degree
+$`k`$ such that
+
+```math
+p(z_1^2,\ldots,z_n^2)\in
+\operatorname{span}\left\{
+  \prod_{ij\in F}(z_i+z_j): F\subseteq E(G),\ |F|=2k
+\right\}.
+```
+
+**Question.** Is $`p\mapsto p(q)`$ injective on $`W_k(G)`$ for
+every 3-degenerate graph? Here $`q_i`$ is the sum of all pairs of
+distinct incident edge variables, modulo their squares as above.
+
+An affirmative answer suffices for every such graph. Its graph
+polynomial survives modulo fourth powers, since a degeneracy order
+gives a leading monomial with all exponents at most three and
+coefficient one modulo two. Choose a surviving monomial with as
+many odd exponents as possible and let $`U`$ be their positions.
+Differentiate $`D_G`$ once at each position in $`U`$. This operation
+is well defined since fourth powers have derivative zero.
+
+Only monomials odd throughout $`U`$ survive, and none can be odd
+elsewhere. Thus the result is a nonzero $`p(z_1^2,\ldots,z_n^2)`$.
+The product rule puts $`p`$ in $`W_k(G)`$ for $`2k=m-|U|`$.
+The [test at those odd positions](#an-arbitrary-set-of-odd-positions)
+is exactly $`p(q)\ne0`$.
+
+There is a restriction on a possible kernel. For $`k\ge1`$ write
+$`p=p_0+z_v p_1`$ at a vertex of degree two or three, and let
+$`H=G-v`$. Then $`p_1\in W_{k-1}(H)`$. Indeed, collect all terms
+of the spanning expression using three edges at $`v`$. They have
+the same three incident factors, and the coefficient of $`z_v^3`$
+vanishes. Thus this whole group drops out. Extracting $`z_v^2`$
+now just removes two incident factors.
+
+Use $`q_i`$ and $`\ell_i=\sum_{e\ni i}x_e`$ on $`H`$. If $`p`$
+evaluates to zero on $`G`$, then for every pair of distinct
+neighbors $`a,b`$ of $`v`$,
+
+```math
+p_1(q)=\ell_a\ell_b\,(\partial_a\partial_b p_0)(q).
+```
+
+Indeed the new variable $`x_{vi}`$ adds $`x_{vi}\ell_i`$ to
+$`q_i`$. Compare the coefficient of $`x_{va}x_{vb}`$, using
+no other new variables. In particular every $`\ell_a`$ at a
+neighbor annihilates $`p_1(q)`$. The difficulty is to rule out a
+nonzero value satisfying all these identities.
+
 ## Induced trees in 4-regular graphs
 
 **Theorem 15.** If a 4-regular graph admits a partition into two
@@ -7770,9 +7897,8 @@ Require
 
 **Question.** Does every connected simple graph admit (28)?
 Either form gives List 1-2 on $`J`$ for arbitrary lists, by
-the [squarefree coefficient argument][cuts]. The stronger requirement
-of connectedness
-will help when using $`J`$ inside another graph.
+the [squarefree coefficient argument][cuts]. Connectedness will
+help when using $`J`$ inside another graph.
 
 **Theorem 71.** Let $`G`$ be connected, with odd edge gaps and even
 vertex gaps in a common unit. Suppose we can attain a partition
