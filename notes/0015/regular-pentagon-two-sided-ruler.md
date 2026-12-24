@@ -86,67 +86,75 @@ having $`AB`$ as one diagonal.
 ## Step-by-step construction
 
 The following ten steps construct a regular pentagon $`JKLMN`$ from a blank
-plane. Vertex labels are introduced solely to name the intersection points used
-in subsequent steps.
+plane. Vertex labels are introduced solely to name intersection points used in
+later steps. In the figures below, **solid blue** lines (with arrowheads on
+rays that must be extended) are kept for later alignments, intersections, or
+pentagon sides, while **dashed red** marks serve only to locate an intersection
+point and are never aligned to again.
 
 ![Steps 1 to 5 of the regular pentagon construction](figure2.svg)
 
-*Figure 2. Steps 1–5: forming the rhombus $`PQRS`$ and locating $`X`$, $`Y`$,
-and $`Z`$.*
+*Figure 2. Steps 1–5: kept diagonals and baseline ray in blue; point-locating
+marks for $`X`$ and $`Z`$ in dashed red.*
 
 1. **Draw a rhombus anywhere.** Draw two pairs of ruler-width parallel lines
    crossing at an angle to enclose a rhombus, and label its vertices
    $`P, Q, R, S`$ in cyclic order ([Figure 2(a)](figure2.svg)).
-2. **Draw both diagonals of the rhombus.** Draw the line through $`P`$ and
-   $`R`$ and the line through $`Q`$ and $`S`$, extending both lines past the
-   vertices ([Figure 2(a)](figure2.svg)). Because $`PQRS`$ is a rhombus, the
-   diagonals $`PR`$ and $`QS`$ meet at a right angle.
-3. **Side-align $`QS`$ to locate $`X`$.** Side-align the diagonal $`QS`$ with
-   the ruler on the $`R`$ side and draw along the opposite edge. Only a short
-   segment is needed—just enough to cross the diagonal $`PR`$. Call this
-   intersection $`X`$ ([Figure 2(b)](figure2.svg)).
-4. **Side-align $`PR`$ to locate $`Y`$.** Side-align the diagonal $`PR`$ with
-   the ruler on the $`S`$ side and draw along the opposite edge. Make this line
-   long on the side of $`QS`$ opposite $`X`$ (it will carry the points $`Z`$
-   and $`J`$ below). Call $`Y`$ the point where this line meets $`QS`$
-   ([Figure 2(c)](figure2.svg)).
-5. **Side-align $`QS`$ on the opposite side to locate $`Z`$.** Side-align $`QS`$
-   on the $`P`$ side (opposite Step 3) and draw along the opposite edge just
-   enough to cross the line through $`Y`$ from Step 4. Call this intersection
-   $`Z`$ ([Figure 2(d)](figure2.svg)).
+2. **Draw both diagonals as alignment lines.** Draw the lines through $`P, R`$
+   and through $`Q, S`$, extending both past the vertices
+   ([Figure 2(a)](figure2.svg)). Because $`PQRS`$ is a rhombus, $`PR`$ and
+   $`QS`$ meet at a right angle; both lines are side-aligned and intersected in
+   Steps 3–5.
+3. **Side-align $`QS`$ to mark $`X`$.** Side-align the diagonal $`QS`$ with the
+   ruler on the $`R`$ side and make a short mark along the opposite edge just
+   enough to cross $`PR`$. Call this intersection $`X`$
+   ([Figure 2(b)](figure2.svg)). This mark only locates $`X`$ and is not used
+   again.
+4. **Side-align $`PR`$ to locate $`Y`$ and draw a long ray.** Side-align the
+   diagonal $`PR`$ with the ruler on the $`S`$ side and draw a long line along
+   the opposite edge, extending well past $`QS`$ on the side opposite $`X`$.
+   Call $`Y`$ the point where it meets $`QS`$ ([Figure 2(c)](figure2.svg)).
+   Unlike Step 3, this ray is kept: it carries the points $`Z`$ and $`J`$ in
+   Steps 5 and 6.
+5. **Side-align $`QS`$ on the opposite side to mark $`Z`$.** Side-align $`QS`$
+   on the $`P`$ side (opposite Step 3) and make a short mark along the opposite
+   edge just enough to cross the ray from Step 4. Call this intersection $`Z`$
+   ([Figure 2(d)](figure2.svg)). This mark only locates $`Z`$.
 
 ![Steps 6 and 7 of the regular pentagon construction](figure3.svg)
 
-*Figure 3. Steps 6–7: locating $`J`$ and cross-aligning $`Y`$ and $`J`$ to form
-rhombus $`YLJM`$.*
+*Figure 3. Steps 6–7: marking $`J`$ in dashed red, then cross-aligning $`Y`$
+and $`J`$ to locate $`L, M`$ and extend rays $`YL, YM`$ in solid blue.*
 
-6. **Side-align $`X`$ and $`Z`$ to locate $`J`$.** Side-align the points $`X`$
+6. **Side-align $`X`$ and $`Z`$ to mark $`J`$.** Side-align the points $`X`$
    and $`Z`$ so that the ruler lies on the side of the line $`XZ`$ opposite
-   $`Y`$, and draw along the opposite edge just enough to meet the long line
-   $`YZ`$ drawn in Step 4. Call this intersection $`J`$
-   ([Figure 3(a)](figure3.svg)). The line connecting $`X`$ and $`Z`$ does not
-   need to be drawn; placing both points on one edge of the ruler suffices.
-7. **Cross-align $`Y`$ and $`J`$ in both directions.** Cross-align $`Y`$ and
-   $`J`$ in one direction and draw along both edges of the ruler; then
-   cross-align $`Y`$ and $`J`$ in the other direction and draw along both edges
-   again ([Figure 3(b)](figure3.svg)). The four new lines form a rhombus with
-   $`YJ`$ as one diagonal; call its other two vertices $`L`$ and $`M`$. Extend
-   the two lines $`YL`$ and $`YM`$ well past $`L`$ and $`M`$ so that they will
-   intersect the line drawn in Step 9.
+   $`Y`$, and make a short mark along the opposite edge just enough to meet the
+   ray $`YZ`$ from Step 4. Call this intersection $`J`$
+   ([Figure 3(a)](figure3.svg)). The line $`XZ`$ need not be drawn, and the
+   mark at $`J`$ serves only to locate $`J`$.
+7. **Cross-align $`Y`$ and $`J`$ both ways to locate $`L, M`$ and extend rays
+   $`YL, YM`$.** Cross-align $`Y`$ and $`J`$ in one direction and draw along
+   both edges; then cross-align $`Y`$ and $`J`$ in the other direction and draw
+   along both edges again ([Figure 3(b)](figure3.svg)). The four lines enclose
+   a rhombus with diagonal $`YJ`$ and other vertices $`L`$ and $`M`$. The two
+   lines through $`J`$ only locate $`L`$ and $`M`$, whereas the two rays
+   $`YL`$ and $`YM`$ must be extended well past $`L`$ and $`M`$—they are
+   intersected in Step 9 to locate $`K`$ and $`N`$ and carry the pentagon sides
+   $`KL`$ and $`MN`$.
 
 ![Steps 8 to 10 of the regular pentagon construction](figure4.svg)
 
-*Figure 4. Steps 8–10: drawing $`LM`$, locating $`K`$ and $`N`$, and completing
-$`JKLMN`$.*
+*Figure 4. Steps 8–10: drawing the kept alignment side $`LM`$, marking $`K`$
+and $`N`$, and completing $`JKLMN`$.*
 
 8. **Draw the line through $`L`$ and $`M`$.** Join $`L`$ and $`M`$ with a
-   straight line ([Figure 4(a)](figure4.svg)). The segment $`LM`$ forms one
-   side of the regular pentagon.
-9. **Side-align $`LM`$ to locate $`K`$ and $`N`$.** Side-align the line $`LM`$
-   so that the ruler lies on the same side of $`LM`$ as $`J`$, and draw along
-   the opposite edge of the ruler ([Figure 4(a)](figure4.svg)). Call $`K`$ the
-   point where this line meets the extended line $`YL`$, and call $`N`$ the
-   point where it meets the extended line $`YM`$.
+   straight line ([Figure 4(a)](figure4.svg)). This kept line serves both as a
+   side of the pentagon and as the alignment line for Step 9.
+9. **Side-align $`LM`$ to mark $`K`$ and $`N`$.** Side-align the line $`LM`$ so
+   that the ruler lies on the same side of $`LM`$ as $`J`$, and draw along the
+   opposite edge just enough to cross both extended rays from Step 7
+   ([Figure 4(a)](figure4.svg)). Call $`K`$ the intersection with $`YL`$ and
+   $`N`$ the intersection with $`YM`$. This line only locates $`K`$ and $`N`$.
 10. **Draw the lines $`JK`$ and $`JN`$.** Join $`J`$ to $`K`$ and $`J`$ to
     $`N`$ ([Figure 4(b)](figure4.svg)). Together with the segments $`KL`$,
     $`LM`$, and $`MN`$ already drawn in Steps 7 and 8, the five vertices

@@ -41,7 +41,8 @@
 <line x1="312.5" y1="194.8" x2="811.8" y2="194.8" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
 <line x1="455.3" y1="118.0" x2="630.6" y2="118.0" stroke="#A67C37" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="3,3"/>
 <line x1="543.0" y1="214.0" x2="543.0" y2="22.0" stroke="#57606A" stroke-width="1.50" stroke-linecap="round"/>
-<line x1="500.7" y1="194.8" x2="685.1" y2="194.8" stroke="#316DCA" stroke-width="2.30" stroke-linecap="round"/>
+<line x1="500.7" y1="194.8" x2="681.2" y2="194.8" stroke="#316DCA" stroke-width="2.30" stroke-linecap="round"/>
+<path d="M 673.7,198.7 L 681.2,194.8 L 673.7,190.9" fill="none" stroke="#316DCA" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="630.6" cy="118.0" r="3.0" fill="#24292F"/>
 <text x="634.6" y="108.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
 <text x="634.6" y="108.0" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
@@ -52,7 +53,7 @@
 <text x="531.0" y="209.8" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">E</text>
 <text x="531.0" y="209.8" fill="#316DCA" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">E</text>
 </g>
-<text x="566.0" y="244.0" fill="#24292F" font-size="12.5" font-weight="600" text-anchor="middle">(b) Step 3: Side-align Q and S to locate E</text>
+<text x="566.0" y="244.0" fill="#24292F" font-size="12" font-weight="600" text-anchor="middle">(b) Step 3: Side-align Q, S (locate E + bottom ray)</text>
 <rect x="16.0" y="262.0" width="356.0" height="212.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
 <g clip-path="url(#f2c)">
 <line x1="57.0" y1="380.8" x2="202.0" y2="310.1" stroke="#C6CFD8" stroke-width="1.05" stroke-linecap="round"/>
@@ -65,7 +66,8 @@
 <line x1="83.3" y1="368.0" x2="258.6" y2="368.0" stroke="#A67C37" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="3,3"/>
 <line x1="171.0" y1="464.0" x2="171.0" y2="272.0" stroke="#57606A" stroke-width="1.50" stroke-linecap="round"/>
 <line x1="128.7" y1="444.8" x2="313.1" y2="444.8" stroke="#57606A" stroke-width="1.60" stroke-linecap="round"/>
-<line x1="128.7" y1="291.2" x2="313.1" y2="291.2" stroke="#316DCA" stroke-width="2.30" stroke-linecap="round"/>
+<line x1="128.7" y1="291.2" x2="309.2" y2="291.2" stroke="#316DCA" stroke-width="2.30" stroke-linecap="round"/>
+<path d="M 301.7,295.1 L 309.2,291.2 L 301.7,287.3" fill="none" stroke="#316DCA" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="258.6" cy="368.0" r="3.0" fill="#24292F"/>
 <text x="262.6" y="383.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
 <text x="262.6" y="383.0" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
@@ -79,7 +81,7 @@
 <text x="159.0" y="283.2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">A</text>
 <text x="159.0" y="283.2" fill="#316DCA" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">A</text>
 </g>
-<text x="194.0" y="494.0" fill="#24292F" font-size="12.5" font-weight="600" text-anchor="middle">(c) Step 4: Side-align Q and S to locate A</text>
+<text x="194.0" y="494.0" fill="#24292F" font-size="12" font-weight="600" text-anchor="middle">(c) Step 4: Side-align Q, S (locate A + top ray)</text>
 <rect x="388.0" y="262.0" width="356.0" height="212.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
 <g clip-path="url(#f2d)">
 <line x1="429.0" y1="380.8" x2="574.0" y2="310.1" stroke="#DCE2E8" stroke-width="0.95" stroke-linecap="round"/>
@@ -112,5 +114,5 @@
 <text x="645.7" y="458.8" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">D</text>
 <text x="645.7" y="458.8" fill="#316DCA" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">D</text>
 </g>
-<text x="566.0" y="494.0" fill="#24292F" font-size="12.5" font-weight="600" text-anchor="middle">(d) Step 5: Cross-align A and E both ways</text>
+<text x="566.0" y="494.0" fill="#24292F" font-size="12" font-weight="600" text-anchor="middle">(d) Step 5: Cross-align A, E (locate F, B, D + diagonals)</text>
 </svg>

@@ -87,53 +87,63 @@ having $`AB`$ as one diagonal.
 ## Step-by-step construction
 
 The following seven steps construct a regular hexagon $`ABCDEF`$ from a blank
-plane. Vertex labels are introduced solely to name the intersection points used
-in subsequent steps.
+plane. Vertex labels are introduced solely to name intersection points used in
+later steps. Every solid blue line drawn in Steps 2–7 is kept—either as a
+hexagon side or as an alignment or intersection line for a subsequent step.
 
 ![Steps 1 to 5 of the regular hexagon construction](figure2.svg)
 
-*Figure 2. Steps 1–5: forming the rhombus $`PQRS`$, locating $`E`$ and $`A`$,
-and cross-aligning $`A`$ and $`E`$ both ways.*
+*Figure 2. Steps 1–5: forming $`PQRS`$, drawing the top and bottom rays through
+$`E`$ and $`A`$, and cross-aligning $`A, E`$ to produce $`F, B, D`$ and the
+alignment diagonals $`AD, EB`$.*
 
 1. **Draw a rhombus anywhere.** Draw two pairs of ruler-width parallel lines
    crossing at an angle to enclose a rhombus, and label its vertices
    $`P, Q, R, S`$ in cyclic order ([Figure 2(a)](figure2.svg)).
-2. **Draw one diagonal of the rhombus.** Draw the line through $`P`$ and $`R`$,
+2. **Draw one diagonal as a baseline.** Draw the line through $`P`$ and $`R`$,
    extending well past both vertices ([Figure 2(a)](figure2.svg)). The other
-   diagonal $`QS`$ does not need to be drawn; because $`PQRS`$ is a rhombus,
-   the line through $`Q`$ and $`S`$ is perpendicular to $`PR`$.
-3. **Side-align $`Q`$ and $`S`$ on one side to locate $`E`$.** Side-align the
-   points $`Q`$ and $`S`$ with the ruler on the $`R`$ side and draw a long line
-   along the opposite edge, extending well past $`PR`$ on the $`Q`$ side. Call
-   $`E`$ the point where this line meets $`PR`$ ([Figure 2(b)](figure2.svg)).
-4. **Side-align $`Q`$ and $`S`$ on the other side to locate $`A`$.** Side-align
-   $`Q`$ and $`S`$ with the ruler on the $`P`$ side and draw a long line along
-   the opposite edge, again extending well past $`PR`$ on the $`Q`$ side. Call
-   $`A`$ the point where this line meets $`PR`$ ([Figure 2(c)](figure2.svg)).
-5. **Cross-align $`A`$ and $`E`$ in both directions.** Cross-align $`A`$ and
-   $`E`$ in one direction and draw along both edges of the ruler; then
-   cross-align $`A`$ and $`E`$ in the other direction and draw along both edges
-   again ([Figure 2(d)](figure2.svg)). On the $`S`$ side of $`PR`$, the two
-   lines through $`A`$ and $`E`$ meet at a point $`F`$. On the $`Q`$ side of
-   $`PR`$, the line through $`E`$ meets the line from Step 4 at $`B`$, and the
-   line through $`A`$ meets the line from Step 3 at $`D`$.
+   diagonal $`QS`$ need not be drawn; because $`PQRS`$ is a rhombus, the line
+   through $`Q`$ and $`S`$ is perpendicular to $`PR`$. The line $`PR`$ is
+   intersected in Steps 3 and 4.
+3. **Side-align $`Q`$ and $`S`$ to locate $`E`$ and draw the bottom ray.**
+   Side-align $`Q`$ and $`S`$ with the ruler on the $`R`$ side and draw a long
+   ray along the opposite edge, extending well past $`PR`$ on the $`Q`$ side.
+   Call $`E`$ the intersection with $`PR`$ ([Figure 2(b)](figure2.svg)). This
+   ray is kept: it carries the hexagon side $`ED`$ and is intersected in Step 5
+   to locate $`D`$.
+4. **Side-align $`Q`$ and $`S`$ to locate $`A`$ and draw the top ray.**
+   Side-align $`Q`$ and $`S`$ with the ruler on the $`P`$ side and draw a long
+   ray along the opposite edge, again extending well past $`PR`$ on the $`Q`$
+   side. Call $`A`$ the intersection with $`PR`$ ([Figure 2(c)](figure2.svg)).
+   This ray carries the hexagon side $`AB`$ and is intersected in Step 5 to
+   locate $`B`$.
+5. **Cross-align $`A`$ and $`E`$ both ways to locate $`F, B, D`$ and draw
+   diagonals $`AD, EB`$.** Cross-align $`A`$ and $`E`$ in one direction and
+   draw along both edges; then cross-align $`A`$ and $`E`$ in the other
+   direction and draw along both edges again ([Figure 2(d)](figure2.svg)). On
+   the $`S`$ side of $`PR`$, the two lines through $`A`$ and $`E`$ meet at
+   $`F`$ and form the hexagon sides $`AF`$ and $`EF`$. On the $`Q`$ side, the
+   line through $`E`$ meets the top ray from Step 4 at $`B`$, and the line
+   through $`A`$ meets the bottom ray from Step 3 at $`D`$; these two lines
+   $`EB`$ and $`AD`$ are kept as alignment diagonals for Steps 6 and 7.
 
 ![Steps 6 and 7 and the completed regular hexagon](figure3.svg)
 
-*Figure 3. Steps 6–7: side-aligning $`AD`$ and $`EB`$ to locate $`C`$ and
-complete the regular hexagon $`ABCDEF`$.*
+*Figure 3. Steps 6–7: side-aligning diagonals $`AD`$ and $`EB`$ to draw sides
+$`BC`$ and $`DC`$ and locate $`C`$, completing $`ABCDEF`$.*
 
-6. **Side-align $`AD`$ to draw the side through $`B`$.** Side-align the line
+6. **Side-align $`AD`$ to draw side $`BC`$.** Side-align the alignment diagonal
    $`AD`$ (drawn in Step 5) with the ruler on the side containing $`B`$, and
    draw along the opposite edge ([Figure 3(a)](figure3.svg)). This line passes
-   directly through $`B`$.
-7. **Side-align $`EB`$ to locate $`C`$ and complete $`ABCDEF`$.** Side-align
-   the line $`EB`$ (drawn in Step 5) with the ruler on the side containing
-   $`D`$, and draw along the opposite edge ([Figure 3(b)](figure3.svg)). This
-   line passes through $`D`$ and meets the line from Step 6 at a point $`C`$.
-   Together with the four segments $`AB`$, $`AF`$, $`FE`$, and $`ED`$ already
-   drawn in Steps 3–5, the six vertices $`A, B, C, D, E, F`$ form a regular
-   hexagon ([Figure 3(c)](figure3.svg)).
+   through $`B`$ and carries the hexagon side $`BC`$, which is intersected in
+   Step 7 to locate $`C`$.
+7. **Side-align $`EB`$ to draw side $`DC`$ and locate $`C`$.** Side-align the
+   alignment diagonal $`EB`$ (drawn in Step 5) with the ruler on the side
+   containing $`D`$, and draw along the opposite edge
+   ([Figure 3(b)](figure3.svg)). This line passes through $`D`$ and meets the
+   line from Step 6 at $`C`$. Together with the four segments $`AB`$, $`AF`$,
+   $`FE`$, and $`ED`$ already drawn in Steps 3–5, the six vertices
+   $`A, B, C, D, E, F`$ form a regular hexagon ([Figure 3(c)](figure3.svg)).
 
 As an immediate bonus, extending the six lines carrying the sides of $`ABCDEF`$
 produces a regular six-pointed star with $`ABCDEF`$ as its central hexagon, and

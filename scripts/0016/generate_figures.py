@@ -142,6 +142,43 @@ class Canvas:
             f'stroke="{color}" stroke-width="{width:.2f}" stroke-linecap="round"{extra}{op}/>'
         )
 
+    def arrow_head(
+        self,
+        tip: tuple[float, float],
+        angle_rad: float,
+        color: str = BLUE,
+        size_px: float = 7.5,
+    ) -> str:
+        tx, ty = self.pt(*tip)
+        dx, dy = math.cos(angle_rad), -math.sin(angle_rad)
+        nx, ny = -dy, dx
+        back = size_px
+        wing = 0.52 * size_px
+        p1 = (tx - back * dx + wing * nx, ty - back * dy + wing * ny)
+        p2 = (tx - back * dx - wing * nx, ty - back * dy - wing * ny)
+        d = f"M {p1[0]:.1f},{p1[1]:.1f} L {tx:.1f},{ty:.1f} L {p2[0]:.1f},{p2[1]:.1f}"
+        return (
+            f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2.0" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+
+    def ray(
+        self,
+        p: tuple[float, float],
+        angle_rad: float,
+        t_neg: float,
+        t_pos: float,
+        color: str = BLUE,
+        width: float = 2.3,
+    ) -> list[str]:
+        dx, dy = math.cos(angle_rad), math.sin(angle_rad)
+        p1 = (p[0] - t_neg * dx, p[1] - t_neg * dy)
+        p2 = (p[0] + t_pos * dx, p[1] + t_pos * dy)
+        return [
+            self.line(p1, p2, color=color, width=width),
+            self.arrow_head(p2, angle_rad, color=color),
+        ]
+
     def infinite_line(
         self,
         p: tuple[float, float],
@@ -467,8 +504,8 @@ def figure2() -> None:
     g += c.ruler(O, 0.0, side=-1, width=1.0, t_neg=3.0, t_pos=3.5)
     g.append(c.line(S, Q, color=RULER_STROKE, width=1.0, dash="3,3"))
     g.append(c.line((0.0, -1.25), (0.0, 1.25), color=GRAY, width=1.5))
-    # New long horizontal line y = -1
-    g.append(c.line((-0.55, -1.0), (1.85, -1.0), color=BLUE, width=2.3))
+    # New long horizontal ray y = -1 (locates E and carries bottom side ED)
+    g += c.ray(E, 0.0, t_neg=0.55, t_pos=1.80, color=BLUE, width=2.3)
     for pt, lbl, dx, dy in [(Q, "Q", 4, -10), (S, "S", -4, -10)]:
         g.append(c.dot(pt, color=INK, r=3.0))
         g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=INK, size=11.5))
@@ -476,9 +513,9 @@ def figure2() -> None:
     g.append(c.label(E, "E", dx_px=-12, dy_px=15, color=BLUE))
     g.append("</g>")
     items.extend(g)
-    items.append(text(xs[1] + pw / 2, ys[0] + ph + 20, "(b) Step 3: Side-align Q and S to locate E", color=INK, size=12.5, weight=600))
+    items.append(text(xs[1] + pw / 2, ys[0] + ph + 20, "(b) Step 3: Side-align Q, S (locate E + bottom ray)", color=INK, size=12, weight=600))
 
-    # (c) Step 4: Side-align Q and S (P side) -> long horizontal line through A
+    # (c) Step 4: Side-align Q and S (P side) -> long horizontal ray through A
     c = Canvas("f2c", xs[0], ys[1], pw, ph, *HEX_BOX)
     defs.append(c.clip_def())
     items.append(c.frame())
@@ -489,8 +526,8 @@ def figure2() -> None:
     g.append(c.line(S, Q, color=RULER_STROKE, width=1.0, dash="3,3"))
     g.append(c.line((0.0, -1.25), (0.0, 1.25), color=GRAY, width=1.5))
     g.append(c.line((-0.55, -1.0), (1.85, -1.0), color=GRAY, width=1.6))
-    # New long horizontal line y = +1
-    g.append(c.line((-0.55, 1.0), (1.85, 1.0), color=BLUE, width=2.3))
+    # New long horizontal ray y = +1 (locates A and carries top side AB)
+    g += c.ray(A, 0.0, t_neg=0.55, t_pos=1.80, color=BLUE, width=2.3)
     for pt, lbl, dx, dy in [(Q, "Q", 4, 15), (S, "S", -4, 15)]:
         g.append(c.dot(pt, color=INK, r=3.0))
         g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=INK, size=11.5))
@@ -500,7 +537,7 @@ def figure2() -> None:
     g.append(c.label(A, "A", dx_px=-12, dy_px=-8, color=BLUE))
     g.append("</g>")
     items.extend(g)
-    items.append(text(xs[0] + pw / 2, ys[1] + ph + 20, "(c) Step 4: Side-align Q and S to locate A", color=INK, size=12.5, weight=600))
+    items.append(text(xs[0] + pw / 2, ys[1] + ph + 20, "(c) Step 4: Side-align Q, S (locate A + top ray)", color=INK, size=12, weight=600))
 
     # (d) Step 5: Cross-align A and E in both directions -> locate F, B, D
     c = Canvas("f2d", xs[1], ys[1], pw, ph, *HEX_BOX)
@@ -531,7 +568,7 @@ def figure2() -> None:
     g.append(c.label(D, "D", dx_px=14, dy_px=14, color=BLUE, size=12))
     g.append("</g>")
     items.extend(g)
-    items.append(text(xs[1] + pw / 2, ys[1] + ph + 20, "(d) Step 5: Cross-align A and E both ways", color=INK, size=12.5, weight=600))
+    items.append(text(xs[1] + pw / 2, ys[1] + ph + 20, "(d) Step 5: Cross-align A, E (locate F, B, D + diagonals)", color=INK, size=12, weight=600))
 
     save(
         "figure2.svg",
@@ -594,7 +631,7 @@ def figure3() -> None:
         g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=col, size=11))
     g.append("</g>")
     items.extend(g)
-    items.append(text(xs[0] + pw / 2, py + ph + 22, "(a) Step 6: Side-align AD", color=INK, size=12.5, weight=600))
+    items.append(text(xs[0] + pw / 2, py + ph + 22, "(a) Step 6: Side-align AD (draw BC)", color=INK, size=12, weight=600))
 
     # (b) Step 7: Side-align EB on D side -> draws DC, locates C
     c = Canvas("f3b", xs[1], py, pw, ph, *STEP67_BOX)
@@ -622,7 +659,7 @@ def figure3() -> None:
         g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=col, size=11))
     g.append("</g>")
     items.extend(g)
-    items.append(text(xs[1] + pw / 2, py + ph + 22, "(b) Step 7: Side-align EB", color=INK, size=12.5, weight=600))
+    items.append(text(xs[1] + pw / 2, py + ph + 22, "(b) Step 7: Side-align EB (draw DC, mark C)", color=INK, size=12, weight=600))
 
     # (c) Completed regular hexagon ABCDEF
     c = Canvas("f3c", xs[2], py, pw, ph, *STEP67_BOX)
