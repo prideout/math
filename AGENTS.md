@@ -60,7 +60,12 @@ settings are optional:
   change when the note does.
 - `paper = true` means that the PDF is checked in as `paper.pdf`, next to the
   note. Run the `pdf-note` skill again after changing such a note, so that the
-  PDF stays in sync. Other notes have no PDF in the repo.
+  PDF stays in sync. Other notes have no PDF in the repo, except for note 0015.
+
+The `paper.pdf` of note 0015 has only figures and captions, with one page per
+polygon. Make it with `uv run scripts/0015/make_pdf.py`, not with the `pdf-note`
+skill, and run that again after changing its figures. Do not give this note
+`paper = true`, since the skill would then overwrite the PDF.
 
 Each note should first have an introduction section that makes the precise
 top-level mathematical statement, then perhaps restates it less formally.
