@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="506" viewBox="0 0 760 506" font-family="Helvetica, Arial, sans-serif">
+<title>Hexagon construction steps 1 to 5: rhombus PQRS, points E and A, and cross-alignments</title>
+<defs>
+  <clipPath id="f2a"><rect x="16.0" y="12.0" width="356.0" height="212.0" rx="4"/></clipPath>
+  <clipPath id="f2b"><rect x="388.0" y="12.0" width="356.0" height="212.0" rx="4"/></clipPath>
+  <clipPath id="f2c"><rect x="16.0" y="262.0" width="356.0" height="212.0" rx="4"/></clipPath>
+  <clipPath id="f2d"><rect x="388.0" y="262.0" width="356.0" height="212.0" rx="4"/></clipPath>
+</defs>
+<rect x="16.0" y="12.0" width="356.0" height="212.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
+<g clip-path="url(#f2a)">
+<polygon points="171.0,75.3 258.6,118.0 171.0,160.7 83.3,118.0" fill="#EAF2FB" fill-opacity="0.45" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<line x1="57.0" y1="130.8" x2="202.0" y2="60.1" stroke="#57606A" stroke-width="1.50" stroke-linecap="round"/>
+<line x1="139.9" y1="175.9" x2="284.9" y2="105.2" stroke="#57606A" stroke-width="1.50" stroke-linecap="round"/>
+<line x1="139.9" y1="60.1" x2="284.9" y2="130.8" stroke="#57606A" stroke-width="1.50" stroke-linecap="round"/>
+<line x1="57.0" y1="105.2" x2="202.0" y2="175.9" stroke="#57606A" stroke-width="1.50" stroke-linecap="round"/>
+<line x1="83.3" y1="118.0" x2="258.6" y2="118.0" stroke="#C6CFD8" stroke-width="1.10" stroke-linecap="round" stroke-dasharray="3,3"/>
+<line x1="171.0" y1="214.0" x2="171.0" y2="22.0" stroke="#316DCA" stroke-width="2.20" stroke-linecap="round"/>
+<path d="M 181.7,118.0 L 181.7,107.2 L 171.0,107.2" fill="none" stroke="#8C959F" stroke-width="1.2"/>
+<circle cx="171.0" cy="75.3" r="3.0" fill="#24292F"/>
+<text x="182.0" y="70.3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">P</text>
+<text x="182.0" y="70.3" fill="#24292F" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">P</text>
+<circle cx="258.6" cy="118.0" r="3.0" fill="#24292F"/>
+<text x="262.6" y="108.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<text x="262.6" y="108.0" fill="#24292F" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<circle cx="171.0" cy="160.7" r="3.0" fill="#24292F"/>
+<text x="182.0" y="173.7" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">R</text>
+<text x="182.0" y="173.7" fill="#24292F" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">R</text>
+<circle cx="83.3" cy="118.0" r="3.0" fill="#24292F"/>
+<text x="79.3" y="108.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">S</text>
+<text x="79.3" y="108.0" fill="#24292F" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">S</text>
+</g>
+<text x="194.0" y="244.0" fill="#24292F" font-size="12.5" font-weight="600" text-anchor="middle">(a) Steps 1–2: Rhombus PQRS and diagonal PR</text>
+<rect x="388.0" y="12.0" width="356.0" height="212.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
+<g clip-path="url(#f2b)">
+<line x1="429.0" y1="130.8" x2="574.0" y2="60.1" stroke="#C6CFD8" stroke-width="1.05" stroke-linecap="round"/>
+<line x1="511.9" y1="175.9" x2="656.9" y2="105.2" stroke="#C6CFD8" stroke-width="1.05" stroke-linecap="round"/>
+<line x1="511.9" y1="60.1" x2="656.9" y2="130.8" stroke="#C6CFD8" stroke-width="1.05" stroke-linecap="round"/>
+<line x1="429.0" y1="105.2" x2="574.0" y2="175.9" stroke="#C6CFD8" stroke-width="1.05" stroke-linecap="round"/>
+<polygon points="312.5,118.0 811.8,118.0 811.8,194.8 312.5,194.8" fill="#F5E6C8" fill-opacity="0.50" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<line x1="312.5" y1="118.0" x2="811.8" y2="118.0" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="312.5" y1="194.8" x2="811.8" y2="194.8" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="455.3" y1="118.0" x2="630.6" y2="118.0" stroke="#A67C37" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="3,3"/>
+<line x1="543.0" y1="214.0" x2="543.0" y2="22.0" stroke="#57606A" stroke-width="1.50" stroke-linecap="round"/>
+<line x1="500.7" y1="194.8" x2="685.1" y2="194.8" stroke="#316DCA" stroke-width="2.30" stroke-linecap="round"/>
+<circle cx="630.6" cy="118.0" r="3.0" fill="#24292F"/>
+<text x="634.6" y="108.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<text x="634.6" y="108.0" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<circle cx="455.3" cy="118.0" r="3.0" fill="#24292F"/>
+<text x="451.3" y="108.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">S</text>
+<text x="451.3" y="108.0" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">S</text>
+<circle cx="543.0" cy="194.8" r="3.6" fill="#316DCA"/>
+<text x="531.0" y="209.8" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<text x="531.0" y="209.8" fill="#316DCA" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+</g>
+<text x="566.0" y="244.0" fill="#24292F" font-size="12.5" font-weight="600" text-anchor="middle">(b) Step 3: Side-align Q and S to locate E</text>
+<rect x="16.0" y="262.0" width="356.0" height="212.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
+<g clip-path="url(#f2c)">
+<line x1="57.0" y1="380.8" x2="202.0" y2="310.1" stroke="#C6CFD8" stroke-width="1.05" stroke-linecap="round"/>
+<line x1="139.9" y1="425.9" x2="284.9" y2="355.2" stroke="#C6CFD8" stroke-width="1.05" stroke-linecap="round"/>
+<line x1="139.9" y1="310.1" x2="284.9" y2="380.8" stroke="#C6CFD8" stroke-width="1.05" stroke-linecap="round"/>
+<line x1="57.0" y1="355.2" x2="202.0" y2="425.9" stroke="#C6CFD8" stroke-width="1.05" stroke-linecap="round"/>
+<polygon points="-59.5,368.0 439.8,368.0 439.8,291.2 -59.5,291.2" fill="#F5E6C8" fill-opacity="0.50" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<line x1="-59.5" y1="368.0" x2="439.8" y2="368.0" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="-59.5" y1="291.2" x2="439.8" y2="291.2" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="83.3" y1="368.0" x2="258.6" y2="368.0" stroke="#A67C37" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="3,3"/>
+<line x1="171.0" y1="464.0" x2="171.0" y2="272.0" stroke="#57606A" stroke-width="1.50" stroke-linecap="round"/>
+<line x1="128.7" y1="444.8" x2="313.1" y2="444.8" stroke="#57606A" stroke-width="1.60" stroke-linecap="round"/>
+<line x1="128.7" y1="291.2" x2="313.1" y2="291.2" stroke="#316DCA" stroke-width="2.30" stroke-linecap="round"/>
+<circle cx="258.6" cy="368.0" r="3.0" fill="#24292F"/>
+<text x="262.6" y="383.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<text x="262.6" y="383.0" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<circle cx="83.3" cy="368.0" r="3.0" fill="#24292F"/>
+<text x="79.3" y="383.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">S</text>
+<text x="79.3" y="383.0" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">S</text>
+<circle cx="171.0" cy="444.8" r="3.0" fill="#57606A"/>
+<text x="159.0" y="459.8" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<text x="159.0" y="459.8" fill="#57606A" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<circle cx="171.0" cy="291.2" r="3.6" fill="#316DCA"/>
+<text x="159.0" y="283.2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+<text x="159.0" y="283.2" fill="#316DCA" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+</g>
+<text x="194.0" y="494.0" fill="#24292F" font-size="12.5" font-weight="600" text-anchor="middle">(c) Step 4: Side-align Q and S to locate A</text>
+<rect x="388.0" y="262.0" width="356.0" height="212.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
+<g clip-path="url(#f2d)">
+<line x1="429.0" y1="380.8" x2="574.0" y2="310.1" stroke="#DCE2E8" stroke-width="0.95" stroke-linecap="round"/>
+<line x1="511.9" y1="425.9" x2="656.9" y2="355.2" stroke="#DCE2E8" stroke-width="0.95" stroke-linecap="round"/>
+<line x1="511.9" y1="310.1" x2="656.9" y2="380.8" stroke="#DCE2E8" stroke-width="0.95" stroke-linecap="round"/>
+<line x1="429.0" y1="355.2" x2="574.0" y2="425.9" stroke="#DCE2E8" stroke-width="0.95" stroke-linecap="round"/>
+<polygon points="408.5,524.0 677.4,58.4 743.9,96.8 475.1,562.4" fill="#F5E6C8" fill-opacity="0.50" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<line x1="408.5" y1="524.0" x2="677.4" y2="58.4" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="475.1" y1="562.4" x2="743.9" y2="96.8" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="543.0" y1="464.0" x2="543.0" y2="272.0" stroke="#57606A" stroke-width="1.30" stroke-linecap="round"/>
+<line x1="500.7" y1="444.8" x2="685.1" y2="444.8" stroke="#57606A" stroke-width="1.55" stroke-linecap="round"/>
+<line x1="500.7" y1="291.2" x2="685.1" y2="291.2" stroke="#57606A" stroke-width="1.55" stroke-linecap="round"/>
+<line x1="483.4" y1="394.3" x2="556.4" y2="267.9" stroke="#316DCA" stroke-width="2.20" stroke-linecap="round"/>
+<line x1="529.5" y1="468.1" x2="644.7" y2="268.5" stroke="#316DCA" stroke-width="2.20" stroke-linecap="round"/>
+<line x1="529.5" y1="267.9" x2="644.7" y2="467.5" stroke="#316DCA" stroke-width="2.20" stroke-linecap="round"/>
+<line x1="483.4" y1="341.7" x2="556.4" y2="468.1" stroke="#316DCA" stroke-width="2.20" stroke-linecap="round"/>
+<circle cx="543.0" cy="291.2" r="3.2" fill="#24292F"/>
+<text x="528.0" y="285.2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+<text x="528.0" y="285.2" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+<circle cx="543.0" cy="444.8" r="3.2" fill="#24292F"/>
+<text x="528.0" y="458.8" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<text x="528.0" y="458.8" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<circle cx="498.6" cy="368.0" r="3.6" fill="#316DCA"/>
+<text x="484.6" y="372.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">F</text>
+<text x="484.6" y="372.0" fill="#316DCA" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">F</text>
+<circle cx="631.7" cy="291.2" r="3.6" fill="#316DCA"/>
+<text x="645.7" y="285.2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">B</text>
+<text x="645.7" y="285.2" fill="#316DCA" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">B</text>
+<circle cx="631.7" cy="444.8" r="3.6" fill="#316DCA"/>
+<text x="645.7" y="458.8" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">D</text>
+<text x="645.7" y="458.8" fill="#316DCA" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">D</text>
+</g>
+<text x="566.0" y="494.0" fill="#24292F" font-size="12.5" font-weight="600" text-anchor="middle">(d) Step 5: Cross-align A and E both ways</text>
+</svg>

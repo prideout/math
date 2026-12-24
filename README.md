@@ -19,6 +19,8 @@ these notes using a mix of frontier AI models.
 | 0012 | **Two-Weight Weak Weightings for Twin-Free Hypergraphs** [[md]](notes/0012/two-weight-hypergraphs.md) | Proven here |
 | 0013 | **Two Weights Suffice for Twin-Free Hypergraphs** [[md]](notes/0013/twin-free-two-weights.md) | Proven here |
 | 0014 | **Asymptotic Gracious Labelings** [[md]](notes/0014/asymptotic-gracious-labelings.md) | Proven here |
+| 0015 | **Constructing a Regular Pentagon with a Two-Sided Ruler** [[md]](notes/0015/regular-pentagon-two-sided-ruler.md) | Construction (Butler, 2026) |
+| 0016 | **Constructing a Regular Hexagon with a Two-Sided Ruler** [[md]](notes/0016/regular-hexagon-two-sided-ruler.md) | Construction (after Butler, 2026) |
 
 \*Starred proofs lean heavily on Wu and Yang's weighted permanent theorem
 (2026) and Alon's Combinatorial Nullstellensatz (1999).
