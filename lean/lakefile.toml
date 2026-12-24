@@ -28,4 +28,4 @@ weak.linter.mathlibStandardSet = false # not written for Mathlib's linters
 
 [[lean_lib]]
 name = "NoteParts" # helper modules of notes whose Lean code spans several files
-globs = ["FourBraid.*", "Gracious.*", "Tutte.*", "WeakWeighting.*", "StrongWeighting.*", "TwoWeight.*", "TwoSidedRuler.*"]
+globs = ["Concordance.*", "FourBraid.*", "Gracious.*", "Tutte.*", "WeakWeighting.*", "StrongWeighting.*", "TwoWeight.*", "TwinFreeWeighting.*", "TwoSidedRuler.*"]

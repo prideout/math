@@ -1148,14 +1148,13 @@ simultaneously. $`\blacksquare`$
 
 ## Lean formalization
 
-**Status:** Partial (statements and Lemmas 3 and 6 only; no `sorry`).
+**Status:** Complete (verified end-to-end with no `sorry`).
 
-[`lean/TwinFreeWeighting.lean`](../../lean/TwinFreeWeighting.lean) states the
-three theorems (`TwoWeights`, `BoundedLists`, and `PolynomialDegrees`) and shows
-that the second implies the first. It proves Lemma 3 (`exists_rounding`) and
-Lemma 6 (`exists_signs`). The rest of the argument is not formalized. This
-includes the choice of the tests, the induction in Lemma 5, and the proofs of
-the three theorems.
+[`lean/TwinFreeWeighting.lean`](../../lean/TwinFreeWeighting.lean) proves
+Theorem 1 (`twoWeights`), Theorem 2 (`boundedLists`), and Theorem 3
+(`polynomialDegrees`), and lists where to find each lemma. The statements are in
+[`lean/TwinFreeWeighting/Basic.lean`](../../lean/TwinFreeWeighting/Basic.lean);
+for example:
 
 ```lean
 /-- **Theorem 1** (Conjecture 12 of Kalkowski, Karoński and Pfender). For all
@@ -1166,3 +1165,15 @@ def TwoWeights : Prop :=
     (∀ e ∈ H.edgeSet, e.ncard = r) → TwinFree H →
       ∃ x : H.edgeSet → ℝ, (∀ e, x e = 1 ∨ x e = 2) ∧ IsWeakWeighting H x
 ```
+
+The formal proof has the same structure as the proof above, but it differs in
+these points:
+
+- It proves Theorem 2 directly, and Theorem 1 is the case of the lists
+  $`\{1, 2\}`$. So the lemmas are stated for lists of two labels.
+- All sizes are compared with powers of a number $`n = 2^m`$ that is close to
+  $`r^{1/20}`$, and some constants and exponents are different.
+- Redundant tests are discarded within each class separately, so the order of
+  the classes does not matter.
+- Tests of class A only need a lower bound for $`|U \cap f|`$, not for
+  $`|U \setminus f|`$.

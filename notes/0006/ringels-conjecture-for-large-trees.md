@@ -722,3 +722,25 @@ def RingelForLargeTrees : Prop :=
     ∃ f : Fin (2 * n + 1) → Fin (n + 1) ↪ Fin (2 * n + 1),
       IsDecomposition T ⊤ f
 ```
+
+**Other formalizations.** As of December 2026, we know of no complete Lean proof
+of the theorem.
+
+- The Formal Conjectures repository has
+  [a statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2001.02665/RingelConjecture.lean)
+  of the theorem, and of the stronger version in which the copies are translates
+  of each other. Both are tagged as solved, which refers to the proof in
+  [[1]][ref]. In Lean, their proofs are `sorry`.
+- [Another project](https://github.com/walidelkersh/Ringel) is a partial
+  formalization of the proof in [[1]][ref] that goes further than the code here.
+  According to its documentation, it proves a case split like that of Lemma 2
+  (with other thresholds) and Case C. Its main theorem assumes Cases A and B,
+  the probabilistic part of the proof.
+- [A third project](https://github.com/mbucic4/harmonious-trees) has a proof of
+  a related theorem: every large tree with $`m`$ edges has a labeling by the
+  integers modulo $`m`$, with one label used twice, such that the sums of the
+  labels at the ends of the edges are distinct. It does not cover Ringel's
+  conjecture.
+
+This is based on the main statements and the documentation of these projects. We
+have not built them or checked their proofs.

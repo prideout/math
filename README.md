@@ -12,7 +12,7 @@ these notes using a mix of frontier AI models.
 | 0005 | **The Jones Unknot Conjecture** [[md]](notes/0005/jones-unknot-conjecture.md) | Open conjecture (Jones, 2000) |
 | 0006 | **Ringel's Conjecture for Large Trees** [[md]](notes/0006/ringels-conjecture-for-large-trees.md) | Theorem (Montgomery et al, 2020) |
 | 0007 | **The Tutte Polynomial Detects a Cycle of Length at Least Six** [[md]](notes/0007/tutte-polynomial-cycle-six.md) | Proven here |
-| 0008 | **The Topological Concordance Order of 12n846** [[md]](notes/0008/concordance-order-12n846.md) | Proven here |
+| 0008 | **The Topological Concordance Order of 12n846** [[md]](notes/0008/concordance-order-12n846.md) | Theorem (Wang, 2026); also proven here |
 | 0009 | **How Many Jones Derivatives Detect the Unknot?** [[md]](notes/0009/four-braid-reduction.md) | Proven here |
 | 0010 | **Weak List Weightings of Uniform Hypergraphs** [[md]](notes/0010/weak-hypergraph-weightings.md) | Proven here\* |
 | 0011 | **Strong List Weightings of Hypergraphs and Intersecting Set Families** [[md]](notes/0011/strong-hypergraph-weightings.md) | Proven here\* |

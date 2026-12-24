@@ -18,11 +18,11 @@ concordance group*. The **topological concordance order** of $`K`$ is the
 smallest integer $`m \ge 1`$ such that the $`m`$-fold connected sum
 $`J_m = \#^m K`$ is topologically slice, or $`\infty`$ if no such $`m`$ exists.
 
-**Theorem 1.** Let $`K`$ be the oriented prime knot $`12n_{846}`$ (given by the
-12-crossing diagram below). For every integer $`m \ge 1`$, the oriented
-connected sum $`J_m = \#^m K`$ does not bound a locally flat properly embedded
-disk in the standard $`B^4`$. Thus $`12n_{846}`$ has infinite topological
-concordance order.
+**Theorem 1** [[5]][ref]. Let $`K`$ be the oriented prime knot $`12n_{846}`$
+(given by the 12-crossing diagram below). For every integer $`m \ge 1`$, the
+oriented connected sum $`J_m = \#^m K`$ does not bound a locally flat properly
+embedded disk in the standard $`B^4`$. Thus $`12n_{846}`$ has infinite
+topological concordance order.
 
 In particular, no positive multiple of $`12n_{846}`$ (with either common choice
 of mirror and orientation) is smoothly slice or ribbon, since every smooth
@@ -43,6 +43,14 @@ undetermined, with the large character prime $`q = 701`$ in its five-fold
 branched cover singled out as the main computational obstacle; the smooth
 question was also listed in [[4, p. 12]][ref]. Theorem 1 settles both the
 topological and smooth orders at once.
+
+Theorem 1 was proved earlier in the preprint [[5]][ref], and the proof below is
+closely related to that one. Both apply the same slice obstruction to the
+five-fold branched cover, reduce the twisted determinants modulo the prime
+$`2803`$, and finish with a parity argument. They differ in how they rule out
+the last case: the proof in [[5]][ref] evaluates a mixed character at a second
+point, while the proof below needs only one point and the characters on the two
+eigenaxes.
 
 ## Proof sketch
 
@@ -331,43 +339,69 @@ odd characteristic. $`\square`$
    **38**(3) (1999), 635–661.
 3. Chris Herald, Paul Kirk, and Charles Livingston, "[Metabelian
    representations, twisted Alexander polynomials, knot slicing, and
-   mutation](https://arxiv.org/abs/0804.1355)," *Mathematische Annalen* **348**
-   (2010), 217–246.
+   mutation](https://arxiv.org/abs/0804.1355)," *Mathematische Zeitschrift*
+   **265**(4) (2010), 925–949.
 4. Francesco Donatone, Marc Kegel, Lukas Lewark, and Paula Truöl, "[The Conway
    knot has infinite concordance order](https://arxiv.org/abs/2606.30422v2),"
    preprint (2026), p. 12.
+5. Zhonghan Wang, "[The knot 12n846 has infinite topological concordance
+   order](https://github.com/Wangzhonghan311/12n846/releases/tag/v1.0.0),"
+   preprint, version 1.0.0 (2026).
 
 [ref]: #references
 
 ## Lean formalization
 
-**Status:** Partial (statement of Theorem 1 and proof of the linear-algebraic
-obstruction only; no `sorry`).
+**Status:** Partial. Theorem 1 is proved on the assumption of the
+Kirk–Livingston slice theorem [[2]][ref], [[3]][ref] combined with Lemma 3 (no
+`sorry` and no axioms beyond Lean's standard three).
 
-[`lean/Concordance.lean`](../../lean/Concordance.lean) formalizes the
-topological statement of Theorem 1 (`InfiniteTopologicalOrder12n846`) via a
-polygonal representative of $`\#^m(12n_{846})`$ in $`\mathbb{R}^4_+`$, and
-gives a complete machine-checked proof of the linear-algebraic coset-parity
-obstruction (`no_orthogonal_coset_parity_pair`) for arbitrary odd finite fields
-and subgroups avoiding $`-1`$.
+[`lean/Concordance.lean`](../../lean/Concordance.lean) states Theorem 1
+(`InfiniteTopologicalOrder12n846`) for a polygonal representative of
+$`J_m = \#^m(12n_{846})`$ in $`\partial \mathbb{R}^4_+`$ and proves it from the
+hypothesis `KirkLivingston m` for every $`m \ge 1`$. The modules in
+[`lean/Concordance/`](../../lean/Concordance/) prove the rest of the note:
 
-**Not formalized:** Theorem 1 itself is not proved in Lean—the twisted
-Alexander slice theorem [[2]][ref], [[3]][ref], Lemma 1 (the finite-field norm
-test), Lemma 2 (the five-fold branched cover homology), and Lemmas 3–4 (the
-$`55 \times 55`$ twisted Alexander determinant computation, verified in Python)
-are not formalized.
+- Lemma 1 (`norm_test`), via the localization of $`\mathbb{Z}[\zeta]`$ at
+  $`\ker \rho`$, a discrete valuation ring;
+- Lemma 2 (`lemma2`), for $`G_K`$ defined as the cokernel of the lifted
+  relation matrix, with its deck shift and the characters $`U_0`$, $`V_0`$;
+- the orbit invariance of $`D`$ and Lemma 4 (`lemma4U`, `lemma4V`), by a
+  verified elimination that the Lean kernel runs for each of the $`140`$ coset
+  representatives on both axes, without `native_decide`;
+- the proof of Theorem 1 from these lemmas (`obstruction`), including the
+  coset-parity claim (`no_orthogonal_coset_parity_pair`).
+
+**Assumed:** `KirkLivingston m` says that if $`J_m`$ bounds a locally flat
+disk, then there are a symmetric, nonsingular, deck-invariant form
+$`B : G_K \times G_K \to \mathbb{Q}/\mathbb{Z}`$ and a deck-invariant subgroup
+$`A \subseteq G_K^m`$, equal to its orthogonal complement under the sum of
+$`m`$ copies of $`B`$, such that $`P_\chi`$ is associated in $`R`$ to some
+$`f \cdot f^*`$ for every nonzero character $`\chi`$ vanishing on $`A`$ with
+$`P_\chi \ne 0`$. This follows from the slice theorem and Lemma 3, whose
+content (that $`G_K`$ is $`H_1(B_5(K); \mathbb{Z})`$, that $`B_5(J_m)`$ has
+homology $`G_K^m`$ with the orthogonal sum of linking forms, and that
+$`\Delta_\chi`$ is associated to $`P_\chi`$) is not formalized. Lean refutes
+the conclusion of `KirkLivingston m`, so the hypothesis is equivalent to
+Theorem 1 for $`J_m`$: what is checked is that these inputs imply Theorem 1.
 
 ```lean
-/-- A locally flat slice disk in the closed upper half-space of `ℝ⁴` bounding
-the `m`-fold connected sum of `12n846`. -/
-def SliceDisk (m : ℕ) (f : Disk → HalfSpace) : Prop :=
-  Topology.IsEmbedding f ∧
-  (∀ u : Disk, (f u).val 3 = 0 ↔ u.val.1 ^ 2 + u.val.2 ^ 2 = 1) ∧
-  (∀ p : HalfSpace, p.val 3 = 0 → (p ∈ Set.range f ↔ p.val ∈ knot m)) ∧
-  LocallyFlat (Set.range f)
+def KirkLivingston (m : ℕ) : Prop :=
+  (∃ f : Disk → HalfSpace, SliceDisk m f) →
+    ∃ (B : GK →+ GK →+ QZ) (A : AddSubgroup (Fin m → GK)),
+      (∀ x y, B x y = B y x) ∧
+      (∀ x, (∀ y, B x y = 0) → x = 0) ∧
+      (∀ x y, B (τ x) (τ y) = B x y) ∧
+      (∀ x ∈ A, (fun i ↦ τ (x i)) ∈ A) ∧
+      (∀ x, x ∈ A ↔ ∀ y ∈ A, ∑ i, B (x i) (y i) = 0) ∧
+      ∀ χ : (Fin m → GK) →+ ZMod 701, χ ≠ 0 → (∀ x ∈ A, χ x = 0) →
+        Pchi χ ≠ 0 → IsNormUpToUnits ((Pchi χ).map (algebraMap O K))
 
 /-- **Theorem 1:** No positive connected sum `#^m (12n846)` bounds a locally
 flat slice disk in `B⁴`. -/
 def InfiniteTopologicalOrder12n846 : Prop :=
   ∀ m : ℕ, 1 ≤ m → ¬ ∃ f : Disk → HalfSpace, SliceDisk m f
+
+theorem infiniteTopologicalOrder12n846_of_kirkLivingston
+    (h : ∀ m, 1 ≤ m → KirkLivingston m) : InfiniteTopologicalOrder12n846
 ```
