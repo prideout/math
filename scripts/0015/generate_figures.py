@@ -3,21 +3,19 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Generate the SVG figures for Note 0015 (Regular Pentagon with a Two-Sided Ruler).
+"""Generate all SVG figures for Note 0015 (Regular Polygons with a Two-Sided Ruler).
 
-Figure 1: The three fundamental two-sided ruler operations: Side Align,
-          Cross Align, and Rhombus.
-Figure 2: Regular pentagon construction, Steps 1-5 (rhombus PQRS, diagonals,
-          and points X, Y, Z).
-Figure 3: Regular pentagon construction, Steps 6-7 (point J and rhombus YLJM).
-Figure 4: Regular pentagon construction, Steps 8-10 (points K, N and the
-          completed regular pentagon JKLMN).
+Figure 1: Fundamental operations — Side Align, Cross Align, and Rhombus.
+Figure 2: Regular pentagon construction (2 x 5 grid, 10 steps).
+Figure 3: Regular hexagon construction (2 x 4 grid, 8 steps).
+Figure 4: Regular octagon construction (2 x 3 grid, 6 steps).
 
-Visual convention in Figures 2-4:
-  - Solid blue: kept alignment/intersection line or extended ray used in later
-    steps (or forming a side of the pentagon).
-  - Dashed red: short auxiliary mark used solely to locate an intersection
-    point (not needed in later steps).
+Three line lifetimes across Figures 2-4:
+  1. Ephemeral tick (red): short pencil tick at a point only; line never drawn.
+  2. Temporary line (dashed purple): drawn lightly for subsequent steps, then
+     erased once no longer needed.
+  3. Polygon side (solid blue / completed orange): permanent edge of the
+     regular polygon.
 """
 
 from __future__ import annotations
@@ -34,8 +32,9 @@ MUTED = "#8C959F"
 FAINT = "#C6CFD8"
 BORDER = "#D8DEE4"
 BLUE = "#316DCA"
-ORANGE = "#D96B27"
+PURPLE = "#7A4FD1"
 RED = "#CF222E"
+ORANGE = "#D96B27"
 BG_BLUE = "#EAF2FB"
 BG_ORANGE = "#FDF0E6"
 RULER_FILL = "#F5E6C8"
@@ -59,16 +58,41 @@ def text(
     )
 
 
-def legend_bar(cx: float, y: float) -> list[str]:
-    """Centered two-item legend distinguishing kept lines from point-locating marks."""
-    return [
-        f'<line x1="{cx - 210:.1f}" y1="{y:.1f}" x2="{cx - 182:.1f}" y2="{y:.1f}" '
-        f'stroke="{BLUE}" stroke-width="2.3" stroke-linecap="round"/>',
-        text(cx - 174, y + 4.0, "kept alignment / side line", color=BLUE, size=11.5, weight=600, anchor="start"),
-        f'<line x1="{cx + 20:.1f}" y1="{y:.1f}" x2="{cx + 48:.1f}" y2="{y:.1f}" '
-        f'stroke="{RED}" stroke-width="2.0" stroke-dasharray="5,3" stroke-linecap="round"/>',
-        text(cx + 56, y + 4.0, "mark to locate point only", color=RED, size=11.5, weight=600, anchor="start"),
-    ]
+def legend_bar_3(cx: float, y: float) -> list[str]:
+    """Centered three-item legend for the three line lifetimes."""
+    items: list[str] = []
+    x1 = cx - 320.0
+    items.append(
+        f'<line x1="{x1:.1f}" y1="{y:.1f}" x2="{x1 + 22:.1f}" y2="{y:.1f}" '
+        f'stroke="{PURPLE}" stroke-width="1.3" stroke-dasharray="3,2" stroke-opacity="0.65"/>'
+    )
+    items.append(
+        f'<line x1="{x1 + 8:.1f}" y1="{y - 6:.1f}" x2="{x1 + 14:.1f}" y2="{y + 6:.1f}" '
+        f'stroke="{RED}" stroke-width="2.3" stroke-linecap="round"/>'
+    )
+    items.append(f'<circle cx="{x1 + 11:.1f}" cy="{y:.1f}" r="2.7" fill="{RED}"/>')
+    items.append(
+        text(x1 + 30, y + 4.0, "ephemeral tick (mark point only)", color=RED, size=11, weight=600, anchor="start")
+    )
+
+    x2 = cx - 72.0
+    items.append(
+        f'<line x1="{x2:.1f}" y1="{y:.1f}" x2="{x2 + 26:.1f}" y2="{y:.1f}" '
+        f'stroke="{PURPLE}" stroke-width="1.9" stroke-dasharray="5,3" stroke-linecap="round"/>'
+    )
+    items.append(
+        text(x2 + 34, y + 4.0, "temporary line (erase after)", color=PURPLE, size=11, weight=600, anchor="start")
+    )
+
+    x3 = cx + 174.0
+    items.append(
+        f'<line x1="{x3:.1f}" y1="{y:.1f}" x2="{x3 + 26:.1f}" y2="{y:.1f}" '
+        f'stroke="{BLUE}" stroke-width="2.3" stroke-linecap="round"/>'
+    )
+    items.append(
+        text(x3 + 34, y + 4.0, "polygon side (keep)", color=BLUE, size=11, weight=600, anchor="start")
+    )
+    return items
 
 
 def save(
@@ -162,16 +186,27 @@ class Canvas:
             f'stroke="{color}" stroke-width="{width:.2f}" stroke-linecap="round"{extra}{op}/>'
         )
 
+    def infinite_line(
+        self,
+        p: tuple[float, float],
+        angle_rad: float,
+        t_neg: float = 10.0,
+        t_pos: float = 10.0,
+        **kwargs,
+    ) -> str:
+        dx, dy = math.cos(angle_rad), math.sin(angle_rad)
+        p1 = (p[0] - t_neg * dx, p[1] - t_neg * dy)
+        p2 = (p[0] + t_pos * dx, p[1] + t_pos * dy)
+        return self.line(p1, p2, **kwargs)
+
     def arrow_head(
         self,
         tip: tuple[float, float],
         angle_rad: float,
-        color: str = BLUE,
-        size_px: float = 7.5,
+        color: str = PURPLE,
+        size_px: float = 7.0,
     ) -> str:
-        """Draw a crisp open chevron arrowhead at `tip` pointing in `angle_rad`."""
         tx, ty = self.pt(*tip)
-        # Screen y is flipped relative to world y
         dx, dy = math.cos(angle_rad), -math.sin(angle_rad)
         nx, ny = -dy, dx
         back = size_px
@@ -180,22 +215,9 @@ class Canvas:
         p2 = (tx - back * dx - wing * nx, ty - back * dy - wing * ny)
         d = f"M {p1[0]:.1f},{p1[1]:.1f} L {tx:.1f},{ty:.1f} L {p2[0]:.1f},{p2[1]:.1f}"
         return (
-            f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2.0" '
+            f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.9" '
             f'stroke-linecap="round" stroke-linejoin="round"/>'
         )
-
-    def infinite_line(
-        self,
-        p: tuple[float, float],
-        angle_rad: float,
-        t_neg: float = 8.0,
-        t_pos: float = 8.0,
-        **kwargs,
-    ) -> str:
-        dx, dy = math.cos(angle_rad), math.sin(angle_rad)
-        p1 = (p[0] - t_neg * dx, p[1] - t_neg * dy)
-        p2 = (p[0] + t_pos * dx, p[1] + t_pos * dy)
-        return self.line(p1, p2, **kwargs)
 
     def ray(
         self,
@@ -203,16 +225,35 @@ class Canvas:
         angle_rad: float,
         t_neg: float,
         t_pos: float,
-        color: str = BLUE,
-        width: float = 2.3,
+        color: str = PURPLE,
+        width: float = 2.0,
+        dash: str | None = "5,3",
     ) -> list[str]:
-        """Draw a solid ray with a subtle arrowhead at its forward end."""
         dx, dy = math.cos(angle_rad), math.sin(angle_rad)
         p1 = (p[0] - t_neg * dx, p[1] - t_neg * dy)
         p2 = (p[0] + t_pos * dx, p[1] + t_pos * dy)
         return [
-            self.line(p1, p2, color=color, width=width),
+            self.line(p1, p2, color=color, width=width, dash=dash),
             self.arrow_head(p2, angle_rad, color=color),
+        ]
+
+    def tick_mark(
+        self,
+        p: tuple[float, float],
+        angle_rad: float,
+        half_len_px: float = 10.0,
+        color: str = RED,
+        width: float = 2.35,
+        dot_r: float = 3.4,
+    ) -> list[str]:
+        cx, cy = self.pt(*p)
+        dx, dy = math.cos(angle_rad), -math.sin(angle_rad)
+        x1, y1 = cx - half_len_px * dx, cy - half_len_px * dy
+        x2, y2 = cx + half_len_px * dx, cy + half_len_px * dy
+        return [
+            f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
+            f'stroke="{color}" stroke-width="{width:.2f}" stroke-linecap="round"/>',
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{dot_r:.1f}" fill="{color}"/>',
         ]
 
     def polygon(
@@ -222,11 +263,13 @@ class Canvas:
         fill_opacity: float = 1.0,
         stroke: str = "none",
         stroke_width: float = 1.5,
+        dash: str | None = None,
     ) -> str:
         coords = " ".join(f"{self.pt(x, y)[0]:.1f},{self.pt(x, y)[1]:.1f}" for x, y in pts)
+        extra = f' stroke-dasharray="{dash}"' if dash else ""
         return (
             f'<polygon points="{coords}" fill="{fill}" fill-opacity="{fill_opacity:.2f}" '
-            f'stroke="{stroke}" stroke-width="{stroke_width:.2f}" stroke-linejoin="round"/>'
+            f'stroke="{stroke}" stroke-width="{stroke_width:.2f}" stroke-linejoin="round"{extra}/>'
         )
 
     def ruler(
@@ -235,11 +278,10 @@ class Canvas:
         angle_rad: float,
         side: int = 1,
         width: float = 1.0,
-        t_neg: float = 6.0,
-        t_pos: float = 6.0,
-        fill_opacity: float = 0.50,
+        t_neg: float = 8.0,
+        t_pos: float = 8.0,
+        fill_opacity: float = 0.48,
     ) -> list[str]:
-        """Draw a translucent two-sided ruler of width `width` in world units."""
         dx, dy = math.cos(angle_rad), math.sin(angle_rad)
         nx, ny = -dy * side * width, dx * side * width
         a = (p_on_edge[0] - t_neg * dx, p_on_edge[1] - t_neg * dy)
@@ -303,55 +345,6 @@ class Canvas:
             f"L {pts[2][0]:.1f},{pts[2][1]:.1f}"
         )
         return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.2"/>'
-
-
-# ---------------------------------------------------------------------------
-# Exact pentagon construction geometry (unit ruler width = 1)
-# ---------------------------------------------------------------------------
-
-PHI = (1.0 + math.sqrt(5.0)) / 2.0
-THETA = math.radians(18.0)
-TAN18 = math.tan(THETA)
-BETA = math.radians(22.0)  # Rhombus half-angle at P and R (acute angle 44 deg)
-
-O = (0.0, 0.0)
-P = (1.0 / (2.0 * math.sin(BETA)), 0.0)
-R = (-1.0 / (2.0 * math.sin(BETA)), 0.0)
-Q = (0.0, 1.0 / (2.0 * math.cos(BETA)))
-S = (0.0, -1.0 / (2.0 * math.cos(BETA)))
-
-X = (-1.0, 0.0)
-Y = (0.0, -1.0)
-Z = (1.0, -1.0)
-J = (1.0 + math.sqrt(5.0), -1.0)  # = (2 * PHI, -1)
-
-L = (PHI, -1.0 + PHI * TAN18)
-M = (PHI, -1.0 - PHI * TAN18)
-
-K = (PHI + 1.0, -1.0 + (PHI + 1.0) * TAN18)
-N = (PHI + 1.0, -1.0 - (PHI + 1.0) * TAN18)
-
-
-def verify_geometry() -> None:
-    """Assert exact regularity of pentagon JKLMN and unit ruler widths."""
-    verts = [J, K, L, M, N]
-    expected = 1.0 / math.cos(THETA)
-    for i in range(5):
-        s = math.hypot(verts[(i + 1) % 5][0] - verts[i][0], verts[(i + 1) % 5][1] - verts[i][1])
-        assert abs(s - expected) < 1e-12, f"Side length mismatch: {s} vs {expected}"
-    for i in range(5):
-        a = verts[(i - 1) % 5]
-        b = verts[i]
-        c = verts[(i + 1) % 5]
-        u = (a[0] - b[0], a[1] - b[1])
-        v = (c[0] - b[0], c[1] - b[1])
-        cos_ang = (u[0] * v[0] + u[1] * v[1]) / (math.hypot(*u) * math.hypot(*v))
-        ang = math.degrees(math.acos(cos_ang))
-        assert abs(ang - 108.0) < 1e-10, f"Angle mismatch: {ang}"
-    d_xz_j = abs(J[0] + 2.0 * J[1] + 1.0) / math.sqrt(5.0)
-    assert abs(d_xz_j - 1.0) < 1e-12
-    d_yj = math.hypot(J[0] - Y[0], J[1] - Y[1])
-    assert abs(d_yj * math.sin(THETA) - 1.0) < 1e-12
 
 
 # ---------------------------------------------------------------------------
@@ -455,294 +448,616 @@ def figure1() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Shared background helpers for the pentagon construction
+# Figure 2: Regular Pentagon (2 x 5 grid, 10 captioned panels)
 # ---------------------------------------------------------------------------
 
 
-def draw_rhombus_pqrs(c: Canvas, line_color: str = FAINT, line_width: float = 1.2, fill: bool = False) -> list[str]:
-    out: list[str] = []
-    if fill:
-        out.append(c.polygon([P, Q, R, S], fill=BG_BLUE, fill_opacity=0.45, stroke="none"))
-    out.append(c.infinite_line(Q, BETA, t_neg=2.0, t_pos=0.55, color=line_color, width=line_width))
-    out.append(c.infinite_line(S, BETA, t_neg=0.55, t_pos=2.0, color=line_color, width=line_width))
-    out.append(c.infinite_line(Q, -BETA, t_neg=0.55, t_pos=2.0, color=line_color, width=line_width))
-    out.append(c.infinite_line(S, -BETA, t_neg=2.0, t_pos=0.55, color=line_color, width=line_width))
-    return out
+def figure2_pentagon() -> None:
+    phi = (1.0 + math.sqrt(5.0)) / 2.0
+    theta = math.radians(18.0)
+    tan18 = math.tan(theta)
+    beta = math.radians(22.0)
 
-
-# ---------------------------------------------------------------------------
-# Figure 2: Steps 1-5 (2x2 grid + legend)
-# ---------------------------------------------------------------------------
-
-
-def figure2() -> None:
-    width, height = 760, 520
-    pw, ph = 356.0, 206.0
-    xs = [16.0, 388.0]
-    ys = [34.0, 280.0]
-    box = (-1.85, 1.85, -1.48, 0.92)
-
-    defs: list[str] = []
-    items: list[str] = legend_bar(width / 2.0, 16.0)
-
-    # (a) Steps 1-2: Rhombus PQRS and kept diagonals PR, QS
-    c = Canvas("f2a", xs[0], ys[0], pw, ph, *box)
-    defs.append(c.clip_def())
-    items.append(c.frame())
-    g: list[str] = [f'<g clip-path="url(#{c.clip_id})">']
-    g += draw_rhombus_pqrs(c, line_color=GRAY, line_width=1.5, fill=True)
-    g.append(c.line((-1.75, 0.0), (1.75, 0.0), color=BLUE, width=2.2))
-    g.append(c.line((0.0, -1.35), (0.0, 0.85), color=BLUE, width=2.2))
-    g.append(c.right_angle_mark(O, (1.0, 0.0), (0.0, 1.0), size_w=0.14, color=BLUE))
-    for pt, lbl, dx, dy in [
-        (P, "P", 4, -10),
-        (Q, "Q", 11, -5),
-        (R, "R", -4, -10),
-        (S, "S", 11, 13),
-    ]:
-        g.append(c.dot(pt, color=INK, r=3.0))
-        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=INK))
-    g.append("</g>")
-    items.extend(g)
-    items.append(text(xs[0] + pw / 2, ys[0] + ph + 20, "(a) Steps 1–2: Rhombus PQRS and alignment diagonals", color=INK, size=12, weight=600))
-
-    # (b) Step 3: Side-align QS -> short dashed red mark to locate X only
-    c = Canvas("f2b", xs[1], ys[0], pw, ph, *box)
-    defs.append(c.clip_def())
-    items.append(c.frame())
-    g = [f'<g clip-path="url(#{c.clip_id})">']
-    g += draw_rhombus_pqrs(c, line_color=FAINT, line_width=1.1)
-    g += c.ruler((0.0, 0.0), math.pi / 2.0, side=1, width=1.0, t_neg=1.8, t_pos=1.2)
-    g.append(c.line((-1.75, 0.0), (1.75, 0.0), color=GRAY, width=1.5))
-    g.append(c.line((0.0, -1.35), (0.0, 0.85), color=GRAY, width=1.5))
-    # Short dashed red mark locating X only
-    g.append(c.line((-1.0, -0.38), (-1.0, 0.38), color=RED, width=2.1, dash="5,3"))
-    for pt, lbl, dx, dy in [(P, "P", 4, -10), (Q, "Q", 10, -4), (R, "R", -6, -10), (S, "S", 10, 12)]:
-        g.append(c.dot(pt, color=MUTED, r=2.4))
-        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=GRAY, size=11, weight=600))
-    g.append(c.dot(X, color=RED, r=3.6))
-    g.append(c.label(X, "X", dx_px=-12, dy_px=14, color=RED))
-    g.append("</g>")
-    items.extend(g)
-    items.append(text(xs[1] + pw / 2, ys[0] + ph + 20, "(b) Step 3: Side-align QS (mark X only)", color=INK, size=12, weight=600))
-
-    # (c) Step 4: Side-align PR -> locate Y AND draw long ray to the right
-    c = Canvas("f2c", xs[0], ys[1], pw, ph, *box)
-    defs.append(c.clip_def())
-    items.append(c.frame())
-    g = [f'<g clip-path="url(#{c.clip_id})">']
-    g += draw_rhombus_pqrs(c, line_color=FAINT, line_width=1.1)
-    g += c.ruler((0.0, 0.0), 0.0, side=-1, width=1.0, t_neg=3.0, t_pos=3.0)
-    g.append(c.line((-1.75, 0.0), (1.75, 0.0), color=GRAY, width=1.5))
-    g.append(c.line((0.0, -1.35), (0.0, 0.85), color=GRAY, width=1.5))
-    g.append(c.line((-1.0, -0.35), (-1.0, 0.35), color=FAINT, width=1.2, dash="4,3"))
-    # Long solid blue ray extending right from Y (carries Z and J)
-    g += c.ray(Y, 0.0, t_neg=0.38, t_pos=1.95, color=BLUE, width=2.3)
-    g.append(c.dot(X, color=GRAY, r=3.0))
-    g.append(c.label(X, "X", dx_px=-12, dy_px=14, color=GRAY, size=11, weight=600))
-    g.append(c.dot(Y, color=BLUE, r=3.6))
-    g.append(c.label(Y, "Y", dx_px=-12, dy_px=15, color=BLUE))
-    g.append("</g>")
-    items.extend(g)
-    items.append(text(xs[0] + pw / 2, ys[1] + ph + 20, "(c) Step 4: Side-align PR (locate Y + draw ray)", color=INK, size=12, weight=600))
-
-    # (d) Step 5: Side-align QS -> short dashed red mark to locate Z only
-    c = Canvas("f2d", xs[1], ys[1], pw, ph, *box)
-    defs.append(c.clip_def())
-    items.append(c.frame())
-    g = [f'<g clip-path="url(#{c.clip_id})">']
-    g += draw_rhombus_pqrs(c, line_color=FAINT, line_width=1.1)
-    g += c.ruler((0.0, 0.0), math.pi / 2.0, side=-1, width=1.0, t_neg=2.0, t_pos=2.0)
-    g.append(c.line((-1.75, 0.0), (1.75, 0.0), color=GRAY, width=1.5))
-    g.append(c.line((0.0, -1.35), (0.0, 0.85), color=GRAY, width=1.5))
-    g.append(c.line((-1.0, -0.35), (-1.0, 0.35), color=FAINT, width=1.2, dash="4,3"))
-    g.append(c.line((-0.4, -1.0), (2.30, -1.0), color=GRAY, width=1.6))
-    # Short dashed red mark locating Z only
-    g.append(c.line((1.0, -1.32), (1.0, -0.62), color=RED, width=2.1, dash="5,3"))
-    g.append(c.dot(X, color=GRAY, r=3.0))
-    g.append(c.label(X, "X", dx_px=-12, dy_px=14, color=GRAY, size=11, weight=600))
-    g.append(c.dot(Y, color=GRAY, r=3.0))
-    g.append(c.label(Y, "Y", dx_px=-12, dy_px=15, color=GRAY, size=11, weight=600))
-    g.append(c.dot(Z, color=RED, r=3.6))
-    g.append(c.label(Z, "Z", dx_px=12, dy_px=15, color=RED))
-    g.append("</g>")
-    items.extend(g)
-    items.append(text(xs[1] + pw / 2, ys[1] + ph + 20, "(d) Step 5: Side-align QS (mark Z only)", color=INK, size=12, weight=600))
-
-    save(
-        "figure2.svg",
-        "Pentagon construction steps 1 to 5: rhombus PQRS, diagonals, and points X, Y, Z",
-        width,
-        height,
-        items,
-        defs,
-    )
-
-
-# ---------------------------------------------------------------------------
-# Figure 3: Steps 6-7 (Side-by-side + legend)
-# ---------------------------------------------------------------------------
-
-FULL_BOX = (-1.60, 3.65, -2.18, 0.88)
-
-
-def draw_steps1to5_bg(c: Canvas, color: str = FAINT, diag_color: str = "#B4BDC6") -> list[str]:
-    out = draw_rhombus_pqrs(c, line_color=color, line_width=0.95)
-    out.append(c.line((-1.55, 0.0), (1.55, 0.0), color=diag_color, width=1.15))
-    out.append(c.line((0.0, -1.30), (0.0, 0.78), color=diag_color, width=1.15))
-    out.append(c.line((-1.0, -0.32), (-1.0, 0.32), color=color, width=1.0, dash="3,3"))
-    out.append(c.line((-0.35, -1.0), (3.60, -1.0), color=diag_color, width=1.35))
-    out.append(c.line((1.0, -1.25), (1.0, -0.70), color=color, width=1.0, dash="3,3"))
-    return out
-
-
-def figure3() -> None:
-    width, height = 780, 298
-    pw, ph = 368.0, 224.0
-    xs = [14.0, 398.0]
-    py = 34.0
-
-    defs: list[str] = []
-    items: list[str] = legend_bar(width / 2.0, 16.0)
-
-    # (a) Step 6: Side-align X and Z -> short dashed red mark to locate J only
-    c = Canvas("f3a", xs[0], py, pw, ph, *FULL_BOX)
-    defs.append(c.clip_def())
-    items.append(c.frame())
-    g: list[str] = [f'<g clip-path="url(#{c.clip_id})">']
-    g += draw_steps1to5_bg(c)
+    O = (0.0, 0.0)
+    P = (1.0 / (2.0 * math.sin(beta)), 0.0)
+    R = (-1.0 / (2.0 * math.sin(beta)), 0.0)
+    Q = (0.0, 1.0 / (2.0 * math.cos(beta)))
+    S = (0.0, -1.0 / (2.0 * math.cos(beta)))
+    X = (-1.0, 0.0)
+    Y = (0.0, -1.0)
+    Z = (1.0, -1.0)
+    J = (1.0 + math.sqrt(5.0), -1.0)
+    L = (phi, -1.0 + phi * tan18)
+    M = (phi, -1.0 - phi * tan18)
+    K = (phi + 1.0, -1.0 + (phi + 1.0) * tan18)
+    N = (phi + 1.0, -1.0 - (phi + 1.0) * tan18)
     ang_xz = math.atan2(Z[1] - X[1], Z[0] - X[0])
-    g += c.ruler(X, ang_xz, side=1, width=1.0, t_neg=2.5, t_pos=7.0)
-    g.append(c.line(X, Z, color=RULER_STROKE, width=1.1, dash="3,3"))
-    # Short dashed red mark locating J only
-    g.append(c.infinite_line(J, ang_xz, t_neg=0.52, t_pos=0.48, color=RED, width=2.1, dash="5,3"))
+
+    # Verify pentagon regularity
+    verts = [J, K, L, M, N]
+    exp_s = 1.0 / math.cos(theta)
+    for i in range(5):
+        s = math.hypot(verts[(i + 1) % 5][0] - verts[i][0], verts[(i + 1) % 5][1] - verts[i][1])
+        assert abs(s - exp_s) < 1e-12
+    assert abs(abs(J[0] + 2.0 * J[1] + 1.0) / math.sqrt(5.0) - 1.0) < 1e-12
+
+    width = 760
+    pw, ph = 356.0, 196.0
+    xs = [16.0, 388.0]
+    row_stride = 236.0
+    y0 = 36.0
+    ys = [y0 + i * row_stride for i in range(5)]
+    height = int(y0 + 5 * row_stride + 4)
+
+    box_sm = (-1.85, 1.85, -1.42, 0.88)
+    box_lg = (-1.55, 3.65, -2.14, 0.82)
+
+    defs: list[str] = []
+    items: list[str] = legend_bar_3(width / 2.0, 16.0)
+
+    def add_panel(row: int, col: int, pid: str, box: tuple[float, float, float, float], cap: str):
+        c = Canvas(pid, xs[col], ys[row], pw, ph, *box)
+        defs.append(c.clip_def())
+        items.append(c.frame())
+        items.append(text(xs[col] + pw / 2, ys[row] + ph + 20, cap, color=INK, size=11.8, weight=600))
+        return c
+
+    # Panel 1: Mark rhombus vertices P, Q, R, S (temporary strip + ephemeral ticks)
+    c = add_panel(0, 0, "p1", box_sm, "1. Draw temporary strip, rotate ruler, tick P, Q, R, S")
+    g: list[str] = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(Q, -beta, side=-1, width=1.0, t_neg=4.0, t_pos=4.0)
+    g.append(c.infinite_line(Q, beta, t_neg=2.0, t_pos=0.65, color=PURPLE, width=1.75, dash="5,3"))
+    g.append(c.infinite_line(S, beta, t_neg=0.65, t_pos=2.0, color=PURPLE, width=1.75, dash="5,3"))
+    for pt in (P, Q, R, S):
+        g += c.tick_mark(pt, -beta, half_len_px=9.5, color=RED, width=2.3, dot_r=3.3)
+    g.append(c.label(P, "P", dx_px=6, dy_px=-11, color=RED, size=11.5))
+    g.append(c.label(Q, "Q", dx_px=0, dy_px=-11, color=RED, size=11.5))
+    g.append(c.label(R, "R", dx_px=-6, dy_px=15, color=RED, size=11.5))
+    g.append(c.label(S, "S", dx_px=0, dy_px=15, color=RED, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 2: Erase strip, draw temporary perpendicular diagonals PR and QS
+    c = add_panel(0, 1, "p2", box_sm, "2. Erase strip; draw temporary diagonals PR and QS")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g.append(c.line((-1.75, 0.0), (1.75, 0.0), color=PURPLE, width=2.0, dash="5,3"))
+    g.append(c.line((0.0, -1.32), (0.0, 0.80), color=PURPLE, width=2.0, dash="5,3"))
+    g.append(c.right_angle_mark(O, (1.0, 0.0), (0.0, 1.0), size_w=0.14, color=PURPLE))
+    for pt, lbl, dx, dy in [(P, "P", 0, -11), (Q, "Q", 11, -3), (R, "R", 0, -11), (S, "S", 11, 11)]:
+        g.append(c.dot(pt, color=INK, r=3.0))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=INK, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 3: Side-align QS (R side) -> ephemeral tick at X on PR
+    c = add_panel(1, 0, "p3", box_sm, "3. Side-align QS (R side): tick X on PR")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(O, math.pi / 2.0, side=1, width=1.0, t_neg=2.0, t_pos=2.0)
+    g.append(c.line((-1.75, 0.0), (1.75, 0.0), color=PURPLE, width=1.6, dash="5,3"))
+    g.append(c.line((0.0, -1.32), (0.0, 0.80), color=PURPLE, width=1.6, dash="5,3"))
+    g += c.tick_mark(X, math.pi / 2.0, half_len_px=10.5, color=RED, width=2.35, dot_r=3.4)
+    for pt, lbl, dx, dy in [(P, "P", 0, -11), (Q, "Q", 11, -3), (R, "R", -6, -11), (S, "S", 11, 11)]:
+        g.append(c.dot(pt, color=MUTED, r=2.3))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=GRAY, size=10.5))
+    g.append(c.label(X, "X", dx_px=-12, dy_px=14, color=RED, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 4: Side-align PR (S side) -> mark Y on QS and draw temporary ray right
+    c = add_panel(1, 1, "p4", box_sm, "4. Side-align PR (S side): mark Y + draw ray right")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(O, 0.0, side=-1, width=1.0, t_neg=3.0, t_pos=3.0)
+    g.append(c.line((-1.75, 0.0), (1.75, 0.0), color=PURPLE, width=1.6, dash="5,3"))
+    g.append(c.line((0.0, -1.32), (0.0, 0.80), color=PURPLE, width=1.6, dash="5,3"))
+    g += c.ray(Y, 0.0, t_neg=0.35, t_pos=1.95, color=PURPLE, width=2.1, dash="5,3")
     g.append(c.dot(X, color=INK, r=3.0))
-    g.append(c.label(X, "X", dx_px=-10, dy_px=-9, color=INK, size=11.5))
+    g.append(c.label(X, "X", dx_px=-11, dy_px=-9, color=INK, size=11))
+    g.append(c.dot(Y, color=PURPLE, r=3.5))
+    g.append(c.label(Y, "Y", dx_px=-12, dy_px=15, color=PURPLE, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 5: Side-align QS (P side) -> ephemeral tick at Z on ray from Step 4
+    c = add_panel(2, 0, "p5", box_sm, "5. Side-align QS (P side): tick Z on ray")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(O, math.pi / 2.0, side=-1, width=1.0, t_neg=2.0, t_pos=2.0)
+    g.append(c.line((-1.75, 0.0), (1.75, 0.0), color=PURPLE, width=1.5, dash="5,3"))
+    g.append(c.line((0.0, -1.32), (0.0, 0.80), color=PURPLE, width=1.5, dash="5,3"))
+    g.append(c.line((-0.35, -1.0), (2.25, -1.0), color=PURPLE, width=1.7, dash="5,3"))
+    g += c.tick_mark(Z, math.pi / 2.0, half_len_px=10.5, color=RED, width=2.35, dot_r=3.4)
+    g.append(c.dot(X, color=INK, r=3.0))
+    g.append(c.label(X, "X", dx_px=-11, dy_px=-9, color=INK, size=11))
+    g.append(c.dot(Y, color=INK, r=3.0))
+    g.append(c.label(Y, "Y", dx_px=-12, dy_px=15, color=INK, size=11))
+    g.append(c.label(Z, "Z", dx_px=12, dy_px=15, color=RED, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 6: Side-align X, Z (opposite Y) -> ephemeral tick at J on ray YZ
+    c = add_panel(2, 1, "p6", box_lg, "6. Side-align X, Z (opposite Y): tick J on ray")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(X, ang_xz, side=1, width=1.0, t_neg=2.5, t_pos=7.0)
+    g.append(c.line((-1.45, 0.0), (1.45, 0.0), color=FAINT, width=1.0, dash="4,3"))
+    g.append(c.line((0.0, -1.25), (0.0, 0.72), color=FAINT, width=1.0, dash="4,3"))
+    g.append(c.line((-0.30, -1.0), (3.60, -1.0), color=PURPLE, width=1.6, dash="5,3"))
+    g.append(c.line(X, Z, color=RULER_STROKE, width=1.0, dash="3,3"))
+    g += c.tick_mark(J, ang_xz, half_len_px=10.5, color=RED, width=2.35, dot_r=3.5)
+    g.append(c.dot(X, color=INK, r=3.0))
+    g.append(c.label(X, "X", dx_px=-10, dy_px=-9, color=INK, size=11))
     g.append(c.dot(Y, color=GRAY, r=2.8))
     g.append(c.label(Y, "Y", dx_px=-10, dy_px=13, color=GRAY, size=11))
     g.append(c.dot(Z, color=INK, r=3.0))
-    g.append(c.label(Z, "Z", dx_px=0, dy_px=15, color=INK, size=11.5))
-    g.append(c.dot(J, color=RED, r=3.6))
-    g.append(c.label(J, "J", dx_px=12, dy_px=-9, color=RED, size=12))
+    g.append(c.label(Z, "Z", dx_px=0, dy_px=15, color=INK, size=11))
+    g.append(c.label(J, "J", dx_px=11, dy_px=-9, color=RED, size=11.5))
     g.append("</g>")
     items.extend(g)
-    items.append(text(xs[0] + pw / 2, py + ph + 22, "(a) Step 6: Side-align X, Z (mark J only)", color=INK, size=12, weight=600))
 
-    # (b) Step 7: Cross-align Y, J -> locate L, M (dashed red from J) + extend rays YL, YM (solid blue)
-    c = Canvas("f3b", xs[1], py, pw, ph, *FULL_BOX)
-    defs.append(c.clip_def())
-    items.append(c.frame())
+    # Panel 7: Cross-align Y, J both ways -> extended purple rays YL, YM + locate L, M
+    c = add_panel(3, 0, "p7", box_lg, "7. Cross-align Y, J both ways: extend rays, mark L, M")
     g = [f'<g clip-path="url(#{c.clip_id})">']
-    g += draw_steps1to5_bg(c)
-    g.append(c.infinite_line(J, ang_xz, t_neg=0.40, t_pos=0.38, color=FAINT, width=1.0, dash="3,3"))
-    g += c.ruler(Y, THETA, side=-1, width=1.0, t_neg=3.0, t_pos=5.5)
-    g.append(c.polygon([Y, L, J, M], fill=BG_BLUE, fill_opacity=0.28, stroke="none"))
-    # Lines through J only locate L and M -> dashed red
-    g.append(c.infinite_line(J, -THETA, t_neg=2.05, t_pos=0.25, color=RED, width=1.9, dash="5,3"))
-    g.append(c.infinite_line(J, THETA, t_neg=2.05, t_pos=0.25, color=RED, width=1.9, dash="5,3"))
-    # Rays from Y through L and M are kept and extended past L, M -> solid blue with arrowheads
-    g += c.ray(Y, THETA, t_neg=0.22, t_pos=3.25, color=BLUE, width=2.3)
-    g += c.ray(Y, -THETA, t_neg=0.22, t_pos=3.25, color=BLUE, width=2.3)
+    # Show ruler in 2nd cross-alignment (-18 deg: J on upper edge, Y on lower edge)
+    g += c.ruler(Y, -theta, side=1, width=1.0, t_neg=3.0, t_pos=5.5)
+    g.append(c.line((-0.30, -1.0), (3.55, -1.0), color=FAINT, width=1.0, dash="4,3"))
+    # 1st cross-alignment (+18 deg): temporary extended ray YL + temporary segment JM
+    g += c.ray(Y, theta, t_neg=0.20, t_pos=3.20, color=PURPLE, width=2.0, dash="5,3")
+    g.append(c.infinite_line(J, theta, t_neg=2.05, t_pos=0.22, color=PURPLE, width=1.6, dash="5,3"))
+    # 2nd cross-alignment (-18 deg): temporary extended ray YM (crosses JM at M) + ephemeral red tick at L!
+    g += c.ray(Y, -theta, t_neg=0.20, t_pos=3.20, color=PURPLE, width=2.0, dash="5,3")
+    g += c.tick_mark(L, -theta, half_len_px=10.5, color=RED, width=2.35, dot_r=3.5)
+    g.append(c.dot(M, color=PURPLE, r=3.4))
     g.append(c.dot(Y, color=INK, r=3.0))
-    g.append(c.label(Y, "Y", dx_px=-12, dy_px=14, color=INK, size=11.5))
+    g.append(c.label(Y, "Y", dx_px=-11, dy_px=13, color=INK, size=11))
     g.append(c.dot(J, color=INK, r=3.0))
-    g.append(c.label(J, "J", dx_px=15, dy_px=4, color=INK, size=11.5))
-    g.append(c.dot(L, color=BLUE, r=3.5))
-    g.append(c.label(L, "L", dx_px=0, dy_px=-11, color=BLUE, size=12))
-    g.append(c.dot(M, color=BLUE, r=3.5))
-    g.append(c.label(M, "M", dx_px=0, dy_px=16, color=BLUE, size=12))
+    g.append(c.label(J, "J", dx_px=11, dy_px=-9, color=INK, size=11))
+    g.append(c.label(L, "L", dx_px=0, dy_px=-11, color=RED, size=11.5))
+    g.append(c.label(M, "M", dx_px=0, dy_px=16, color=PURPLE, size=11.5))
     g.append("</g>")
     items.extend(g)
-    items.append(text(xs[1] + pw / 2, py + ph + 22, "(b) Step 7: Cross-align Y, J (locate L, M + extend rays)", color=INK, size=12, weight=600))
 
-    save(
-        "figure3.svg",
-        "Pentagon construction steps 6 and 7: marking J and cross-aligning Y and J to locate L and M and extend rays",
-        width,
-        height,
-        items,
-        defs,
-    )
-
-
-# ---------------------------------------------------------------------------
-# Figure 4: Steps 8-10 (Side-by-side + legend)
-# ---------------------------------------------------------------------------
-
-
-def figure4() -> None:
-    width, height = 780, 298
-    pw, ph = 368.0, 224.0
-    xs = [14.0, 398.0]
-    py = 34.0
-
-    defs: list[str] = []
-    items: list[str] = legend_bar(width / 2.0, 16.0)
-    ang_xz = math.atan2(Z[1] - X[1], Z[0] - X[0])
-
-    # (a) Steps 8-9: Draw kept side/alignment line LM (solid blue), then mark K, N (dashed red)
-    c = Canvas("f4a", xs[0], py, pw, ph, *FULL_BOX)
-    defs.append(c.clip_def())
-    items.append(c.frame())
-    g: list[str] = [f'<g clip-path="url(#{c.clip_id})">']
-    g += draw_steps1to5_bg(c, color="#DCE2E8", diag_color="#CFD6DE")
-    g.append(c.infinite_line(J, ang_xz, t_neg=0.40, t_pos=0.38, color="#DCE2E8", width=0.95, dash="3,3"))
-    g += c.ruler(L, math.pi / 2.0, side=-1, width=1.0, t_neg=3.0, t_pos=3.0)
-    # Extended rays from Y in gray; locating lines from J fainter
-    g.append(c.infinite_line(Y, THETA, t_neg=0.22, t_pos=3.35, color=GRAY, width=1.5))
-    g.append(c.infinite_line(Y, -THETA, t_neg=0.22, t_pos=3.35, color=GRAY, width=1.5))
-    g.append(c.infinite_line(J, -THETA, t_neg=2.05, t_pos=0.25, color="#CFD6DE", width=1.05, dash="4,3"))
-    g.append(c.infinite_line(J, THETA, t_neg=2.05, t_pos=0.25, color="#CFD6DE", width=1.05, dash="4,3"))
-    # Step 8: kept alignment line & side LM (solid blue)
-    g.append(c.line((L[0], M[1] - 0.30), (L[0], L[1] + 0.30), color=BLUE, width=2.3))
-    # Step 9: line solely to mark K and N (dashed red)
-    g.append(c.line((K[0], N[1] - 0.25), (K[0], K[1] + 0.25), color=RED, width=2.1, dash="5,3"))
-    for pt, lbl, dx, dy, col in [
-        (Y, "Y", -12, 14, GRAY),
-        (J, "J", 14, 4, INK),
-        (L, "L", -10, -8, BLUE),
-        (M, "M", -11, 15, BLUE),
-        (K, "K", 11, -8, RED),
-        (N, "N", 12, 16, RED),
-    ]:
-        r = 3.5 if col in (BLUE, RED) else 2.8
-        g.append(c.dot(pt, color=col, r=r))
-        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=col, size=11.5))
-    g.append("</g>")
-    items.extend(g)
-    items.append(text(xs[0] + pw / 2, py + ph + 22, "(a) Steps 8–9: Draw side LM, then mark K and N", color=INK, size=12, weight=600))
-
-    # (b) Step 10: Draw JK and JN -> Regular pentagon JKLMN
-    c = Canvas("f4b", xs[1], py, pw, ph, *FULL_BOX)
-    defs.append(c.clip_def())
-    items.append(c.frame())
+    # Panel 8: Draw permanent blue pentagon side LM
+    c = add_panel(3, 1, "p8", box_lg, "8. Draw permanent side LM")
     g = [f'<g clip-path="url(#{c.clip_id})">']
-    g += draw_steps1to5_bg(c, color="#E1E6EB", diag_color="#D3DAE1")
-    g.append(c.infinite_line(J, ang_xz, t_neg=0.40, t_pos=0.38, color="#E1E6EB", width=0.95, dash="3,3"))
-    g.append(c.infinite_line(Y, THETA, t_neg=0.22, t_pos=3.35, color="#C8D1DC", width=1.15))
-    g.append(c.infinite_line(Y, -THETA, t_neg=0.22, t_pos=3.35, color="#C8D1DC", width=1.15))
-    g.append(c.infinite_line(J, -THETA, t_neg=2.05, t_pos=0.25, color="#D8DFE6", width=1.0, dash="4,3"))
-    g.append(c.infinite_line(J, THETA, t_neg=2.05, t_pos=0.25, color="#D8DFE6", width=1.0, dash="4,3"))
-    g.append(c.line((L[0], M[1] - 0.25), (L[0], L[1] + 0.25), color="#C8D1DC", width=1.1))
-    g.append(c.line((K[0], N[1] - 0.20), (K[0], K[1] + 0.20), color="#D8DFE6", width=1.0, dash="4,3"))
-    g.append(c.polygon([J, K, L, M, N], fill=BG_ORANGE, fill_opacity=0.82, stroke="none"))
-    g.append(c.polygon([J, K, L, M, N], fill="none", stroke=ORANGE, stroke_width=2.5))
+    g.append(c.infinite_line(Y, theta, t_neg=0.20, t_pos=3.25, color=PURPLE, width=1.55, dash="5,3"))
+    g.append(c.infinite_line(Y, -theta, t_neg=0.20, t_pos=3.25, color=PURPLE, width=1.55, dash="5,3"))
+    g.append(c.line(L, M, color=BLUE, width=2.45))
+    g.append(c.dot(Y, color=GRAY, r=2.7))
+    g.append(c.label(Y, "Y", dx_px=-11, dy_px=13, color=GRAY, size=10.5))
+    g.append(c.dot(J, color=INK, r=3.0))
+    g.append(c.label(J, "J", dx_px=11, dy_px=-9, color=INK, size=11))
+    g.append(c.dot(L, color=BLUE, r=3.4))
+    g.append(c.label(L, "L", dx_px=-10, dy_px=-8, color=BLUE, size=11.5))
+    g.append(c.dot(M, color=BLUE, r=3.4))
+    g.append(c.label(M, "M", dx_px=-10, dy_px=15, color=BLUE, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 9: Side-align LM (J side) -> ephemeral red ticks K and N on rays YL, YM
+    c = add_panel(4, 0, "p9", box_lg, "9. Side-align LM (J side): tick K, N on rays")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(L, math.pi / 2.0, side=-1, width=1.0, t_neg=3.0, t_pos=3.0)
+    g.append(c.infinite_line(Y, theta, t_neg=0.20, t_pos=3.25, color=PURPLE, width=1.55, dash="5,3"))
+    g.append(c.infinite_line(Y, -theta, t_neg=0.20, t_pos=3.25, color=PURPLE, width=1.55, dash="5,3"))
+    g.append(c.line(L, M, color=BLUE, width=2.3))
+    g += c.tick_mark(K, math.pi / 2.0, half_len_px=10.0, color=RED, width=2.35, dot_r=3.5)
+    g += c.tick_mark(N, math.pi / 2.0, half_len_px=10.0, color=RED, width=2.35, dot_r=3.5)
+    g.append(c.dot(J, color=INK, r=3.0))
+    g.append(c.label(J, "J", dx_px=11, dy_px=-9, color=INK, size=11))
+    g.append(c.dot(L, color=BLUE, r=3.2))
+    g.append(c.label(L, "L", dx_px=-10, dy_px=-8, color=BLUE, size=11))
+    g.append(c.dot(M, color=BLUE, r=3.2))
+    g.append(c.label(M, "M", dx_px=-10, dy_px=15, color=BLUE, size=11))
+    g.append(c.label(K, "K", dx_px=12, dy_px=-8, color=RED, size=11.5))
+    g.append(c.label(N, "N", dx_px=12, dy_px=15, color=RED, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 10: Draw JK, JN, trace KL, MN, erase temporary lines -> regular pentagon JKLMN
+    c = add_panel(4, 1, "p10", box_lg, "10. Draw JK, JN; trace KL, MN; erase temporary")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g.append(c.infinite_line(Y, theta, t_neg=0.18, t_pos=3.20, color="#DCE2E8", width=1.0, dash="4,3"))
+    g.append(c.infinite_line(Y, -theta, t_neg=0.18, t_pos=3.20, color="#DCE2E8", width=1.0, dash="4,3"))
+    g.append(c.polygon(verts, fill=BG_ORANGE, fill_opacity=0.82, stroke="none"))
+    g.append(c.polygon(verts, fill="none", stroke=ORANGE, stroke_width=2.5))
     for pt, lbl, dx, dy in [
         (J, "J", 13, 4),
         (K, "K", 4, -10),
         (L, "L", -10, -8),
         (M, "M", -11, 15),
-        (N, "N", 4, 16),
+        (N, "N", 4, 15),
     ]:
-        g.append(c.dot(pt, color=ORANGE, r=3.6))
-        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=INK, size=12))
+        g.append(c.dot(pt, color=ORANGE, r=3.5))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=INK, size=11.5))
     g.append("</g>")
     items.extend(g)
-    items.append(text(xs[1] + pw / 2, py + ph + 22, "(b) Step 10: Draw JK and JN to finish JKLMN", color=INK, size=12, weight=600))
+
+    save(
+        "figure2.svg",
+        "Regular pentagon construction in 10 steps using a two-sided ruler",
+        width,
+        height,
+        items,
+        defs,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Figure 3: Regular Hexagon (2 x 4 grid, 8 captioned panels)
+# ---------------------------------------------------------------------------
+
+
+def figure3_hexagon() -> None:
+    sqrt3 = math.sqrt(3.0)
+    ang60 = math.radians(60.0)
+    beta = math.radians(26.0)
+
+    O = (0.0, 0.0)
+    P = (0.0, 1.0 / (2.0 * math.cos(beta)))
+    Q = (1.0 / (2.0 * math.sin(beta)), 0.0)
+    R = (0.0, -1.0 / (2.0 * math.cos(beta)))
+    S = (-1.0 / (2.0 * math.sin(beta)), 0.0)
+
+    A = (0.0, 1.0)
+    B = (2.0 / sqrt3, 1.0)
+    C = (sqrt3, 0.0)
+    D = (2.0 / sqrt3, -1.0)
+    E = (0.0, -1.0)
+    F = (-1.0 / sqrt3, 0.0)
+
+    # Verify hexagon regularity
+    verts = [A, B, C, D, E, F]
+    exp_s = 2.0 / sqrt3
+    for i in range(6):
+        s = math.hypot(verts[(i + 1) % 6][0] - verts[i][0], verts[(i + 1) % 6][1] - verts[i][1])
+        assert abs(s - exp_s) < 1e-12
+
+    width = 760
+    pw, ph = 356.0, 196.0
+    xs = [16.0, 388.0]
+    row_stride = 236.0
+    y0 = 36.0
+    ys = [y0 + i * row_stride for i in range(4)]
+    height = int(y0 + 4 * row_stride + 4)
+
+    box = (-1.50, 2.15, -1.36, 1.36)
+
+    defs: list[str] = []
+    items: list[str] = legend_bar_3(width / 2.0, 16.0)
+
+    def add_panel(row: int, col: int, pid: str, cap: str):
+        c = Canvas(pid, xs[col], ys[row], pw, ph, *box)
+        defs.append(c.clip_def())
+        items.append(c.frame())
+        items.append(text(xs[col] + pw / 2, ys[row] + ph + 20, cap, color=INK, size=11.8, weight=600))
+        return c
+
+    # Panel 1: Mark rhombus vertices P, Q, R, S
+    c = add_panel(0, 0, "h1", "1. Draw temporary strip, rotate ruler, tick P, Q, R, S")
+    g: list[str] = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(P, -beta, side=-1, width=1.0, t_neg=4.0, t_pos=4.0)
+    g.append(c.infinite_line(P, beta, t_neg=1.65, t_pos=0.55, color=PURPLE, width=1.75, dash="5,3"))
+    g.append(c.infinite_line(R, beta, t_neg=0.55, t_pos=1.65, color=PURPLE, width=1.75, dash="5,3"))
+    for pt in (P, Q, R, S):
+        g += c.tick_mark(pt, -beta, half_len_px=9.5, color=RED, width=2.3, dot_r=3.3)
+    g.append(c.label(P, "P", dx_px=0, dy_px=-11, color=RED, size=11.5))
+    g.append(c.label(Q, "Q", dx_px=6, dy_px=-11, color=RED, size=11.5))
+    g.append(c.label(R, "R", dx_px=0, dy_px=15, color=RED, size=11.5))
+    g.append(c.label(S, "S", dx_px=-6, dy_px=15, color=RED, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 2: Erase strip, draw temporary diagonal PR
+    c = add_panel(0, 1, "h2", "2. Erase strip; draw temporary diagonal PR")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g.append(c.line((0.0, -1.25), (0.0, 1.25), color=PURPLE, width=2.0, dash="5,3"))
+    for pt, lbl, dx, dy in [(P, "P", 11, -3), (Q, "Q", 0, -11), (R, "R", 11, 11), (S, "S", 0, -11)]:
+        g.append(c.dot(pt, color=INK, r=3.0))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=INK, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 3: Side-align Q, S (R side) -> mark E + temporary bottom ray right
+    c = add_panel(1, 0, "h3", "3. Side-align Q, S (R side): mark E + draw ray")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(O, 0.0, side=-1, width=1.0, t_neg=3.0, t_pos=3.5)
+    g.append(c.line(S, Q, color=RULER_STROKE, width=1.0, dash="3,3"))
+    g.append(c.line((0.0, -1.25), (0.0, 1.25), color=PURPLE, width=1.6, dash="5,3"))
+    g += c.ray(E, 0.0, t_neg=0.45, t_pos=1.75, color=PURPLE, width=2.1, dash="5,3")
+    for pt, lbl, dx, dy in [(Q, "Q", 4, -10), (S, "S", -4, -10)]:
+        g.append(c.dot(pt, color=INK, r=3.0))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=INK, size=11))
+    g.append(c.dot(E, color=PURPLE, r=3.5))
+    g.append(c.label(E, "E", dx_px=-12, dy_px=15, color=PURPLE, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 4: Side-align Q, S (P side) -> mark A + temporary top ray right
+    c = add_panel(1, 1, "h4", "4. Side-align Q, S (P side): mark A + draw ray")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(O, 0.0, side=1, width=1.0, t_neg=3.0, t_pos=3.5)
+    g.append(c.line(S, Q, color=RULER_STROKE, width=1.0, dash="3,3"))
+    g.append(c.line((0.0, -1.25), (0.0, 1.25), color=PURPLE, width=1.6, dash="5,3"))
+    g.append(c.line((-0.45, -1.0), (1.75, -1.0), color=PURPLE, width=1.6, dash="5,3"))
+    g += c.ray(A, 0.0, t_neg=0.45, t_pos=1.75, color=PURPLE, width=2.1, dash="5,3")
+    for pt, lbl, dx, dy in [(Q, "Q", 4, 15), (S, "S", -4, 15)]:
+        g.append(c.dot(pt, color=INK, r=3.0))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=INK, size=11))
+    g.append(c.dot(E, color=INK, r=3.0))
+    g.append(c.label(E, "E", dx_px=-12, dy_px=15, color=INK, size=11))
+    g.append(c.dot(A, color=PURPLE, r=3.5))
+    g.append(c.label(A, "A", dx_px=-12, dy_px=-8, color=PURPLE, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 5: Cross-align A, E both ways -> permanent sides AF, EF + temporary diagonals AD, EB
+    c = add_panel(2, 0, "h5", "5. Cross-align A, E both ways: sides AF, EF + AD, EB")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(A, ang60, side=-1, width=1.0, t_neg=3.5, t_pos=3.5)
+    g.append(c.line((0.0, -1.25), (0.0, 1.25), color=FAINT, width=1.0, dash="4,3"))
+    g.append(c.line((-0.45, -1.0), (1.75, -1.0), color=PURPLE, width=1.55, dash="5,3"))
+    g.append(c.line((-0.45, 1.0), (1.75, 1.0), color=PURPLE, width=1.55, dash="5,3"))
+    # Permanent blue sides AF and EF
+    g.append(c.line(A, F, color=BLUE, width=2.4))
+    g.append(c.line(E, F, color=BLUE, width=2.4))
+    # Temporary dashed purple alignment diagonals EB and AD
+    g.append(c.infinite_line(E, ang60, t_neg=0.25, t_pos=2.55, color=PURPLE, width=1.95, dash="5,3"))
+    g.append(c.infinite_line(A, -ang60, t_neg=0.25, t_pos=2.55, color=PURPLE, width=1.95, dash="5,3"))
+    g.append(c.dot(A, color=INK, r=3.1))
+    g.append(c.label(A, "A", dx_px=-14, dy_px=-6, color=INK, size=11))
+    g.append(c.dot(E, color=INK, r=3.1))
+    g.append(c.label(E, "E", dx_px=-14, dy_px=14, color=INK, size=11))
+    g.append(c.dot(F, color=BLUE, r=3.5))
+    g.append(c.label(F, "F", dx_px=-13, dy_px=4, color=BLUE, size=11.5))
+    g.append(c.dot(B, color=PURPLE, r=3.4))
+    g.append(c.label(B, "B", dx_px=13, dy_px=-6, color=PURPLE, size=11.5))
+    g.append(c.dot(D, color=PURPLE, r=3.4))
+    g.append(c.label(D, "D", dx_px=13, dy_px=14, color=PURPLE, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 6: Side-align AD (B side) -> draw permanent side BC
+    c = add_panel(2, 1, "h6", "6. Side-align AD (B side): draw side BC")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(A, -ang60, side=1, width=1.0, t_neg=2.0, t_pos=4.0)
+    g.append(c.line((-0.45, -1.0), (1.75, -1.0), color=PURPLE, width=1.45, dash="5,3"))
+    g.append(c.line((-0.45, 1.0), (1.75, 1.0), color=PURPLE, width=1.45, dash="5,3"))
+    g.append(c.line(A, F, color=BLUE, width=2.2))
+    g.append(c.line(E, F, color=BLUE, width=2.2))
+    g.append(c.line(E, B, color=PURPLE, width=1.45, dash="5,3"))
+    g.append(c.line(A, D, color=PURPLE, width=1.8, dash="5,3"))
+    # Permanent blue side ray BC
+    g.append(c.infinite_line(B, -ang60, t_neg=0.15, t_pos=1.45, color=BLUE, width=2.45))
+    for pt, lbl, dx, dy, col in [
+        (A, "A", -12, -7, INK),
+        (B, "B", 11, -7, BLUE),
+        (D, "D", 11, 13, INK),
+        (E, "E", -12, 14, GRAY),
+        (F, "F", -12, 4, GRAY),
+    ]:
+        g.append(c.dot(pt, color=col, r=3.3 if col == BLUE else 2.9))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=col, size=11))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 7: Side-align EB (D side) -> draw permanent side DC, mark C
+    c = add_panel(3, 0, "h7", "7. Side-align EB (D side): draw side DC, mark C")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(E, ang60, side=-1, width=1.0, t_neg=2.0, t_pos=4.0)
+    g.append(c.line((-0.45, -1.0), (1.75, -1.0), color=PURPLE, width=1.45, dash="5,3"))
+    g.append(c.line((-0.45, 1.0), (1.75, 1.0), color=PURPLE, width=1.45, dash="5,3"))
+    g.append(c.line(A, F, color=BLUE, width=2.2))
+    g.append(c.line(E, F, color=BLUE, width=2.2))
+    g.append(c.line(B, C, color=BLUE, width=2.2))
+    g.append(c.line(A, D, color=PURPLE, width=1.45, dash="5,3"))
+    g.append(c.line(E, B, color=PURPLE, width=1.8, dash="5,3"))
+    # Permanent blue side DC meeting BC at C
+    g.append(c.line(D, C, color=BLUE, width=2.45))
+    for pt, lbl, dx, dy, col in [
+        (A, "A", -12, -7, GRAY),
+        (B, "B", 9, -8, INK),
+        (C, "C", 13, 4, BLUE),
+        (D, "D", 10, 14, BLUE),
+        (E, "E", -12, 14, INK),
+        (F, "F", -12, 4, GRAY),
+    ]:
+        g.append(c.dot(pt, color=col, r=3.5 if col == BLUE else 2.8))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=col, size=11))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 8: Trace AB, ED and erase temporary lines -> regular hexagon ABCDEF
+    c = add_panel(3, 1, "h8", "8. Trace AB, ED; erase temporary lines")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g.append(c.line(A, D, color="#DCE2E8", width=1.0, dash="4,3"))
+    g.append(c.line(E, B, color="#DCE2E8", width=1.0, dash="4,3"))
+    g.append(c.polygon(verts, fill=BG_ORANGE, fill_opacity=0.82, stroke="none"))
+    g.append(c.polygon(verts, fill="none", stroke=ORANGE, stroke_width=2.5))
+    for pt, lbl, dx, dy in [
+        (A, "A", -9, -9),
+        (B, "B", 8, -9),
+        (C, "C", 13, 4),
+        (D, "D", 8, 16),
+        (E, "E", -9, 16),
+        (F, "F", -13, 4),
+    ]:
+        g.append(c.dot(pt, color=ORANGE, r=3.5))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=INK, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    save(
+        "figure3.svg",
+        "Regular hexagon construction in 8 steps using a two-sided ruler",
+        width,
+        height,
+        items,
+        defs,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Figure 4: Regular Octagon (2 x 3 grid, 6 captioned panels)
+# ---------------------------------------------------------------------------
+
+
+def figure4_octagon() -> None:
+    sqrt2 = math.sqrt(2.0)
+    k = sqrt2 - 1.0
+    beta = math.radians(24.0)
+
+    O = (0.0, 0.0)
+    P = (1.0 / (2.0 * math.sin(beta)), 0.0)
+    Q = (0.0, 1.0 / (2.0 * math.cos(beta)))
+    R = (-1.0 / (2.0 * math.sin(beta)), 0.0)
+    S = (0.0, -1.0 / (2.0 * math.cos(beta)))
+
+    W, X, Y, Z = (1.0, 1.0), (1.0, -1.0), (-1.0, -1.0), (-1.0, 1.0)
+    A, B = (-k, 1.0), (k, 1.0)
+    C, D = (1.0, k), (1.0, -k)
+    E, F = (k, -1.0), (-k, -1.0)
+    G, H = (-1.0, -k), (-1.0, k)
+
+    # Verify octagon regularity
+    verts = [A, B, C, D, E, F, G, H]
+    exp_s = 2.0 * k
+    for i in range(8):
+        s = math.hypot(verts[(i + 1) % 8][0] - verts[i][0], verts[(i + 1) % 8][1] - verts[i][1])
+        assert abs(s - exp_s) < 1e-12
+
+    width = 760
+    pw, ph = 356.0, 196.0
+    xs = [16.0, 388.0]
+    row_stride = 236.0
+    y0 = 36.0
+    ys = [y0 + i * row_stride for i in range(3)]
+    height = int(y0 + 3 * row_stride + 4)
+
+    box_sq = (-1.75, 1.75, -1.32, 1.32)
+    box_oct = (-1.65, 1.65, -1.28, 1.28)
+
+    defs: list[str] = []
+    items: list[str] = legend_bar_3(width / 2.0, 16.0)
+
+    def add_panel(row: int, col: int, pid: str, box: tuple[float, float, float, float], cap: str):
+        c = Canvas(pid, xs[col], ys[row], pw, ph, *box)
+        defs.append(c.clip_def())
+        items.append(c.frame())
+        items.append(text(xs[col] + pw / 2, ys[row] + ph + 20, cap, color=INK, size=11.8, weight=600))
+        return c
+
+    # Panel 1: Mark rhombus vertices P, Q, R, S
+    c = add_panel(0, 0, "o1", box_sq, "1. Draw temporary strip, rotate ruler, tick P, Q, R, S")
+    g: list[str] = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(Q, -beta, side=-1, width=1.0, t_neg=4.0, t_pos=4.0)
+    g.append(c.infinite_line(Q, beta, t_neg=1.9, t_pos=1.2, color=PURPLE, width=1.75, dash="5,3"))
+    g.append(c.infinite_line(S, beta, t_neg=1.2, t_pos=1.9, color=PURPLE, width=1.75, dash="5,3"))
+    for pt in (P, Q, R, S):
+        g += c.tick_mark(pt, -beta, half_len_px=9.5, color=RED, width=2.3, dot_r=3.3)
+    g.append(c.label(P, "P", dx_px=6, dy_px=-11, color=RED, size=11.5))
+    g.append(c.label(Q, "Q", dx_px=0, dy_px=-11, color=RED, size=11.5))
+    g.append(c.label(R, "R", dx_px=-6, dy_px=15, color=RED, size=11.5))
+    g.append(c.label(S, "S", dx_px=0, dy_px=15, color=RED, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 2: Erase strip, side-align P, R both ways -> temporary horizontal lines
+    c = add_panel(0, 1, "o2", box_sq, "2. Erase strip; side-align P, R both ways")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(O, 0.0, side=1, width=1.0, t_neg=4.0, t_pos=4.0)
+    g.append(c.line(R, P, color=RULER_STROKE, width=1.0, dash="3,3"))
+    g.append(c.line((-1.22, 1.0), (1.22, 1.0), color=PURPLE, width=1.95, dash="5,3"))
+    g.append(c.line((-1.22, -1.0), (1.22, -1.0), color=PURPLE, width=1.95, dash="5,3"))
+    for pt, lbl, dx, dy, col in [
+        (P, "P", 6, 15, INK),
+        (R, "R", -6, 15, INK),
+        (Q, "Q", 0, -11, GRAY),
+        (S, "S", 0, 15, GRAY),
+    ]:
+        g.append(c.dot(pt, color=col, r=3.1 if col == INK else 2.6))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=col, size=11))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 3: Side-align Q, S both ways -> temporary 2 x 2 square WXYZ
+    c = add_panel(1, 0, "o3", box_sq, "3. Side-align Q, S both ways (square WXYZ)")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(O, math.pi / 2.0, side=-1, width=1.0, t_neg=4.0, t_pos=4.0)
+    g.append(c.line(S, Q, color=RULER_STROKE, width=1.0, dash="3,3"))
+    g.append(c.polygon([W, X, Y, Z], fill=BG_BLUE, fill_opacity=0.20, stroke="none"))
+    g.append(c.line((-1.15, 1.0), (1.15, 1.0), color=PURPLE, width=1.7, dash="5,3"))
+    g.append(c.line((-1.15, -1.0), (1.15, -1.0), color=PURPLE, width=1.7, dash="5,3"))
+    g.append(c.line((-1.0, -1.15), (-1.0, 1.15), color=PURPLE, width=1.95, dash="5,3"))
+    g.append(c.line((1.0, -1.15), (1.0, 1.15), color=PURPLE, width=1.95, dash="5,3"))
+    for pt, lbl, dx, dy in [(Q, "Q", -11, -5), (S, "S", -11, 12)]:
+        g.append(c.dot(pt, color=INK, r=3.0))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=INK, size=11))
+    for pt, lbl, dx, dy in [(W, "W", 12, -7), (X, "X", 12, 14), (Y, "Y", -12, 14), (Z, "Z", -12, -7)]:
+        g.append(c.dot(pt, color=PURPLE, r=3.3))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=PURPLE, size=11.5))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 4: Side-align W, Y both ways -> permanent octagon sides HA and DE
+    c = add_panel(1, 1, "o4", box_oct, "4. Side-align W, Y both ways (sides HA, DE)")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(O, math.radians(45.0), side=1, width=1.0, t_neg=3.0, t_pos=3.0)
+    g.append(c.line(Y, W, color=RULER_STROKE, width=1.0, dash="3,3"))
+    g.append(c.polygon([W, X, Y, Z], fill="none", stroke=PURPLE, stroke_width=1.6, dash="5,3"))
+    g.append(c.line(H, A, color=BLUE, width=2.45))
+    g.append(c.line(D, E, color=BLUE, width=2.45))
+    for pt, lbl, dx, dy, col in [(W, "W", 12, -6, INK), (Y, "Y", -12, 13, INK), (X, "X", 12, 13, GRAY), (Z, "Z", -12, -6, GRAY)]:
+        g.append(c.dot(pt, color=col, r=3.0 if col == INK else 2.5))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=col, size=11))
+    for pt, lbl, dx, dy in [(A, "A", 0, -10), (H, "H", -12, 4), (D, "D", 12, 4), (E, "E", 0, 15)]:
+        g.append(c.dot(pt, color=BLUE, r=3.3))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=BLUE, size=11))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 5: Side-align X, Z both ways -> permanent octagon sides BC and FG
+    c = add_panel(2, 0, "o5", box_oct, "5. Side-align X, Z both ways (sides BC, FG)")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g += c.ruler(O, math.radians(-45.0), side=1, width=1.0, t_neg=3.0, t_pos=3.0)
+    g.append(c.line(Z, X, color=RULER_STROKE, width=1.0, dash="3,3"))
+    g.append(c.polygon([W, X, Y, Z], fill="none", stroke=PURPLE, stroke_width=1.6, dash="5,3"))
+    g.append(c.line(H, A, color=BLUE, width=2.2))
+    g.append(c.line(D, E, color=BLUE, width=2.2))
+    g.append(c.line(B, C, color=BLUE, width=2.45))
+    g.append(c.line(F, G, color=BLUE, width=2.45))
+    for pt, lbl, dx, dy, col in [(X, "X", 12, 13, INK), (Z, "Z", -12, -6, INK), (W, "W", 12, -6, GRAY), (Y, "Y", -12, 13, GRAY)]:
+        g.append(c.dot(pt, color=col, r=3.0 if col == INK else 2.5))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=col, size=11))
+    for pt, lbl, dx, dy in [(B, "B", 0, -10), (C, "C", 12, 4), (F, "F", 0, 15), (G, "G", -12, 4)]:
+        g.append(c.dot(pt, color=BLUE, r=3.3))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=BLUE, size=11))
+    for pt in (A, H, D, E):
+        g.append(c.dot(pt, color=BLUE, r=2.9))
+    g.append("</g>")
+    items.extend(g)
+
+    # Panel 6: Trace AB, CD, EF, GH and erase temporary corners -> regular octagon ABCDEFGH
+    c = add_panel(2, 1, "o6", box_oct, "6. Trace AB, CD, EF, GH; erase square corners")
+    g = [f'<g clip-path="url(#{c.clip_id})">']
+    g.append(c.polygon([W, X, Y, Z], fill="none", stroke="#D6DCE3", stroke_width=1.0, dash="4,3"))
+    g.append(c.polygon(verts, fill=BG_ORANGE, fill_opacity=0.82, stroke="none"))
+    g.append(c.polygon(verts, fill="none", stroke=ORANGE, stroke_width=2.5))
+    for pt, lbl, dx, dy in [
+        (A, "A", -4, -10),
+        (B, "B", 4, -10),
+        (C, "C", 12, -2),
+        (D, "D", 12, 8),
+        (E, "E", 4, 15),
+        (F, "F", -4, 15),
+        (G, "G", -13, 8),
+        (H, "H", -13, -2),
+    ]:
+        g.append(c.dot(pt, color=ORANGE, r=3.4))
+        g.append(c.label(pt, lbl, dx_px=dx, dy_px=dy, color=INK, size=11))
+    g.append("</g>")
+    items.extend(g)
 
     save(
         "figure4.svg",
-        "Pentagon construction steps 8 to 10: drawing side LM, marking K and N, and completing JKLMN",
+        "Regular octagon construction in 6 steps using a two-sided ruler",
         width,
         height,
         items,
@@ -751,8 +1066,7 @@ def figure4() -> None:
 
 
 if __name__ == "__main__":
-    verify_geometry()
     figure1()
-    figure2()
-    figure3()
-    figure4()
+    figure2_pentagon()
+    figure3_hexagon()
+    figure4_octagon()

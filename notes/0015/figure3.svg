@@ -1,77 +1,224 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="298" viewBox="0 0 780 298" font-family="Helvetica, Arial, sans-serif">
-<title>Pentagon construction steps 6 and 7: marking J and cross-aligning Y and J to locate L and M and extend rays</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="984" viewBox="0 0 760 984" font-family="Helvetica, Arial, sans-serif">
+<title>Regular hexagon construction in 8 steps using a two-sided ruler</title>
 <defs>
-  <clipPath id="f3a"><rect x="14.0" y="34.0" width="368.0" height="224.0" rx="4"/></clipPath>
-  <clipPath id="f3b"><rect x="398.0" y="34.0" width="368.0" height="224.0" rx="4"/></clipPath>
+  <clipPath id="h1"><rect x="16.0" y="36.0" width="356.0" height="196.0" rx="4"/></clipPath>
+  <clipPath id="h2"><rect x="388.0" y="36.0" width="356.0" height="196.0" rx="4"/></clipPath>
+  <clipPath id="h3"><rect x="16.0" y="272.0" width="356.0" height="196.0" rx="4"/></clipPath>
+  <clipPath id="h4"><rect x="388.0" y="272.0" width="356.0" height="196.0" rx="4"/></clipPath>
+  <clipPath id="h5"><rect x="16.0" y="508.0" width="356.0" height="196.0" rx="4"/></clipPath>
+  <clipPath id="h6"><rect x="388.0" y="508.0" width="356.0" height="196.0" rx="4"/></clipPath>
+  <clipPath id="h7"><rect x="16.0" y="744.0" width="356.0" height="196.0" rx="4"/></clipPath>
+  <clipPath id="h8"><rect x="388.0" y="744.0" width="356.0" height="196.0" rx="4"/></clipPath>
 </defs>
-<line x1="180.0" y1="16.0" x2="208.0" y2="16.0" stroke="#316DCA" stroke-width="2.3" stroke-linecap="round"/>
-<text x="216.0" y="20.0" fill="#316DCA" font-size="11.5" font-weight="600" text-anchor="start">kept alignment / side line</text>
-<line x1="410.0" y1="16.0" x2="438.0" y2="16.0" stroke="#CF222E" stroke-width="2.0" stroke-dasharray="5,3" stroke-linecap="round"/>
-<text x="446.0" y="20.0" fill="#CF222E" font-size="11.5" font-weight="600" text-anchor="start">mark to locate point only</text>
-<rect x="14.0" y="34.0" width="368.0" height="224.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
-<g clip-path="url(#f3a)">
-<line x1="-3.8" y1="115.2" x2="161.9" y2="48.2" stroke="#C6CFD8" stroke-width="0.95" stroke-linecap="round"/>
-<line x1="90.4" y1="152.7" x2="256.1" y2="85.7" stroke="#C6CFD8" stroke-width="0.95" stroke-linecap="round"/>
-<line x1="90.4" y1="48.2" x2="256.1" y2="115.2" stroke="#C6CFD8" stroke-width="0.95" stroke-linecap="round"/>
-<line x1="-3.8" y1="85.7" x2="161.9" y2="152.7" stroke="#C6CFD8" stroke-width="0.95" stroke-linecap="round"/>
-<line x1="17.5" y1="100.4" x2="234.8" y2="100.4" stroke="#B4BDC6" stroke-width="1.15" stroke-linecap="round"/>
-<line x1="126.2" y1="191.6" x2="126.2" y2="45.8" stroke="#B4BDC6" stroke-width="1.15" stroke-linecap="round"/>
-<line x1="56.1" y1="122.9" x2="56.1" y2="78.0" stroke="#C6CFD8" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="3,3"/>
-<line x1="101.6" y1="170.5" x2="378.5" y2="170.5" stroke="#B4BDC6" stroke-width="1.35" stroke-linecap="round"/>
-<line x1="196.2" y1="188.1" x2="196.2" y2="149.5" stroke="#C6CFD8" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="3,3"/>
-<polygon points="-100.7,22.1 494.9,319.9 526.3,257.2 -69.3,-40.6" fill="#F5E6C8" fill-opacity="0.50" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
-<line x1="-100.7" y1="22.1" x2="494.9" y2="319.9" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
-<line x1="-69.3" y1="-40.6" x2="526.3" y2="257.2" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
-<line x1="56.1" y1="100.4" x2="196.2" y2="170.5" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-dasharray="3,3"/>
-<line x1="320.4" y1="154.2" x2="383.1" y2="185.6" stroke="#CF222E" stroke-width="2.10" stroke-linecap="round" stroke-dasharray="5,3"/>
-<circle cx="56.1" cy="100.4" r="3.0" fill="#24292F"/>
-<text x="46.1" y="91.4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">X</text>
-<text x="46.1" y="91.4" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">X</text>
-<circle cx="126.2" cy="170.5" r="2.8" fill="#57606A"/>
-<text x="116.2" y="183.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">Y</text>
-<text x="116.2" y="183.5" fill="#57606A" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">Y</text>
-<circle cx="196.2" cy="170.5" r="3.0" fill="#24292F"/>
-<text x="196.2" y="185.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Z</text>
-<text x="196.2" y="185.5" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Z</text>
-<circle cx="353.0" cy="170.5" r="3.6" fill="#CF222E"/>
-<text x="365.0" y="161.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">J</text>
-<text x="365.0" y="161.5" fill="#CF222E" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">J</text>
+<line x1="60.0" y1="16.0" x2="82.0" y2="16.0" stroke="#7A4FD1" stroke-width="1.3" stroke-dasharray="3,2" stroke-opacity="0.65"/>
+<line x1="68.0" y1="10.0" x2="74.0" y2="22.0" stroke="#CF222E" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="71.0" cy="16.0" r="2.7" fill="#CF222E"/>
+<text x="90.0" y="20.0" fill="#CF222E" font-size="11" font-weight="600" text-anchor="start">ephemeral tick (mark point only)</text>
+<line x1="308.0" y1="16.0" x2="334.0" y2="16.0" stroke="#7A4FD1" stroke-width="1.9" stroke-dasharray="5,3" stroke-linecap="round"/>
+<text x="342.0" y="20.0" fill="#7A4FD1" font-size="11" font-weight="600" text-anchor="start">temporary line (erase after)</text>
+<line x1="554.0" y1="16.0" x2="580.0" y2="16.0" stroke="#316DCA" stroke-width="2.3" stroke-linecap="round"/>
+<text x="588.0" y="20.0" fill="#316DCA" font-size="11" font-weight="600" text-anchor="start">polygon side (keep)</text>
+<rect x="16.0" y="36.0" width="356.0" height="196.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
+<text x="194.0" y="252.0" fill="#24292F" font-size="11.8" font-weight="600" text-anchor="middle">1. Draw temporary strip, rotate ruler, tick P, Q, R, S</text>
+<g clip-path="url(#h1)">
+<polygon points="-88.5,-32.4 429.6,220.3 398.1,285.0 -120.1,32.3" fill="#F5E6C8" fill-opacity="0.48" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<line x1="-88.5" y1="-32.4" x2="429.6" y2="220.3" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="-120.1" y1="32.3" x2="398.1" y2="285.0" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="63.7" y1="146.0" x2="206.2" y2="76.5" stroke="#7A4FD1" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="135.0" y1="191.5" x2="277.4" y2="122.0" stroke="#7A4FD1" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="162.0" y1="89.7" x2="179.1" y2="98.1" stroke="#CF222E" stroke-width="2.30" stroke-linecap="round"/>
+<circle cx="170.6" cy="93.9" r="3.3" fill="#CF222E"/>
+<line x1="244.2" y1="129.8" x2="261.3" y2="138.2" stroke="#CF222E" stroke-width="2.30" stroke-linecap="round"/>
+<circle cx="252.8" cy="134.0" r="3.3" fill="#CF222E"/>
+<line x1="162.0" y1="169.9" x2="179.1" y2="178.3" stroke="#CF222E" stroke-width="2.30" stroke-linecap="round"/>
+<circle cx="170.6" cy="174.1" r="3.3" fill="#CF222E"/>
+<line x1="79.9" y1="129.8" x2="96.9" y2="138.2" stroke="#CF222E" stroke-width="2.30" stroke-linecap="round"/>
+<circle cx="88.4" cy="134.0" r="3.3" fill="#CF222E"/>
+<text x="170.6" y="82.9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">P</text>
+<text x="170.6" y="82.9" fill="#CF222E" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">P</text>
+<text x="258.8" y="123.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<text x="258.8" y="123.0" fill="#CF222E" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<text x="170.6" y="189.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">R</text>
+<text x="170.6" y="189.1" fill="#CF222E" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">R</text>
+<text x="82.4" y="149.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">S</text>
+<text x="82.4" y="149.0" fill="#CF222E" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">S</text>
 </g>
-<text x="198.0" y="280.0" fill="#24292F" font-size="12" font-weight="600" text-anchor="middle">(a) Step 6: Side-align X, Z (mark J only)</text>
-<rect x="398.0" y="34.0" width="368.0" height="224.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
-<g clip-path="url(#f3b)">
-<line x1="380.2" y1="115.2" x2="545.9" y2="48.2" stroke="#C6CFD8" stroke-width="0.95" stroke-linecap="round"/>
-<line x1="474.4" y1="152.7" x2="640.1" y2="85.7" stroke="#C6CFD8" stroke-width="0.95" stroke-linecap="round"/>
-<line x1="474.4" y1="48.2" x2="640.1" y2="115.2" stroke="#C6CFD8" stroke-width="0.95" stroke-linecap="round"/>
-<line x1="380.2" y1="85.7" x2="545.9" y2="152.7" stroke="#C6CFD8" stroke-width="0.95" stroke-linecap="round"/>
-<line x1="401.5" y1="100.4" x2="618.8" y2="100.4" stroke="#B4BDC6" stroke-width="1.15" stroke-linecap="round"/>
-<line x1="510.2" y1="191.6" x2="510.2" y2="45.8" stroke="#B4BDC6" stroke-width="1.15" stroke-linecap="round"/>
-<line x1="440.1" y1="122.9" x2="440.1" y2="78.0" stroke="#C6CFD8" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="3,3"/>
-<line x1="485.6" y1="170.5" x2="762.5" y2="170.5" stroke="#B4BDC6" stroke-width="1.35" stroke-linecap="round"/>
-<line x1="580.2" y1="188.1" x2="580.2" y2="149.5" stroke="#C6CFD8" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="3,3"/>
-<line x1="711.9" y1="158.0" x2="760.8" y2="182.4" stroke="#C6CFD8" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="3,3"/>
-<polygon points="310.2,235.5 876.8,51.4 898.5,118.1 331.8,302.2" fill="#F5E6C8" fill-opacity="0.50" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
-<line x1="310.2" y1="235.5" x2="876.8" y2="51.4" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
-<line x1="331.8" y1="302.2" x2="898.5" y2="118.1" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
-<polygon points="510.2,170.5 623.6,133.7 737.0,170.5 623.6,207.4" fill="#EAF2FB" fill-opacity="0.28" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
-<line x1="600.3" y1="126.1" x2="753.7" y2="175.9" stroke="#CF222E" stroke-width="1.90" stroke-linecap="round" stroke-dasharray="5,3"/>
-<line x1="600.3" y1="214.9" x2="753.7" y2="165.1" stroke="#CF222E" stroke-width="1.90" stroke-linecap="round" stroke-dasharray="5,3"/>
-<line x1="495.5" y1="175.3" x2="726.8" y2="100.1" stroke="#316DCA" stroke-width="2.30" stroke-linecap="round"/>
-<path d="M 720.9,106.2 L 726.8,100.1 L 718.5,98.7" fill="none" stroke="#316DCA" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="495.5" y1="165.8" x2="726.8" y2="240.9" stroke="#316DCA" stroke-width="2.30" stroke-linecap="round"/>
-<path d="M 718.5,242.3 L 726.8,240.9 L 720.9,234.9" fill="none" stroke="#316DCA" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="510.2" cy="170.5" r="3.0" fill="#24292F"/>
-<text x="498.2" y="184.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Y</text>
-<text x="498.2" y="184.5" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Y</text>
-<circle cx="737.0" cy="170.5" r="3.0" fill="#24292F"/>
-<text x="752.0" y="174.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">J</text>
-<text x="752.0" y="174.5" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">J</text>
-<circle cx="623.6" cy="133.7" r="3.5" fill="#316DCA"/>
-<text x="623.6" y="122.7" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">L</text>
-<text x="623.6" y="122.7" fill="#316DCA" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">L</text>
-<circle cx="623.6" cy="207.4" r="3.5" fill="#316DCA"/>
-<text x="623.6" y="223.4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">M</text>
-<text x="623.6" y="223.4" fill="#316DCA" font-size="12" font-weight="700" text-anchor="middle" font-style="italic">M</text>
+<rect x="388.0" y="36.0" width="356.0" height="196.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
+<text x="566.0" y="252.0" fill="#24292F" font-size="11.8" font-weight="600" text-anchor="middle">2. Erase strip; draw temporary diagonal PR</text>
+<g clip-path="url(#h2)">
+<line x1="542.6" y1="224.1" x2="542.6" y2="43.9" stroke="#7A4FD1" stroke-width="2.00" stroke-linecap="round" stroke-dasharray="5,3"/>
+<circle cx="542.6" cy="93.9" r="3.0" fill="#24292F"/>
+<text x="553.6" y="90.9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">P</text>
+<text x="553.6" y="90.9" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">P</text>
+<circle cx="624.8" cy="134.0" r="3.0" fill="#24292F"/>
+<text x="624.8" y="123.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<text x="624.8" y="123.0" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<circle cx="542.6" cy="174.1" r="3.0" fill="#24292F"/>
+<text x="553.6" y="185.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">R</text>
+<text x="553.6" y="185.1" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">R</text>
+<circle cx="460.4" cy="134.0" r="3.0" fill="#24292F"/>
+<text x="460.4" y="123.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">S</text>
+<text x="460.4" y="123.0" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">S</text>
 </g>
-<text x="582.0" y="280.0" fill="#24292F" font-size="12" font-weight="600" text-anchor="middle">(b) Step 7: Cross-align Y, J (locate L, M + extend rays)</text>
+<rect x="16.0" y="272.0" width="356.0" height="196.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
+<text x="194.0" y="488.0" fill="#24292F" font-size="11.8" font-weight="600" text-anchor="middle">3. Side-align Q, S (R side): mark E + draw ray</text>
+<g clip-path="url(#h3)">
+<polygon points="-45.6,370.0 422.8,370.0 422.8,442.1 -45.6,442.1" fill="#F5E6C8" fill-opacity="0.48" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<line x1="-45.6" y1="370.0" x2="422.8" y2="370.0" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="-45.6" y1="442.1" x2="422.8" y2="442.1" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="88.4" y1="370.0" x2="252.8" y2="370.0" stroke="#A67C37" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="3,3"/>
+<line x1="170.6" y1="460.1" x2="170.6" y2="279.9" stroke="#7A4FD1" stroke-width="1.60" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="138.2" y1="442.1" x2="296.7" y2="442.1" stroke="#7A4FD1" stroke-width="2.10" stroke-linecap="round" stroke-dasharray="5,3"/>
+<path d="M 289.7,445.7 L 296.7,442.1 L 289.7,438.4" fill="none" stroke="#7A4FD1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="252.8" cy="370.0" r="3.0" fill="#24292F"/>
+<text x="256.8" y="360.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<text x="256.8" y="360.0" fill="#24292F" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<circle cx="88.4" cy="370.0" r="3.0" fill="#24292F"/>
+<text x="84.4" y="360.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">S</text>
+<text x="84.4" y="360.0" fill="#24292F" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">S</text>
+<circle cx="170.6" cy="442.1" r="3.5" fill="#7A4FD1"/>
+<text x="158.6" y="457.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<text x="158.6" y="457.1" fill="#7A4FD1" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+</g>
+<rect x="388.0" y="272.0" width="356.0" height="196.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
+<text x="566.0" y="488.0" fill="#24292F" font-size="11.8" font-weight="600" text-anchor="middle">4. Side-align Q, S (P side): mark A + draw ray</text>
+<g clip-path="url(#h4)">
+<polygon points="326.4,370.0 794.8,370.0 794.8,297.9 326.4,297.9" fill="#F5E6C8" fill-opacity="0.48" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<line x1="326.4" y1="370.0" x2="794.8" y2="370.0" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="326.4" y1="297.9" x2="794.8" y2="297.9" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="460.4" y1="370.0" x2="624.8" y2="370.0" stroke="#A67C37" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="3,3"/>
+<line x1="542.6" y1="460.1" x2="542.6" y2="279.9" stroke="#7A4FD1" stroke-width="1.60" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="510.2" y1="442.1" x2="668.7" y2="442.1" stroke="#7A4FD1" stroke-width="1.60" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="510.2" y1="297.9" x2="668.7" y2="297.9" stroke="#7A4FD1" stroke-width="2.10" stroke-linecap="round" stroke-dasharray="5,3"/>
+<path d="M 661.7,301.6 L 668.7,297.9 L 661.7,294.3" fill="none" stroke="#7A4FD1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="624.8" cy="370.0" r="3.0" fill="#24292F"/>
+<text x="628.8" y="385.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<text x="628.8" y="385.0" fill="#24292F" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">Q</text>
+<circle cx="460.4" cy="370.0" r="3.0" fill="#24292F"/>
+<text x="456.4" y="385.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">S</text>
+<text x="456.4" y="385.0" fill="#24292F" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">S</text>
+<circle cx="542.6" cy="442.1" r="3.0" fill="#24292F"/>
+<text x="530.6" y="457.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<text x="530.6" y="457.1" fill="#24292F" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<circle cx="542.6" cy="297.9" r="3.5" fill="#7A4FD1"/>
+<text x="530.6" y="289.9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+<text x="530.6" y="289.9" fill="#7A4FD1" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+</g>
+<rect x="16.0" y="508.0" width="356.0" height="196.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
+<text x="194.0" y="724.0" fill="#24292F" font-size="11.8" font-weight="600" text-anchor="middle">5. Cross-align A, E both ways: sides AF, EF + AD, EB</text>
+<g clip-path="url(#h5)">
+<polygon points="44.5,752.4 296.7,315.5 359.1,351.6 106.9,788.4" fill="#F5E6C8" fill-opacity="0.48" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<line x1="44.5" y1="752.4" x2="296.7" y2="315.5" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="106.9" y1="788.4" x2="359.1" y2="351.6" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="170.6" y1="696.1" x2="170.6" y2="515.9" stroke="#C6CFD8" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="138.2" y1="678.1" x2="296.7" y2="678.1" stroke="#7A4FD1" stroke-width="1.55" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="138.2" y1="533.9" x2="296.7" y2="533.9" stroke="#7A4FD1" stroke-width="1.55" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="170.6" y1="533.9" x2="129.0" y2="606.0" stroke="#316DCA" stroke-width="2.40" stroke-linecap="round"/>
+<line x1="170.6" y1="678.1" x2="129.0" y2="606.0" stroke="#316DCA" stroke-width="2.40" stroke-linecap="round"/>
+<line x1="161.6" y1="693.7" x2="262.5" y2="518.9" stroke="#7A4FD1" stroke-width="1.95" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="161.6" y1="518.3" x2="262.5" y2="693.1" stroke="#7A4FD1" stroke-width="1.95" stroke-linecap="round" stroke-dasharray="5,3"/>
+<circle cx="170.6" cy="533.9" r="3.1" fill="#24292F"/>
+<text x="156.6" y="527.9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+<text x="156.6" y="527.9" fill="#24292F" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+<circle cx="170.6" cy="678.1" r="3.1" fill="#24292F"/>
+<text x="156.6" y="692.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<text x="156.6" y="692.1" fill="#24292F" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<circle cx="129.0" cy="606.0" r="3.5" fill="#316DCA"/>
+<text x="116.0" y="610.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">F</text>
+<text x="116.0" y="610.0" fill="#316DCA" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">F</text>
+<circle cx="253.8" cy="533.9" r="3.4" fill="#7A4FD1"/>
+<text x="266.8" y="527.9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">B</text>
+<text x="266.8" y="527.9" fill="#7A4FD1" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">B</text>
+<circle cx="253.8" cy="678.1" r="3.4" fill="#7A4FD1"/>
+<text x="266.8" y="692.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">D</text>
+<text x="266.8" y="692.1" fill="#7A4FD1" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">D</text>
+</g>
+<rect x="388.0" y="508.0" width="356.0" height="196.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
+<text x="566.0" y="724.0" fill="#24292F" font-size="11.8" font-weight="600" text-anchor="middle">6. Side-align AD (B side): draw side BC</text>
+<g clip-path="url(#h6)">
+<polygon points="470.5,409.1 686.7,783.6 749.1,747.5 532.9,373.1" fill="#F5E6C8" fill-opacity="0.48" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<line x1="470.5" y1="409.1" x2="686.7" y2="783.6" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="532.9" y1="373.1" x2="749.1" y2="747.5" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="510.2" y1="678.1" x2="668.7" y2="678.1" stroke="#7A4FD1" stroke-width="1.45" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="510.2" y1="533.9" x2="668.7" y2="533.9" stroke="#7A4FD1" stroke-width="1.45" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="542.6" y1="533.9" x2="501.0" y2="606.0" stroke="#316DCA" stroke-width="2.20" stroke-linecap="round"/>
+<line x1="542.6" y1="678.1" x2="501.0" y2="606.0" stroke="#316DCA" stroke-width="2.20" stroke-linecap="round"/>
+<line x1="542.6" y1="678.1" x2="625.8" y2="533.9" stroke="#7A4FD1" stroke-width="1.45" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="542.6" y1="533.9" x2="625.8" y2="678.1" stroke="#7A4FD1" stroke-width="1.80" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="620.4" y1="524.6" x2="678.0" y2="624.4" stroke="#316DCA" stroke-width="2.45" stroke-linecap="round"/>
+<circle cx="542.6" cy="533.9" r="2.9" fill="#24292F"/>
+<text x="530.6" y="526.9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+<text x="530.6" y="526.9" fill="#24292F" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+<circle cx="625.8" cy="533.9" r="3.3" fill="#316DCA"/>
+<text x="636.8" y="526.9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">B</text>
+<text x="636.8" y="526.9" fill="#316DCA" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">B</text>
+<circle cx="625.8" cy="678.1" r="2.9" fill="#24292F"/>
+<text x="636.8" y="691.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">D</text>
+<text x="636.8" y="691.1" fill="#24292F" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">D</text>
+<circle cx="542.6" cy="678.1" r="2.9" fill="#57606A"/>
+<text x="530.6" y="692.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<text x="530.6" y="692.1" fill="#57606A" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<circle cx="501.0" cy="606.0" r="2.9" fill="#57606A"/>
+<text x="489.0" y="610.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">F</text>
+<text x="489.0" y="610.0" fill="#57606A" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">F</text>
+</g>
+<rect x="16.0" y="744.0" width="356.0" height="196.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
+<text x="194.0" y="960.0" fill="#24292F" font-size="11.8" font-weight="600" text-anchor="middle">7. Side-align EB (D side): draw side DC, mark C</text>
+<g clip-path="url(#h7)">
+<polygon points="98.5,1038.9 314.7,664.4 377.1,700.5 160.9,1074.9" fill="#F5E6C8" fill-opacity="0.48" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<line x1="98.5" y1="1038.9" x2="314.7" y2="664.4" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="160.9" y1="1074.9" x2="377.1" y2="700.5" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="138.2" y1="914.1" x2="296.7" y2="914.1" stroke="#7A4FD1" stroke-width="1.45" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="138.2" y1="769.9" x2="296.7" y2="769.9" stroke="#7A4FD1" stroke-width="1.45" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="170.6" y1="769.9" x2="129.0" y2="842.0" stroke="#316DCA" stroke-width="2.20" stroke-linecap="round"/>
+<line x1="170.6" y1="914.1" x2="129.0" y2="842.0" stroke="#316DCA" stroke-width="2.20" stroke-linecap="round"/>
+<line x1="253.8" y1="769.9" x2="295.4" y2="842.0" stroke="#316DCA" stroke-width="2.20" stroke-linecap="round"/>
+<line x1="170.6" y1="769.9" x2="253.8" y2="914.1" stroke="#7A4FD1" stroke-width="1.45" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="170.6" y1="914.1" x2="253.8" y2="769.9" stroke="#7A4FD1" stroke-width="1.80" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="253.8" y1="914.1" x2="295.4" y2="842.0" stroke="#316DCA" stroke-width="2.45" stroke-linecap="round"/>
+<circle cx="170.6" cy="769.9" r="2.8" fill="#57606A"/>
+<text x="158.6" y="762.9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+<text x="158.6" y="762.9" fill="#57606A" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+<circle cx="253.8" cy="769.9" r="2.8" fill="#24292F"/>
+<text x="262.8" y="761.9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">B</text>
+<text x="262.8" y="761.9" fill="#24292F" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">B</text>
+<circle cx="295.4" cy="842.0" r="3.5" fill="#316DCA"/>
+<text x="308.4" y="846.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">C</text>
+<text x="308.4" y="846.0" fill="#316DCA" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">C</text>
+<circle cx="253.8" cy="914.1" r="3.5" fill="#316DCA"/>
+<text x="263.8" y="928.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">D</text>
+<text x="263.8" y="928.1" fill="#316DCA" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">D</text>
+<circle cx="170.6" cy="914.1" r="2.8" fill="#24292F"/>
+<text x="158.6" y="928.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<text x="158.6" y="928.1" fill="#24292F" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<circle cx="129.0" cy="842.0" r="2.8" fill="#57606A"/>
+<text x="117.0" y="846.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">F</text>
+<text x="117.0" y="846.0" fill="#57606A" font-size="11" font-weight="700" text-anchor="middle" font-style="italic">F</text>
+</g>
+<rect x="388.0" y="744.0" width="356.0" height="196.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
+<text x="566.0" y="960.0" fill="#24292F" font-size="11.8" font-weight="600" text-anchor="middle">8. Trace AB, ED; erase temporary lines</text>
+<g clip-path="url(#h8)">
+<line x1="542.6" y1="769.9" x2="625.8" y2="914.1" stroke="#DCE2E8" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="542.6" y1="914.1" x2="625.8" y2="769.9" stroke="#DCE2E8" stroke-width="1.00" stroke-linecap="round" stroke-dasharray="4,3"/>
+<polygon points="542.6,769.9 625.8,769.9 667.4,842.0 625.8,914.1 542.6,914.1 501.0,842.0" fill="#FDF0E6" fill-opacity="0.82" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<polygon points="542.6,769.9 625.8,769.9 667.4,842.0 625.8,914.1 542.6,914.1 501.0,842.0" fill="none" fill-opacity="1.00" stroke="#D96B27" stroke-width="2.50" stroke-linejoin="round"/>
+<circle cx="542.6" cy="769.9" r="3.5" fill="#D96B27"/>
+<text x="533.6" y="760.9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+<text x="533.6" y="760.9" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">A</text>
+<circle cx="625.8" cy="769.9" r="3.5" fill="#D96B27"/>
+<text x="633.8" y="760.9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">B</text>
+<text x="633.8" y="760.9" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">B</text>
+<circle cx="667.4" cy="842.0" r="3.5" fill="#D96B27"/>
+<text x="680.4" y="846.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">C</text>
+<text x="680.4" y="846.0" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">C</text>
+<circle cx="625.8" cy="914.1" r="3.5" fill="#D96B27"/>
+<text x="633.8" y="930.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">D</text>
+<text x="633.8" y="930.1" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">D</text>
+<circle cx="542.6" cy="914.1" r="3.5" fill="#D96B27"/>
+<text x="533.6" y="930.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<text x="533.6" y="930.1" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">E</text>
+<circle cx="501.0" cy="842.0" r="3.5" fill="#D96B27"/>
+<text x="488.0" y="846.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">F</text>
+<text x="488.0" y="846.0" fill="#24292F" font-size="11.5" font-weight="700" text-anchor="middle" font-style="italic">F</text>
+</g>
 </svg>

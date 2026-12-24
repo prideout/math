@@ -30,3 +30,4 @@ license.
 | [`TwoWeight.lean`](TwoWeight.lean) | [0012 — Two-Weight Weak Weightings for Twin-Free Hypergraphs](../notes/0012/two-weight-hypergraphs.md) |
 | [`TwinFreeWeighting.lean`](TwinFreeWeighting.lean) | [0013 — Two Weights Suffice for Twin-Free Hypergraphs](../notes/0013/twin-free-two-weights.md) |
 | [`Gracious.lean`](Gracious.lean) | [0014 — Asymptotic Gracious Labelings](../notes/0014/asymptotic-gracious-labelings.md) |
+| [`TwoSidedRuler.lean`](TwoSidedRuler.lean) | [0015 — Constructing Regular Polygons with a Two-Sided Ruler](../notes/0015/regular-polygons-two-sided-ruler.md) |

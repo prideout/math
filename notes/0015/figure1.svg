@@ -7,7 +7,7 @@
 </defs>
 <rect x="15.0" y="14.0" width="240.0" height="215.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
 <g clip-path="url(#f1a)">
-<polygon points="-53.8,45.2 323.8,139.4 308.1,202.3 -69.5,108.2" fill="#F5E6C8" fill-opacity="0.50" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<polygon points="-53.8,45.2 323.8,139.4 308.1,202.3 -69.5,108.2" fill="#F5E6C8" fill-opacity="0.48" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
 <line x1="-53.8" y1="45.2" x2="323.8" y2="139.4" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
 <line x1="-69.5" y1="108.2" x2="308.1" y2="202.3" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
 <line x1="-53.8" y1="45.2" x2="323.8" y2="139.4" stroke="#57606A" stroke-width="1.60" stroke-linecap="round"/>
@@ -28,7 +28,7 @@
 <g clip-path="url(#f1b)">
 <line x1="148.0" y1="31.0" x2="607.4" y2="272.3" stroke="#8C959F" stroke-width="1.20" stroke-linecap="round" stroke-dasharray="4,3"/>
 <line x1="172.6" y1="-29.3" x2="632.0" y2="212.0" stroke="#8C959F" stroke-width="1.20" stroke-linecap="round" stroke-dasharray="4,3"/>
-<polygon points="148.0,212.0 607.4,-29.3 637.5,28.1 178.2,269.4" fill="#F5E6C8" fill-opacity="0.50" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<polygon points="148.0,212.0 607.4,-29.3 637.5,28.1 178.2,269.4" fill="#F5E6C8" fill-opacity="0.48" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
 <line x1="148.0" y1="212.0" x2="607.4" y2="-29.3" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
 <line x1="178.2" y1="269.4" x2="637.5" y2="28.1" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
 <line x1="320.3" y1="121.5" x2="459.7" y2="121.5" stroke="#57606A" stroke-width="1.20" stroke-linecap="round" stroke-dasharray="3,3"/>
@@ -44,7 +44,7 @@
 <text x="390.0" y="253.0" fill="#24292F" font-size="13" font-weight="600" text-anchor="middle">(b) Cross Align</text>
 <rect x="525.0" y="14.0" width="240.0" height="215.0" rx="4" fill="#FFFFFF" stroke="#D8DEE4" stroke-width="1"/>
 <g clip-path="url(#f1c)">
-<polygon points="444.5,-21.8 845.5,191.4 815.0,248.6 414.1,35.5" fill="#F5E6C8" fill-opacity="0.50" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
+<polygon points="444.5,-21.8 845.5,191.4 815.0,248.6 414.1,35.5" fill="#F5E6C8" fill-opacity="0.48" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
 <line x1="444.5" y1="-21.8" x2="845.5" y2="191.4" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
 <line x1="414.1" y1="35.5" x2="815.0" y2="248.6" stroke="#A67C37" stroke-width="1.10" stroke-linecap="round" stroke-opacity="0.85"/>
 <polygon points="714.1,121.5 645.0,84.8 575.9,121.5 645.0,158.2" fill="#EAF2FB" fill-opacity="0.65" stroke="none" stroke-width="1.50" stroke-linejoin="round"/>
