@@ -75,6 +75,10 @@ and 12 checked. After that, we would try what is left of
 [Question A](#open-questions): is the excess at most $`m/6 + O(1)`$, and is
 there a bound that is explicit for every $`m`$?
 
+The [graceful sliding workbook](graceful-sliding.md) studies whether the
+gracefully labeled trees on a fixed label set are connected by same-length
+edge exchanges.
+
 ## Variants and status
 
 Each variant gives up one of the requirements. The bounds are for every tree
