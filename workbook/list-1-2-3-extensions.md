@@ -9,6 +9,7 @@
 - [Two weights without twins](#two-weights-without-twins)
 - [Two weights with small intersections](#two-weights-with-small-intersections)
 - [The List 1-2 Conjecture](#the-list-1-2-conjecture)
+- [Short relations between gaps][gap-relations]
 - [One fixed label for a common gap][one-fixed]
 - [Avoiding a different extreme at each vertex][extremes]
 - [Adding an independent set to a common gap][independent-gap]
@@ -39,6 +40,7 @@
 - [Three colors and four residues](#three-colors-and-four-residues)
 - [Prescribing residues](#prescribing-residues)
 - [Complete multipartite graphs](#complete-multipartite-graphs)
+- [Choosing all remaining labels at a vertex][signed-orders]
 - [Orders on the totals of a bipartite graph][orders]
 - [Adding pairs of vertices](#adding-pairs-of-vertices)
 - [Separating two kinds of edge gaps][split]
@@ -80,6 +82,9 @@
 - [Starting from an odd orientation count][odd-start]
 - [Several vertices of indegree zero][several]
 - [An integral image and its reduction modulo two][integral-image]
+- [Two square factors][two-squares]
+- [Subdividing edges in the square test][subdivided-squares]
+- [Five neighbors on a subdivided star][five-arms]
 - [Verification](#verification)
 - [References](#references)
 
@@ -219,8 +224,10 @@ using [two odd indegrees](#two-odd-indegrees).
 With a [rooted forest certificate][extend-forest] we can add a
 vertex with **[any four neighbors][four-any]**. For five neighbors
 in one tree it suffices to have one odd path between neighbors
-in the tree. These results improve the [first test][four-five]
-by orienting paths and using translation invariance.
+in the tree. The [subdivided-star case][five-arms] also permits
+five neighbors in the same color class. These results improve
+the [first test][four-five] by orienting paths and using
+translation invariance.
 If the forest is a matching, we
 can add a vertex with **any** neighborhood and still have a rooted
 forest certificate. For a squarefree coefficient we can even leave
@@ -238,6 +245,12 @@ once we have [a triangle and two additions with three earlier
 neighbors][five-start]. We can also start with [an odd orientation
 count][odd-start]. For [several vertices of indegree zero][several]
 we have a test involving their common neighbors.
+The [question about squares][two-squares] has a positive answer
+for at most two square factors on every simple graph. Bridges and
+cycle blocks attached at one vertex can be removed in every degree.
+The test also holds in every degree when [every edge is
+subdivided][subdivided-squares]. A related reduction handles
+some partial subdivisions.
 The [linear test][linear-test] works with a
 number of other starts. We cover every 3-degenerate
 graph with [at least $`3n-8`$ edges][two-short].
@@ -928,6 +941,9 @@ and offsets. The following bounds apply to a smallest counterexample.
 - It is neither [bipartite][bipartite] nor
   [complete multipartite][multipartite]. Some disjoint sets $`A,B`$
   satisfy $`e(A,B)>e(A)+e(B)+|A|+|B|`$, by [Theorem 6][cuts].
+- Its gaps satisfy a [short integer relation][gap-relations] with
+  nonzero coefficient sum. In particular, with $`m\ge2`$ edges its
+  largest gap is at least $`m/(m-1)`$ times its smallest gap.
 
 Four questions would each settle the full problem.
 
@@ -963,7 +979,159 @@ There is no reduction here from arbitrary increments to those cases.
 One intermediate target with unrestricted lists is all 3-degenerate
 graphs. The [path question][paths] addresses this for graphs of
 minimum degree three with no cut vertex. Another approach uses
-[squares in characteristic two](#a-question-about-squares).
+[squares in characteristic two][two-squares].
+
+## Short relations between gaps
+
+Write $`g_s`$ for the positive gap at slot $`s`$, a vertex or an
+edge, and $`p_i`$ for the all-low total at $`i`$. The totals
+for a choice of bits $`x`$ are $`p_i+\sum_{s\ni i}x_s g_s`$,
+counting the vertex slot at its own vertex.
+
+**Proposition.** If a list assignment fails, its gaps satisfy
+an integer relation $`\sum_s c_s g_s=0`$ with $`\sum_s c_s\ne0`$.
+The relation is supported on slots meeting a simple cycle $`C`$
+of $`G`$, allowing the two traversals of one edge as a two-cycle.
+Its coefficients have absolute value at most two, at most one
+at vertex slots, and satisfy
+
+```math
+\sum_s |c_s|\le \sum_{i\in V(C)} \deg_G(i).
+```
+
+### Preserving all ties
+
+For each binary choice $`x`$ and each edge $`ij`$ tied under
+that choice, put a copy of $`ij`$ in a multigraph, labeled with
+$`x`$. It imposes the equation
+
+```math
+p_j-p_i=\sum_{s\ni i}x_s g_s-\sum_{s\ni j}x_s g_s.
+```
+
+For a second gap vector $`g'`$, keep these equations with the
+same bits and ask for offsets $`p'_i`$. Such offsets exist
+exactly when the right-hand sides sum to zero around every
+cycle of the multigraph. Indeed, determine the offsets along
+a spanning forest and use the cycle formed by each remaining
+edge and its forest path to check its equation. These cycles
+are simple, including cycles of two parallel edges.
+
+Around such a cycle the contribution of a vertex to the
+coefficient of any of its slots is the difference of two bits.
+An ordinary edge slot can contribute at two vertices. If the
+slot is a cycle edge, its own comparison cancels its two
+contributions there, leaving a difference of just two bits
+from the other comparisons. In a two-cycle the repeated
+edge slot cancels from both equations. Counting one unit per
+slot occurrence at cycle vertices gives
+$`\sum_{i\in V(C)}(\deg_G(i)+1)`$. The cancellation saves at
+least one unit for each cycle edge, or two units for the
+repeated edge in a two-cycle. This gives the stated bound.
+
+Each cycle relation vanishes at $`g`$. If all of them also
+vanished at $`g'=\mathbf1`$, the offsets $`p'`$ would preserve
+all the original ties, including at least one for each binary
+choice in a failing instance. This would contradict the
+common-gap theorem [7]. Hence at least one of these
+relations has nonzero coefficient sum. More generally, we can
+use any positive template $`g'`$ that works for arbitrary
+offsets. It suffices that every cycle relation vanishing at
+$`g`$ also vanish at $`g'`$. The possible relations can be
+generated from simple cycles and arbitrary bits on their
+individual edge occurrences, independently of the offsets.
+
+### An explicit interval of gaps
+
+Let $`\Lambda`$ be the largest sum of degrees on a cycle of
+the indicated kind. Suppose $`\Lambda\ge3`$ and the ratio
+of the largest gap to the smallest is less than
+
+```math
+1+\frac{1}{\lfloor(\Lambda-1)/2\rfloor}.
+```
+
+Then List 1-2 holds for arbitrary offsets. Indeed write $`P,N`$
+for the sums of positive and absolute negative coefficients
+in a relation with nonzero coefficient sum. Reverse its sign
+if necessary so that $`P>N`$. With positive gaps a vanishing
+relation requires $`N>0`$ and a ratio at least $`P/N`$.
+Since $`P+N\le\Lambda`$, this is at least the displayed
+bound. If $`\Lambda\le2`$, no relation of the required kind
+can vanish. In particular, since $`\Lambda\le2m`$, it suffices
+on any graph with $`m\ge2`$ edges that the ratio be less than
+$`m/(m-1)`$.
+
+There is also a separated-gap version. Suppose the distinct
+gap sizes in increasing order are $`a_1,\ldots,a_\ell`$ and
+$`a_{i+1}>(2m-1)a_i`$ for each $`i`$, where $`m>0`$. In any
+cycle relation collect the coefficients by gap size. If the
+largest size with a nonzero collected coefficient is $`a_j`$,
+its contribution has magnitude at least $`a_j`$. The smaller
+sizes can supply at most $`(2m-1)a_{j-1}`$ in total, or zero
+if $`j=1`$. Thus every vanishing relation has all collected
+coefficients zero and the proposition applies.
+
+### A finite range for integer counterexamples
+
+For a graph with $`n`$ vertices, $`m>0`$ edges and maximum
+degree $`\Delta`$, put $`N=n+m`$ and $`B=2\sqrt m`$. If
+some assignment fails, one fails with all gaps positive
+integers at most
+
+```math
+M=\left\lceil B^N+2mN B^{N-1}\right\rceil
+```
+
+and all-low totals integers of absolute value at most
+$`(n-1)\Delta M`$.
+
+Take a basis $`C`$ of the cycle equations for a failing
+assignment, keeping the original integer rows. Scaling its gaps
+to be at least one shows that $`Cy=-C\mathbf1`$ has a nonnegative
+solution. Choose one with minimum support. Its columns are
+independent, since a dependence would allow a move preserving
+the equations until one more positive entry reached zero.
+If the support has size $`r>0`$, use $`r`$ independent rows
+to solve for its entries. Each row of the square matrix has
+Euclidean norm at most $`B`$, since its coefficients have
+absolute value at most two and sum of absolute values at most
+$`2m`$. The determinant has absolute value at most $`B^r`$.
+Each Cramer numerator is bounded by $`2mrB^{r-1}`$, by
+expanding in the replacement column, whose entries have
+absolute value at most $`2m`$. Multiplying $`\mathbf1+y`$ by
+the absolute determinant gives positive integer gaps at most
+$`M`$. Empty support already gives unit gaps.
+
+These gaps satisfy all cycle equations. Integrating the tie
+equations from offset zero in each component gives integer
+offsets. Each tree edge changes the offset by at most
+$`\Delta M`$, since the common edge cancels from its comparison.
+The new parameters still preserve every selected tie and hence
+still fail. This reduces the continuous conjecture on any fixed
+graph to a finite search.
+
+### A certificate for the unrestricted problem
+
+Choose one proposed tied edge for every binary labeling, whether
+or not the equations can be realized by lists. Form the matrix
+$`C`$ of the resulting cycle relations as above. These proposed
+ties can all occur for a single assignment of lists exactly when
+$`\ker C`$ contains a strictly positive vector. A positive vector
+gives offsets by integration along the forest, and any lists
+realizing the ties give such a vector.
+
+Equivalently, proving List 1-2 amounts to showing that for
+every such selection the row space of $`C`$ contains a nonzero
+vector with all entries nonnegative. A vector of this form
+rules out positive gaps by taking its dot product with them.
+Conversely, if the kernel misses the open positive orthant,
+separate them by a hyperplane. Since the kernel is a subspace,
+the separating normal annihilates it, and since the orthant
+is unbounded in each positive coordinate, the normal can be
+taken nonnegative. The common-gap theorem provides a row
+combination with nonzero coefficient sum. The additional
+requirement here is to control the signs separately.
 
 ## One fixed label for a common gap
 
@@ -4119,6 +4287,38 @@ and cancel identical vectors in pairs after every step. Success means
 one copy of the zero vector remains. One can try forests in any order
 and stop at the first success.
 
+### Acyclic orientations can miss the minimum
+
+It does not suffice to compute $`h`$ from degeneracy orders, or
+even from all acyclic orientations. On the octahedral graph
+$`K_{2,2,2}`$ with parts $`\{0,1\},\{2,3\},\{4,5\}`$, the
+vector $`(3,3,2,1,0,3)`$ has coefficient one with the signs
+$`z_i-z_j`$ for $`i<j`$. To see this, set $`z_4=0`$ and strip
+its four incident factors. The remaining target has exponent
+zero at $`3`$, so set $`z_3=0`$ as well. Up to the minus sign
+from the factor $`z_3-z_5`$, we now need the coefficient of
+$`z_0z_1z_2z_5^2`$ on the graph on $`\{0,1,2,5\}`$. Reading
+the coefficients of $`z_0`$ and $`z_1`$ there gives
+$`(z_2+z_5)^2(z_2-z_5)`$, whose coefficient of $`z_2z_5^2`$
+is $`-1`$. The factorial valuation of the original vector is
+four.
+
+For any acyclic orientation the last three vertices in its
+order have indegrees at least two, three and four, respectively.
+They contribute at least five to the factorial valuation. The
+bound is attained by taking vertices from the parts in order
+$`A,B,B,C,C,A`$, with indegrees $`0,1,1,3,3,4`$.
+
+The gap can be arbitrarily large on connected graphs. Join
+$`k`$ copies by identifying all their vertices labeled $`4`$.
+The coefficient from the displayed vector multiplies across the
+copies, because the exponent of the shared vertex is zero. Its
+factorial valuation is $`4k`$. An acyclic orientation restricts
+to one on each copy, giving total valuation at least $`5k`$.
+Combining the indegrees at the shared vertex can only increase
+that sum, by integrality of the corresponding multinomial
+coefficient.
+
 ### Why two linear conditions are insufficient
 
 Reduce $`\lambda`$ modulo two. For every $`\beta`$ of degree $`m-1`$
@@ -5121,6 +5321,133 @@ serves all coordinates and one serves all edge sums.
 would prove the List 1-2 Conjecture. Attaching a leaf preserves the
 property, as shown above, and so a smallest graph without one has
 minimum degree at least two.
+
+## Choosing all remaining labels at a vertex
+
+Choose an order of the vertices and a sign for each vertex. When
+a vertex is processed, choose the high label on both its own slot
+and every edge to a later vertex if its sign is positive. Choose
+all low labels there if its sign is negative. Does every instance
+of List 1-2 admit a proper solution of this form?
+
+This asks for a proper total vector at a vertex of a zonotope.
+Write $`p_i`$ for the all-low totals and $`b_i,a_{ij}`$ for the
+positive vertex and edge gaps. The convex hull of the attainable
+vectors is the Minkowski sum
+
+```math
+p+\sum_i[0,b_i]\mathbf e_i+
+\sum_{ij\in E(G)}[0,a_{ij}](\mathbf e_i+\mathbf e_j).
+```
+
+A linear objective exposing a vertex has a nonzero coefficient
+on every slot. We may perturb its vertex coefficients $`r_i`$
+so their magnitudes are distinct while keeping the same vertex
+exposed. On an edge the larger magnitude determines the sign of
+$`r_i+r_j`$. Thus ordering by decreasing magnitude and using
+the signs of $`r_i`$ gives precisely the rule above. Conversely,
+any order and signs can be realized by choosing distinct
+magnitudes in that order.
+
+The rule suffices on all complete multipartite graphs, since the
+maximizer in [Theorem 8](#complete-multipartite-graphs) uses
+nonzero coefficients for all slots. The property also survives
+adding a leaf $`w`$ at $`u`$. Absorb the two respective labels of
+$`uw`$ into the two choices at $`u`$ in the old graph, adding the
+low labels and the high labels. Use a signed order on the old
+graph with this new list at $`u`$. Put $`w`$ last. The sign at
+$`u`$ gives the correct label for $`uw`$ and either sign at $`w`$
+leaves the total at $`u`$ unchanged. At least one sign avoids
+equality. In particular the rule works on all forests.
+
+### Cycles with arbitrary gaps
+
+The rule also works on every cycle. We first prove that on a path
+it can distinguish neighbors while avoiding the all-high total
+at each endpoint. On a two-vertex path keep the edge low by
+processing the first vertex with negative sign. The other
+vertex can use either sign and both endpoints stay below their
+all-high totals.
+
+For a longer path, try an interior vertex as the first vertex.
+Process each arm in order away from this root. At any vertex on
+an arm, regard its own total and sign as given while considering
+the rest of the arm. The arm excludes at most one pair of this
+sign and total. For a single remaining edge, a negative
+sign leaves two choices at the end. A positive sign forces the
+end's vertex label low to avoid its all-high total, excluding
+one total at the current vertex.
+
+For the induction, the next vertex has two totals, one for each
+sign, after computing the edge label to it. Its shorter arm
+excludes at most one sign and total. For that sign, the two
+possible labels on the edge from the current vertex give
+distinct totals. Thus at most one sign at the current vertex
+can place the next vertex at the excluded pair. Only in this
+case does just one choice remain at the next vertex and forbid
+one total at the current vertex.
+
+Suppose every interior root fails with both signs. At each such
+root the two arms then exclude opposite signs, at the actual
+totals of the root for those signs. Consider consecutive interior
+vertices $`i,j`$, with $`j`$ to the right of $`i`$. When
+processing $`j`$ after $`i`$, the total at $`j`$ for a fixed
+sign equals what it would achieve as root exactly when $`i`$
+has the same sign. The only possible difference is the label
+on $`ij`$. Thus the right arm at $`i`$ can exclude a sign only
+if it is the sign excluded by the right arm at $`j`$. At the
+rightmost interior vertex this sign is positive by the
+single-edge case. The same argument gives a positive excluded
+sign on the left throughout, contradicting opposite signs.
+This proves the path claim.
+
+On a cycle, start with a vertex at the largest all-high total
+and give it positive sign. The remaining path has this vertex
+as a neighbor of each endpoint. Use the path claim, with the
+two chosen edge labels absorbed into the endpoint offsets.
+The endpoint totals are strictly below their all-high totals,
+which are at most the total of the first vertex. Together with
+leaf addition this proves the rule on all pseudoforests.
+
+**Finite check.** The rule succeeds on every connected graph
+through six vertices with all-low totals independently in
+$`\{0,1\}`$ and all gaps independently in $`\{1,2\}`$.
+The all-low totals are arbitrary inputs, since the lower vertex
+labels can absorb the lower edge labels. The counts by order
+were as follows.
+
+| Vertices | Instances |
+| ---: | ---: |
+| 2 | 32 |
+| 3 | 768 |
+| 4 | 36,864 |
+| 5 | 3,162,112 |
+| 6 | 565,706,752 |
+
+To reproduce the check, generate connected graphs with `geng -qc n`.
+Enumerate the two choices for each all-low total and each gap.
+For each instance, branch on the next vertex $`i`$ and its sign.
+Its current total is final with the negative sign. With the
+positive sign add $`b_i`$ and the gaps to all its unprocessed
+neighbors, adding each such edge gap at that neighbor too.
+Prune a branch if the final total at $`i`$ equals that of a
+processed neighbor. Stop as soon as one full order succeeds.
+
+### Two forbidden totals can obstruct an extension
+
+Imposing separate target restrictions on the last two vertices
+of a signed order can make their completion impossible even when
+their targets are distinct. Take an edge $`xy`$ of gap one, with
+all-low totals $`0,-3`$ and vertex gaps $`1,3`$. Forbid $`2`$
+at $`x`$ and $`-3`$ at $`y`$. If the sign at $`y`$ is negative,
+the edge must be high to avoid $`-3`$. The rule then forces a
+positive sign at $`x`$, giving it forbidden total $`2`$. If
+the sign at $`y`$ is positive and that at $`x`$ is negative,
+the endpoints tie at either edge label. If both are positive,
+the edge is high and $`x`$ again has total $`2`$. The ordinary
+choices can use the high edge and both low vertex labels, giving
+$`1,-2`$. Thus this extension argument would need to control
+the old endpoints that supply the targets.
 
 ## Orders on the totals of a bipartite graph
 
@@ -6353,6 +6680,10 @@ $`q_i`$. Compare the coefficient of $`x_{va}x_{vb}`$, using
 no other new variables. In particular every $`\ell_a`$ at a
 neighbor annihilates $`p_1(q)`$. The difficulty is to rule out a
 nonzero value satisfying all these identities.
+
+The [two-square argument][two-squares] proves the question for
+$`k\le2`$ without a degeneracy restriction. It also gives
+reductions at bridges and at vertices where blocks meet.
 
 ## Induced trees in 4-regular graphs
 
@@ -11648,6 +11979,439 @@ these two vertices. The first string violates this relation.
 The actual top degree on $`K_6`$ passes by the clique argument
 in the parity question.
 
+## Two square factors
+
+Recall the [question about squares](#a-question-about-squares). Over
+$`\mathbb F_2`$, write $`q_i=\sum_{e<f:\,e,f\ni i}x_ex_f`$, with
+$`x_e^2=0`$. A homogeneous multilinear polynomial $`p(w)`$ of degree
+$`k`$ belongs to $`W_k(G)`$ if $`p(z_1^2,\ldots,z_n^2)`$ is in the
+span of the products of $`2k`$ distinct edge sums, modulo $`z_i^4`$.
+
+**Proposition.** The map $`p\mapsto p(q)`$ is injective on $`W_k(G)`$
+for $`k\le2`$ on every simple graph.
+
+In particular, suppose $`D_G`$ survives modulo fourth powers
+in characteristic two, and some surviving monomial has at
+least $`m-4`$ odd exponents. In the argument for the square
+question we can take $`U`$ of maximum size, giving at most
+two square factors. Thus $`P_G`$ has a nonzero squarefree
+coefficient, which suffices for arbitrary real lists.
+
+*Proof.* Two restrictions on $`p`$ follow from membership. A set
+$`S`$ indexing a nonzero coefficient of $`p`$ must admit a choice
+of two edges at every vertex in $`S`$, with all chosen edges
+distinct. Indeed, a term $`\prod_{i\in S}z_i^2`$ can only come
+from such a choice. Also, replacing every $`z_i`$ by $`z_i+t`$
+with $`t^4=0`$ fixes every edge sum in characteristic two. The
+coefficient of $`t^2`$ in the translated polynomial therefore
+gives $`\sum_i\partial_{w_i}p=0`$.
+
+The constant case is immediate. For $`k=1`$, every vertex
+of degree at least two has two incident edges whose product
+occurs in just its own $`q_i`$, by simplicity. Vertices of
+smaller degree have coefficient zero by the first restriction.
+
+For $`k=2`$, write $`p_{ij}`$ for the coefficient of $`w_iw_j`$
+and suppose $`p(q)=0`$. For each set of four edges, orient
+them with indegrees two at two vertices and zero elsewhere.
+The sum of $`p_{ij}`$ over those orientations, with $`i,j`$ the
+two heads of indegree two, must be zero. We use three instances.
+
+- On a forest there is at most one orientation with even
+  indegrees. The parity prescribes each leaf edge, and deleting
+  it updates the required parity at its other end. Thus any
+  pair realized on a forest has coefficient zero.
+- On a four-cycle the two opposite pairs have equal coefficients.
+- On a triangle with an extra edge to a new vertex, the two
+  pairs formed by the attachment vertex and one of the other
+  triangle vertices have equal coefficients. The extra edge
+  must point into the triangle, and there are two choices for
+  the second edge at its head.
+
+First consider adjacent vertices $`i,j`$ each of degree at
+least three. Choose two edges at each, avoiding $`ij`$. Their
+union is a forest if the pairs of other endpoints differ.
+The only exception is when both have degree three and the same
+two other neighbors $`a,b`$. The triangle rule makes $`p_{ij}`$
+equal to all four coefficients from $`\{i,j\}`$ to $`\{a,b\}`$.
+If either $`a`$ or $`b`$ has a neighbor outside these four
+vertices, the corresponding pair with $`i`$ has a forest
+witness by the same choice of two edges avoiding their common
+edge. Otherwise the four vertices form a whole component.
+Pairs involving $`i`$ and another component have coefficient
+zero, either by choosing disjoint two-edge stars or because
+the other vertex has degree less than two. The translation
+equation at $`i`$ now sums three equal coefficients and
+forces them to be zero.
+
+For an adjacent pair with both degrees two there are only three
+incident edges in their union, so its coefficient is zero.
+In the case $`\deg(i)=2`$ and $`\deg(j)\ge3`$, use both edges at
+$`i`$ and choose two at $`j`$ other than $`ij`$. This gives a
+forest unless $`j`$ has degree three and is adjacent to the
+other neighbor $`a`$ of $`i`$. In that case the triangle rule
+gives $`p_{ij}=p_{ja}`$. If $`a`$ has degree at least three,
+the previous case gives zero. If $`a`$ has degree two, its
+neighbors are $`i,j`$. A nonadjacent pair has a forest witness
+by taking two edges at each end, whenever both degrees are at
+least two and their two sets of other endpoints can differ.
+In particular, every possible nonadjacent pair involving
+$`i`$ has such a witness, since no further vertex can share
+its two neighbors $`a,j`$. Thus the translation equation
+at $`i`$ reduces to $`p_{ij}=0`$.
+
+Finally a nonadjacent pair can escape the forest test and
+the degree restriction only when both vertices have degree
+two with the same two neighbors $`a,b`$. The four-cycle gives
+$`p_{ij}=p_{ab}`$. If $`a,b`$ are adjacent both have degree at
+least three, so their coefficient is already zero. If they
+are nonadjacent, their coefficient also vanishes by the forest
+test unless both have degree two. This leaves a four-cycle
+component. The translation equation at $`i`$ then has only
+the one potentially nonzero term $`p_{ij}`$. This proves
+injectivity. $`\square`$
+
+### Removing bridges in every degree
+
+Suppose $`ab`$ is a bridge of a connected graph, separating
+graphs $`G_1,G_2`$ containing $`a,b`$ respectively. Use new
+coordinates consisting of $`z_a`$, the bridge form $`z_b+z_a`$,
+and the differences from $`z_a`$ or $`z_b`$ within their own
+sides. The change of coordinates preserves the fourth-power
+ideal in characteristic two. Every product of edge sums has
+degree at most one in the bridge coordinate and is independent
+of $`z_a`$ in these coordinates. The polynomial $`p(z^2)`$
+has only even exponents in every new coordinate. Thus it uses
+neither the bridge coordinate nor $`z_a`$.
+
+Setting the bridge coordinate to zero deletes all products
+using that bridge. The remaining span in the difference
+coordinates is a tensor product of the two sublist spans.
+Its intersection with the subspace of even monomials is the
+tensor product of each span's intersection with the even
+subspace. To see this, first impose even exponents in the
+first set of variables by taking coefficients in a basis
+for the span on the second side. Then impose even exponents
+on the second side. Each of the two intersections defines the
+same $`W_k`$ on its side, since the sublist span there is
+independent of the root coordinate and the change preserves
+the subalgebra of squares. Keep all pairs of degrees adding
+to $`k`$.
+
+After setting $`x_{ab}=0`$, the evaluation $`p\mapsto p(q)`$
+becomes the tensor product of the two evaluation maps on
+disjoint edge sets. Injectivity on both sides therefore gives
+injectivity on the joined graph. Disconnected graphs have the
+same tensor product argument without changing coordinates.
+
+### Attaching a graph at one vertex
+
+Let $`B`$ have a specified vertex $`a`$. Suppose for every $`d`$
+the coefficients of $`p(q_B)`$ on monomials using at most one
+edge incident to $`a`$ determine $`p\in W_d(B)`$. If injectivity
+holds on $`H`$ in every degree, it persists when we attach $`B`$
+to $`H`$ by identifying $`a`$ with any vertex of $`H`$.
+
+In the difference
+coordinates from $`z_a`$ on both sides, the edge forms of
+$`H`$ and $`B`$ use disjoint variable sets. By the tensor product
+argument above the new square space is the product of the two
+old spaces, with degrees adding. Take a nonzero $`p`$ and
+let $`d`$ be the largest degree on the $`B`$ side with a
+nonzero tensor. Write that tensor as $`\sum_j f_j g_j`$ with
+$`f_j\in W_{k-d}(H)`$ and basis elements $`g_j\in W_d(B)`$.
+
+Only the evaluation of $`w_a`$ differs from its local
+evaluation on each side. On $`H`$ the added terms use only
+new edge variables incident to $`a`$. On $`B`$ we add
+$`q_a^H+\ell_a^H\ell_a^B`$, where $`\ell_a`$ is the sum of
+incident edge variables on its indicated side. Either new
+term replacing $`q_a^B`$ has no $`B`$ variable away from $`a`$.
+
+For $`d>0`$, extract the coefficients of the new monomials of
+degree $`2d`$ with at least $`2d-1`$ edges away from $`a`$.
+Terms of smaller degree on the $`B`$ side cannot supply that
+many edges away from $`a`$. In the top degree, replacing
+$`q_a^B`$ by an added term also leaves at most $`2d-2`$ such
+edges. With no replacement on $`B`$ all $`2d`$ new variables
+are already accounted for, so we keep just the constant part
+in new variables on the $`H`$ side. The coefficients extracted
+are therefore those of $`\sum_j f_j(q_H)g_j(q_B)`$. This tensor
+has nonzero projection on the extracted monomials by the two
+injectivity hypotheses. For $`d=0`$ set the new variables to
+zero and apply injectivity on $`H`$.
+
+### Cycles and small blocks
+
+On a cycle of length $`l`$, its first $`l-1`$ edge forms
+$`L_1,\ldots,L_{l-1}`$ are difference coordinates and the last
+is their sum. In these coordinates a sublist product has at
+most one squared variable in each monomial. So $`W_k(C)=0`$
+for $`k\ge2`$. In degree two the sublist span contains every
+$`L_i^2`$ by multiplying the last form by $`L_i`$ and subtracting
+the other products. Thus $`W_1(C)`$ has basis $`w_a+w_i`$ for
+$`i\in V(C)\setminus\{a\}`$.
+
+For each $`i\ne a`$, the two-edge product $`q_i`$ uses at
+most one edge incident to $`a`$ and is different from every
+other vertex's product. The attachment test therefore holds
+at every vertex of a cycle.
+
+The rank check below also gives the attachment test at every
+vertex of the diamond and $`K_4`$. Thus the square question
+holds in every degree on graphs whose blocks are edges,
+cycles, diamonds or copies of $`K_4`$. Here are the counts
+for all 2-connected graphs of order at most six.
+
+| Vertices | All roots pass | Some but not all pass | No root passes |
+| ---: | ---: | ---: | ---: |
+| 3 | 1 | 0 | 0 |
+| 4 | 3 | 0 | 0 |
+| 5 | 8 | 2 | 0 |
+| 6 | 31 | 23 | 2 |
+
+The two exceptions on six vertices are $`K_6`$ and $`K_6`$
+minus one edge. For both, $`W_5`$ has dimension one and
+the projection at every root has rank zero in that degree.
+
+To reproduce either this check or the unrestricted test,
+work over $`\mathbb F_2`$ separately for each degree $`d`$.
+For each set $`F`$ of $`2d`$ edges, expand its product of edge
+sums modulo fourth powers. Write the row of coefficients as
+$`(O_F,E_F)`$, with the columns having an odd exponent first and
+the columns having only even exponents last. Row reduction
+with the odd columns first gives a basis of $`W_d`$ from the
+nonzero rows whose odd part is zero. For a basis row with
+even part $`u`$, the coefficient of the edge monomial $`x_F`$
+in its evaluation is $`u\cdot E_F`$. Both sides count the same
+orientations with indegrees two at the chosen vertices and
+zero elsewhere. Compute the rank of this matrix, retaining
+only sets $`F`$ with at most one edge at the specified root
+for the attachment test. Compare the rank to the basis size.
+The counts for the attachment test use `geng -qC n`.
+
+For the unrestricted test, this gave full rank in every degree
+for every connected 3-degenerate graph through eight vertices,
+including the 9,307 on eight vertices. It also gave full rank
+on the 608 2-connected 3-degenerate graphs on nine vertices
+of minimum degree three and maximum degree four. The inputs
+are `geng -qc n` and `geng -qC -d3 -D4 9` respectively, keeping
+the graphs that can be emptied by repeatedly deleting a vertex
+of current degree at most three.
+
+### A limit of the two restrictions
+
+On $`K_4`$ take $`p=\sum_{|S|=3}\prod_{i\in S}w_i`$.
+It satisfies the translation equation and each triple can
+receive two edges per vertex. In fact its complement is
+a single source and the triangle on the triple can be directed
+cyclically in either direction. The two orientations give
+$`p(q)=0`$. But $`W_3(K_4)=0`$. There is just one six-edge
+product, and it has the term with exponents $`0,1,2,3`$
+from a transitive orientation, with coefficient one. Thus
+the restrictions used for two square factors cannot replace
+membership in $`W_k(G)`$ in higher degree.
+
+## Subdividing edges in the square test
+
+**Proposition.** Let $`B`$ be a simple graph. Replace every edge of
+$`B`$ by a path of length at least two, with disjoint new internal
+vertices, to obtain $`G`$. Then $`p\mapsto p(q_G)`$ is injective
+on $`W_k(G)`$ in every degree.
+
+We can also subdivide just a selection of edges, replacing each by
+a path of length at least three. In that case it suffices that
+injectivity in every degree holds on each $`B-A`$, where $`A`$
+is any subset of the edges selected for subdivision.
+
+### Difference coordinates along the paths
+
+Call the vertices of $`B`$ old. On each new path $`e`$ choose an
+edge to omit. Take as coordinates the old variables and the edge
+sums $`s_{e,i}`$ along every path except at the omitted edge. These
+are independent coordinates, by recovering the internal vertex
+variables along the two arms from the old ends. The omitted edge
+form is $`L_e+\sum_i s_{e,i}`$, where $`L_e=z_a+z_b`$ for the
+old endpoints $`a,b`$. The fourth-power ideal is unchanged under
+this linear change of coordinates in characteristic two.
+
+In any sublist product, a path can supply at most one squared
+coordinate, since only its omitted factor can repeat any $`s_{e,i}`$.
+Consequently a pure square $`p(z^2)`$ in the sublist span has
+an expansion of the form
+
+```math
+p(z^2)
+=\sum_{A,\mathbf i}
+  \left(\prod_{e\in A}s_{e,i_e}^2\right)
+  r_{A,\mathbf i}(z_{\mathrm{old}}^2).
+```
+
+Here $`A`$ is a set of subdivided edges of $`B`$, and $`i_e`$
+chooses one nonomitted edge on each indicated path. Each
+$`r_{A,\mathbf i}`$ belongs to $`W_{k-|A|}(B-A)`$. Indeed, to
+extract the indicated square on a selected path we must use just
+its factor $`s_{e,i_e}`$ and its omitted factor, with coefficient
+one. On an unselected path the constant term in the new coordinates
+comes from either using no factor or taking $`L_e`$ in the omitted
+factor. Unsubdivided edges supply their old factors. This gives a
+sublist expansion on $`B-A`$.
+
+### A highest-weight term
+
+Assign auxiliary weights to edge variables, used only to order
+monomials. At each old vertex $`a`$ give all its incident variables
+one weight $`h_a`$, so $`q_a`$ is homogeneous of weight $`2h_a`$.
+Choose the omitted edges and weights so that each of the two arms
+of a path has weights increasing from its old end towards the
+omitted edge. The omitted edge itself also has larger weight than
+the preceding edge on either nonempty arm.
+
+When every path has length at least two, use distinct $`h_a`$ and
+omit the last edge from the lower-weight end on each path. The
+boundary weights are then strictly ordered and we can interpolate
+the others. For a partial subdivision into paths of length at least
+three, use $`h_a=0`$ for every old vertex. Omit an edge between two
+new vertices and increase the weights from zero on the boundary
+edges up to a common positive weight at the omitted edge.
+
+For each nonomitted edge, let its child be the internal vertex
+farther from the old end of its arm. Evaluating $`s_{e,i}^2`$
+in the square test gives $`q_{\mathrm{parent}}+q_{\mathrm{child}}`$.
+The child contribution is a single pair of adjacent edge variables
+on that path. Its weight is strictly larger than the weight of
+the parent contribution. If the parent is old, the two weights
+being compared are $`2h_a`$ and the sum of the first two edge
+weights on the path. If it is new, compare the two overlapping
+pairs of consecutive edges.
+
+In the expansion of $`p`$, assign each term its weight with every
+child contribution chosen. Take a term of largest such weight
+and then smallest $`|A|`$. Every term using a parent contribution
+has weight below this maximum. We obtain a nonzero monomial there
+with two edge variables on each path in $`A`$, the chosen child
+pair, and at most one variable on each unselected subdivided path.
+The old factors must therefore be evaluated with all variables
+on selected paths set to zero.
+
+When every edge was subdivided, take one nonzero monomial of
+$`r_{A,\mathbf i}`$ of the chosen weight. Its old vertices can
+each choose two incident edges of $`B-A`$, all distinct, by
+membership in the sublist span. Use the corresponding boundary
+variables at the chosen ends. In the expanded graph the old
+incident edge sets are disjoint, so the coefficient of this
+monomial in the old evaluation is one and its old vertex set
+is uniquely determined.
+
+For a partial subdivision all old factors have weight zero,
+so the entire $`r_{A,\mathbf i}`$ belongs to the chosen weight.
+On unselected subdivided paths identify the two boundary variables
+with the edge variable of $`B-A`$ and set any interior edge
+variables to zero. The old evaluation then becomes
+$`r_{A,\mathbf i}(q_{B-A})`$, which is nonzero by hypothesis.
+Some monomial of the old evaluation therefore has nonzero
+coefficient and uses at most one boundary variable on each
+unselected path, since a product of both is killed by identification.
+
+In either case adjoin the selected child pairs to this old
+monomial. A competing term of the chosen weight must also use
+only child contributions. Its selected paths must lie in $`A`$,
+since any selected path needs two variables. By minimality of
+$`|A|`$ it must use all of $`A`$, and each pair of variables
+identifies the same child. The old contribution is exactly the
+nonzero coefficient already found. This proves injectivity.
+
+In particular a smallest connected counterexample to the square
+test in all degrees cannot have a path of length at least three
+with internal vertices of degree two and distinct, nonadjacent
+ends. Compressing that path to one edge and deleting that edge
+give the two smaller graphs required by the partial subdivision
+case.
+
+As a check, take connected base graphs on two through four
+vertices. In the full case use lengths two or three. In the
+partial case use lengths one or three, with at least one path
+of length three. Keeping the expanded graphs with at most
+twelve edges gave 79 full and 121 partial subdivisions,
+counting the choices on a base graph separately. The
+[rank check](#cycles-and-small-blocks) gave injectivity in
+every degree in both families.
+
+## Five neighbors on a subdivided star
+
+**Proposition.** Let $`H`$ have a [rooted forest certificate][extend-forest]
+whose forest $`F`$ is minimal under inclusion. Suppose a tree $`T`$
+of $`F`$ is a subdivided star with center $`r`$. Add one vertex
+$`v`$ with five neighbors, one on each of five different arms
+of $`T`$. On at least three of these arms both the neighbor
+and the tip are at odd distance from $`r`$. Then $`P_{H+v}`$
+has a nonzero squarefree coefficient.
+
+This allows the five neighbors to be in one color class of the
+tree, for example if they are five tips of a star.
+
+*Proof.* Choose the two targets so the three nontarget arms
+have the required odd distances. Orient the target arms outwards
+from $`r`$. On each nontarget arm orient the path from the
+neighbor towards $`r`$ and its remaining tail towards the tip.
+Orient the rest of $`F`$ arbitrarily. The product $`Q`$ of
+head variables on $`F`$ and edge sums off $`F`$ still gives a
+nonzero pairing with $`D_H`$. Indeed, reversing one head only
+changes the sign of the pairing by minimality, as in
+[Theorem 51][four-any].
+
+Write $`t=z_v`$. Multiply $`Q`$ by $`t^5`$ and replace the
+head factor $`z_j`$ at each target $`j`$ on the edge towards
+it from $`r`$ by $`z_j+t`$. Call the result $`Q'`$. Its pairing
+with $`D_{H+v}`$ is $`\pm5!\langle D_H,Q\rangle`$ by the
+leading power of $`t`$. We check the [span lemma][cuts] on the
+hyperplane $`t+\sum_i z_i=0`$, as in Theorem 51. The pairing
+is unchanged by reducing modulo that linear form.
+
+Directions with zero at $`v`$ satisfy the bound since the
+old head factors use at most as many nonzero evaluations as
+the old slots. In any other direction normalize the entry at
+$`v`$ to one. For the old entries $`a_i`$, let $`U=\{i:a_i\ne0\}`$
+and let $`c`$ count components of $`F[U]`$, including isolated
+vertices. Let $`o`$ count forest edges directed out of $`U`$,
+and $`b`$ the internal forest edges of $`U`$ with $`a_i+a_j\ne0`$.
+As in Theorem 51, the old slots exceed the active factors of
+$`Q`$ by $`c+o+b`$. Make a request for $`a_i=-1`$ at each
+nontarget and for $`a_i=0`$ at each target. If $`s`$ requests
+are met, the excess degree of $`Q'`$ is $`s-1-c-o-b`$.
+
+Multiply the old entries on $`T`$ by alternating signs, with
+sign one at $`r`$. Call the results $`p_i`$. A successful
+nontarget has $`p_i=1`$. Follow its directed path towards $`r`$
+and charge the first change in $`p`$, if any. This edge counts
+in $`o`$ or $`b`$. If $`a_r=0`$, every successful nontarget
+pays and there are at most two other successes. Since $`c\ge1`$,
+the bound holds.
+
+If $`a_r\ne0`$, each successful target pays for the first
+change on the outward path from $`r`$ to its zero entry.
+No two charges use the same arm. So there are at most three
+unpaid successes. A positive excess degree requires $`c=1`$,
+three unpaid successes and every edge counted in $`o+b`$
+used by a charge. The three inward paths then alternate all
+the way to their common center, where $`a_r=1`$.
+
+The support is connected in $`F`$ and contains $`r`$. Thus
+it consists of prefixes of the arms of $`T`$. Any charged
+outward path ending at a successful target must leave the
+support, so that exit counts in $`o`$. An internal change
+before the exit would cost a second edge. Other arms have
+no charged internal edge either. Therefore every prefix
+alternates starting with $`-1`$ at distance one from $`r`$.
+The three inward prefixes must continue to their tips. If a
+prefix stopped at or beyond the nontarget but before its tip,
+it would have an uncharged outward edge leaving the support.
+The three tips have odd distance, so each of those prefixes
+contributes $`-1`$. All other prefixes contribute at most zero.
+The sum of the old entries is at most $`1-3=-2`$, contradicting
+the hyperplane condition.
+This proves the span bound and the proposition. $`\square`$
+
 ## Verification
 
 [`lean/Hypergraph123.lean`][lean] imports the affine forms lemma from
@@ -11747,6 +12511,7 @@ set for each graph. The last command takes about ten minutes.
 [full]: two-weights-without-twins.md
 [versions]: two-weights-without-twins.md#two-element-lists
 [core]: #reducing-to-the-3-core
+[gap-relations]: #short-relations-between-gaps
 [one-fixed]: #one-fixed-label-for-a-common-gap
 [extremes]: #avoiding-a-different-extreme-at-each-vertex
 [independent-gap]: #adding-an-independent-set-to-a-common-gap
@@ -11779,6 +12544,7 @@ set for each graph. The last command takes about ten minutes.
 [adjacent]: #adding-two-adjacent-vertices
 [eleven]: #eleven-vertices
 [multipartite]: #complete-multipartite-graphs
+[signed-orders]: #choosing-all-remaining-labels-at-a-vertex
 [orders]: #orders-on-the-totals-of-a-bipartite-graph
 [paired]: #adding-pairs-of-vertices
 [split]: #separating-two-kinds-of-edge-gaps
@@ -11814,6 +12580,9 @@ set for each graph. The last command takes about ten minutes.
 [odd-start]: #starting-from-an-odd-orientation-count
 [several]: #several-vertices-of-indegree-zero
 [integral-image]: #an-integral-image-and-its-reduction-modulo-two
+[two-squares]: #two-square-factors
+[subdivided-squares]: #subdividing-edges-in-the-square-test
+[five-arms]: #five-neighbors-on-a-subdivided-star
 [check12]: ../scripts/0003/check_list12.cpp
 [check-ties]: ../scripts/0003/check_greedy_ties.cpp
 [check-transfers]: ../scripts/0003/check_transfers.cpp
