@@ -35,7 +35,8 @@ other labelings of trees. The main points are:
 
 1. A range of $`\lfloor (3m-1)/2 \rfloor`$ always suffices. This is a
    [greedy argument of Toosi](#a-range-of-three-halves) from December 2026,
-   which answers a question of Van Bussel from 2002.
+   which answers a question of Van Bussel from 2002. A later preprint [40]
+   gives a range below $`7m/5`$ for $`m\ge3`$.
 2. The same labeling always extends to a graceful tree without enlarging the
    range ([Theorem 2](#completing-to-a-graceful-tree)). So every tree with
    $`m`$ edges is a subtree of a graceful tree with at most
@@ -63,12 +64,15 @@ other labelings of trees. The main points are:
    for many graphs with cycles, such as bipartite planar graphs without vertices
    of very high degree. The proof is in [Note 0014][n14]. It is new and needs an
    independent check.
-9. Two preprints from December 2026 claim that every sufficiently large tree is
-   graceful. If so, then a second question of Van Bussel, on vertex-relaxed
-   labelings, [has a positive answer](#the-asymptotic-claims).
+9. Two December 2026 preprints claim that every sufficiently large tree is
+   graceful, and a third gives a numerical cutoff. These claims would answer a
+   second question of Van Bussel on [vertex-relaxed
+   labelings](#the-asymptotic-claims). A [direct construction using paths and
+   repeated subtrees](vertex-relaxed-graceful.md) gives improved bounds in
+   several regimes.
 
 Peng and Wu [31] have an earlier and weaker form of the barrier in point 3, with
-$`25m/24`$. We have not found points 2, 4, 6, 8 and 9, the constant $`7/6`$, or
+$`25m/24`$. We have not found points 2, 4, 6 and 8, the constant $`7/6`$, or
 the exact range for comets in the literature, but the search was not exhaustive,
 and the area is moving fast. The next step is to have the proofs of Theorems 8
 and 12 checked. After that, we would try what is left of
@@ -87,11 +91,11 @@ preprints that we did not check.
 
 | Variant | What is relaxed | Best bound for all $`m`$ | Large $`m`$ |
 | :--- | :--- | :--- | :--- |
-| Range-relaxed | Labels up to $`N \ge m`$ | $`N \le \lfloor (3m-1)/2 \rfloor`$ [5] | $`N \le m + o(m)`$ [7], [31] |
+| Range-relaxed | Labels up to $`N \ge m`$ | $`N < 7m/5`$ for $`m\ge3`$ [40] | $`N \le m + o(m)`$ [7], [31] |
 | Edge-relaxed | Lengths may repeat | At least $`5m/7`$ lengths [8] | $`(1 - o(1))\,m`$ lengths [2] |
-| Vertex-relaxed | Labels may repeat | More than $`(m+1)/2`$ labels [1] | |
+| Vertex-relaxed | Labels may repeat | At least $`\max(a,b)+\lfloor(d+1)/2\rfloor`$ labels [proof][vr] | |
 | Supertree | $`T`$ is part of a graceful tree | $`\lfloor (3m-1)/2 \rfloor`$ edges, Theorem 2 | $`m + o(m)`$ edges [9] |
-| Range-relaxed, gracious | Labels up to $`N \ge m`$ | $`N \le \lfloor (3m-1)/2 \rfloor`$, Theorem 1 | $`N \le m + o(m)`$, Theorem 12 |
+| Range-relaxed, gracious | Labels up to $`N \ge m`$ | $`N < 7m/5`$ for $`m\ge3`$ [40] | $`N \le m + o(m)`$, Theorem 12 |
 
 Two variants ask for more than a graceful labeling:
 
@@ -101,6 +105,10 @@ Two variants ask for more than a graceful labeling:
   large tree can come in general.
 - A tree is *0-rotatable* if every vertex has label $`0`$ in some graceful
   labeling. Not every tree is.
+
+Here $`a,b`$ are the bipartition sizes and $`d`$ is the diameter. The range
+bound in [40] also separates the sides. Its preprint reports a complete Lean
+verification, which we did not rebuild.
 
 What is known about the conjecture itself, as of December 2026:
 
@@ -117,8 +125,9 @@ What is known about the conjecture itself, as of December 2026:
 | All sufficiently large trees (Younso [13]) | Preprint, "no human verification" |
 | All sufficiently large trees (Folz [30]) | Preprint, with a Lean proof |
 | At most $`c \sqrt{m}`$ leaves is enough for an $`\alpha`$-labeling (Folz [30]) | Preprint, with a Lean proof |
+| All trees on at least $`10^{550000}`$ vertices (Long [41]) | Preprint, conditional on the cited constructions |
 
-The last seven rows are from preprints of December 2026 that were developed with
+The last eight rows are from preprints of December 2026 that were developed with
 substantial help from AI systems. We have not checked them, and we did not
 rebuild the Lean proofs. For [30], we only read the Lean statement and searched
 the source for `sorry` and for added axioms, and found none. Nothing below
@@ -1190,18 +1199,12 @@ each vertex, and let $`P`$ consist of the new edges. $`\square`$
 Younso's preprint [13] claims that every sufficiently large tree is graceful. It
 says that it gives no effective cutoff, and that no human verification or
 complete formal proof is claimed. Folz [30] gives a second proof, which builds
-on ideas from [13] and comes with a Lean formalization of the full statement. It
-also has no effective cutoff. If one of the proofs is correct, then finitely
-many trees remain, but with no known bound on their size. The conjecture would
-then still need one of the following.
-
-- **An effective version.** Liu's theorem [12] is explicit: in a
-  counterexample with $`m`$ edges, more than $`10^{-1500} m`$ vertices are not
-  leaves. This does not bound $`m`$. Computation reaches 35 vertices, or 39 with
-  the unpublished result, so any realistic cutoff leaves a large gap.
-- **An argument that works for every size.** Theorems 1 and 2 and Proposition 4
-  have no hidden constants. This is the reason for looking at exact bounds for
-  small excess, even if the leading terms are known asymptotically.
+on ideas from [13] and comes with a Lean formalization of the full statement.
+Long [41, Part A, Theorem 1] gives a sufficient order of $`10^{550000}`$ using
+the constructions of [12], [13] and [30], with further quantitative arguments.
+The combined proof has yet to be formally verified or externally refereed.
+The claimed cutoff leaves a gap above the computation through 35 vertices,
+or 39 with the unpublished result.
 
 The relaxed variants keep some independent interest too. The range $`m + o(m)`$
 in [7] is below $`2m`$ only for very large trees, and Theorem 3 shows that it
@@ -1217,8 +1220,8 @@ $`n_0`$ vertices is graceful.
   $`n \ge n_0`$, a graceful labeling has $`n`$ distinct labels. If $`n < n_0`$,
   there is a vertex-relaxed graceful labeling with more than $`n/2`$ distinct
   labels [1, Theorem 2]. This is at least
-  $`(n+1)/2 = (1/2 + 1/(2n))\,n \ge (1/2 + \varepsilon)\,n`$. But no value of
-  $`n_0`$ is known, so this gives no value of $`\varepsilon`$ either.
+  $`(n+1)/2 = (1/2 + 1/(2n))\,n \ge (1/2 + \varepsilon)\,n`$.
+  The cutoff in [41] would give $`\varepsilon=1/(2\cdot 10^{550000})`$.
 - **Bipartite labelings.** Graceful labelings are not bipartite in general, so
   nothing follows for Questions A and D below. The two questions also only
   depend on large trees, since any finite set of trees can be absorbed in the
@@ -1241,8 +1244,8 @@ range at most $`7m/6 + O(1)`$?* By Theorem 8, the range $`7m/6 + o(m)`$ is
 possible, and by Theorem 3 the constant $`7/6`$ cannot be improved. Comets
 [satisfy the stronger bound](#the-exact-range-for-comets), with an excess of at
 most $`m/6 + 1`$. The proof of Theorem 8 gives no useful error term. For a bound
-that holds for every $`m`$, we only have $`\lfloor (3m-1)/2 \rfloor`$ from
-Theorem 1. The same questions are open for the number of distinct lengths in a
+that holds for every $`m\ge3`$, the preprint [40] gives a range below $`7m/5`$.
+The same questions are open for the number of distinct lengths in a
 bipartite labeling with labels $`0, \ldots, m`$. There, the best bound for every
 $`m`$ is $`5m/7`$, by Rosa and Širáň [8].
 
@@ -1275,18 +1278,19 @@ $`1 + \cdots + n`$ is odd.
 
 **Question F.** *Does every tree have a vertex-relaxed graceful labeling with at
 least $`(1/2 + \varepsilon)(m + 1)`$ distinct labels?* This is the remaining
-half of Van Bussel's question in [1, §5.1]. The answer is yes if every
-sufficiently large tree is graceful, by the argument
-[above](#the-asymptotic-claims), but without a value for $`\varepsilon`$. We
-have not found an elementary argument, or one with an explicit $`\varepsilon`$.
+half of Van Bussel's question in [1, §5.1]. The
+[asymptotic gracefulness claims](#the-asymptotic-claims) imply a positive
+answer, with a numerical constant conditional on [41]. The
+[vertex-relaxed workbook][vr] gives a direct diameter bound and an explicit
+constant for bounded-degree trees with linearly many copies of a fixed
+pendant subtree. An elementary proof for arbitrary trees remains open here.
 Van Bussel suggested about $`5/7`$ of the labels.
 
 **Question G.** *What range is enough for a labeling with distinct lengths in
 which every vertex on one side is smaller than its neighbors?* The gracious
 conjecture says $`m`$ for trees. By Theorem 12, the range $`m + o(m)`$ is
-possible. For a bound that holds for every $`m`$, we only have
-$`\lfloor (3m-1)/2 \rfloor`$ from Theorem 1. Can a simple procedure do better,
-if it does not separate the two sides?
+possible. The explicit bound below $`7m/5`$ in [40] separates the sides. Can a
+simple procedure improve the explicit bound by allowing the sides to overlap?
 
 **Question H.** *Can the labelings in Question G always have label $`0`$ at a
 chosen vertex, with range $`m + 1`$? Which vertices cannot have label $`0`$ in a
@@ -1492,5 +1496,12 @@ uv run scripts/0014/check_lemmas.py
 39. Dong Yeap Kang, Tom Kelly, Daniela Kühn, Abhishek Methuku and Deryk Osthus,
     "Graph and hypergraph colouring via nibble methods: a survey" (2021),
     [arXiv:2106.13733](https://arxiv.org/abs/2106.13733).
+40. Mohammad Toosi, "Range-relaxed graceful labellings of trees with labels
+    below $`7m/5`$," preprint (2026).
+    [aiXiv:2612.06508](https://aixiv.online/abs/2612.06508).
+41. Christopher D. Long, "An explicit order bound for graceful trees,"
+    preprint (2026).
+    [Hexagon:2612.09063v4](https://hexagonmath.org/2612.09063v4).
 
 [n14]: ../notes/0014/asymptotic-gracious-labelings.md
+[vr]: vertex-relaxed-graceful.md
