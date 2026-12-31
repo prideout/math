@@ -1,4 +1,4 @@
-// Exact prefix recursion for workbook/graceful-sliding.md.
+// Exact prefix recursion for workbook/graceful-sliding/staircases.md.
 // clang++ -std=c++20 -O3 -pthread check_prefixes.cpp -o /tmp/prefixes
 // /tmp/prefixes 11 --audit
 // /tmp/prefixes 15 --gates

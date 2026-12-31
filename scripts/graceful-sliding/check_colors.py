@@ -3,7 +3,7 @@
 # dependencies = []
 # ///
 
-"""The five-vertex coloring in workbook/graceful-sliding.md."""
+"""The five-vertex coloring in workbook/graceful-sliding/homology.md."""
 
 from collections import Counter
 from itertools import combinations, product

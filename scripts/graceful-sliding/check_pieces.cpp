@@ -1,4 +1,4 @@
-// Verify the vanishing criterion in workbook/graceful-sliding.md.
+// Verify the vanishing criterion in workbook/graceful-sliding/homology.md.
 // Build with clang++ -O3 -std=c++20 check_pieces.cpp -o /tmp/check_pieces
 // Run /tmp/check_pieces piece_choices.txt to replay every certificate.
 

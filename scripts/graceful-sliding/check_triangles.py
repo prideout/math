@@ -3,7 +3,7 @@
 # dependencies = ["python-sat==1.9.dev25"]
 # ///
 
-"""Check the rank-two links in workbook/graceful-sliding.md.
+"""Check the rank-two links in workbook/graceful-sliding/rank-two-links.md.
 
 After the repeated length theorem and the bridge lemma we need only
 consider rainbow three-component forests whose edges are bridges on

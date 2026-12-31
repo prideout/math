@@ -1,4 +1,4 @@
-// Check the fixed leaf reduction of workbook/graceful-sliding.md.
+// Check the fixed leaf reduction of workbook/graceful-sliding/unit-edge.md.
 // clang++ -O3 -std=c++20 check_fixed_leaf.cpp -o /tmp/leaf
 // /tmp/leaf 12
 

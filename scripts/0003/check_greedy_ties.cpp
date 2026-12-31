@@ -1,5 +1,5 @@
 // Check the experiments in "Ties among largest offers" in
-// workbook/list-1-2-3-extensions.md.
+// workbook/list-1-2-3-extensions/greedy.md.
 //
 // Build:  clang++ -std=c++20 -O2 -o check_greedy_ties check_greedy_ties.cpp
 //

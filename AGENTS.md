@@ -100,6 +100,15 @@ in `## References`. Standard eponyms that are the name of a mathematical
 object, conjecture, or theorem (such as *Jones polynomial* or *Lovász local
 lemma*) are fine.
 
+# Workbook
+
+A workbook that is too long to read at once is split by topic, so that you can
+load just the part you are working on. For example,
+`workbook/graceful-sliding.md` has the definitions, the shared terms, and a
+table that says what each file in `workbook/graceful-sliding/` covers. Read it
+first, then only the file of your topic, and follow its rules on where to put
+new work.
+
 # Markdown math
 
 GitHub renders `$…$`, `` $`…`$ ``, `$$…$$` and ```` ```math ```` blocks, but it
@@ -116,14 +125,17 @@ What goes wrong:
 - In a ```` ```math ```` block, `\\` at the end of a line becomes `\\\`.
 - `\(…\)` and `\[…\]` are not math at all.
 - `` $`…`$ `` is the only form whose content GitHub passes to MathJax
-  untouched, wherever it appears.
+  untouched. It still stays raw text when it is the very last thing inside a
+  link's text or inside `*…*` emphasis (the end of `**…**` is fine).
 
 How to write math:
 
-- Inline: `` $`…`$ `` always works. Plain `$…$` is fine only when Markdown
-  leaves the formula alone: no backslash before punctuation (`\{`, `\}`, `\,`,
-  `\;`, `\!`, `\|`, `\\`), no `_`, `*`, `<` or `&`, no space just inside the
-  dollars, and no letter or digit just outside them.
+- Inline: `` $`…`$ `` works everywhere except at the very end of a link's text
+  or of `*…*` emphasis; reword so that some text or punctuation follows it
+  there. Plain `$…$` is fine only when Markdown leaves the formula alone: no
+  backslash before punctuation (`\{`, `\}`, `\,`, `\;`, `\!`, `\|`, `\\`), no
+  `_`, `*`, `<` or `&`, no space just inside the dollars, and no letter or digit
+  just outside them.
 - Display math on lines of its own at the top level: a ```` ```math ````
   block. Give any line that ends in `\\` a trailing space (TeX ignores it). A
   one-line `$$…$$` is fine only if Markdown leaves its content alone.

@@ -1,4 +1,5 @@
-// Two finite checks for the width-three lemma in workbook/graceful-sliding.md.
+// Two finite checks for the width-three lemma in
+// workbook/graceful-sliding/edge-intervals.md.
 // clang++ -std=c++20 -O3 check_nested.cpp -o /tmp/nested
 // /tmp/nested
 // /tmp/nested --compact

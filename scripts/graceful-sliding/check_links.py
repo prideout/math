@@ -3,7 +3,9 @@
 # dependencies = ["python-sat==1.9.dev25"]
 # ///
 
-"""Look for a disconnected rank-one link as in graceful-sliding.md.
+"""Look for a disconnected rank-one link.
+
+See workbook/graceful-sliding/homology.md.
 
 Each candidate is a forest on [0,N] with components A,B. We enumerate
 the possible B up to reflection, then solve for the edges on A, their

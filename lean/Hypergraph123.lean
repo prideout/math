@@ -5,8 +5,8 @@ import Mathlib.Combinatorics.Enumerative.DoubleCounting
 /-!
 # List weightings of hypergraphs
 
-This is the Lean companion to `workbook/list-1-2-3-extensions.md`. It proves two list versions of
-Bennett, Dudek, Frieze and Helenius, arXiv:1511.04569v2, Conjectures 1.6 and 1.5.
+This is the Lean companion to `workbook/list-1-2-3-extensions/hypergraphs.md`. It proves two list
+versions of Bennett, Dudek, Frieze and Helenius, arXiv:1511.04569v2, Conjectures 1.6 and 1.5.
 
 * `weak_list123` gives a nonconstant sum on every edge of a uniform hypergraph without isolated
   edges from three positive options per edge.

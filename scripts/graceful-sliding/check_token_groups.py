@@ -3,7 +3,9 @@
 # dependencies = []
 # ///
 
-"""Finite checks of the residue-class argument in graceful-sliding.md.
+"""Finite checks of the residue-class argument.
+
+See workbook/graceful-sliding/token-permutations.md.
 
 Test the two orders of distance exchanges by actual tree slides. Separately
 check the placement of a new token at every stage of a center step and the

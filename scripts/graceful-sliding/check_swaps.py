@@ -5,7 +5,7 @@
 
 """Check the reduction of disjoint transpositions for every label size.
 
-See workbook/graceful-sliding.md. A form stores the values of a label
+See workbook/graceful-sliding/near-stars.md. A form stores the values of a label
 on all generators of the current cone. Elements 2i and 2i+1 of labels
 are the endpoints a_i < b_i. Statements about the support are needed
 only for parameters where all these labels are distinct.

@@ -1,4 +1,4 @@
-// Check the 3-core calculation in workbook/list-1-2-3-extensions.md.
+// Check the 3-core calculation in workbook/list-1-2-3-extensions/three-core.md.
 // Input consists of connected simple graphs in graph6 format, one per line.
 // All coefficient computations use unsigned arithmetic modulo 2^64.
 // With --show, print graph6, the matching bitmask in graph6 edge order,

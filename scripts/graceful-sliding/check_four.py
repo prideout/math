@@ -3,7 +3,7 @@
 # dependencies = []
 # ///
 
-"""Check the four-cycle argument in workbook/graceful-sliding.md.
+"""Check the four-cycle argument in workbook/graceful-sliding/near-stars.md.
 
 Each label is a tuple of its values at the generating rays of a cone.
 All ray coefficients are strictly positive. A tree found in the

@@ -3,7 +3,10 @@
 # dependencies = ["python-sat==1.9.dev25"]
 # ///
 
-"""Verify the two-tree bridge restriction in workbook/graceful-sliding.md."""
+"""Verify the two-tree bridge restriction.
+
+See workbook/graceful-sliding/homology.md.
+"""
 
 import argparse
 from itertools import combinations

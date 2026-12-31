@@ -1,4 +1,4 @@
-// Test the terminal reflection classes in workbook/graceful-sliding.md.
+// Test the terminal reflection classes in workbook/graceful-sliding/reflections.md.
 // clang++ -std=c++20 -O3 check_reflections.cpp -o /tmp/reflections
 // /tmp/reflections 3 18 --families
 // /tmp/reflections 3 18 --spokes

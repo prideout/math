@@ -3,7 +3,9 @@
 # dependencies = ["python-sat==1.9.dev25"]
 # ///
 
-"""Check the rank-two and three-movable-length arguments in graceful-sliding.md.
+"""Check the rank-two and three-movable-length arguments.
+
+See workbook/graceful-sliding/rank-two-links.md and movable-lengths.md.
 
 With the longest edge present, run check_triangles.py --max-vertices 32
 for the base cases. Here we check the extra base cases, the exact cuts

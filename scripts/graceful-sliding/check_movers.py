@@ -3,7 +3,10 @@
 # dependencies = []
 # ///
 
-"""Check the six-length test and the witnesses in graceful-sliding.md."""
+"""Check the six-length test and the witnesses.
+
+See workbook/graceful-sliding/movable-lengths.md.
+"""
 
 import argparse
 from itertools import groupby

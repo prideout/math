@@ -1,5 +1,5 @@
 // Search for transfer sets, as in "A sufficient condition using transfers"
-// in workbook/list-1-2-3-extensions.md.
+// in workbook/list-1-2-3-extensions/transfers.md.
 //
 // Build:  clang++ -std=c++20 -O2 -o check_transfers check_transfers.cpp
 // Usage:  geng -qc 5 | ./check_transfers K S TV TE

@@ -6,7 +6,7 @@
 """Certify unit-edge locks using slides of three lengths at a time."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from functools import cache
 from itertools import product
 
@@ -86,7 +86,46 @@ def locks(choices):
     return result
 
 
-def check(n):
+def singleton_shapes(n, code):
+    """Report which kinds of singleton ends a lock on n labels has.
+
+    "1" isolates the missing length d as a label. "2" isolates label 1, has all
+    longer edges at 0, and has d in the tree of 0. "swap" has two singleton ends.
+    """
+    trees = Components()
+    trees.join(0, n - 1)
+    missing = None
+    last_incorrect = 0
+    code //= n**2
+    for d in range(2, n - 1):
+        code, digit = divmod(code, n)
+        if not digit:
+            assert missing is None
+            missing = d
+            continue
+        x = digit - 1
+        trees.join(x, x + d)
+        if x:
+            last_incorrect = d
+    assert missing is not None
+    sizes = Counter(map(trees.find, range(n)))
+    assert len(sizes) == 3
+    isolated = {x for x in range(n) if sizes[trees.find(x)] == 1}
+
+    # A singleton in a lock is an end. Deleting it leaves the unit
+    # path connected after identifying the extremes.
+    if missing in isolated:
+        yield "1"
+    if (1 in isolated and last_incorrect < missing
+            and trees.find(missing) == trees.find(0)):
+        # The other end meets length d at y, y + d with y >= 3.
+        assert n - 1 - missing >= 3
+        yield "2"
+    if len(isolated) == 2:
+        yield "swap"
+
+
+def check(n, *, by_shape=False):
     fixed, free = Components(), Components()
     direct = set()
     incidence = 0
@@ -117,21 +156,45 @@ def check(n):
 
     def residual(groups):
         opened = {groups.find(key) for key in direct}
-        return sum(groups.find(key) not in opened for key in groups.parent)
+        return {key for key in groups.parent if groups.find(key) not in opened}
 
     total = len(free.parent)
     # Each lock is seen once for each additional movable length.
     assert incidence == total * (n - 4)
-    return total, len(direct), residual(fixed), residual(free)
+    left_fixed, left_free = residual(fixed), residual(free)
+    assert left_free <= left_fixed
+    if not by_shape:
+        return total, len(direct), len(left_fixed), len(left_free)
+
+    # Filter only after computing transfers. Intermediate locks can have
+    # any shape, even when we ask about one kind of starting lock.
+    rows = {name: [0] * 4 for name in ("1", "2", "swap")}
+    for key in free.parent:
+        for name in singleton_shapes(n, key):
+            row = rows[name]
+            row[0] += 1
+            row[1] += key in direct
+            row[2] += key in left_fixed
+            row[3] += key in left_free
+    return rows
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-vertices", type=int, default=10)
+    parser.add_argument(
+        "--by-shape", action="store_true",
+        help="report the two singleton shapes and locks with two singleton ends",
+    )
     args = parser.parse_args()
-    print("vertices  locks  direct  left with d fixed  left with d variable")
+    header = "locks  direct  left with d fixed  left with d variable"
+    print("vertices  " + ("shape  " if args.by_shape else "") + header)
     for n in range(5, args.max_vertices + 1):
-        print(n, *check(n), sep="\t", flush=True)
+        if args.by_shape:
+            for name, row in check(n, by_shape=True).items():
+                print(n, name, *row, sep="\t", flush=True)
+        else:
+            print(n, *check(n), sep="\t", flush=True)
 
 
 if __name__ == "__main__":
