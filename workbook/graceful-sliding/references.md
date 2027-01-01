@@ -85,6 +85,12 @@ which cite them by number.
 26. Matthias Lenz, “Zonotopal algebra and forward exchange matroids,”
     arXiv:1204.3869 (2012, revised 2016).
     [Preprint](https://arxiv.org/abs/1204.3869)
+27. Akram Younso (project director), “Completing the odd differences of a
+    doubled graceful tree,” Hexagon 2612.01814v1 (13 December 2026).
+    [Preprint](https://hexagonmath.org/pdf/2612.01814v1#page=5)
+28. Akram Younso (project director), “A forced signed modular extension at
+    a prescribed leaf parent,” Hexagon 2612.01472v1 (12 December 2026).
+    [Preprint](https://hexagonmath.org/pdf/2612.01472v1#page=2)
 
 [thesis]: https://central.bac-lac.gc.ca/.item?app=Library&id=MQ53395&oclc_number=1006929582&op=pdf
 [source]: https://github.com/prideout/graceful-sliding/tree/650a16ba3f5490951a242bd453b612630f4cc576

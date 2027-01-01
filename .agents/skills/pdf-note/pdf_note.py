@@ -122,10 +122,13 @@ def read_metadata(note: Path) -> dict:
         settings = tomllib.loads(path.read_text(encoding="utf-8"))
     except tomllib.TOMLDecodeError as error:
         sys.exit(f"{path}: {error}")
-    types = {"date": date, "paper": bool}
+    types = {"date": date, "paper": bool, "unlisted": bool}
     for key, value in settings.items():
         if type(value) is not types.get(key):
-            sys.exit(f"{path}: `{key}` is not a setting like `date = 2026-01-31` or `paper = true`.")
+            sys.exit(
+                f"{path}: `{key}` is not a setting like `date = 2026-01-31`, "
+                "`paper = true`, or `unlisted = true`."
+            )
     return settings
 
 

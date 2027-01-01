@@ -2,7 +2,7 @@
 
 - [What a proof must do](#what-a-proof-must-do)
 - [The two most useful transfers](#the-two-most-useful-transfers)
-- [What else transfers from the sliding workbook](#what-else-transfers-from-the-sliding-workbook)
+- [Other sliding arguments](#other-sliding-arguments)
 - [Recent results on inserting vertices](#recent-results-on-inserting-vertices)
 - [Two proposed inductions](#two-proposed-inductions)
 - [Counting and rounding](#counting-and-rounding)
@@ -69,7 +69,13 @@ at the named core vertices. Even extensive freedom to slide can vanish
 when we prescribe these counts. A different order of the same shape
 could still work.
 
-## What else transfers from the sliding workbook
+There is a limit even if we can reorder all the old vertices. We prove
+that [only paths][blocks] allow **every** prescription of leaf counts to
+be realized with each group of new siblings consecutive. For a branching
+core, a specific choice of counts forces some siblings apart. This is
+one reason to work with pairs of labels and permit interleaving.
+
+## Other sliding arguments
 
 The [topic index][topics] and its [bibliography][bib] give the full
 statements and sources. Here is how the remaining arguments bear on a
@@ -195,9 +201,14 @@ of order $`n`$. Every graceful order of $`J`$, up to complement, should
 lift to the target, using direct or reflected projection on odd labels.
 This would suffice by induction. The paper reports certificates through
 order 16. Its unrestricted greedy theorem only guarantees some shape.
-The [22-vertex binary tree][double] defeats the stricter construction
-that requires all odd labels to be leaves. It is a natural test of
-what the second parity class buys.
+We tried this on the [22-vertex binary tree][double] that defeats the
+stricter construction requiring all odd labels to be leaves. **It
+works.** Use two four-leaf stars joined through one vertex as the
+smaller tree. It has only three orders up to symmetry. We give
+[all three lifts][lift] using the reflected convention and [prove that
+one fails][direct] under direct projection even if both layers are
+available. This separates the two conventions for the same smaller
+tree. Another smaller tree might work directly.
 
 **Change one bridge.** [Reconfiguring gracefully labeled trees with
 a unit-edge exchange][bridge] proves connectivity when one move may
@@ -280,9 +291,12 @@ outside Lean projects or audited the large-order proofs.
 [example]: graceful-sliding/counterexample.md#a-component-on-53-vertices
 [intervals]: graceful-sliding/edge-intervals.md
 [gap]: graceful-gaps.md#which-gaps-work
+[blocks]: graceful-gaps.md#when-can-siblings-always-stay-together
 [stairs]: graceful-sliding/staircases.md
 [split]: graceful-gaps.md#subdividing-a-prescribed-edge
 [double]: graceful-sliding/doubling.md
+[lift]: graceful-sliding/doubling.md#a-reflected-doubling-on-22-vertices
+[direct]: graceful-sliding/doubling.md#why-direct-projection-fails
 [leaves]: graceful-leaf-extensions.md
 [pairs]: graceful-leaf-extensions.md#two-parents
 [hard]: graceful-leaf-extensions.md#one-interval-of-missing-labels

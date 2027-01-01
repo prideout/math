@@ -337,7 +337,15 @@ PAGE_TEMPLATE = """\
 
         .note-status.proven {
             color: var(--green-dark);
-            font-weight: 560;
+        }
+
+        .note-status.proven:not(:has(strong)) {
+            font-weight: 700;
+        }
+
+        .note-status strong {
+            color: var(--green-dark);
+            font-weight: 700;
         }
 
         .table-footnote {
@@ -822,10 +830,10 @@ def parse_note_cell(cell: str, repo_url: str, branch: str) -> tuple[str, str | N
     return title, rel_path, resolve_href(target, repo_url, branch)
 
 
-def read_note_extras(rel_path: str | None) -> tuple[str | None, str | None]:
-    """Read (abstract_md, date_published) from sibling files next to a note."""
+def read_note_extras(rel_path: str | None) -> tuple[str | None, str | None, bool]:
+    """Read (abstract_md, date_published, unlisted) from sibling files next to a note."""
     if not rel_path:
-        return None, None
+        return None, None, False
     note_dir = (ROOT / rel_path).parent
     abstract_md: str | None = None
     abstract_path = note_dir / "abstract.md"
@@ -835,6 +843,7 @@ def read_note_extras(rel_path: str | None) -> tuple[str | None, str | None]:
         )
 
     date_published: str | None = None
+    unlisted = False
     meta_path = note_dir / "metadata.toml"
     if meta_path.is_file():
         meta = tomllib.loads(meta_path.read_text(encoding="utf-8"))
@@ -843,8 +852,9 @@ def read_note_extras(rel_path: str | None) -> tuple[str | None, str | None]:
             date_published = raw_date.isoformat()
         elif isinstance(raw_date, str):
             date_published = raw_date
+        unlisted = bool(meta.get("unlisted", False))
 
-    return abstract_md, date_published
+    return abstract_md, date_published, unlisted
 
 
 def parse_readme(readme_text: str, repo_url: str, branch: str) -> tuple[str, list[NoteRow], list[str]]:
@@ -862,8 +872,10 @@ def parse_readme(readme_text: str, repo_url: str, branch: str) -> tuple[str, lis
             sys.exit(f"Expected 3 columns in README.md table row: {line!r}")
         number = unescape_markdown(cells[0])
         title, rel_path, href = parse_note_cell(cells[1], repo_url, branch)
-        status = smart_quotes(unescape_markdown(cells[2]))
-        abstract_md, date_published = read_note_extras(rel_path)
+        status = cells[2]
+        abstract_md, date_published, unlisted = read_note_extras(rel_path)
+        if unlisted:
+            continue
         rows.append(
             NoteRow(
                 number=number,
@@ -922,7 +934,13 @@ def build_html(readme_text: str, repo_url: str, branch: str, site_url: str) -> t
 
     row_blocks: list[str] = []
     for row in rows:
-        status_cls = "note-status proven" if row.status.lower().startswith("proven here") else "note-status"
+        status_html = render_inline_markdown(row.status, repo_url, branch)
+        status_plain = render_inline_markdown(row.status, repo_url, branch, as_html=False)
+        status_cls = (
+            "note-status proven"
+            if status_plain.lower().startswith(("proven here", "discovered here"))
+            else "note-status"
+        )
         title_link = f'<a href="{html.escape(row.href, quote=True)}">{html.escape(row.title)}</a>'
         if row.abstract_md:
             abstract_html = render_inline_markdown(row.abstract_md, repo_url, branch)
@@ -942,7 +960,7 @@ def build_html(readme_text: str, repo_url: str, branch: str, site_url: str) -> t
             "                <tr>\n"
             f'                    <td class="note-num">{html.escape(row.number)}</td>\n'
             f'                    <td class="note-title">{title_cell}</td>\n'
-            f'                    <td class="{status_cls}">{html.escape(row.status)}</td>\n'
+            f'                    <td class="{status_cls}">{status_html}</td>\n'
             "                </tr>"
         )
     rows_html = "\n".join(row_blocks)

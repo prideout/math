@@ -3,6 +3,7 @@
 - [A reduction to leaves](#a-reduction-to-leaves)
 - [Which gaps work](#which-gaps-work)
 - [Several parents at once](#several-parents-at-once)
+- [When can siblings always stay together](#when-can-siblings-always-stay-together)
 - [Subdividing a prescribed edge](#subdividing-a-prescribed-edge)
 - [Two stars and a path](#two-stars-and-a-path)
 - [Labeling the path](#labeling-the-path)
@@ -126,6 +127,82 @@ choices always work together. For $`g_i<g_j`$ the old edge of length
 $`k_i`$ crosses both cuts. Its upper endpoint is at most $`g_i+k_i-1`$,
 so this parent is on the right of $`g_j`$. The new edge at $`g_j`$ stays
 entirely to the right of $`g_i`$.
+
+## When can siblings always stay together
+
+There is a sharp limit to this method even if we can choose a completely
+new order of the old vertices.
+
+**Theorem.** *Let $`H`$ be a tree. For every choice of the numbers of new
+leaves to attach at its vertices, can we gracefully label the enlarged
+tree with the new leaves at each vertex forming one consecutive block of
+labels? This holds if and only if $`H`$ is a path.*
+
+For the negative direction we give explicit counts. No hypothesis is
+made on the old labels. Even the relative order can depend on the counts.
+For instance, at the four vertices of a three-leaf star request
+$`4,8,16,32`$ leaves respectively. The 64-vertex result is graceful by
+the diameter-four theorem, but some siblings must be separated in any
+graceful order. Here we only group the newly attached leaves.
+
+**One choice of sizes tests them all.** Number the vertices of $`H`$
+from 0 to $`m`$ and request $`t_i=(m+1)2^i`$ new leaves at vertex $`i`$.
+Suppose we have such a labeling. Write the vertex order as a list of
+old vertices and blocks. We claim the same list works with *arbitrary*
+nonnegative block sizes, including zero.
+
+Indeed each old edge gives a single length, written as a half-open unit
+interval, and the edges to a block of size $`t_i`$ give a half-open
+interval of $`t_i`$ successive lengths. Each endpoint has the form
+
+```math
+b+\sum_{j\in S}t_j,\qquad 1\le b\le m+1.
+```
+
+For an old edge count the intervening blocks and use its distance in
+the compressed order, adding one for the upper endpoint. For a new
+block use the distance to the nearest place with all other blocks
+removed, count intervening blocks, and include the block itself for
+the upper endpoint.
+
+The intervals partition $`[1,m+1+\sum_i t_i)`$. At the chosen sizes,
+each endpoint uniquely determines $`b`$ by reduction modulo $`m+1`$,
+then $`S`$ by binary expansion. So each equality between consecutive
+endpoints, including the two outer boundaries, is an identity in the
+block sizes. The same intervals still fit in the same order after any
+change of sizes. This proves the claim.
+
+**Necessity.** Set all sizes to zero. The old order is graceful.
+Restoring one block at a time gives a working gap for every vertex.
+Two blocks cannot be in the same gap. If so, their parents would be
+on opposite sides at the same threshold $`k`$. Giving just those two
+blocks size one would repeat length $`k`$ or $`k+1`$ according to their
+order. Nor can both exterior gaps be used. Taking one leaf at each
+would repeat length $`m+1`$.
+
+Thus we use all $`m`$ interior gaps and one exterior gap. The old order
+is a staircase, and the interior thresholds are $`1,\ldots,m`$. Write
+$`e_d`$ for its edge of length $`d`$. From $`e_{d-1}`$ to $`e_d`$ the
+interval grows by one place at one end. The new gap has threshold $`d`$.
+For $`d\ge2`$ its new leaf edge must cross the gap of threshold 1 by
+[simultaneous insertion](#several-parents-at-once). Therefore the parent
+must be the far endpoint of $`e_d`$, the vertex shared with $`e_{d-1}`$.
+This gives $`m-1`$ distinct nonleaves. A tree with at most two leaves
+is a path.
+
+**Sufficiency.** Give the path the alternating order
+$`0,m,1,m-1,\ldots`$ along its traversal. This is a staircase. At
+thresholds $`2,\ldots,m`$ take the shared endpoints just described.
+They are exactly the internal vertices. At threshold 1 take the terminal
+leaf of the traversal. Each new edge crosses precisely the other cuts
+of smaller threshold, as its old edge did. Give the starting leaf 0
+the final exterior gap. Its new edges cross every interior cut, so we
+can insert its block last. For the one-vertex path just use a star.
+$`\square`$
+
+The obstruction is to **one block per parent**. The
+[two-parent calculation](graceful-leaf-extensions.md#two-parents-in-one-gap)
+shows how to interleave two families of siblings in one gap.
 
 ## Subdividing a prescribed edge
 

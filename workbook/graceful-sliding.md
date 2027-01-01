@@ -351,7 +351,7 @@ edge of length 2 stays on odd labels under arbitrary slides.
 
 | Topic | Read it for |
 | :--- | :--- |
-| [Doubling](graceful-sliding/doubling.md) | graceful labelings with all internal vertices even, and a halving reduction |
+| [Doubling](graceful-sliding/doubling.md) | all internal vertices even, halving, and reflected lifts on 22 vertices |
 
 ## Shared terms
 

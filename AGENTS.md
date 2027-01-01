@@ -24,8 +24,9 @@ For example:
     /notes/0003/metadata.toml
     /notes/0003/paper.pdf
 
-The README.md at the root has a table of the notes. Each note's title is plain
-text, followed by an `[[md]](…)` link to its md file (not to its `abstract.md`).
+The README.md at the root has a table of the listed notes (omitting any marked
+`unlisted = true` in `metadata.toml`). Each note's title is plain text,
+followed by an `[[md]](…)` link to its md file (not to its `abstract.md`).
 
 In general when writing code, it is acceptable to assume it is only invoked on
 macOS (no need for cross platform considerations). However all Python scripts
@@ -52,15 +53,17 @@ make sense without the note, say what is proved and what is only surveyed, and
 name the main ideas of a proof. Keep it in sync when the results of the note
 change.
 
-A few notes also have a `metadata.toml`, with settings for the PDF that the
-`pdf-note` skill makes. Only add it, or change it, if the user asks. Both
-settings are optional:
+A few notes also have a `metadata.toml`, with settings for the note and for
+the PDF that the `pdf-note` skill makes. Only add it, or change it, if the user
+asks. All settings are optional:
 
 - `date = 2026-01-31` is the date shown in the PDF. It is pinned: it does not
   change when the note does.
 - `paper = true` means that the PDF is checked in as `paper.pdf`, next to the
   note. Run the `pdf-note` skill again after changing such a note, so that the
   PDF stays in sync. Other notes have no PDF in the repo, except for note 0015.
+- `unlisted = true` means that the note is omitted from `README.md` and the
+  index HTML (while remaining in `notes/`).
 
 The `paper.pdf` of note 0015 has only figures and captions, with one page per
 polygon. Make it with `uv run scripts/0015/make_pdf.py`, not with the `pdf-note`
