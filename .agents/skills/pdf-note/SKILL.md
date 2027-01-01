@@ -18,7 +18,8 @@ script without an argument to list the notes, then ask.
 
 The script writes `build/<number>/<name>.pdf`, prints that path, and opens the
 PDF. Git ignores the `build` folder. Pass `--no-open` to skip opening it. Tell the
-user the path, and report any warnings about lines that are too wide.
+user the path, and report any warnings about lines that are too wide or nearly
+empty trailing pages.
 
 If the note's `metadata.toml` has `paper = true`, then the script also writes the PDF
 to `paper.pdf` in the note's folder. That copy is checked in, so tell the user if it
@@ -30,7 +31,9 @@ ask the user before installing it.
 
 ## How the PDF differs from the note on GitHub
 
-- The `Lean formalization` section is left out. Keep it in the Markdown.
+- The `Lean formalization` section is included (unnumbered), with relative
+  file links turned into plain text and a single full URL
+  `https://prideout.net/math/` printed out.
 - Below the title are the author and a line that says "AI assisted".
   They are the same for every note; see `pdf_note.py` and `style.tex`.
 - If the note's `metadata.toml` has a date, such as `date = 2026-01-31`, it is shown
@@ -38,8 +41,9 @@ ask the user before installing it.
   asks. The same note then always gives the same file, byte for byte.
 - The note's `abstract.md` is set as an abstract.
 - The list of links at the top is left out. The PDF has bookmarks instead.
-- Sections are numbered, except for `References`. If a note has only one other
-  section, such as `Introduction`, then the heading of that section is left out.
+- Sections are numbered, except for `References` and `Lean formalization`. If
+  a note has only one other section, such as `Introduction`, then the heading
+  of that section is left out.
 - References are labeled `[1]` instead of `1.`, as they are cited in the text.
 - A paragraph that begins with a name like `**Lemma 2.**` or `**Permanent theorem**`
   is set in italics, and so is a list right below it. Any other paragraph after it

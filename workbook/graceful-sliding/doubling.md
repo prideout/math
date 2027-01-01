@@ -30,6 +30,13 @@ graceful labelings with every internal vertex even. It uses a fixed pattern
 of defects around the middle and a finite set of matching certificates
 [[4, T20 and T24–T32]][ref].
 
+With only [two parents](../graceful-leaf-extensions.md#two-parents) one
+can find every feasible split in linear time. For general sets of missing
+labels the [prescribed matching
+problem](../graceful-leaf-extensions.md#one-interval-of-missing-labels)
+can already be NP-complete on stars. That construction uses an interval
+of missing labels and does not settle the case of the odd labels here.
+
 The slide problem has a halving reduction using the same construction. In a
 doubled tree on $`[0,N]`$, every edge of even length joins even labels, and
 every odd label is a leaf. If the slide graph on the even labels, rescaled

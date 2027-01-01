@@ -31,12 +31,12 @@
 % All notes are AI-assisted, so say so. Only some have a date; leave no room for it otherwise.
 \renewcommand{\@maketitle}{%
   \begin{center}
-    {\LARGE\bfseries\@title\par}\vspace{1em}
-    {\large\@author\par}\vspace{0.6em}
+    {\Large\bfseries\@title\par}\vspace{0.9em}
+    {\large\@author\par}\vspace{0.55em}
     {\footnotesize\scshape\addfontfeatures{LetterSpace=8}\color{MidnightBlue}%
       \rule[0.5ex]{1.5em}{0.4pt}\enspace AI assisted\enspace\rule[0.5ex]{1.5em}{0.4pt}\par}
-    \ifx\@date\@empty\else\vspace{0.6em}{\@date\par}\fi
-  \end{center}\vspace{1em}}
+    \ifx\@date\@empty\else\vspace{0.55em}{\@date\par}\fi
+  \end{center}\vspace{0.9em}}
 % Place a figure here if it fits, and let the text flow around it if not.
 \def\fps@figure{!htb}
 \makeatother
@@ -50,6 +50,12 @@
 \newcommand{\proofend}[1]{%
   \leavevmode\unskip\penalty9999 \hbox{}\nobreak\hfill\quad\hbox{$#1$}}
 
+% Allow long snake_case identifiers in inline code to break after underscores.
+\let\origtexttt\texttt
+\renewcommand{\texttt}[1]{{\let\origus\_\renewcommand{\_}{\origus\allowbreak}\origtexttt{#1}}}
+
 \widowpenalty=10000
 \clubpenalty=10000
 \raggedbottom
+% Report vertical height used on the final page so pdf_note.py can flag tiny trailing leaks.
+\AtEndDocument{\typeout{LASTPAGE_PT=\the\pagetotal}}

@@ -64,12 +64,18 @@ other labelings of trees. The main points are:
    for many graphs with cycles, such as bipartite planar graphs without vertices
    of very high degree. The proof is in [Note 0014][n14]. It is new and needs an
    independent check.
-9. Two December 2026 preprints claim that every sufficiently large tree is
-   graceful, and a third gives a numerical cutoff. These claims would answer a
-   second question of Van Bussel on [vertex-relaxed
-   labelings](#the-asymptotic-claims). A [direct construction using paths and
-   repeated subtrees](vertex-relaxed-graceful.md) gives improved bounds in
-   several regimes.
+9. Three preprints current in December 2026 claim that every sufficiently
+   large tree is graceful. A fourth gives a numerical cutoff. These claims
+   would answer a second question of Van Bussel on [vertex-relaxed
+   labelings](#the-asymptotic-claims). A [direct construction using paths
+   and repeated subtrees](vertex-relaxed-graceful.md) gives improved bounds
+   in several regimes.
+10. For the original conjecture, try [inserting leaves in a graceful
+    order](graceful-gaps.md). We reduce the problem to certain leaves near
+    the ends of diameters and handle Van Bussel's whole proposed family of
+    exceptions to 0-rotatability. With the old labels fixed, [restoring
+    leaves at prescribed parents](graceful-leaf-extensions.md) has a linear
+    time test for two parents and is NP-complete in general.
 
 Peng and Wu [31] have an earlier and weaker form of the barrier in point 3, with
 $`25m/24`$. We have not found points 2, 4, 6 and 8, the constant $`7/6`$, or
@@ -79,9 +85,10 @@ and 12 checked. After that, we would try what is left of
 [Question A](#open-questions): is the excess at most $`m/6 + O(1)`$, and is
 there a bound that is explicit for every $`m`$?
 
-The [graceful sliding workbook](graceful-sliding.md) studies whether the
-gracefully labeled trees on a fixed label set are connected by same-length
-edge exchanges.
+The [graceful sliding conjecture](graceful-sliding.md) fails on 53
+vertices. See [the research overview](graceful-tree-conjecture.md) for
+what transfers to the Graceful Tree Conjecture, which recent preprints
+help, and where a proof still has to preserve the shape of a given tree.
 
 ## Variants and status
 
@@ -110,7 +117,7 @@ Here $`a,b`$ are the bipartition sizes and $`d`$ is the diameter. The range
 bound in [40] also separates the sides. Its preprint reports a complete Lean
 verification, which we did not rebuild.
 
-What is known about the conjecture itself, as of December 2026:
+The following table records the status on January 1, 2027.
 
 | Result | Status |
 | :--- | :--- |
@@ -124,12 +131,13 @@ What is known about the conjecture itself, as of December 2026:
 | Range $`m + o(m)`$ for all trees, with $`0`$ at any chosen vertex (Peng, Wu [31]) | Preprint |
 | All sufficiently large trees (Younso [13]) | Preprint, "no human verification" |
 | All sufficiently large trees (Folz [30]) | Preprint, with a Lean proof |
+| All sufficiently large trees (Gnang [28], v4) | Preprint, reports a Lean proof |
 | At most $`c \sqrt{m}`$ leaves is enough for an $`\alpha`$-labeling (Folz [30]) | Preprint, with a Lean proof |
 | All trees on at least $`10^{550000}`$ vertices (Long [41]) | Preprint, conditional on the cited constructions |
 
-The last eight rows are from preprints of December 2026 that were developed with
-substantial help from AI systems. We have not checked them, and we did not
-rebuild the Lean proofs. For [30], we only read the Lean statement and searched
+The last nine rows describe December 2026 preprints or revisions, many
+with substantial AI assistance. We have not checked their proofs or
+rebuilt the Lean proofs. For [30], we only read the Lean statement and searched
 the source for `sorry` and for added axioms, and found none. Nothing below
 depends on these preprints, except where we say so.
 
@@ -878,6 +886,14 @@ $`\mathcal{D}'`$, and conjectured the same for all trees [16, p. 23]. A recent
 special case is due to Rofa [33]: a tree that consists of paths of length four
 with a common end is 0-rotatable.
 
+For a different way to extend the tree, we can give up the requirement
+of label 0 and ask to insert the leaf somewhere in a graceful order.
+[Every leaf of every member](graceful-gaps.md#two-stars-and-a-path) of
+$`\mathcal D'`$ admits such an insertion, as does the center when there
+is no path. For the Graceful Tree Conjecture it would suffice to prove
+it for leaves of eccentricity at least the diameter minus one in other trees.
+The next proposition keeps label 0 and gives up one unit of range.
+
 **Proposition 4.** *For a tree in $`\mathcal{D}'`$ with $`m`$ edges, the free
 end of the path has label $`0`$ in a range-relaxed labeling with range
 $`m + 1`$.*
@@ -1153,10 +1169,10 @@ Three consequences are worth noting.
 **Recent claims.** The Lean project of Bucić [24] from December 2026 states that
 every sufficiently large tree is harmonious, without a value for the threshold.
 Its mathematics and its Lean code were developed with AI systems, and we did not
-rebuild it. Gnang [28] and Gnang and Williams [29] claim complete proofs of the
-graceful tree conjecture and of the harmonious one. The withdrawn paper [27]
-traces its error to an argument from an earlier version of [28]. We do not rely
-on any of these.
+rebuild it. Gnang and Williams [29] claim a complete proof for harmonious
+labelings. The withdrawn paper [27] traces its error in the composition
+lemma to version 2 of [28]. Version 4 of [28] now makes an
+[asymptotic claim](#the-asymptotic-claims) for graceful labelings.
 
 ## An equivalent form
 
@@ -1200,6 +1216,12 @@ Younso's preprint [13] claims that every sufficiently large tree is graceful. It
 says that it gives no effective cutoff, and that no human verification or
 complete formal proof is claimed. Folz [30] gives a second proof, which builds
 on ideas from [13] and comes with a Lean formalization of the full statement.
+Gnang [28, v4] also follows [13], gives an endpoint correction in §9 and
+reports a Lean proof. At a given order, the composition inequality of
+[28, §10] is equivalent to gracefulness of all trees of that order. The
+paper obtains it for sufficiently large orders. This leaves the original
+all-orders question open.
+
 Long [41, Part A, Theorem 1] gives a sufficient order of $`10^{550000}`$ using
 the constructions of [12], [13] and [30], with further quantitative arguments.
 The combined proof has yet to be formally verified or externally refereed.
@@ -1339,9 +1361,14 @@ graphs with cycles, a piece can be attached to both.
    that beats the bound of Theorem 3 on comets, starting from the labelings in
    [19]. Describe the exceptions to label $`0`$, starting with diameter four.
 6. **Watch the claims.** Update the [status table](#variants-and-status) and the
-   [adjacent conjectures](#adjacent-conjectures) as [7], [12], [13], [24], [30]
-   and [31] are reviewed. Building the Lean proof of [30] would be a useful
-   check, since Question F depends on it.
+   [adjacent conjectures](#adjacent-conjectures) as [7], [12], [13], [24],
+   [28], [30] and [31] are reviewed. Building the Lean proof of [30] would be
+   a useful check, since Question F depends on it.
+7. **Try leaf insertion.** Start with the [reduction to a leaf near a
+   diameter](graceful-gaps.md#a-reduction-to-leaves). Look for an order
+   chosen for the attachment vertex. Testing only the orders in one
+   [slide component](graceful-gaps.md#gaps-in-the-six-slide-components)
+   can miss even the possibility of extending a diameter.
 
 ## Reproducing the checks
 
@@ -1459,8 +1486,9 @@ uv run scripts/0014/check_lemmas.py
 27. Parikshit Chalise, Antwan Clark and Edinah K. Gnang, "Every tree on $`n`$
     edges decomposes $`K_{nx,nx}`$ and $`K_{2nx+1}`$," withdrawn preprint
     (2024), [arXiv:2409.01981](https://arxiv.org/abs/2409.01981).
-28. Edinah K. Gnang, "A proof of the Kotzig–Ringel–Rosa conjecture," preprint
-    (2022), [arXiv:2202.03178](https://arxiv.org/abs/2202.03178).
+28. Edinah K. Gnang, "A formally verified asymptotic proof of the
+    Kotzig–Ringel–Rosa conjecture," preprint (2022, revised December 27,
+    2026), [arXiv:2202.03178v4](https://arxiv.org/abs/2202.03178v4).
 29. Edinah K. Gnang and Michael Peretzian Williams, "A proof of the
     Graham–Sloane conjecture," preprint (2022),
     [arXiv:2201.02240](https://arxiv.org/abs/2201.02240).

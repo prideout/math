@@ -34,8 +34,11 @@ from render_note import ROOT, find_note  # noqa: E402
 BUILD_DIR = ROOT / "build"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-# Sections that are in the note on GitHub, but not in the PDF.
-OMITTED_SECTIONS = {"lean-formalization"}
+# Sections that are unnumbered in the PDF.
+UNNUMBERED_SECTIONS = {"references", "lean-formalization"}
+
+# Single URL printed in full in every PDF's Lean formalization section.
+LEAN_URL = "https://prideout.net/math/"
 
 PANDOC_OPTIONS = [
     "--standalone",
@@ -180,17 +183,16 @@ class Document:
         """Arrange the sections as in a paper, and leave out the table of contents."""
         kept: list[dict] = []
         numbered: list[dict] = []
+        lean_blocks: list[dict] = []
         section = None
         for block in blocks:
             kind, content = block["t"], block.get("c")
             if kind == "Header" and content[0] == 1:
                 section, classes, _ = content[1]
-                if section == "references":
+                if section in UNNUMBERED_SECTIONS:
                     classes.append("unnumbered")
-                elif section not in OMITTED_SECTIONS:
+                else:
                     numbered.append(block)
-            if section in OMITTED_SECTIONS:
-                continue
             if section is None and kind == "BulletList" and self.is_contents(content):
                 continue
             if section == "references" and kind == "OrderedList":
@@ -201,10 +203,54 @@ class Document:
                     {"t": "RawBlock", "c": ["latex", r"\endgroup"]},
                 ]
                 continue
+            if section == "lean-formalization":
+                lean_blocks.append(block)
             kept.append(block)
+        if lean_blocks:
+            self.format_lean_section(kept, lean_blocks)
         if len(numbered) == 1:  # A heading is of no use if it covers the whole text.
             kept = [block for block in kept if block is not numbered[0]]
         return kept
+
+    def format_lean_section(self, kept: list[dict], lean_blocks: list[dict]) -> None:
+        """Replace relative file links in Lean formalization with one printed landing URL."""
+        self.unwrap_local_links(lean_blocks)
+        if LEAN_URL in json.dumps(lean_blocks):
+            return
+        url_link = {"t": "Link", "c": [["", [], []], [{"t": "Str", "c": LEAN_URL}], [LEAN_URL, ""]]}
+        note_para = {
+            "t": "Para",
+            "c": [
+                {"t": "Str", "c": "The"}, {"t": "Space"},
+                {"t": "Str", "c": "Lean"}, {"t": "Space"},
+                {"t": "Str", "c": "source"}, {"t": "Space"},
+                {"t": "Str", "c": "is"}, {"t": "Space"},
+                {"t": "Str", "c": "available"}, {"t": "Space"},
+                {"t": "Str", "c": "at"}, {"t": "Space"},
+                url_link, {"t": "Str", "c": "."},
+            ],
+        }
+        insert_at = kept.index(lean_blocks[0]) + 1
+        kept.insert(insert_at, note_para)
+
+    def unwrap_local_links(self, node: object) -> None:
+        """Turn relative links to files in the repo into plain text."""
+        if isinstance(node, list):
+            i = 0
+            while i < len(node):
+                child = node[i]
+                if isinstance(child, dict) and child.get("t") == "Link":
+                    url = child["c"][2][0]
+                    if self.local_path(url) is not None:
+                        inner = child["c"][1]
+                        self.unwrap_local_links(inner)
+                        node[i : i + 1] = inner
+                        i += len(inner)
+                        continue
+                self.unwrap_local_links(child)
+                i += 1
+        elif isinstance(node, dict):
+            self.unwrap_local_links(node.get("c"))
 
     def blocks(self, blocks: list[dict]) -> list[dict]:
         result: list[dict] = []
@@ -418,13 +464,21 @@ class Document:
 
 
 def check_log(log: str) -> None:
-    """Exit if characters are missing from the PDF, and warn about wide lines."""
+    """Exit if characters are missing from the PDF, and warn about layout issues."""
     missing = sorted(set(re.findall(r"Missing character: There is no (\S+)", log)))
     if missing:
         sys.exit(f"The fonts lack these characters, so no PDF was written: {' '.join(missing)}")
     for width, where in re.findall(r"Overfull \\hbox \(([\d.]+)pt too wide\) (.*)", log):
         if float(width) > 5:
             print(f"warning: {float(width):.0f}pt too wide: {where}", file=sys.stderr)
+    if match := re.search(r"LASTPAGE_PT=([\d.]+)pt", log):
+        height = float(match[1])
+        if 0 < height < 130:
+            print(
+                f"warning: last page is nearly empty ({height:.0f}pt of text); "
+                "avoid small trailing leaks",
+                file=sys.stderr,
+            )
 
 
 def typeset(note: Path) -> list[Path]:

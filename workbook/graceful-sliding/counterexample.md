@@ -288,6 +288,11 @@ Return to the unreflected component $`\mathcal C`$.
   27 and 28 together use both extremes.
 - **Doubling.** Length 2 always joins two odd labels, ruling out
   [a doubled tree](doubling.md#graceful-labelings-by-doubling).
+- **Extending a diameter.** Even allowing all six components, no order
+  admits [insertion of a leaf at a diameter
+  endpoint](../graceful-gaps.md#gaps-in-the-six-slide-components) while
+  preserving the old relative order. No edge in these orders admits
+  [subdivision](../graceful-gaps.md#subdivisions) either.
 
 ## Computational checks
 

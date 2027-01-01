@@ -1,7 +1,6 @@
-# A Disproof of the Graceful Sliding Conjecture
+# A Counterexample to the Graceful Sliding Conjecture
 
 - [Introduction](#introduction)
-- [Proof sketch](#proof-sketch)
 - [A component on 53 vertices](#a-component-on-53-vertices)
 - [The Consecutive Spokes Theorem](#the-consecutive-spokes-theorem)
 - [References](#references)
@@ -121,27 +120,17 @@ The following table gives the sizes and diameters at small orders.
 Computations in [[4]][ref] verify connectivity through 20 vertices.
 We make no claim that 53 is the smallest order of a counterexample.
 
-## Proof sketch
-
-Root each tree at 0 and record the length $`t(v)`$ of the edge from
-each nonzero label $`v`$ to its parent. These lengths form a permutation.
-The idea is to find a permutation for which a slide can change the
-parent of a vertex but almost never changes the child of the edge.
-
-1. Choose the lengths so that **every** choice of parent at the
-   prescribed distance gives a tree. It suffices that the lengths
-   strictly increase on the way to the root.
-2. Cut the edge from $`v`$ to its parent. A new edge must meet the
-   branch at $`v`$. Check which proper descendants are far enough
-   from one end of the interval to take an edge of length $`t(v)`$.
-   Arrange that these descendants occur in pairs whose only possible
-   partners at that distance are each other.
-3. Allow one exception. Near the middle of the interval, a slide can
-   exchange the parent lengths of two consecutive labels. Include both
-   permutations in the construction. The unit edge can move, but its
-   three possible positions all miss 0.
-
 ## A component on 53 vertices
+
+Root each tree at 0 and let $`t(v)`$ be the length of the edge from each
+nonzero label $`v`$ to its parent. Using a permutation $`t`$ found with a SAT
+solver, we construct a family of $`1024`$ trees on $`[0,52]`$ and verify
+directly from the cut criterion that it forms a single slide component
+excluding the star at 0. We independently checked the cuts and component size
+without enumeration using a [short Python checker][check], and formally
+verified disconnection in [Lean](#lean-formalization).
+
+[check]: ../../scripts/graceful-sliding/check_counterexample.py
 
 ### The parent lengths
 
@@ -284,14 +273,6 @@ components. Their edge of length 2 is $`\{1,3\}`$ while the original
 three all have $`\{49,51\}`$. All six miss the star at 0. This proves
 the lower bound of seven components.
 
-A SAT solver helped find the first permutation. The proof uses only
-the displayed data. A [short checker][check] verifies the cuts and
-counts the trees without enumerating them. Disconnection is also
-[formalized in Lean][formal].
-
-[check]: ../../scripts/graceful-sliding/check_counterexample.py
-[formal]: ../../lean/GracefulSliding/Counterexample.lean
-
 ## The Consecutive Spokes Theorem
 
 Call an edge of the form $`\{0, i\}`$ a **spoke** at $`0`$ (its length is $`i`$,
@@ -367,62 +348,9 @@ and two misplaced middle edges $`\{1, 4\}`$ (length $`3`$) and $`\{3, 7\}`$
 
 Thus a tree is in the star component exactly when it can reach a
 tree with all the first $`\min(K,N)`$ spokes. In the component
-constructed above even the first spoke is out of reach.
-
-### Proof outline
-
-The proof proceeds by induction on the number $`m\ge K`$ of consecutive
-spokes at 0. We gain one additional spoke $`\{0,m+1\}`$ at a time.
-When $`m\ge\lfloor N/2\rfloor`$, every remaining edge is forced to be
-a spoke at 0.
-
-1. **Pass to a rooted forest on $`[0, m]`$.** Delete the first $`m`$ spokes
-   $`\{0, 1\}, \ldots, \{0, m\}`$ to obtain a forest of long edges with one tree
-   rooted at each label of $`[0, m]`$. An *omission theorem* lets us drop a
-   small constant number of long edges and add a small constant number of
-   temporary short edges without leaving the original slide component, provided
-   every connected component continues to meet $`[0, m]`$.
-2. **Follow the permutation cycle of $`m + 1`$.** Orient every long edge toward
-   its root in $`[0, m]`$. Assigning each outside vertex $`x > m`$ the length of
-   its parent edge defines a permutation of $`[m + 1, N]`$ that fixes every
-   length from $`N - m`$ upward. Following the cycle containing $`m + 1`$, we
-   attach $`m + 1`$ by a temporary short edge to free its parent length, then
-   walk around the cycle replacing each vertex $`x`$'s parent edge by the spoke
-   $`\{0, x\}`$.
-3. **Build a reattachment chain to every unforced long length.** When a vertex
-   $`x`$ on the cycle already lies in the tree rooted at $`0`$, inserting
-   $`\{0, x\}`$ first would close a cycle, while dropping its parent edge first
-   would detach a component from $`[0, m]`$. Define a set of *reachable* long
-   lengths inductively. Start with those whose branches meet a short window
-   containing many distinct roots (so they can move directly via a short edge),
-   and iteratively adjoin any length whose branch can be reattached to a fresh
-   root using an already reachable length. A counting argument shows that every
-   unforced long length $`d \in [m + 1, N - m - 1]`$ lies in this closure,
-   yielding a finite chain of branches that free the lengths needed to reattach
-   one another.
-4. **Dislodge blocked roots two pieces at a time.** Earlier steps along this
-   reattachment chain may have moved other pieces onto the root we want to use,
-   forming an arbitrarily long chain of pieces on that root. We move pieces to
-   a fresh root at most two at a time and undo each detour afterward, keeping
-   the number of active temporary short edges bounded by a constant.
-5. **Finish the cycle and induct.** With $`x`$'s branch moved off root $`0`$, we
-   insert $`\{0, x\}`$, drop its old parent edge, and undo the temporary moves.
-   Completing the cycle installs $`\{0, m + 1\}`$ and restores the first $`m`$
-   spokes, advancing $`m`$ by one.
-
-Across the entire procedure, at most six temporary short edges—and equally many
-omitted long lengths—are ever active simultaneously, no matter how long the
-reattachment chain or how large $`N`$ becomes. That uniform constant budget is
-why a fixed constant number $`K`$ of consecutive spokes at $`0`$ suffices for
-every $`N`$.
-
-The formal proof represents edges by differences of basis vectors.
-Two labels lie in the same tree of a forest precisely when their
-difference is in the span of its edges. In step 2 each replacement
-adds a spoke, so termination follows by counting spokes. The proof
-inserts new edges before removing old ones, allowing seven temporary
-short edges during these operations. It gives no explicit value of
-$`K`$.
+constructed above even the first spoke is out of reach. A complete
+proof (without an explicit bound on $`K`$) is formalized in Lean; see
+[Lean formalization](#lean-formalization).
 
 ## References
 

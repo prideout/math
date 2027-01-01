@@ -25,6 +25,11 @@ vertices** gives a whole component of $`1\,024`$ trees missing the
 star at 0. The [Lean proof](../lean/GracefulSliding/Counterexample.lean)
 checks disconnection for the graph defined above.
 
+The [Graceful Tree Conjecture](graceful-tree-conjecture.md) asks whether
+each tree shape occurs at least once. The [labeling
+workbook](labeling-conjectures.md) uses the edge intervals and parent
+choices here to study how to extend a prescribed tree.
+
 The source project reports exhaustive verification through **20
 vertices** [[2]][ref]. The [spoke
 computation](graceful-sliding/computation.md#checking-reflections-and-spokes)

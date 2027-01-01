@@ -89,8 +89,10 @@ theorems and lemmas without re-proving them on the way.
 The last two sections of the markdown document should be `References` and
 `Lean formalization`; the latter should have only a snippet of lean
 code, e.g. a formalization of the original statement, not the entire
-proof. The purpose of this section is mostly to provide a link to the
-corresponding code in `<root>/lean/...`.
+proof. In Markdown it links to the corresponding code in `<root>/lean/...`.
+In printed PDFs, `Lean formalization` is included and prints a single full
+URL pointing to `https://prideout.net/math/` (which leads to the GitHub
+repo), rather than multiple or file-specific URLs.
 
 In the body of a note, avoid listing author names and publication years; use
 simple linkable reference numbers that jump to `## References`, e.g.
