@@ -156,6 +156,11 @@ of the displayed path.
 would still leave the possibility of a route through larger sets of
 free lengths.
 
+Through 12 vertices the answer is yes, even for locks missing any two
+lengths. For locks with [two singleton
+ends](unit-edge.md#checking-locks-with-two-singleton-ends) nearly all chains
+can stay within locks of this kind.
+
 ### Which missing lengths could fail?
 
 Call a lock *bad* if its two classes are in different components

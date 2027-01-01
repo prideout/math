@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="218" viewBox="0 0 780 218" font-family="Helvetica, Arial, sans-serif">
+<title>Two cuts of the branch at 49</title>
+<desc>Cutting 0 to 49 leaves 2 and 51 together. Cutting 49 to 5 leaves 2 and 46 together. Neither dashed pair crosses.</desc>
+<path d="M390 20V191" stroke="#D0D7DE"/>
+<g transform="translate(0 0)">
+<path d="M38 104L132 104" stroke="#B6C2CF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<g transform="translate(85.0 104.0)"><path d="M-6 7L0 -7M0 7L6 -7" stroke="#CF222E" stroke-width="2" stroke-linecap="round"/></g>
+<path d="M132 104L207 40" stroke="#316DCA" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M132 104L207 168" stroke="#316DCA" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M207 168L328 40" stroke="#316DCA" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M207 168L328 168" stroke="#316DCA" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M207 40L328 40" stroke="#D96B27" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="38.0" cy="104.0" r="17.0" fill="#F6F8FA" stroke="#57606A" stroke-width="1.8"/>
+<text x="38.0" y="104.0" dy=".35em" text-anchor="middle" font-size="14.0" font-weight="700" fill="#57606A">0</text>
+<circle cx="132.0" cy="104.0" r="17.0" fill="#EAF2FB" stroke="#316DCA" stroke-width="1.8"/>
+<text x="132.0" y="104.0" dy=".35em" text-anchor="middle" font-size="14.0" font-weight="700" fill="#316DCA">49</text>
+<circle cx="207.0" cy="40.0" r="17.0" fill="#EAF2FB" stroke="#316DCA" stroke-width="1.8"/>
+<text x="207.0" y="40.0" dy=".35em" text-anchor="middle" font-size="14.0" font-weight="700" fill="#316DCA">51</text>
+<circle cx="207.0" cy="168.0" r="17.0" fill="#EAF2FB" stroke="#316DCA" stroke-width="1.8"/>
+<text x="207.0" y="168.0" dy=".35em" text-anchor="middle" font-size="14.0" font-weight="700" fill="#316DCA">5</text>
+<circle cx="328.0" cy="40.0" r="17.0" fill="#EAF2FB" stroke="#316DCA" stroke-width="1.8"/>
+<text x="328.0" y="40.0" dy=".35em" text-anchor="middle" font-size="14.0" font-weight="700" fill="#316DCA">2</text>
+<circle cx="328.0" cy="168.0" r="17.0" fill="#EAF2FB" stroke="#316DCA" stroke-width="1.8"/>
+<text x="328.0" y="168.0" dy=".35em" text-anchor="middle" font-size="14.0" font-weight="700" fill="#316DCA">46</text>
+<text x="195" y="209" fill="#24292F" text-anchor="middle" font-size="14" font-weight="600">Cut length 49</text></g>
+<g transform="translate(390 0)">
+<path d="M38 104L132 104" stroke="#6E7781" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M132 104L207 40" stroke="#6E7781" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M132 104L207 168" stroke="#B6C2CF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<g transform="translate(169.5 136.0)"><path d="M-6 7L0 -7M0 7L6 -7" stroke="#CF222E" stroke-width="2" stroke-linecap="round"/></g>
+<path d="M207 168L328 40" stroke="#316DCA" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M207 168L328 168" stroke="#316DCA" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M328 168L328 40" stroke="#D96B27" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="38.0" cy="104.0" r="17.0" fill="#F6F8FA" stroke="#57606A" stroke-width="1.8"/>
+<text x="38.0" y="104.0" dy=".35em" text-anchor="middle" font-size="14.0" font-weight="700" fill="#57606A">0</text>
+<circle cx="132.0" cy="104.0" r="17.0" fill="#F6F8FA" stroke="#57606A" stroke-width="1.8"/>
+<text x="132.0" y="104.0" dy=".35em" text-anchor="middle" font-size="14.0" font-weight="700" fill="#57606A">49</text>
+<circle cx="207.0" cy="40.0" r="17.0" fill="#F6F8FA" stroke="#57606A" stroke-width="1.8"/>
+<text x="207.0" y="40.0" dy=".35em" text-anchor="middle" font-size="14.0" font-weight="700" fill="#57606A">51</text>
+<circle cx="207.0" cy="168.0" r="17.0" fill="#EAF2FB" stroke="#316DCA" stroke-width="1.8"/>
+<text x="207.0" y="168.0" dy=".35em" text-anchor="middle" font-size="14.0" font-weight="700" fill="#316DCA">5</text>
+<circle cx="328.0" cy="40.0" r="17.0" fill="#EAF2FB" stroke="#316DCA" stroke-width="1.8"/>
+<text x="328.0" y="40.0" dy=".35em" text-anchor="middle" font-size="14.0" font-weight="700" fill="#316DCA">2</text>
+<circle cx="328.0" cy="168.0" r="17.0" fill="#EAF2FB" stroke="#316DCA" stroke-width="1.8"/>
+<text x="328.0" y="168.0" dy=".35em" text-anchor="middle" font-size="14.0" font-weight="700" fill="#316DCA">46</text>
+<text x="195" y="209" fill="#24292F" text-anchor="middle" font-size="14" font-weight="600">Cut length 44</text></g>
+</svg>

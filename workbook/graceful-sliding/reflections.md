@@ -29,8 +29,9 @@ Allow a move that reflects two edges together. We can now [reach an extreme
 leaf](#reaching-an-extreme-leaf-by-paired-reflections) without decreasing any
 depth and with the second-longest edge fixed. The proof uses two spanning
 trees on reflected sets of labels, a separation lemma for Laman graphs and the
-linear map from the trace identity. Thus it would suffice to lift these paired
-reflections to paths of ordinary slides. We prove a [harmonic
+linear map from the trace identity. A [paired reflection of lengths
+10 and 43](counterexample.md#other-obstructions) crosses between
+components of the ordinary slide graph. We prove a [harmonic
 identity](#a-harmonic-polynomial) for the determinant when no member of a
 reflection family admits an inward slide. It gives a description by two copies
 of a graph meeting at fixed vertices. This lets us [make any prescribed label
@@ -701,9 +702,10 @@ exactly the same two joins. Otherwise the completion graph on
 three vertices is connected as in the
 [two-length test](locks.md#locks-involving-the-unit-edge).
 
-Thus it would suffice to simulate just these simultaneous moves
-by arbitrary sequences of ordinary slides. The proof below
-does **not** supply that simulation.
+Such a pair cannot always be simulated by ordinary slides.
+In the [example on 53 vertices](counterexample.md#other-obstructions)
+we can reflect the two leaf edges $`\{8,18\}`$ and $`\{1,44\}`$
+together and leave the original component.
 
 ### The full family
 

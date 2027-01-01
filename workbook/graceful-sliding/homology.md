@@ -18,7 +18,9 @@ A sufficient condition for connectivity uses [one homology
 group](#the-homology-reduction). We prove that every [rank-one
 link](#links-of-rank-one) passes the corresponding test. We check the full
 vanishing condition through 14 vertices by [merging parallel
-edges](#merging-parallel-edges).
+edges](#merging-parallel-edges). Conversely, $`c`$ components force
+dimension at least $`c-1`$. For $`N=52`$ this gives dimension at
+least six.
 
 **Builds on** a [cut lemma for the ends of the
 interval](movable-lengths.md#a-cut-at-the-ends-of-the-interval).
@@ -69,12 +71,45 @@ through degree $`N-1`$ and the inclusion gives the claimed isomorphism.
 The same proof applies to any connected loopless multigraph and any family
 of forbidden cycles.
 
+**Lower bound.** *If $`\mathcal S_N`$ has $`c`$ components, both
+homology groups above have dimension at least $`c-1`$.*
+
+For a chain in degree $`N-2`$ record, in each slide component, the
+parity of the colorful trees in the chain. Every boundary has zero
+record. Indeed an $`N`$-edge face either misses a color or repeats
+exactly one color. In the latter case its two colorful facets form a
+slide.
+
+Fix a tree $`T_0`$ and take a tree $`T_i`$ in each other component.
+Use the proper-color fillings above for $`T_0,T_i`$ and stop just
+before filling the cycle on all colors. Explicitly, for each nonempty
+set $`I`$ of colors form the chain
+
+```math
+ Z_I=T_0|_I+T_i|_I+\sum_{a\in I}F_{I\setminus\{a\}},
+ \qquad F_\varnothing=0 .
+```
+
+The first two terms restrict the trees to $`I`$. The chain is a cycle
+since $`\partial F_J=Z_J`$ for nonempty proper subsets and the terms
+from deleting two colors cancel in pairs. For proper $`I`$, choose
+$`F_I`$ in the forest complex on $`I`$ as before. For the full set
+of colors only $`T_0,T_i`$ contribute to the record of $`Z_I`$. These
+$`c-1`$ records are independent, proving the bound. In particular
+the [seven components](counterexample.md#a-component-on-53-vertices) force
+
+```math
+ \dim\widetilde H_{50}(\Delta_{52})
+ =\dim\widetilde H_{50}(K_{52})\ge6 .
+```
+
 One consequence of the source's cycle-deletion argument is that if rainbow
 triangles through one chosen vertex of $`H_N`$ are allowed, the modified
 one-cycle complex has zero homology in degree $`N-2`$. Thus one can always
 route through sets with one edge of each length that are trees or have one
 cycle, a rainbow triangle through the chosen vertex. This holds for any
-choice of the vertex. Eliminating those detours is still open. The source
+choice of the vertex. Some such detour is necessary between trees
+of different components at $`N=52`$. The source
 reduces the vanishing for $`K_N`$ to a sufficient ordering condition on the
 rainbow triangles through the contracted vertex. [[5, §2ad and §2ai]][ref]
 

@@ -39,7 +39,7 @@ adjacent if one is obtained from the other by a slide. -/
 def slideGraph (N : ℕ) : SimpleGraph {T : SimpleGraph (Fin (N + 1)) // IsGraceful T} :=
   .fromRel fun T T' ↦ Slide T.val T'.val
 
-/-- The **Graceful Sliding Conjecture**, which is open. -/
+/-- The **Graceful Sliding Conjecture**, refuted in `GracefulSliding.Counterexample`. -/
 def GracefulSlidingConjecture : Prop := ∀ N ≥ 1, (slideGraph N).Connected
 
 theorem length_mk (i j : Fin (N + 1)) : length s(i, j) = ((i : ℤ) - j).natAbs := rfl

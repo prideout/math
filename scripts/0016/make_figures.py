@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --no-project
 """Generate SVG arc-diagram figures for note 0016 (The Graceful Sliding Conjecture)."""
 
 from pathlib import Path
@@ -331,6 +331,64 @@ def make_figure3() -> str:
 
     lines.append("</svg>")
     return "\n".join(lines) + "\n"
+
+
+def make_branch() -> str:
+    """Two cuts of the same branch in the counterexample on 53 vertices."""
+    points = {
+        0: (38, 104),
+        49: (132, 104),
+        51: (207, 40),
+        5: (207, 168),
+        2: (328, 40),
+        46: (328, 168),
+    }
+    edges = [(0, 49), (49, 51), (49, 5), (5, 2), (5, 46)]
+    lines = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="780" height="218" '
+        'viewBox="0 0 780 218" font-family="Helvetica, Arial, sans-serif">',
+        "<title>Two cuts of the branch at 49</title>",
+        "<desc>Cutting 0 to 49 leaves 2 and 51 together. Cutting 49 to "
+        "5 leaves 2 and 46 together. Neither dashed pair crosses.</desc>",
+        f'<path d="M390 20V191" stroke="{BASELINE}"/>',
+    ]
+    panels = [
+        (0, (0, 49), (51, 2), {49, 51, 5, 2, 46}),
+        (390, (49, 5), (46, 2), {5, 2, 46}),
+    ]
+    for offset, cut, pair, inside in panels:
+        lines.append(f'<g transform="translate({offset} 0)">')
+        for u, v in [*edges, pair]:
+            x, y = points[u]
+            a, b = points[v]
+            style = ""
+            color = BLUE_STROKE if u in inside else EDGE_SLATE
+            if (u, v) == pair:
+                color = ORANGE_STROKE
+                style = ' stroke-dasharray="6 5"'
+            elif (u, v) == cut:
+                color = EDGE_GHOST
+                style = ' stroke-dasharray="2 5"'
+            lines.append(
+                f'<path d="M{x} {y}L{a} {b}" stroke="{color}" stroke-width="2.5" '
+                f'stroke-linecap="round"{style}/>'
+            )
+            if (u, v) == cut:
+                lines.append(
+                    f'<g transform="translate({(x+a)/2} {(y+b)/2})">'
+                    f'<path d="M-6 7L0 -7M0 7L6 -7" stroke="{RED_STROKE}" '
+                    'stroke-width="2" stroke-linecap="round"/></g>'
+                )
+        for v, (x, y) in points.items():
+            fill = BLUE_FILL if v in inside else NEUTRAL_FILL
+            ink = BLUE_STROKE if v in inside else TEXT_MUTED
+            lines.extend(vertex_svg(x, y, str(v), fill, ink, ink, r=17, font_size=14))
+        d = abs(cut[0] - cut[1])
+        lines.append(
+            f'<text x="195" y="209" fill="{TEXT_DARK}" text-anchor="middle" '
+            f'font-size="14" font-weight="600">Cut length {d}</text></g>'
+        )
+    return "\n".join([*lines, "</svg>", ""])
 
 
 def make_figure4() -> str:
@@ -686,7 +744,8 @@ def main() -> None:
     (OUT_DIR / "figure4.svg").write_text(make_figure4(), encoding="utf-8")
     (OUT_DIR / "figure5.svg").write_text(make_figure5(), encoding="utf-8")
     (OUT_DIR / "figure6.svg").write_text(make_figure6(), encoding="utf-8")
-    print(f"Wrote 6 figures to {OUT_DIR}")
+    (OUT_DIR / "branch.svg").write_text(make_branch(), encoding="utf-8")
+    print(f"Wrote 7 figures to {OUT_DIR}")
 
 
 if __name__ == "__main__":

@@ -32,7 +32,10 @@ edges have trees of size at most $`cm^2`$ for an absolute $`c>0`$. We borrow
 lengths to find two disjoint paths by minimum-cost flow and use a bicolored
 basis exchange.
 
-Reaching an interval of sufficient size in general remains open.
+One cannot reach even an interval of three labels in every
+component. The [example at order 53](counterexample.md#other-obstructions)
+has no available interval for $`2\le m\le51`$. Its order need
+not be the least failure.
 
 **Builds on** the [branch lemma](near-stars.md#growing-a-branch), [carried
 subtrees](spokes.md#carrying-subtrees), the [shift

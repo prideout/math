@@ -9,6 +9,24 @@
   - [The smallest active length](#the-smallest-active-length)
   - [If every bad lock has two singleton
     ends](#if-every-bad-lock-has-two-singleton-ends)
+    - [The gap between two singleton
+      ends](#the-gap-between-two-singleton-ends)
+    - [Cuts of the third tree that cannot
+      occur](#cuts-of-the-third-tree-that-cannot-occur)
+    - [Forests missing length 1](#forests-missing-length-1)
+    - [Keeping an edge away from the
+      extremes](#keeping-an-edge-away-from-the-extremes)
+    - [At most one isolated label](#at-most-one-isolated-label)
+    - [The longest missing spoke](#the-longest-missing-spoke)
+    - [A label that never appears in the unit
+      cut](#a-label-that-never-appears-in-the-unit-cut)
+    - [A longest staircase in one mark](#a-longest-staircase-in-one-mark)
+    - [Every unit cut isolates a label](#every-unit-cut-isolates-a-label)
+    - [Moving a leaf into the long tree](#moving-a-leaf-into-the-long-tree)
+    - [The first five leaf positions](#the-first-five-leaf-positions)
+    - [Removing the fixed prefix](#removing-the-fixed-prefix)
+    - [Walking the isolated label through the
+      middle](#walking-the-isolated-label-through-the-middle)
   - [Every distance across a separation](#every-distance-across-a-separation)
   - [An end of least diameter](#an-end-of-least-diameter)
   - [Both ends at once](#both-ends-at-once)
@@ -24,6 +42,8 @@
   - [A singleton at the smallest active
     length](#a-singleton-at-the-smallest-active-length)
 - [Computational checks](#computational-checks)
+  - [Checking locks with two singleton
+    ends](#checking-locks-with-two-singleton-ends)
 
 ## Overview
 
@@ -37,25 +57,50 @@ sides](#every-distance-across-a-separation) must pair with **every** length
 below the first obstruction in a bad lock.
 
 For the smallest active length $m$ we can always find a bad lock whose end
-labels are pairwise more than $m$ apart. For $`m\ge3`$ we minimize [the span
-of the ends](#minimizing-the-span). For $`m=2`$ we [grow one
-end](#transferring-part-of-the-third-tree) and track the times when the
-longest edges enter it. The end labels form [at most three
-progressions](#at-most-three-progressions) after further minimization. The
-proof uses two short walks that interchange the attachments. For $`N\le4m+6`$
-we can reduce the ends to [at most four labels](#four-labels-at-the-ends). For
+labels are pairwise more than $m$ apart. For $`m\ge3`$ we minimize [the span of
+the ends](#minimizing-the-span). For $`m=2`$ we [grow one
+end](#transferring-part-of-the-third-tree) and track the times when the longest
+edges enter it. The end labels form [at most three
+progressions](#at-most-three-progressions) after further minimization. The proof
+uses two short walks that interchange the attachments. For $`N\le4m+6`$ we can
+reduce the ends to [at most four labels](#four-labels-at-the-ends). For
 $`N\le5m`$ we can always find a [bad lock with a singleton
-end](#a-singleton-at-the-smallest-active-length) at this same length $`m`$.
-The proof isolates small trees by Rado's theorem and counts their longest
-edges. If **every** bad lock has two [singleton
-ends](#if-every-bad-lock-has-two-singleton-ends), the first split must occur
-at $`m=2`$. A shortest gap at this split forces a [specified
-spoke](#a-forced-spoke-at-the-shortest-gap).
+end](#a-singleton-at-the-smallest-active-length) at this same length $`m`$. The
+proof isolates small trees by Rado's theorem and counts their longest edges. If
+**every** bad lock missing 1 has two [singleton
+ends](#if-every-bad-lock-has-two-singleton-ends), the first split must occur at
+$`m=2`$. A shortest gap at this split forces a [specified
+spoke](#a-forced-spoke-at-the-shortest-gap), and [many cuts of the third
+tree](#cuts-of-the-third-tree-that-cannot-occur) are excluded. The
+[counterexample](counterexample.md#consequences-for-locks) gives such a
+marking at $`N=52`$, refuting the [forest claim](#forests-missing-length-1).
+In this case we can [project away length
+two](#keeping-an-edge-away-from-the-extremes) with an edge kept away from
+the extremes. A longer prefix with [at most one isolated
+label](#at-most-one-isolated-label) also determines a mark. Maximizing
+the spokes from the longest down leaves an isolated
+label where the [longest missing spoke](#the-longest-missing-spoke) does
+not fit. Its label is [excluded from the unit
+cut](#a-label-that-never-appears-in-the-unit-cut) even if we give up
+shorter spokes. Using a [longest staircase](#a-longest-staircase-in-one-mark)
+excludes both ends of the free interval. Counting the lengths on leaves
+then shows that [every unit cut isolates a
+label](#every-unit-cut-isolates-a-label). A [leaf
+exchange](#moving-a-leaf-into-the-long-tree) puts it in the open middle
+third. The [first few leaf positions](#the-first-five-leaf-positions)
+restrict it further to at most ten labels around the middle. We can
+[remove the prefix](#removing-the-fixed-prefix) by induction, so these
+restrictions apply to the entire mark opposite the star.
+A [walk through the middle](#walking-the-isolated-label-through-the-middle)
+forces the three shortest remaining edges onto leaves near the ends.
+In **any** bad lock with two singleton ends missing 1 and another
+length, [their distance](#the-gap-between-two-singleton-ends) is active too.
 
 **Builds on** [bad locks and active
 lengths](locks.md#which-missing-lengths-could-fail), the [projection
 theorem](projection.md#the-longest-free-edge), [usable
-forests](locks.md#when-every-forest-is-usable) and the [translation
+forests](locks.md#when-every-forest-is-usable), the [rank
+surplus](extensions.md#connectivity-from-the-rank-surplus) and the [translation
 trace](extremal-trees.md#the-translation-trace).
 
 ## Moving a longer edge
@@ -696,6 +741,831 @@ uv run scripts/graceful-sliding/check_singleton_locks.py
 ```
 
 [singleton-lock-check]: ../../scripts/graceful-sliding/check_singleton_locks.py
+
+#### The gap between two singleton ends
+
+This theorem needs no assumption on the other bad locks.
+
+**Gap theorem.** *Suppose a bad lock missing $`1,e`$ has the ends
+$`\{x\},\{y\}`$. Then $`g=\lvert x-y\rvert`$ is an active length. In fact
+there is a bad lock missing $`1,g`$ one of whose ends is $`\{x\}`$ or
+$`\{y\}`$.*
+
+**Proof.** Let $`x<y`$ and let $`T`$ be the third tree. Clearly
+$`g\ne1,e`$. Suppose that $`g`$ is inactive. By the
+[bridge test](locks.md#which-missing-lengths-could-fail) another bad lock
+missing $`1,e`$ has $`xy`$ instead of $`e_g`$. Its ends are the two parts
+$`U,V`$ of $`T-e_g`$, where $`0,N\in U`$. No pair of length 1 or $`e`$ joins
+$`U`$ to $`V`$. All pairs of length $`e`$ from $`x`$ go to one part, and all
+those from $`y`$ to the other.
+
+Since no unit pair joins the parts, $`[0,x-1]`$ and $`[y+1,N]`$ are in $`U`$.
+So $`V=[x+1,y-1]`$.
+
+- If $`e<g`$, then $`x-1`$ and $`x-1+e`$ are in different parts, a
+  contradiction.
+- If $`e>g`$, no label of $`V`$ has a neighbor at distance $`e`$ in $`[0,N]`$.
+  From $`x+1`$ and $`y-1`$ we get $`x+e\ge N`$ and $`y\le e`$. Since $`x`$ and
+  $`y`$ take $`e`$, this leaves $`x+e=N`$ and $`y=e`$. Their only neighbors at
+  this distance are $`N`$ and 0, both in $`U`$, a contradiction.
+
+The bridge test only exchanges length $`g`$ while $`x`$ or $`y`$ hangs by
+$`e`$ from a part of $`T-e_g`$. One of these exchanges must change the mark. In
+it the other one of $`x,y`$ is an end, since the pair $`xy`$ has length
+$`g`$.
+
+At the **largest** active length $`e`$ we get $`g<e`$.
+
+#### Cuts of the third tree that cannot occur
+
+Keep a bad lock with the ends $`\{x\},\{y\}`$, missing $`1,e`$, with the third
+tree $`T`$. Let $`k\ne1,e`$ and let $`e_k`$ split $`T`$ into $`P`$ and $`Q`$. A
+*neighbor* at distance $`\ell`$ is any label at this distance. As above, mark
+each forest missing 1 by its completions. If all bad locks missing $`1,\ell`$
+have two singleton ends, an exchange of length $`\ell`$ can only change the mark
+if both forests isolate a label, and these labels differ.
+
+**Separation lemma.** *Suppose every bad lock missing $`1,e`$ or $`1,k`$ has two
+singleton ends. If $`x`$ has a neighbor at distance $`e`$ in $`P`$ and one at
+distance $`k`$ in $`Q`$, then $`P`$ is a single label, and its distance from
+$`y`$ is not $`e`$. The same holds with $`x`$ and $`y`$ interchanged.*
+
+**Proof.** Start with $`T`$ and $`x`$ hanging from $`P`$ by $`e`$, so that
+$`y`$ is isolated. Slide $`e_k`$ to the pair from $`x`$ to $`Q`$. This still
+isolates $`y`$. Then move the edge of length $`e`$ from $`x`$ to a pair at
+$`y`$. This gives a forest without isolated labels if $`y`$ hangs from $`P`$.
+Otherwise $`y`$ hangs from $`Q`$ and we use $`\lvert P\rvert\ge2`$. Finally
+put $`e_k`$ back. Every step keeps the mark. But we now have $`T`$ and $`y`$
+hanging by $`e`$, which has the other mark.
+
+For the rest of this section suppose that all bad locks missing 1 have two
+singleton ends. Two consequences restrict **every** tree that slides inside
+$`T`$ can reach.
+
+**Path between two neighbors.** *If $`x-e`$ and $`x+e`$ are in $`T`$, every edge
+on the path between them in $`T`$ is longer than $`D_x`$ or hangs one of these
+two labels as a leaf.* Indeed let $`k\le D_x`$. For $`k=g`$ the edge is pendant
+by the [cut bound argument](#two-cuts-of-the-remaining-tree). Otherwise $`x`$
+has a neighbor at distance $`k`$ on one side of the cut and one at distance
+$`e`$ on the other. So the lemma applies. The same holds for $`y`$.
+
+**A leaf next to the gap.** *Let $`z`$ be $`x`$ or $`y`$ with $`z\pm e\in T`$
+and $`2z+e\le N`$. Then $`z+e`$ is a leaf of $`T`$, or $`T`$ contains
+$`\{z-e,z+e\}`$ and $`z-e`$ is a leaf.* Edges longer than $`D_z=N-z`$ join
+labels below $`z`$ to labels above $`N-z`$. None of them meets $`z+e`$. So the
+first edge on the path from $`z+e`$ to $`z-e`$ is pendant at one of these two
+labels.
+
+For $`e=2`$ this holds for both $`x`$ and $`y`$, apart from labels equal to 1
+or $`N-1`$ and labels within $`1/2`$ of the center, after reflection if
+necessary.
+
+**Two leaves.** *Let $`e=2`$ and let $`T`$ have more than five labels. Let
+$`b_1,b_2,f_1,f_2`$ be different leaves of $`T`$ such that the edge at $`b_i`$
+can slide to $`\{b_i,f_i\}`$. Suppose the edges at $`f_1,f_2`$ have lengths at
+most $`\min(D_x,D_y)`$. Then for some $`i`$ no pair of length 2 in $`T`$ joins
+$`\{b_i,f_i\}`$ to another label.* Otherwise make both slides. The edges at
+$`f_1,f_2`$ now give two useful cuts. By the [cut
+bound](#two-cuts-of-the-remaining-tree) they meet at a label of degree two, so
+$`T`$ has only five labels.
+
+**Inactive lengths.** The next lemma needs less. *Suppose only that every bad
+lock missing $`1,e`$ has two singleton ends. Let $`k\le\min(D_x,D_y)`$ be
+inactive.*
+
+1. *If $`P`$ and $`Q`$ both have at least two labels, no pair of length $`e`$
+   joins them.*
+2. *If one of them is a single label $`b`$, its distances from $`x`$ and $`y`$
+   are not $`k`$. Suppose also that $`x,y,b`$ have neighbors at distance
+   $`e`$ in $`T-b`$. Then there is a bad lock missing $`1,e`$ with the ends
+   $`\{x\},\{b\}`$ or $`\{y\},\{b\}`$. Its third tree is $`T-b`$ with the
+   other one of $`x,y`$ hanging by $`k`$.*
+
+**Proof.** We have $`k\ne g`$ by the gap theorem, so $`x,y`$ have neighbors in
+$`T`$ at distance $`k`$. Exchanges of length $`k`$ keep the mark.
+
+In part 1 let $`pq`$ be such a pair. Start with $`x`$ hanging by $`e`$. Move the
+edge of length $`k`$ to $`y`$, which leaves no isolated label. Then move the
+edge of length $`e`$ to $`pq`$. This gives $`T-e_k+pq`$ with $`y`$ hanging by
+$`k`$, and it has the same mark. Starting with $`y`$ we get the same tree with
+$`x`$ hanging by $`k`$. These two forests differ only at $`k`$, a contradiction.
+
+In part 2 first suppose $`\lvert b-y\rvert=k`$. Start with $`x`$ hanging by
+$`e`$ and slide $`e_k`$ to $`by`$. No label is isolated. Move the edge of length
+$`e`$ to $`y`$. Since $`k\ne e`$ it goes to $`T-b`$. Then slide the edge of
+length $`k`$ back to $`b`$. So the two marks agree, a contradiction. The case
+$`\lvert b-x\rvert=k`$ is the same. Now hang all three labels from $`T-b`$ and
+write $`(x{:}e,b{:}k)`$ if $`y`$ is isolated, and so on. In
+
+```math
+\begin{aligned}
+(x{:}e,b{:}k)&\to(x{:}e,y{:}k)\to(b{:}e,y{:}k)\to(b{:}e,x{:}k)\\[2pt] 
+ &\to(y{:}e,x{:}k)\to(y{:}e,b{:}k)
+\end{aligned}
+```
+
+the mark changes at the second or the fourth step. These exchange length $`e`$
+between $`x,b`$ and between $`b,y`$.
+
+#### Forests missing length 1
+
+Consider the forests with two trees on $`[0,N]`$ that use each length from 2 to
+$`N`$ once. Join two of them if they differ at just one length, unless both
+isolate a label and these labels are different.
+
+**Forest claim (false).** *For $`N\ge6`$ this graph is connected.*
+
+The [counterexample](counterexample.md#consequences-for-locks) with
+$`N=52`$ gives a nonconstant marking of these forests. It can change
+only when one isolated label replaces another. Thus it is constant on
+each component of this graph. In particular, opening all locks missing
+1 with an end of at least two labels would still leave the two marks
+separate. The [checker](#checking-locks-with-two-singleton-ends)
+verifies the claim for $`6\le N\le11`$. It fails for $`N=5`$ too.
+
+Suppose again that all bad locks missing 1 have two singleton ends.
+There are two natural choices of a lock to study.
+
+- *Missing 1, 2 with the smallest gap.* Here we have the [forced
+  spoke](#a-forced-spoke-at-the-shortest-gap) $`\{y-1,N\}`$, which cannot slide.
+  For $`N\le12`$ slides inside $`T`$ always lead from it to a cut that the
+  separation lemma excludes, or to an edge of length $`g`$ that is not pendant.
+  By the same theorem $`y\le N/2`$. If also
+  $`2y<N-1`$, the label $`y+2`$ is a leaf in all these trees, or $`y-2`$ is a
+  leaf joined to it. Moreover, at most five edges of lengths
+  $`3,\ldots,N-y`$ are not pendant. So consider the slides that hang one leaf
+  from another.
+- *Missing 1 and the **largest** possible $`e`$.* For $`N\le12`$ every such lock
+  opens if we assume only that the locks missing 1 with a larger $`e`$ or a
+  larger end do.
+
+#### Keeping an edge away from the extremes
+
+Here is a projection in which the marks can only change at a more
+restricted set of exchanges. We need two missing lengths. Take
+$`N\ge25`$ and use the forests $`P`$ of lengths $`3,\ldots,N`$ with
+**at least two nonsingleton trees**. Equivalently, there is some edge
+in a tree missing $`0,N`$. We call such an edge a witness here.
+
+**Connectivity lemma.** *These forests are connected by changing one
+position at a time. For each specified witness the forests keeping that
+witness are connected too.*
+
+**Proof.** Fix a witness $`uv`$ of length $`k`$. Omit it and the longest
+edge, and identify $`0,N,u,v`$ to one vertex. The required condition
+on the remaining choices is exactly that they form a forest after this
+identification. Indeed, on undoing the identification the four labels
+must be in separate trees. There are $`N-4`$ remaining colors and the
+full graphic rank is $`N-3`$.
+
+For $`s`$ of these colors the rank is at least
+
+```math
+ \min(2s-2,N-3)
+```
+
+by the [rank bound](locks.md#forests-with-a-missing-length) with just
+$`0,N`$ identified. This gives a surplus of one for $`s\ge3`$. A single
+length $`d`$ has rank at least $`N+1-d-3`$ by the residue paths, so
+rank at least two except possibly for $`d=N-3,N-2,N-1`$. For these
+three lengths the pairs are disjoint before identification. At
+$`N-3`$ at most two pairs can disappear, and the remaining ones are
+independent. Hence only the last two lengths can have rank one, and
+no length has rank zero since we have a forest with this witness.
+
+A tight pair of colors, of rank two, can only use the last three
+lengths. Indeed at $`N-4`$ the five positions still have rank five
+after identifying $`0,N`$, since these lie in different residue
+classes. The positions of $`N-3`$ together with those of either
+longer length have rank at least five before identifying $`u,v`$ with
+the root. Indeed, after identifying $`0,N`$, length $`N-3`$ joins
+$`3,N-3`$ to the root and gives the two disjoint pairs
+$`\{1,N-2\},\{2,N-1\}`$. Either longer length increases the rank.
+For $`N-2,N-1`$ the union joins $`1,2,N-2,N-1`$ to the root. Rank two
+therefore requires $`u,v`$ among these four. Since $`k\ge3`$, these
+use opposite sides and length $`N-1`$ or $`N-2`$ has rank one.
+
+Thus whenever there is a tight set of colors there is a rank-one
+color. Its nonloops are interchangeable. Fix one and contract it.
+There can only be tight singletons now, by the surplus for triples
+and larger sets. Contract again if needed. The [rank surplus
+argument](extensions.md#connectivity-from-the-rank-surplus) proves
+connectivity for the remaining choices.
+
+To pass between witnesses, use an auxiliary pair $`ab`$ of interior
+labels in $`[7,N-7]`$ disjoint from both proposed witnesses, of
+length at least three different from both their lengths. Such a pair
+exists for $`N\ge25`$. Indeed at least eight labels remain, and from
+the first of them at most four larger labels are forbidden. For either
+witness $`uv`$ we can keep it and $`ab`$ in distinct nonroot trees.
+Identify all six labels including $`0,N`$ and omit the three specified
+edges. For $`s\ge4`$ of the $`N-5`$ remaining colors the rank bound
+$`\min(2s-4,N-5)`$ suffices for Rado's theorem. For $`s\le3`$, if a
+length is at most $`N-7`$, it alone has rank at least three by the
+path count. For the last six lengths the positions are disjoint at
+each length. Here $`a,b`$ have no effect, so the rank bounds for the
+original witness suffice. This proves the lemma.
+
+By the projection lemma below, if two marks occur on this graph,
+there is a bad lock in which length two cuts the third tree into two
+nonsingleton pieces. Indeed at an exchange changing the mark we can
+insert a common pair of length two. It must join the two nonsingleton
+trees, since both isolated labels must still be isolated before the
+two positions at the exchanged length are restored.
+
+If only one mark occurs, then in every forest missing 1 of the other
+mark the tree missing the extremes is a singleton or just the edge of
+length two. Indeed, any other edge there would still be a witness on
+deleting length two.
+
+#### At most one isolated label
+
+The restriction on the exchange extends to longer prefixes. Keep the
+hypothesis that all bad locks missing 1 have two singleton ends. For
+$`r\ge1`$ take the prefixes with $`r`$ free lengths in which at most
+one tree is a singleton.
+
+**Projection lemma.** *Such a prefix has just one mark on its
+completions. Suppose that two such prefixes $`P,P'`$, differing only at
+length $`d>r`$, have different marks. Then their common edges give
+$`r`$ nonsingleton trees and two isolated labels $`x,y`$, with*
+
+```math
+ |x-y|>r,\qquad |x-y|\ne d .
+```
+
+*For $`r\ge2`$, for each of $`x,y`$ all its neighbors at the distances*
+
+```math
+ 2,\ldots,r,\ d
+```
+
+*belong to one of the nonsingleton trees.*
+
+**Proof.** Use induction starting with the rule for forests missing 1.
+Adding any allowable pair of length $`r`$ to a prefix with $`r`$ free
+lengths still leaves at most one isolated label. Two choices cannot
+isolate different labels, so their marks agree by induction.
+
+For the second assertion use a common pair of length $`r`$, by
+[common extension](locks.md#forests-with-a-missing-length). The
+induction hypothesis forces different isolated labels even after the
+addition, so the original prefixes already isolated $`x,y`$, one each.
+The two $`d`$ positions therefore each join one of these to a remaining
+tree. There could for now be a third isolated label $`z`$ if both
+positions meet it. By induction $`|x-y|\ge r`$ and $`|x-y|\ne d`$.
+Equality with $`r`$ is impossible since the pair $`xy`$ itself would
+work on both sides.
+
+Use the union of the two prefixes, including both positions of length
+$`d`$. It is a forest with $`r`$ trees. Each position attaches one
+of $`x,y`$. Suppose a pair at $`x`$ of length $`j\in[2,r]`$ joins
+different trees of this forest. We claim we can include this pair and
+complete the union to a tree using lengths $`2,\ldots,r`$ once each.
+Then removing either position of length $`d`$ gives two forests
+missing 1 whose marks must still disagree. But $`x`$ is no longer
+isolated in either, impossible.
+
+To prove the claim take the pair, then use descending lengths skipping
+$`j`$. At a step $`s`$ we have $`s`$ trees, or $`s-1`$ if $`j<s`$.
+If no join is possible, each residue class modulo $`s`$ lies in one
+tree. The first count is impossible since length $`s+1`$ has been
+used. For the second count, all but two of the $`s`$ residue classes
+form separate trees. Each has at least two labels, since the common
+forest had at least $`r-1`$ nonsingleton trees, giving $`N+1\ge2r`$.
+A residue class with $`b`$ labels forming its own tree requires $`b-1`$
+edges with only the $`b-2`$ lengths $`2s,\ldots,(b-1)s`$ available.
+So it must use both copies of $`d`$. This is impossible even for
+a single such class, since it would then contain $`x`$ and its
+neighbor at distance $`j<s`$. There is at least one such class since
+$`s>j\ge2`$.
+
+This excludes the third isolated label. The union would have a tree
+on $`x,y,z`$, whereas a neighbor of $`x`$ at distance 2 cannot be
+$`z`$ or $`y`$. Finally the position of length $`d`$ at $`x`$ can be
+changed to any other such position without changing the mark. The label
+$`y`$ stays the same. Applying the conclusion with $`j=2`$ shows that
+all these $`d`$ neighbors must lie in the same tree. The argument at
+$`y`$ is identical.
+
+**A further cut.** Write $`Q`$ for the common forest and take $`r\ge2`$.
+Delete any edge $`e_k`$ of $`Q`$ that leaves two nonsingleton pieces
+of its tree. For each of $`x,y`$ the neighbors at distances $`k,d`$
+must still be in a single tree if neighbors at distance $`k`$ exist.
+
+Indeed, suppose $`x`$ has neighbors at these two distances in different
+trees after the deletion. Use that choice at $`d`$ for the prefix
+isolating $`y`$. In both prefixes change $`e_k`$ to the pair at $`x`$.
+These are forests. One still isolates $`y`$, and the other isolates
+no label. So each has retained its mark by the lemma. Yet they differ
+only at length $`d`$ and cannot have different marks, a contradiction.
+If $`k=|x-y|`$, use the pair $`xy`$ instead. Both new prefixes have
+no isolated label, again impossible.
+
+Thus all the $`d`$ neighbors of $`x`$ lie together even after deleting
+**all** such edges of lengths at most $`D_x`$. The same holds at $`y`$.
+This gives the [separation
+lemma](#cuts-of-the-third-tree-that-cannot-occur) for nonsingleton
+pieces before the shorter edges have been chosen.
+
+#### The longest missing spoke
+
+There is also a restriction that uses no choice of a bad lock. Suppose
+there are two marks and every bad lock missing 1 has two singleton
+ends. For a forest missing 1 put $`b_j=1`$ if $`e_j=\{0,j\}`$ and
+$`b_j=0`$ otherwise. Call the former lengths *correct*. Take the mark
+opposite the star at 0. Among the forests with this mark maximize
+
+```math
+ (b_N,b_{N-1},\ldots,b_2)
+```
+
+lexicographically. Thus gaining a spoke pays for losing any number of
+shorter spokes. Write $`q`$ for the longest incorrect length, which exists
+since the star with its unit edge removed has the other mark.
+
+**Theorem.** *Every maximizer has an isolated label $`h`$. Moreover*
+
+```math
+ N-q<h<q.
+```
+
+*Put $`D=\max(h,N-h)`$. The edges of lengths above $`D`$ form a single
+tree on their endpoints. Every incorrect length at most $`D`$ hangs
+a leaf from that tree or from a correct spoke.*
+
+**Proof.** We can change any one position that leaves a forest, keeping
+the mark if either forest has no isolated label or if the isolated
+labels agree or are adjacent. This is where we use the hypothesis on
+bad locks. If the tree $`B`$ avoiding $`0,N`$ has at least two labels,
+take $`j>1`$ in it and put $`e_j`$ at $`\{0,j\}`$. Adding this pair joins
+the two trees, so we can remove the old edge, gaining a spoke. Thus
+$`B=\{h\}`$.
+
+Root the other tree at 0. For every $`2\le k\le D`$ we can move $`e_k`$
+to a pair at $`h`$. If the branch below it has at least two labels,
+the new forest has no isolated label. Indeed $`k<N`$ so the other
+side contains $`0,N`$. This gives two rules.
+
+1. Every incorrect $`k\le D`$ hangs a leaf. Otherwise we keep or
+   improve the word and get a forest without an isolated label.
+2. Below a correct $`k\le D`$ every label is at most $`k`$. Otherwise
+   make the move and then gain a spoke at a larger label of the
+   branch. This works whichever side $`h`$ joins.
+
+Consider the forest formed by the edges longer than $`D`$ on their
+endpoints. Any component missing $`0,N`$ would have to hang by a
+shorter edge. By rule 1 it is a correct spoke at some $`k\le D`$.
+The longer edge incident to $`k`$ goes to a larger label, contrary
+to rule 2. The description of the shorter incorrect edges now follows
+from rule 1.
+
+Suppose $`q\le D`$. The labels above $`q`$ hang directly from 0. Any
+other label $`v`$ apart from 0 and $`h`$ without a correct spoke is a
+leaf on some incorrect length $`c\le q`$. We must have $`v<c`$. For
+$`v=c`$ we could slide to $`\{0,v\}`$. For $`v>c`$, move $`e_c`$ to
+$`\{v-c,v\}`$. If $`v-c=h`$ this gives a pair as $`B`$ without losing
+a spoke. Otherwise $`v-c`$ is now a parent, so by rule 1 it has a
+correct spoke, contrary to rule 2.
+
+It follows that $`h=q`$. Also $`q\ge3`$ and $`q-1`$ is correct.
+Otherwise $`q-1`$ hangs by $`q`$, and moving that edge to $`\{0,q\}`$
+exchanges adjacent isolated labels, gaining a spoke. This includes
+$`q=2`$.
+
+Now move $`e_{q-1}`$ to $`\{1,q\}`$. If 1 is below this spoke, the
+new $`B`$ contains $`1,q`$ and we can gain the spoke at $`q`$.
+Otherwise the new $`B`$ is the old branch at $`q-1`$, so even if it
+is a singleton we keep the mark by adjacency. The edge at 1 in the
+original forest had some length $`c`$. If $`c=q`$, slide it to
+$`\{0,q\}`$. Otherwise put it at $`\{q-1,q-1+c\}`$ if this pair fits,
+or at $`\{q-1-c,q-1\}`$. Indeed $`c\le q-2`$. The piece $`\{1,q\}`$
+cut off by this move is now in $`B`$, whichever part the old $`B`$
+joined. We have no isolated label, so we can gain the spoke at $`q`$
+again. This proves the theorem.
+
+#### A label that never appears in the unit cut
+
+Keep the two marks, the hypothesis on locks and the longest missing
+spoke $`q`$ above. Put $`t=N-q`$. In the opposite mark to the star,
+keep only the spokes longer than $`q`$ fixed. Call this family of forests
+$`\mathcal F`$. There is no requirement to keep any shorter spoke.
+Write $`B`$ for the tree missing the extremes. The previous theorem
+gives $`q\ge t+2`$.
+
+**Exclusion lemma.** *In every forest in $`\mathcal F`$ we have
+$`q\notin B`$.*
+
+If $`B`$ contains $`q`$ and is not a singleton, changing $`e_q`$ to
+$`\{0,q\}`$ gives a forest of the same mark, impossible by our choice of
+$`q`$. Suppose then that $`q`$ is isolated. Root the other tree at 0
+and let $`d`$ be the length to the parent of $`q-1`$. The edge of length
+$`q`$ joins a label at most $`t`$ to a label above $`q`$, so
+$`2\le d\le q-1`$. Move $`e_d`$ to $`\{q-d,q\}`$. This keeps the mark.
+Indeed, if the new forest isolates a label, it can only be $`q-1`$,
+adjacent to the old one.
+
+Now $`q`$ belongs to the tree of 0, since otherwise it is in $`B`$
+together with $`q-d`$. Take the parent edge of $`q-d`$ in this tree.
+Its length $`k`$ is at most $`q`$. For $`k=q`$ the branch contains $`q`$,
+so the slide to $`\{0,q\}`$ works. For $`k<q`$ move the edge to
+$`\{q-1-k,q-1\}`$, using $`q-1\in B`$. This puts $`q-d,q`$ together
+in the new $`B`$, again impossible.
+
+**Consequence.** *If $`B`$ meets $`[1,t]`$ it is a singleton. In that
+case each label of $`[1,t]`$ can in turn be isolated in $`\mathcal F`$,
+and the remaining labels of this interval and $`q`$ are all leaves.*
+
+Indeed, if $`x\in B\cap[1,t]`$, any length $`k\le q`$ can be used at
+$`x`$. For any $`z\in[1,q]\setminus B`$ take its parent edge and move
+it to a pair at $`x`$. This gives a forest, putting the whole branch at
+$`z`$ in the new tree missing the extremes. With $`z=q`$ it must change
+the mark, so $`B=\{x\}`$ and $`q`$ is a leaf. With $`z\le t`$, a branch
+of at least two labels would keep the mark and contradict the singleton
+conclusion. Taking $`z`$ adjacent to $`x`$ now lets us walk the isolated
+label through the interval.
+
+#### A longest staircase in one mark
+
+We can exclude **both** ends at once by letting the fixed edges form
+any [staircase](staircases.md#staircases-and-token-classes). Still
+assume every bad lock missing 1 has two singleton ends. Take a longest
+staircase among all forests missing 1 with the mark opposite the star.
+Keep this prefix fixed and consider all forests in that mark with the
+prefix. Let $`m`$ be the longest free length. In the original labels
+$`[0,N]`$, write $`[a,b]`$ for the $`m`$ labels outside the prefix
+tree, with $`a\ge1`$ and $`b<N`$. We have $`m\ge2`$, since a complete
+staircase reaches the star by the staircase extensions. In particular
+$`e_m`$ cannot occupy either position extending the staircase.
+
+Write $`I`$ for the union of the sets $`B`$ in these forests and put
+
+```math
+ \alpha=\min I,\qquad \beta=N-\max I,\qquad
+ D=N-\alpha,\qquad w=N-\alpha-\beta+1,
+```
+
+reflecting if necessary to take $`\alpha\le\beta`$. Here reflection
+may simply be used to rename the labels in the argument. The mark of
+the reflected trees need not be specified.
+
+**Theorem.** *In this family of forests the following hold.*
+
+1. *Neither $`a`$ nor $`b`$ is in $`I`$. We have $`D<m`$. Whenever
+   $`\alpha\in B`$, the edge $`\{\alpha-1,N\}`$ is present. At the other
+   end, $`N-\beta\in B`$ forces $`\{0,N-\beta+1\}`$. In particular
+   $`\alpha,\beta\ge2`$.*
+2. *Every $`B`$ with at least two labels lies in $`[N-w,w]`$.*
+3. *When $`\alpha\in B`$, we have $`B=\{\alpha\}`$. The edges of lengths
+   greater than $`D`$ form one tree $`K`$ on their endpoints. Of the
+   labels outside $`[\alpha,N-\beta]`$, exactly $`\beta-1`$ are outside
+   $`K`$. They are all leaves. In fact **every** label outside
+   $`[N-w,w]`$ and outside $`K`$, apart from $`\alpha`$, is a leaf.*
+
+**Proof.** Contract the prefix to the root. To exclude $`b`$ use the
+[exclusion lemma](#a-label-that-never-appears-in-the-unit-cut) in
+coordinates translated to $`[1,m]`$. There is just one extra case to
+check. If $`b`$ is isolated and $`b-1`$ has parent length $`m`$, move
+$`e_m`$ directly to $`\{a-1,b\}`$. This keeps the mark since only
+$`b-1`$ could become isolated. Reflect to exclude $`a`$.
+
+We use the following observation repeatedly. If $`x\in B`$ and
+$`z\in[a,b]\setminus B`$ has parent length $`k\le\max(x,N-x)`$, we
+can change $`e_k`$ to a pair at $`x`$. This puts $`z`$ and its entire
+branch in the new $`B`$. It keeps the mark if either $`B`$ has at
+least two labels, or the old and new isolated labels are adjacent.
+
+Take $`x=\alpha`$ and $`z=\alpha-1`$. By minimality of $`\alpha`$,
+the parent length must exceed $`D`$, forcing $`\{\alpha-1,N\}`$.
+Thus $`D<m`$. Reflect for the other end. If $`|B|\ge2`$ and $`x\in B`$,
+each of the $`m-w`$ labels of $`[a,b]`$ outside $`[\alpha,N-\beta]`$
+must have parent length greater than $`\max(x,N-x)`$. There are only
+$`m-\max(x,N-x)`$ such lengths, proving part 2.
+
+Since $`w=D-\beta+1<D`$, now take $`B=\{\alpha\}`$. Every position of
+every length above $`D`$ has both labels outside $`[\alpha,N-\beta]`$.
+If some component of these edges missed the root, the parent edge of
+its top label would have length at most $`D`$. Moving that edge to
+$`\alpha`$ would put the component in $`B`$ without changing the mark.
+Thus $`K`$ is connected. It contains $`\alpha+1`$ labels, leaving
+$`\alpha+\beta-(\alpha+1)=\beta-1`$ outside it and outside the interval.
+For any nonleaf outside $`K`$ we can again move its parent edge to
+$`\alpha`$. The new $`B`$ has at least two labels, so the nonleaf
+belongs to $`[N-w,w]`$ by part 2.
+
+#### Every unit cut isolates a label
+
+**Theorem.** *In the same family, $`4\alpha\ge N+4`$. Every $`B`$ is
+a singleton. When $`B=\{\alpha\}`$, each length $`2,\ldots,D`$ joins a
+leaf to $`K`$, and every possible neighbor of that leaf at that distance
+belongs to $`K`$.*
+
+**Proof.** Take a forest with $`B=\{\alpha\}`$. Call the distance of a
+label from the nearer extreme its index. All labels in $`K`$ have index
+less than $`\alpha`$.
+
+Any label outside $`K`$ and $`[N-w,w]`$, except $`\alpha`$ itself,
+is a leaf attached **directly** to $`K`$. Indeed if its parent too were
+outside $`K`$, moving the parent edge of that parent to a pair at
+$`\alpha`$ would give a nonsingleton $`B`$ containing this label. The
+same argument after sliding the leaf to any other neighbor at its
+length shows that all such neighbors belong to $`K`$. A neighbor at
+$`\alpha`$ itself would allow us to make a pair in $`B`$ containing
+$`\alpha`$.
+
+Suppose $`N\ge4\alpha-3`$. The labels of indices $`0,\ldots,2\alpha-2`$
+make two disjoint intervals. They miss $`[N-w,w]`$, since
+$`N-w=\alpha+\beta-1\ge2\alpha-1`$. Put
+
+```math
+ t=N-(2\alpha-2)-(\alpha-1)=N-3\alpha+3 .
+```
+
+We count leaves requiring lengths in $`[t,D]`$. There are just
+$`2\alpha-2`$ such lengths.
+
+- Among the labels of indices $`\alpha,\ldots,2\alpha-2`$ there are
+  $`2\alpha-3`$ leaves, allowing for the isolated label. Each needs
+  length at least $`t`$. Indeed take its neighbor in $`K`$ toward the
+  middle, meaning on the side of the leaf away from the nearer extreme.
+  This neighbor, if in range, is in the other interval, at distance at
+  least $`t`$. If out of range we have an even larger length.
+- Among the labels of indices below $`\alpha`$ there are
+  $`2\alpha-(\alpha+1)=\alpha-1`$ leaves. An attachment in the other
+  interval again needs length at least $`t`$. In the same interval it
+  has length at most $`\alpha-1`$. Equality would require the leaf to
+  have index $`\alpha-1`$ and hang at the nearest extreme, since both
+  extremes belong to $`K`$. But the second neighbor then has index
+  $`2\alpha-2`$, outside $`K`$.
+
+For $`\alpha\ge3`$ at most $`\alpha-3`$ leaves in the second group
+can use lengths $`2,\ldots,\alpha-2`$. Thus at least two require the
+longer lengths, one too many. For $`\alpha=2`$ we have
+$`K=\{0,1,N\}`$. The leaf $`N-1`$ must hang on 1. But then the forced
+edge $`\{1,N\}`$ can slide to $`\{0,N-1\}`$, a contradiction. This
+edge is free, since $`1=\alpha-1\ge a`$.
+
+This proves $`N\le4\alpha-4`$. Thus $`2(N-w)\ge4\alpha-2>N`$ and
+$`[N-w,w]`$ is empty. Both the singleton conclusion and the description
+of all the leaves follow.
+
+#### Moving a leaf into the long tree
+
+The extra freedom to slide some edges of $`K`$ improves the middle half
+to the open middle third. Continue to take $`B=\{\alpha\}`$. Refer to
+the intervals $`[0,\alpha-1]`$ and $`[D+1,N]`$ as the two sides. Every
+edge of $`K`$ has one endpoint on each side.
+
+**Exchange lemma.** *Suppose a leaf $`v`$ has two possible neighbors at
+its length $`d`$, both on the same side as $`v`$. Write $`i`$ for the
+index of $`v`$ and $`x,y`$ for the neighbors of indices $`i+d,i-d`$.
+We can exchange $`v`$ with $`x`$. More precisely, a slide in $`K`$ after
+choosing the parent of $`v`$ puts $`v`$ in $`K`$ in place of $`x`$, and
+$`x`$ becomes a leaf on length $`d`$.*
+
+Indeed $`x,y\in K`$ by the preceding theorem. Take the first edge on
+the path from $`x`$ to $`y`$ in $`K`$, of length $`k`$. It is free, since
+$`v`$ is outside the fixed prefix and $`x`$ is farther in on the same
+side. Also $`k\le N-i-d`$, so $`v`$ has a neighbor $`z`$ at distance
+$`k`$ on the opposite side.
+
+Cut this edge of $`K`$ in thought. Attach $`v`$ by length $`d`$ to the
+one of $`x,y`$ opposite $`z`$ and slide $`e_k`$ to $`\{v,z\}`$. The
+isolated label has not changed. Hence the new long edges are again
+connected on $`\alpha+1`$ labels. They gained $`v`$, so some old label
+disappeared. It must have been a singleton of the cut in $`K`$. The
+part containing $`y`$ also contains the opposite-side endpoint of the
+cut edge. Thus $`x`$ disappeared, $`v`$ had been attached to $`x`$ and
+the exchange is as claimed.
+
+**Middle third theorem.** *We have $`3\alpha>N`$.*
+
+Take a forest minimizing the sum of indices of $`K`$ over the choices
+with $`B=\{\alpha\}`$. Suppose $`N\ge3\alpha`$. Consider each length
+
+```math
+ 2\le d\le\lfloor\alpha/2\rfloor+1 .
+```
+
+Its leaf cannot be in $`[\alpha,D]`$. Indeed both neighbors there
+would be in range, hence in $`K`$, one on each side. Their distance
+would be at least $`D+2-(\alpha-1)=N-2\alpha+3`$, since $`D+1`$
+cannot be in $`K`$. Its only possible long edge would use length
+$`D+1`$, already taken by $`\{\alpha-1,N\}`$. But $`2d\le\alpha+2`$.
+
+Thus the leaf is on one of the two sides. Its possible neighbors are
+on the same side, by the distance between sides. Its index $`i`$ must
+satisfy $`i<d`$, or the exchange lemma decreases the sum. Its neighbor
+of index $`i+d`$ belongs to $`K`$. Hence
+
+```math
+ 2i<i+d\le\alpha-1 .
+```
+
+There are at most $`j`$ labels outside $`K`$ of index at most $`j`$
+for $`0\le j<\alpha`$. Indeed the $`j+1`$ longest edges form a forest on
+at least $`j+2`$ of the $`2j+2`$ labels there. With
+$`j=\lfloor(\alpha-2)/2\rfloor`$ we need room for
+$`\lfloor\alpha/2\rfloor`$ leaves, a contradiction.
+
+#### The first five leaf positions
+
+In fact the interval allowed for the isolated label has bounded width.
+
+**Theorem.** *Put $`s=N-2\alpha`$. Then $`s\le9`$. In a forest minimizing
+the sum of indices as in the middle third theorem, for each
+$`1\le i\le\lfloor s/2\rfloor`$, one label of index $`i`$ hangs by
+length $`i+1`$ from the label of index $`2i+1`$ on its side. The other
+label of index $`i`$ hangs from the opposite extreme by length $`N-i`$.*
+
+**Proof.** We have $`s<\alpha`$. For every
+$`2\le d\le\lfloor s/2\rfloor+1`$ the leaf on length $`d`$ is on one
+of the two sides. Indeed $`d\le\alpha`$ so from $`[\alpha,D]`$ it would
+need two neighbors in $`K`$, at distance at least $`s+3`$ from each
+other. As before it can only hang on its own side and has index
+strictly below $`d`$.
+
+Thus for each $`j\le\lfloor s/2\rfloor`$, all $`j`$ lengths
+$`2,\ldots,j+1`$ use leaves of index at most $`j`$. This attains the
+bound of $`j`$ such labels outside $`K`$. Taking successive differences
+proves the rule for the leaves. The $`j+1`$ longest edges use all the
+remaining $`j+2`$ labels of index at most $`j`$. In particular the one
+label of index $`j`$ among them has to use length $`N-j`$, proving the
+spoke rule.
+
+Suppose $`s\ge10`$. By symmetry say the leaf at index 1 is label 1.
+It hangs on 3, so 3 hangs on $`N`$ by length $`N-3`$. This edge is free
+since the free labels include 1 and 3. The label $`N-2`$ hangs on 0,
+or hangs on $`N-5`$ which hangs on 0. In either case slide
+$`\{3,N\}`$ to $`\{1,N-2\}`$. The new long edges would have to lose
+a vertex of index greater than 1 and gain label 1, or fail to form a
+tree on $`\alpha+1`$ labels. Both are impossible.
+
+#### Removing the fixed prefix
+
+The choice of a longest staircase can in fact be dropped. This also
+gives a different formulation of the forest claim.
+
+**Theorem.** *Under the same hypothesis on the two marks, **every**
+forest missing 1 in the mark opposite the star has $`B=\{x\}`$, with*
+
+```math
+ |2x-N|\le9 .
+```
+
+*For $`M=\max(x,N-x)`$, the edges longer than $`M`$ form one tree.
+All other edges hang leaves directly from this tree. All neighbors of
+each such leaf at the length of its edge are in the tree.*
+
+**Proof.** For each staircase prefix in the opposite mark let $`m`$
+denote the number of free lengths, counting length 1. We prove in order
+of increasing $`m`$ that all forests of this mark with this prefix
+isolate a label $`x`$, with
+
+```math
+ \min(x,N-x)>N-m .
+```
+
+There is no such forest for $`m=1`$. For the induction, use $`[a,b]`$
+as in the [longest staircase argument](#a-longest-staircase-in-one-mark).
+By induction any forest in this family where $`e_m`$ extends the
+staircase must isolate a label of index greater than $`N-m+1`$.
+
+We show again that $`b\notin B`$. If $`b`$ lies in a nonsingleton
+$`B`$, put $`e_m`$ at $`\{a-1,b\}`$. This keeps the mark and extends
+the staircase. But if the resulting forest isolates a label it is an
+endpoint of the removed edge, of index at most $`N-m`$.
+
+Now suppose $`b`$ is isolated. As in the exclusion lemma, take the
+parent edge of $`b-1`$, of length $`d`$. For $`d=m`$ move it to
+$`\{a-1,b\}`$. Otherwise move it to $`\{b-d,b\}`$. In either case
+the mark stays the same and $`b-1`$ is in the new $`B`$. This rules
+out $`d=m`$ by induction, since $`N-b+1\le N-m+1`$. Otherwise
+$`b-d,b`$ are in the root tree, by the nonsingleton case. For the
+parent length $`k`$ of $`b-d`$ use $`\{a-1,b\}`$ if $`k=m`$, again
+contradicting induction with $`b-1\in B`$. If $`k<m`$, put its edge
+at $`\{b-1-k,b-1\}`$, giving the forbidden nonsingleton containing
+$`b`$. Reflect to exclude $`a`$.
+
+The rest of the longest staircase argument used only these exclusions.
+It gives $`N-\alpha<m`$, and the [count of
+leaves](#every-unit-cut-isolates-a-label) shows that every $`B`$ is a
+singleton. This completes the induction.
+
+Apply the [bound on the first leaf
+positions](#the-first-five-leaf-positions) with just $`\{0,N\}`$
+fixed. This gives the stated interval. In any one of the forests, an
+edge of length at most $`M`$ cutting off a branch of two or more labels
+could move to a pair at $`x`$, giving a nonsingleton in this mark.
+Thus each hangs a leaf. Sliding one to a different parent gives the
+same conclusion, and hanging it at $`x`$ would again give a nonsingleton.
+
+#### Walking the isolated label through the middle
+
+We can now use the short lengths even when $`s`$ is small. Work with
+$`N\ge25`$, still assuming that every bad lock missing 1 has two
+singleton ends. Use just the longest edge as prefix. Keep the notation
+$`\alpha,D,s`$ with $`\alpha\le\beta`$. Thus $`s=D-\alpha\le9`$ and
+$`\alpha\ge9`$ by the middle third theorem. Take a forest isolating
+$`\alpha`$ and write $`K`$ for its tree of lengths above $`D`$.
+
+**Walk lemma.** *We have $`s\ge2`$. For some
+$`\lceil s/2\rceil\le b<s`$ we can walk the isolated label from
+$`\alpha`$ to $`\alpha+b`$ in unit steps. Each step from $`x`$ to
+$`x+1`$ moves just the original leaf edge of $`x+1`$ to hang $`x`$
+instead. In the original forest the edge at $`\alpha+b+1`$ joins it
+to 0.*
+
+Indeed write $`M(x)=\max(x,N-x)`$. If no length above $`M(x)`$ meets
+$`x+1`$, the [theorem without a prefix](#removing-the-fixed-prefix)
+makes it a leaf. Its edge can move to a pair at $`x`$. This keeps the
+mark by adjacency and must isolate $`x+1`$. Before we reach $`D`$ the
+edge moved is the original one, by induction. These labels all started
+as leaves at $`K`$ and the steps so far have changed only the edges of
+earlier leaves.
+
+The only way to stop is with $`x\ge N/2`$ and the edge
+$`\{0,x+1\}`$. In fact we cannot even reach $`D`$. We would have to
+stop there by the definition of $`\beta`$, but the edge of length
+$`D+1`$ is still $`\{\alpha-1,N\}`$. This proves the lemma.
+
+**Short lengths.** *Minimize the sum of the indices of $`K`$ among
+forests isolating $`\alpha`$. For $`d=2,3,4`$ the leaf on length $`d`$
+has index $`d-1`$ and its parent has index $`2d-1`$ on the same side.*
+
+First, for $`2\le d\le6`$, if a leaf $`v`$ has two neighbors at this
+distance, then
+
+```math
+ |2v-N|\le d .
+```
+
+Otherwise one neighbor $`x`$ has larger index than $`v`$. Apply the
+[exchange argument](#moving-a-leaf-into-the-long-tree) with the first
+edge from $`x`$ towards the other neighbor. It is short enough to use
+at $`v`$. The side of the cut containing the other neighbor cannot be
+a singleton, since the two neighbors are only $`2d\le D`$ apart. So
+we again decrease the sum of indices. If there is just one neighbor,
+the leaf has index $`i<d`$ and its parent has index $`i+d<\alpha`$ on
+the same side. Indeed $`i+d\le2d-1\le D`$ and the parent belongs
+to $`K`$.
+
+Suppose $`d\le4`$ and there are two neighbors. Write
+$`v=\alpha+t`$. The neighbors have to be on different sides, or the
+exchange argument applies. We have
+
+```math
+ |2t-s|\le d,\qquad l=d-t\ge1,\qquad r=d+t-s\ge2 .
+```
+
+Indeed the neighbors are $`\alpha-l,D+r`$ and $`D+1\notin K`$.
+Also $`t\notin\{-1,0,b+1\}`$. For $`t\notin[1,b]`$ the only possibility
+is $`d=4,s=2,t=3`$. Here $`v=D+1`$ can hang on $`\alpha-1`$. This
+would let us move the forced spoke $`\{\alpha-1,N\}`$ to $`\{0,D+1\}`$,
+since $`\alpha-1`$ has no other edge in $`K`$.
+
+Otherwise put $`a=s-b`$. At the end of the walk the long tree consists
+of the edges of length greater than $`D-a`$. It still contains $`K`$,
+and $`v-1`$ now hangs by length $`d`$. Thus this tree must contain
+the four labels
+
+```math
+ \alpha-l,\quad D+r,\quad \alpha-l-1,\quad D+r-1 .
+```
+
+The first two need incident edges from $`K`$. The four edges are
+distinct, since the span is $`2d+1`$. Express their lengths as
+$`D+h`$. All four need $`h\ge1-a`$, the first two need $`h\ge1`$,
+and the respective upper bounds are $`l,r,l+1,r-1`$. Only
+$`\alpha-1`$ can use $`h=1`$, as $`D+1`$ is the length of the forced
+spoke. Also $`h=1-a`$ is used at $`\alpha+b+1`$, outside the four
+labels.
+
+Here is the entire count, using $`l+r=2d-s`$.
+
+- For $`s=2,3`$ we have $`a=1`$. The possibilities for $`(l,r)`$ are
+  $`(2,2),(1,2),(3,3),(3,2),(2,3)`$. The largest upper bound is at
+  most 4, and it is at most 2 when $`l=1`$. There are too few choices.
+- For $`s=4`$ we have $`(2,2)`$ or $`(1,3)`$. The former needs
+  $`h=2`$ twice in $`K`$. The latter has $`t=3`$, so $`a=1`$, and the
+  four upper bounds are at most 3.
+- For $`s\ge5`$ only $`s=5,(l,r)=(1,2)`$ is possible. Now $`a\le2`$,
+  giving at most $`0,1,2`$.
+
+Thus there is just one neighbor for each of the three lengths. The
+[successive counts](#the-first-five-leaf-positions) give the stated
+indices, and force the spokes at the other labels of indices 1 to 3.
+
+**A forced branch.** Name the sides so that the leaf at index 1 is
+label 1. Then the leaves at indices 2 and 3 are $`N-2,N-3`$. In the
+tree rooted at 0 the branch at 3 contains $`N-5`$ and misses $`N-7`$.
+
+Indeed 3 is a parent so it hangs on $`N`$. As before,
+$`\{1,N-2\}`$ cannot replace this edge. Thus $`N-2`$ belongs to the
+branch and must hang on $`N-5`$. And $`N-3`$ cannot belong to the
+branch, or $`\{0,N-3\}`$ could replace the edge. In that case the long
+tree would gain $`N-3`$ without losing 3, which is still on the path
+to $`N-5`$. This proves the assertion since $`N-3`$ hangs on $`N-7`$.
 
 ### Every distance across a separation
 
@@ -1744,3 +2614,85 @@ remaining of the first type and 12 of the second.
 ```sh
 uv run scripts/graceful-sliding/check_ends.py --span 12
 ```
+
+### Checking locks with two singleton ends
+
+The [unit lock checker][unitlocks] finds all trees $`T`$ for locks with two
+singleton ends missing $`1,e`$, and their classes under slides inside $`T`$. Its
+modes `lemmas` and `randlemmas`
+[check](unit-edge.md#checking-locks-missing-length-1) the gap theorem, the
+separation lemma, the path between two neighbors and both parts of the lemma on
+inactive lengths.
+
+With `larger` it assumes that all locks missing 1 with a larger end open. It
+frees one more length and counts the classes that do not open.
+
+| $`N`$ | Classes | Not opened at once | With locks for a larger $`e`$ |
+| ---: | ---: | ---: | ---: |
+| 6 | 12 | 2 | 0 |
+| 7 | 39 | 2 | 0 |
+| 8 | 109 | 2 | 0 |
+| 9 | 324 | 6 | 0 |
+| 10 | 786 | 4 | 0 |
+| 11 | 1,796 | 4 | 0 |
+| 12 | 3,867 | 20 | 0 |
+
+With `forests` it finds the components of the [graph of
+forests](#forests-missing-length-1). There are two for $`N=5`$ and just one for
+$`6\le N\le11`$. The last graph has 431,588 forests.
+
+With `cuts` it looks for trees $`T`$ without a contradiction. Here this means a
+cut excluded by the separation lemma, or an edge of length $`g`$ that is not
+pendant. For $`e=2`$ we get the following numbers.
+
+| $`N`$ | Locks | No contradiction | Classes | No tree with one |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 128 | 40 | 32 | 2 |
+| 9 | 772 | 134 | 81 | 2 |
+| 10 | 5,142 | 414 | 209 | 0 |
+| 11 | 36,744 | 1,640 | 482 | 0 |
+| 12 | 287,780 | 7,272 | 1,049 | 2 |
+
+For $`e>2`$ and $`N\le11`$ the only such classes have $`e=3`$, four for each of
+$`N=9,10,11`$. With `randcuts` it counts the slides inside $`T`$ that lead from
+a random tree to a contradiction.
+
+| $`N`$ | $`e`$ | Locks | At once | One slide | More | None found |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| 12–20 | 2 | 11,081,002 | 10,919,746 | 157,876 | 2,810 | 570 |
+| 21–50 | 2 | 2,723,415 | 2,720,003 | 3,411 | 1 | 0 |
+| 12–20 | any | 9,880,897 | 9,622,336 | 253,086 | 5,143 | 332 |
+| 21–50 | any | 2,617,039 | 2,600,452 | 16,578 | 9 | 0 |
+
+The number of samples depends on the machine. All cases without a contradiction
+have $`N\le16`$.
+
+With `spoke` it only takes $`e=2`$, $`y\le N/2`$, $`y-x\ge3`$ and the trees in
+which the [forced spoke](#a-forced-spoke-at-the-shortest-gap) is present and
+cannot slide. The last two columns count those without a contradiction, at once
+and after one more slide.
+
+| $`N`$ | Locks | Spoke | Cannot slide | At once | After one slide |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 8 | 12 | 4 | 4 | 3 | 1 |
+| 9 | 39 | 13 | 9 | 3 | 0 |
+| 10 | 695 | 162 | 114 | 14 | 0 |
+| 11 | 3,195 | 778 | 517 | 45 | 6 |
+| 12 | 46,114 | 8,953 | 5,700 | 214 | 10 |
+| 13 | 269,473 | 53,023 | 33,195 | 853 | 6 |
+
+```sh
+clang++ -std=c++20 -O3 scripts/graceful-sliding/check_unit_locks.cpp \
+    -o /tmp/unit_locks
+/tmp/unit_locks larger 12
+/tmp/unit_locks forests 11
+/tmp/unit_locks cuts 11
+/tmp/unit_locks cuts 12 2
+/tmp/unit_locks randcuts 1 12 20 2 50
+/tmp/unit_locks randcuts 2 21 50 2 50
+/tmp/unit_locks randcuts 3 12 20 0 50
+/tmp/unit_locks randcuts 4 21 50 0 50
+/tmp/unit_locks spoke 13
+```
+
+[unitlocks]: ../../scripts/graceful-sliding/check_unit_locks.cpp

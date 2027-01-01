@@ -18,20 +18,28 @@ Write $`\mathcal S_N`$ for the graph of these trees and slides.
 **Kotzig's sliding conjecture.** *For every $`N\ge1`$, the graph
 $`\mathcal S_N`$ is connected.* The question is attributed to Kotzig in
 [[1, §1.2.3]][ref]. It concerns all graceful labelings on a fixed label set,
-including labelings of different tree shapes. The source project reports
-exhaustive verification through **20 vertices** [[2]][ref]. The [spoke
+including labelings of different tree shapes.
+
+**The conjecture is false.** The [counterexample][counter] on **53
+vertices** gives a whole component of $`1\,024`$ trees missing the
+star at 0. The [Lean proof](../lean/GracefulSliding/Counterexample.lean)
+checks disconnection for the graph defined above.
+
+The source project reports exhaustive verification through **20
+vertices** [[2]][ref]. The [spoke
 computation](graceful-sliding/computation.md#checking-reflections-and-spokes)
 here verifies the conjecture through **25 vertices**. An independent [prefix
 computation](graceful-sliding/staircases.md#computing-exact-fibre-components)
 gives connectivity through **22 vertices** even with the second-longest edge
-held at either of its two positions. The general conjecture remains open.
+held at either of its two positions. Thus the least failure satisfies
+$`25\le N\le52`$, or **26 to 53 vertices**.
 
 The edge $`e_c=\{p_c,p_c+c\}`$ of length $`c`$ is represented by its lower
 endpoint $`p_c`$. For four vertices the whole slide graph is the path
 
 ```math
-(0,0,0)\ \longleftrightarrow\ (1,0,0)\
-\longleftrightarrow\ (1,1,0)\ \longleftrightarrow\ (2,1,0).
+(0,0,0)\ \longleftrightarrow\ (1,0,0)
+\ \longleftrightarrow\ (1,1,0)\ \longleftrightarrow\ (2,1,0).
 ```
 
 The first and last vectors give the stars at 0 and 3. In general, to slide
@@ -43,38 +51,20 @@ slide is always available.
 
 ## Research priorities
 
-For a **proof**, start with [two shapes of lock][singleton] that suffice
-by induction, or with swaps of two leaves. For a **counterexample**, look for
-a nonconstant binary marking preserved by every slide. Strategies 2 and 3 can
-use the same computation. The order favors reductions that cover every least
-failure, have few remaining steps and offer a specific case to test.
+Start with [the counterexample](#counterexample). The earlier
+approaches below still give positive results and restrictions on
+disconnected graphs. Three questions remain particularly relevant.
 
-1. [Leaf swaps](#leaf-swaps). Show that slides and swaps always reach the
-   [next spoke at 0][next-spoke], by shrinking two branches.
-2. [Singleton locks](#singleton-locks). Try to open [shape 2][shape-two]
-   for $`d=N-3`$ by transfers keeping $`d`$ fixed.
-3. [Separating invariants](#separating-invariants). After transfers, isolate
-   a target coordinate or find a nonzero solution of the exact system.
-4. [Paired reflections](#paired-reflections). Simulate a locked pair at
-   maximum total depth by ordinary slides.
-5. [First split](#first-split). Rule out a marking in which every lock
-   separating the marks has two singleton ends.
-6. [Extreme leaves](#extreme-leaves). Test whether one extra spoke always
-   permits a decrease or an extreme leaf.
-7. [Interval growth](#interval-growth). Reach five consecutive labels
-   carrying the four shortest edges in every component.
-8. [Local minima and stars](#local-minima-and-stars). Find one initial
-   interval with few local minima.
-9. [Token permutations](#token-permutations). Reach either nested position
-   of the longest free edge with a short outer interval.
-10. [Homology](#homology). Test links of rank three for a step that
-    extends to higher rank.
-11. [Doubling](#doubling). Find a way to reach a doubled tree allowing
-    temporary increases in the number of even lengths on odd labels.
-
-Revisit this order when a proposed step fails or a reduction removes a
-case. A counterexample to a restriction on the slides only rules out
-that restriction.
+1. What is the least failure? Can one shorten the [branches][construct]
+   or show that a small counterexample would have to use a different
+   kind of [lock](#first-split)?
+2. Which other orders admit disconnected graphs? The construction
+   uses only two labels for the unit leaf. Can one pack the remaining
+   labels and lengths into branches in a uniform way?
+3. Do slides together with [unit swaps](#leaf-swaps) connect every
+   graph? A positive answer to [claim A][unit-swaps] would describe
+   how to pass between components. Claim B, which asks to realize
+   those swaps by slides alone, fails.
 
 ## Working on one topic
 
@@ -99,32 +89,120 @@ and the file of the topic you are working on.
 
 ## Topics
 
+### Counterexample
+
+The construction assigns a parent length to each nonzero label.
+Edge lengths increase on paths to the root. At a cut, the possible
+replacement edges that use a proper descendant stay inside the
+branch, with one exception near the middle.
+[Varying four leaves][vary] gives at least **seven components** at
+$`N=52`$.
+
+| Topic | Read it for |
+| :--- | :--- |
+| [Counterexample][counter] | the two permutations, the cut proof, the component, the construction, failed reductions, the checker and the Lean theorem |
+
+### Staircase induction
+
+With the longer edges fixed as a [staircase][stairs], the induction
+asks to reach **either** nested position of the longest free length
+$`m`$. This [fails][failed-stair] even with just the two longest edges
+fixed. The example has $`L=1`$, $`R=2`$, $`m=50`$. Neither the
+[pulling and fixed edge claims][pulling-left] nor the [clearing
+claim][outer] hold in general.
+
+The [pulling theorem][pulling] does this by slides along a chain of disjoint
+branches. Every tree has a sequence of branches that leads to a target tree. It
+is a chain for more than 90 percent of the trees in the [tests][pulling-check],
+and a few slides lead to such a tree from nearly all others. The
+difficulty is a sequence where one branch contains an earlier one.
+Sometimes we can [turn][turning] such a branch. In all tests it was enough to
+slide edges shorter than $`m`$ until an end label is below the longest free
+edge, and nearly always to move only [branches with an end label][end-slides].
+
+A good measure of progress is the size of the [branch below the longest free
+edge][enlarge]. Short moves enlarge this branch or bring in an end label. They
+are [not always enough][no-growth], even for $`N=26`$. But the trees that
+cannot grow by one slide at a time are rare, and most of them have the same
+*main shape*. For this shape we know [no exception][growth-check] in the
+critical cases.
+
+All [wide staircases][wide], with $`L+R\ge m-2`$ outer labels, have
+**connected fibres**. We can [prune][prune] a branch to a star and
+[move][move-branch] a short edge by its own length. The [two shortest
+edges][two-short] then let the longest free edge move toward an end.
+A [star at that end][end-star] and a [unit edge argument][one-side]
+cover the case where one outer interval has at least $`m-4`$ labels.
+This leaves $`m\ge15`$ and $`N\le2m-4`$ in the induction at a least
+failure. For [deficit][larger-deficits] $`m-2-(L+R)`$ equal to
+[one][one-exception] or [two][two-exceptions], fibres are connected
+if $`L,R\ge10`$.
+The [permutation theorem][thick] allows a linear deficit for sufficiently
+large $`m`$.
+
+The induction on [smaller outer intervals][outer] encounters exactly
+the case of one label on the left and two on the right above.
+For wide staircases the branch can always grow in our [tests][clear-check].
+A solver [proves][few] this for all $`m`$ if at most six labels are
+outside the branch. We can often shorten a [chain][end-chains] from
+an end label.
+
+For **any** outer intervals the branch reaches the end label $`m`$ unless some
+free length greater than $`R`$ is [*bad*][bad-lengths]. In the tests we can
+always remove the longest bad length if $`m`$ is a child of the root.
+
+| Topic | Read it for |
+| :--- | :--- |
+| [Staircases](graceful-sliding/staircases.md) | token maps, pulling an end label home, the gate induction and its counterexample, the recursion for a prefix, upward trees and descending cycles |
+| [Token permutations](graceful-sliding/token-permutations.md) | permuting tokens on an interval with lengths or slots missing, staircases with a linear deficit, few excedances |
+
 ### Leaf swaps
 
-A [leaf swap][swaps] exchanges the unit edge at one leaf with the edge at
-another. It amounts to opening a lock with **two** singleton ends. If slides
-and swaps connect all trees at every order, only these locks remain. The
-evidence is strong. With swaps allowed, no class through 13 vertices having a
-unit leaf is stuck at its number of spokes at 0, compared with 1,646 classes
-for slides alone at that order.
+A [unit swap][swaps] exchanges the unit edge at one leaf with the edge
+at another. It amounts to opening a lock missing 1 with **two**
+singleton ends. The conjecture [splits into two claims][unit-swaps].
 
-For a proof, add the spokes at 0 from the longest down. If all spokes longer
-than $`M`$ are present, [shrink two branches][next-spoke] until $`\{0,M\}`$ can
-be added. This works once $`M`$ is a leaf on the unit edge and the branch $`S`$
-below the edge of length $`M`$ has at most two labels. It remains to bring
-$`M`$ onto the unit edge without enlarging $`S`$, and to shrink a larger
-$`S`$. Start with the case of a leaf $`M`$ on a length $`k`$ that does not fit
-at the unit leaf.
+- *Claim A (open).* Slides and unit swaps connect all trees. Remove a
+  unit leaf and treat its label as a [movable hole][hole]. The [descent
+  claim][descent] asks to lower an edge without raising a longer one. At
+  most two moves were needed for all trees with $`N\le12`$ and in all [random
+  tests][hole-check]. If no single move does this, a [chain of
+  branches][chains] gives the longest missing spoke at 0, or one of [three other
+  ways][descent-ways] works. With at most one more slide these settle every tree
+  in the tests. [What is left][descent-left] is to show that they always do. We
+  only need the spokes longer than $`N/2`$. Another route [keeps all spokes at
+  0][good].
+- *Claim B (false).* Slides can make every unit swap. The
+  [two lemmas][unit-locks] increase the other missing length $`e`$ or
+  bring the singletons closer together in many cases. A [lock with
+  singletons 25 and 27][failed-lock] refutes the [order claim][order]
+  for $`d=1`$. Even allowing swaps across all earlier locks cannot
+  open this one.
+
+Two related approaches also use swaps.
+
+- Add the spokes at 0 from the longest down, with swaps of any two leaves. If
+  all spokes longer than $`M`$ are present, [shrink two branches][next-spoke]
+  until $`\{0,M\}`$ can be added. The [exchange theorem][exchange] exchanges a
+  leaf with a whole branch if every label of the branch takes every length in
+  it. This approach allows more swaps than claim A.
+- Open every lock by swaps with the unit edge and slides of [at most six
+  lengths][unit-swaps]. For two singleton ends this works if the third tree has
+  a unit leaf that is not one of [four kinds of labels][unit-leaves]. A cut that
+  [exchanges a leaf and a branch][cut-exchange] is the main tool, and [some
+  cases][swaps-left] are left. The [tests][swap-check] found no exception.
+
+Test such claims also on trees close to a star and on trees with few leaves.
+Random trees can miss failures there.
 
 An alternative is to count the spokes at both ends. The [unit leaf
 lemma][unit-lemma] reaches a unit leaf without increasing this count. We would
 then have to decrease it by swaps or reach an extreme leaf, starting from the
-[restriction on the leaves][swaps] of a class where this fails. In either case
-the locks with two singleton ends themselves remain to be opened.
+[restriction on the leaves][swaps] of a class where this fails.
 
 | Topic | Read it for |
 | :--- | :--- |
-| [Unit edge][unit] | leaf swaps, the next spoke at 0, the evidence, the restriction on leaves |
+| [Unit edge][unit] | leaf swaps, locks with two singleton ends, swaps with the unit edge, trees with a hole, the next spoke at 0, the exchange theorem, the evidence, the restriction on leaves |
 | [Spokes at the two ends][ends] | the trees $`B_d`$, the unit leaf lemma |
 
 ### Singleton locks
@@ -137,10 +215,10 @@ when $`N-d\ge d-1`$. The cases $`N-d\in\{1,2\}`$ do not occur. So the first
 open case is $`N-d=3`$, where the only length-$`d`$ contact at the other end is
 $`\{3,N\}`$.
 
-Use [one auxiliary length][transfer] to open a lock or reduce it to
-another. Try keeping $`d`$ fixed for shape 2. For shape 1 allow $`d`$ to
-change from the start. The [comparison by shape][shape-counts] explains
-the difference. Both shapes must be covered for this proof.
+A [transfer][transfer] uses one auxiliary length to open a lock or
+reduce it to another. The [comparison by shape][shape-counts]
+explains the difference between keeping $`d`$ fixed and allowing it to
+change. There is a [bad lock of shape 1][failed-lock] for $`N=52`$.
 
 | Topic | Read it for |
 | :--- | :--- |
@@ -150,18 +228,11 @@ the difference. Both shapes must be covered for this proof.
 
 ### Separating invariants
 
-This is the first choice for disproof because a single nonzero solution
-of the [exact binary system][exact] certifies disconnection. Sum the lock
-columns within each transfer class. For a proof by induction the
-[row test][rows] targets just the classes meeting the two shapes above.
-Try producing a row combination for one target in shape 1 that survives
-fixed-$`d`$ transfers. Keep the other columns and the parallel-position
-equations in the calculation.
-
-For a proof using the Combinatorial Nullstellensatz, try pairing terms
-within each component to prove that [layers 0 and 1][layers] have equal
-parity at each stage. A first split would violate this equality. Summing
-over all components loses the distinction we need.
+The indicator of each [constructed component][vary] gives a
+nonconstant binary marking preserved by every slide, hence a solution
+of the [exact binary system][exact]. The [row test][rows] targets
+particular classes after transfers. The [parities of layers 0 and
+1][layers] detect a first split only if we keep track of components.
 
 | Topic | Read it for |
 | :--- | :--- |
@@ -175,8 +246,8 @@ an extreme leaf. An edge's depth is its distance from the nearer end,
 $`\min(p_d,N-d-p_d)`$. At a least failure, start at maximum total depth
 in a component missing the star. Until the first move out, no depth
 increase is possible. The exit must be a locked pair, with neither
-individual reflection legal. Try to simulate such pairs or reach any
-tree with an extreme leaf or greater total depth by ordinary slides.
+individual reflection legal. An [explicit pair][other] at lengths 10
+and 43 cannot be simulated by ordinary slides.
 
 | Topic | Read it for |
 | :--- | :--- |
@@ -187,12 +258,19 @@ tree with an extreme leaf or greater total depth by ordinary slides.
 
 A [first split][split] yields a bad lock missing $`1,m`$ with
 $`m=O(\sqrt N)`$. This $`m`$ may differ from the $`d`$ in the singleton
-reduction. If **every** lock separating two marks has two singleton ends,
-then $`m=2`$. Among separating locks missing 1 and 2, minimize the gap
-between the isolated labels $`x<y`$. After reflection if necessary, try
-to move the [forced edge][forced] $`\{y-1,N\}`$ off $`N`$ while keeping
-$`x,y`$ isolated. A contradiction would force a separating lock with a
-larger end, leaving that case to handle.
+reduction. If **every** lock missing 1 that separates two marks has
+two singleton ends, then $`m=2`$. The [counterexample][failed-lock]
+realizes this case and disproves the [forest claim][forest-claim].
+A shortest gap forces a [specified spoke][forced] and excludes
+[many cuts][cuts] of the remaining tree. The [projection][project-single]
+keeps prefixes with at most one isolated label. [Maximizing the
+spokes][max-spokes] leaves a single tree of long edges with short
+branches. With a [longest staircase][singleton-cuts] in one mark,
+every unit cut in that family must isolate a label among the
+[middle ten][mid-ten] labels. [Removing this prefix][remove-stairs]
+gives the same restriction on the whole mark opposite the star. A
+[walk through the middle][walk-middle] then forces the positions of
+lengths 2, 3 and 4 up to reflection.
 
 | Topic | Read it for |
 | :--- | :--- |
@@ -205,11 +283,9 @@ larger end, leaving that case to handle.
 
 [Monotone reduction][increase] first fails at 26 vertices. Count the
 lengths $`d<N`$ whose edges meet either extreme, writing $`S`$ for this
-set. Consider each class under slides preserving $`S`$ in which no tree
-has an immediate decrease or an extreme leaf. Can we reach either
-a smaller count or an extreme leaf without ever exceeding $`|S|+1`$?
-Reapplying this at each decrease would suffice by induction. Check all
-surviving classes before extending the [search][search] to a larger order.
+set. One extra spoke suffices for the class of 32 trees found by
+the [search][search] at 26 vertices. In the [new component][other]
+both extremes have several fixed spokes, and $`S`$ cannot change at all.
 
 | Topic | Read it for |
 | :--- | :--- |
@@ -219,13 +295,12 @@ surviving classes before extending the [search][search] to a larger order.
 
 ### Interval growth
 
-This route needs two steps. First make the interval
-[available][growth-start] for $`m=4`$. Then grow it, or reach the
-[known range][growth] $`m\ge C\sqrt N`$. A short path of long-edge
-exchanges exists with the unit edge omitted. Find a way to
-[lift it][lift] when too few different prefix trees meet the needed
-neighborhoods. Shifting a window toward the middle alone does not
-increase its size.
+At a least failure the [growth theorem][growth] applies to an
+[available interval][growth-start] for $`m\ge C\sqrt N`$. A short
+path of long-edge exchanges exists with the unit edge omitted, under
+conditions for [lifting it][lift] back to trees. In the [example on
+53 vertices][other] there is no available interval for any
+$`2\le m\le51`$.
 
 | Topic | Read it for |
 | :--- | :--- |
@@ -237,13 +312,11 @@ increase its size.
 
 ### Local minima and stars
 
-There are several ways to finish from a favorable tree. The missing
-step is to reach one in an arbitrary component. Count positive labels
-without a smaller neighbor in $`[0,m]`$. The [missing slots theorem][slots]
-requires at most $`m^\alpha`$ for fixed $`0<\alpha<1/14`$ and sufficiently
-large $`m`$. Try minimizing the count in a component and using the cuts at
-those minima to force a better bound at a smaller scale. Success at just
-one sufficiently large scale suffices.
+There are several ways to reach the star from a favorable tree.
+Count positive labels without a smaller neighbor in $`[0,m]`$. The
+[missing slots theorem][slots] requires at most $`m^\alpha`$ for fixed
+$`0<\alpha<1/14`$ and sufficiently large $`m`$. Such criteria restrict
+which trees can occur in components away from the star.
 
 | Topic | Read it for |
 | :--- | :--- |
@@ -251,28 +324,13 @@ one sufficiently large scale suffices.
 | [Spokes](graceful-sliding/spokes.md) | sets of spokes that suffice, the consecutive spokes theorem, growing from near an end |
 | [Near stars](graceful-sliding/near-stars.md) | double stars, few misplaced edges, up to $`\lambda N/\log N`$ edges missing 0, the branch lemma |
 
-### Token permutations
-
-The [staircase induction][stairs] makes the right target precise. With
-the longer edges fixed, reach **either** nested position of length $`m`$.
-Test first the case with one outer interval of two labels and the other
-of one. The [permutation theorem][thick] needs a much larger outer
-interval. Requiring a specified position or keeping every shorter length
-internal in order can already fail.
-
-| Topic | Read it for |
-| :--- | :--- |
-| [Staircases](graceful-sliding/staircases.md) | token maps, the gate induction and its counterexample, the recursion for a prefix, upward trees and descending cycles |
-| [Token permutations](graceful-sliding/token-permutations.md) | permuting tokens on an interval with lengths or slots missing, staircases with a linear deficit, few excedances |
-
 ### Homology
 
-[Vanishing][homology-test] would prove connectivity. A nonvanishing
-group alone would leave the slide question open. The rank-two argument
-uses cuts on three contracted vertices. On four, test whether the
-[bridge lemma][bridge] and the length constraints force enough small
-trees to reduce the problem to finitely many cuts. A proof for one more
-rank would still need a way to reach arbitrary rank.
+The [homology reduction][homology-test] bounds the number of
+components by one plus the dimension of a homology group. The
+[counterexample][vary] forces dimension at least six for
+$`N=52`$. The [bridge lemma][bridge] and the rank-two argument give
+vanishing in some links.
 
 | Topic | Read it for |
 | :--- | :--- |
@@ -283,9 +341,8 @@ rank would still need a way to reach arbitrary rank.
 
 Halving gives an induction once the odd labels are leaves and every edge
 of even length joins even labels. The [obstruction][double] on ten vertices
-rules out the monotone approach. First try escaping that obstruction by
-a move that extends to larger orders. This ranks last because reaching
-this special family imposes many simultaneous restrictions.
+rules out the monotone approach. In the [new component][other] the
+edge of length 2 stays on odd labels under arbitrary slides.
 
 | Topic | Read it for |
 | :--- | :--- |
@@ -377,13 +434,37 @@ These are often cited by name.
 | Unit leaf lemma | Spokes at the two ends, [A unit leaf without extra spokes](graceful-sliding/extreme-spokes.md#a-unit-leaf-without-extra-spokes) |
 | Repeated length theorem | Homology, [Repeating a length](graceful-sliding/homology.md#repeating-a-length) |
 
+[counter]: graceful-sliding/counterexample.md
+[construct]: graceful-sliding/counterexample.md#how-to-build-the-branches
+[vary]: graceful-sliding/counterexample.md#a-component-on-53-vertices
+[failed-lock]: graceful-sliding/counterexample.md#consequences-for-locks
+[failed-stair]: graceful-sliding/counterexample.md#the-staircase-that-fails
+[other]: graceful-sliding/counterexample.md#other-obstructions
 [unit]: graceful-sliding/unit-edge.md
 [locks]: graceful-sliding/locks.md
 [inv]: graceful-sliding/invariants.md
 [singleton]: graceful-sliding/unit-edge.md#reduction-to-a-single-leaf
 [shape-two]: graceful-sliding/unit-edge.md#the-second-kind-of-lock
 [swaps]: graceful-sliding/unit-edge.md#swapping-two-leaves
+[unit-locks]: graceful-sliding/unit-edge.md#locks-missing-length-1
+[order]: graceful-sliding/unit-edge.md#which-order-works
+[unit-swaps]: graceful-sliding/unit-edge.md#only-swaps-with-the-unit-edge
+[hole]: graceful-sliding/unit-edge.md#a-tree-with-a-hole
+[descent]: graceful-sliding/unit-edge.md#descending-one-edge-at-a-time
+[chains]: graceful-sliding/unit-edge.md#chains-of-branches
+[descent-ways]: graceful-sliding/unit-edge.md#other-ways-to-descend
+[descent-left]: graceful-sliding/unit-edge.md#what-is-left-of-claim-a
+[good]: graceful-sliding/unit-edge.md#good-leaves
+[hole-check]: graceful-sliding/unit-edge.md#checking-trees-with-a-hole
+[cut-exchange]: graceful-sliding/unit-edge.md#exchanging-through-a-cut
+[unit-leaves]:
+  graceful-sliding/unit-edge.md#which-unit-leaves-open-the-lock
+[swaps-left]:
+  graceful-sliding/unit-edge.md#what-is-left-of-the-unit-swap-claim
+[swap-check]:
+  graceful-sliding/unit-edge.md#checking-swaps-with-the-unit-edge
 [next-spoke]: graceful-sliding/unit-edge.md#the-next-spoke-at-0
+[exchange]: graceful-sliding/unit-edge.md#exchanging-a-leaf-with-a-branch
 [unit-lemma]:
   graceful-sliding/extreme-spokes.md#a-unit-leaf-without-extra-spokes
 [transfer]: graceful-sliding/locks.md#transferring-a-lock
@@ -397,6 +478,15 @@ These are often cited by name.
 [split]:
 graceful-sliding/first-obstruction.md#a-sublinear-bound-on-the-first-obstruction
 [forced]: graceful-sliding/lock-ends.md#a-forced-spoke-at-the-shortest-gap
+[cuts]:
+  graceful-sliding/lock-ends.md#cuts-of-the-third-tree-that-cannot-occur
+[forest-claim]: graceful-sliding/lock-ends.md#forests-missing-length-1
+[project-single]: graceful-sliding/lock-ends.md#at-most-one-isolated-label
+[max-spokes]: graceful-sliding/lock-ends.md#the-longest-missing-spoke
+[singleton-cuts]: graceful-sliding/lock-ends.md#every-unit-cut-isolates-a-label
+[mid-ten]: graceful-sliding/lock-ends.md#the-first-five-leaf-positions
+[remove-stairs]: graceful-sliding/lock-ends.md#removing-the-fixed-prefix
+[walk-middle]: graceful-sliding/lock-ends.md#walking-the-isolated-label-through-the-middle
 [increase]:
   graceful-sliding/extreme-spokes.md#a-necessary-increase-at-26-vertices
 [search]: graceful-sliding/computation.md#stopping-at-an-extreme-leaf
@@ -407,6 +497,31 @@ graceful-sliding/first-obstruction.md#a-sublinear-bound-on-the-first-obstruction
 [slots]:
   graceful-sliding/token-permutations.md#permuting-tokens-with-slots-missing
 [stairs]: graceful-sliding/staircases.md#staircases-and-token-classes
+[pulling]: graceful-sliding/staircases.md#pulling-an-end-label-home
+[pulling-left]:
+  graceful-sliding/staircases.md#what-is-left-of-the-staircase-induction
+[pulling-check]: graceful-sliding/staircases.md#checking-chains
+[turning]: graceful-sliding/staircases.md#turning-a-nested-branch
+[end-slides]:
+  graceful-sliding/staircases.md#slides-along-the-paths-of-the-end-labels
+[enlarge]:
+  graceful-sliding/staircases.md#enlarging-the-branch-of-the-longest-free-edge
+[growth-check]: graceful-sliding/staircases.md#checking-growth
+[no-growth]: graceful-sliding/staircases.md#trees-without-growth
+[outer]: graceful-sliding/staircases.md#smaller-outer-intervals
+[wide]: graceful-sliding/staircases.md#wide-staircases
+[few]: graceful-sliding/staircases.md#few-labels-outside-the-branch
+[end-chains]: graceful-sliding/staircases.md#chains-of-an-end-label
+[bad-lengths]: graceful-sliding/staircases.md#bad-lengths
+[prune]: graceful-sliding/staircases.md#pruning-a-branch
+[move-branch]: graceful-sliding/staircases.md#moving-a-branch-by-its-own-length
+[two-short]: graceful-sliding/staircases.md#using-the-two-shortest-edges
+[one-exception]: graceful-sliding/staircases.md#one-exceptional-label
+[two-exceptions]: graceful-sliding/staircases.md#two-exceptional-labels
+[larger-deficits]: graceful-sliding/staircases.md#larger-deficits
+[end-star]: graceful-sliding/staircases.md#a-star-at-the-end-label
+[one-side]: graceful-sliding/staircases.md#one-label-on-the-other-side
+[clear-check]: graceful-sliding/staircases.md#checking-clearing-and-hooks
 [thick]:
   graceful-sliding/token-permutations.md#a-larger-range-of-connected-staircases
 [homology-test]: graceful-sliding/homology.md#the-homology-reduction

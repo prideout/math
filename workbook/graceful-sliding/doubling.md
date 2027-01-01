@@ -9,7 +9,8 @@ Part of the [graceful sliding workbook](../graceful-sliding.md), which defines
 the shared notation.
 
 A construction of graceful labelings by doubling the labels of a smaller core,
-and the corresponding reduction of the slide problem.
+and the corresponding reduction of the slide problem. Some components
+contain no doubled tree.
 
 ## Graceful labelings by doubling
 
@@ -34,10 +35,13 @@ doubled tree on $`[0,N]`$, every edge of even length joins even labels, and
 every odd label is a leaf. If the slide graph on the even labels, rescaled
 by two, is connected, all doubled trees are in one slide component. The
 source moves between the matchings by temporarily sliding one even edge onto
-two odd labels, exchanging their odd lengths and restoring the even edge. The
-open step is to reach a doubled tree from every component. A strategy that
-never increases the number of even lengths on odd labels has dead ends
-already at 10 vertices. [[5, Propositions 12.39–12.40]][ref]
+two odd labels, exchanging their odd lengths and restoring the even edge.
+A strategy that never increases the number of even lengths on odd labels
+has dead ends already at 10 vertices. [[5, Propositions 12.39–12.40]][ref]
+
+Even unrestricted slides cannot reach a doubled tree in the
+[component on 53 vertices](counterexample.md#other-obstructions).
+Its edge of length 2 is always $`\{49,51\}`$.
 
 Doubling can fail for a full unrooted binary tree, in which each nonleaf has
 degree three. A 22-vertex example is obtained from a path on three

@@ -20,7 +20,7 @@ these notes using a mix of frontier AI models.
 | 0013 | **Two Weights Suffice for Twin-Free Hypergraphs** [[md]](notes/0013/twin-free-two-weights.md) | Proven here |
 | 0014 | **Asymptotic Gracious Labelings** [[md]](notes/0014/asymptotic-gracious-labelings.md) | Proven here |
 | 0015 | **Constructing Regular Polygons with a Two-Sided Ruler** [[md]](notes/0015/regular-polygons-two-sided-ruler.md) | Construction (after Butler, 2026) |
-| 0016 | **The Graceful Sliding Conjecture** [[md]](notes/0016/graceful-sliding-conjecture.md) | Open conjecture (Kotzig, 1984) |
+| 0016 | **A Disproof of the Graceful Sliding Conjecture** [[md]](notes/0016/graceful-sliding-conjecture.md) | Disproved here (53 vertices) |
 
 \*Starred proofs lean heavily on Wu and Yang's weighted permanent theorem
 (2026) and Alon's Combinatorial Nullstellensatz (1999).

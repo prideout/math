@@ -3,13 +3,19 @@ Copyright (c) 2026 Philip Rideout. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Philip Rideout
 -/
-import GracefulSliding.Bridge
+import GracefulSliding.Counterexample
 import GracefulSliding.Gain
 
 /-!
-# The Consecutive Spokes Theorem
+# Graceful sliding
 
-The theorem of Note 0016: there is an absolute constant `K` such that every gracefully labeled tree
+`GracefulSliding.Counterexample` proves `not_gracefulSlidingConjecture` by exhibiting a nonempty
+family closed under slides on labels 0 through 52, with the star outside the family.
+`GracefulSliding.ClosedFamily` proves the certificate test.
+
+## The Consecutive Spokes Theorem
+
+There is an absolute constant `K` such that every gracefully labeled tree
 on `[0, N]` that contains the spokes `{0, 1}, …, {0, K}` can be transformed into the star at 0 by
 finitely many slides (`consecutive_spokes`). `GracefulSliding.Basic` has the definitions.
 

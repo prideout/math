@@ -5,14 +5,50 @@
   - [Reduction to a single leaf](#reduction-to-a-single-leaf)
     - [The second kind of lock](#the-second-kind-of-lock)
   - [Swapping two leaves](#swapping-two-leaves)
+  - [Opening a lock with two singleton
+    ends](#opening-a-lock-with-two-singleton-ends)
+    - [A third leaf](#a-third-leaf)
+    - [A branch or a smaller distance](#a-branch-or-a-smaller-distance)
+    - [Opening directly](#opening-directly)
+    - [Locks missing length 1](#locks-missing-length-1)
+    - [Which order works?](#which-order-works)
+    - [What is left of these locks](#what-is-left-of-these-locks)
+  - [Only swaps with the unit edge](#only-swaps-with-the-unit-edge)
+    - [Exchanging through a cut](#exchanging-through-a-cut)
+    - [Which unit leaves open the lock](#which-unit-leaves-open-the-lock)
+    - [What is left of the unit swap
+      claim](#what-is-left-of-the-unit-swap-claim)
+  - [A tree with a hole](#a-tree-with-a-hole)
+    - [Descending one edge at a time](#descending-one-edge-at-a-time)
+    - [Chains of branches](#chains-of-branches)
+    - [Short sequences](#short-sequences)
+    - [Other ways to descend](#other-ways-to-descend)
+    - [What is left of claim A](#what-is-left-of-claim-a)
+    - [Good leaves](#good-leaves)
+    - [Gaining at a good leaf](#gaining-at-a-good-leaf)
+    - [Gaining by two slides](#gaining-by-two-slides)
+    - [What is left of the gain claim](#what-is-left-of-the-gain-claim)
   - [The next spoke at 0](#the-next-spoke-at-0)
+  - [Exchanging a leaf with a branch](#exchanging-a-leaf-with-a-branch)
+    - [Moves for an exchange](#moves-for-an-exchange)
+    - [Lengths that every label takes](#lengths-that-every-label-takes)
+    - [Leaves that are not blocked](#leaves-that-are-not-blocked)
+    - [Small branches](#small-branches)
+    - [What is left of the exchange claim](#what-is-left-of-the-exchange-claim)
 - [Moving the unit edge past the middle](#moving-the-unit-edge-past-the-middle)
 - [Reaching a leaf on the second edge](#reaching-a-leaf-on-the-second-edge)
 - [A third unit leaf label](#a-third-unit-leaf-label)
 - [Keeping one leaf label](#keeping-one-leaf-label)
 - [Computational checks](#computational-checks)
   - [Checking leaf swaps](#checking-leaf-swaps)
+  - [Checking locks with two singleton
+    ends](#checking-locks-with-two-singleton-ends)
+  - [Checking the third leaf](#checking-the-third-leaf)
+  - [Checking locks missing length 1](#checking-locks-missing-length-1)
+  - [Checking swaps with the unit edge](#checking-swaps-with-the-unit-edge)
+  - [Checking trees with a hole](#checking-trees-with-a-hole)
   - [Checking the next spoke](#checking-the-next-spoke)
+  - [Checking the exchange claim](#checking-the-exchange-claim)
 
 ## Overview
 
@@ -41,17 +77,49 @@ deleting the unit edge leaves a side away from the extremes with at least two
 labels, that side must contain a [full residue pair](#passing-to-a-pair)
 extending into an outer third. If this side always has one label, the two leaf
 labels are [consecutive](#when-the-unit-cut-always-isolates-a-label) and
-deleting one further edge always isolates both. For connectivity it suffices
-to open [two kinds of locks](#reduction-to-a-single-leaf), each with a
-singleton end. For the second kind, a [staircase
-prefix](#the-second-kind-of-lock) settles the case $`N-d\ge d-1`$, and the
-reduction itself gives $`N-d\ge3`$. Locks with **two** singleton ends may
-already [suffice](#swapping-two-leaves). In every case tested, exchanging the
-edges at two leaves lets the number of spokes at 0 grow whenever there is a
-unit leaf. We can try to add these spokes [one by
-one](#the-next-spoke-at-0), from the longest down. The next spoke
-$`\{0,M\}`$ is always within reach once $`M`$ is a leaf on the unit edge and the
-branch below the edge of length $`M`$ has at most two labels.
+deleting one further edge always isolates both. For connectivity it suffices to
+open [two kinds of locks](#reduction-to-a-single-leaf), each with a singleton
+end. For the second kind, a [staircase prefix](#the-second-kind-of-lock) settles
+the case $`N-d\ge d-1`$, and the reduction itself gives $`N-d\ge3`$. Locks with
+**two** singleton ends may already [suffice](#swapping-two-leaves). For
+$`N\le11`$ all of them open by chains of transfers. A [third
+leaf](#a-third-leaf) on a length below both missing lengths reduces such a lock
+to ones with a smaller missing length. We also describe exactly when [one more
+free length](#opening-directly) opens a lock with two singleton ends. For locks
+missing **length 1** we [increase the other missing
+length](#locks-missing-length-1), or keep it and bring the two singletons closer
+together. The [proposed order](#which-order-works) fails for a
+[lock missing 1 and 27](counterexample.md#consequences-for-locks) that
+cannot be opened by slides, even allowing swaps across earlier locks.
+It remains open whether slides and [swaps with the unit
+edge](#only-swaps-with-the-unit-edge) connect all trees. To study
+this we treat a unit leaf as a [movable
+hole](#a-tree-with-a-hole) in the tree of the other edges, and [lower these
+edges](#descending-one-edge-at-a-time), the longest ones first. In all tests at
+most two moves were needed to lower an edge without raising a longer one. Let
+$`m`$ be the longest length without a spoke at 0. If no single move lowers an
+edge, then a [chain of branches](#chains-of-branches) often gives the spoke
+$`\{0,m\}`$. There are [three other ways](#other-ways-to-descend), and with at
+most one preparing slide one of these settles every tree in our tests. It is
+[open](#what-is-left-of-claim-a) whether this is always so. The only obstacle is
+a branch of a chain that contains an earlier one. If the hole is $`m`$, we can
+deal with this for [short sequences](#short-sequences). One can also try to gain
+spokes without giving any up, at [good leaves](#good-leaves). Another approach
+opens the locks with larger missing lengths one at a time. It works for a lock
+with two singleton ends if its third tree has a unit leaf, apart from [four
+kinds of labels](#which-unit-leaves-open-the-lock). If we exchange the edges at
+**any** two leaves, we can try to add the spokes at 0 [one by
+one](#the-next-spoke-at-0), from the longest down. The next spoke $`\{0,M\}`$ is
+always within reach once $`M`$ is a leaf on the unit edge and the branch $`S`$
+below the edge of length $`M`$ has at most seven labels, or only edges of length
+at most $`\lceil N/2\rceil`$, or is a path or star of any size hanging by its
+end or center. An [exchange claim](#exchanging-a-leaf-with-a-branch) would
+settle every $`S`$. It also applies to both kinds of [singleton
+locks](#reduction-to-a-single-leaf). We prove it for branches of any size in
+which **every label takes every length**, so in particular for lengths up to
+$`\lceil N/2\rceil`$. Suppose that all locks with two singleton ends open. Then
+the other singleton locks can only be bad if their larger end contains an edge
+longer than that.
 
 An alternative is to [keep one leaf label](#keeping-one-leaf-label) and vary
 its incident length. We give a rank bound for this problem with a label
@@ -59,7 +127,8 @@ removed.
 
 **Builds on** the [extension theorem](projection.md#prescribing-many-edges),
 [locks](locks.md#locks-involving-the-unit-edge), [token
-maps](staircases.md#token-maps) and the [bound on the first
+maps](staircases.md#token-maps), [pulling an end label
+home](staircases.md#pulling-an-end-label-home) and the [bound on the first
 obstruction](first-obstruction.md#a-sublinear-bound-on-the-first-obstruction).
 
 ## Reaching a leaf on the unit edge
@@ -581,8 +650,29 @@ lock missing 1 and another length opens if **both** its ends are singletons.
 
 **Open question.** *Do slides and leaf swaps together connect all gracefully
 labeled trees on $`[0,N]`$?* If they do for every $`N`$, the sliding conjecture
-is equivalent to opening the locks with two singleton ends. The [next
-section](#the-next-spoke-at-0) has a plan for a proof.
+is equivalent to opening the locks with two singleton ends. There is a
+[plan](#the-next-spoke-at-0) for a proof.
+
+**Locks with two singleton ends.** The plan below needs these locks for **any**
+two missing lengths $`d,e`$. The [next
+section](#opening-a-lock-with-two-singleton-ends) reduces nearly all of them to
+locks missing length 1. Swaps with the unit edge alone may already
+[suffice](#only-swaps-with-the-unit-edge) for the whole problem. All of them
+open for $`N\le11`$, by chains of [transfers](locks.md#transferring-a-lock) with
+one more free length at a time. The
+[checker](#checking-locks-with-two-singleton-ends) also finds the following.
+
+- Nearly all chains can be chosen with two singleton ends throughout. The only
+  exceptions are 4 locks for $`N=6`$, 32 for $`N=10`$ and 120 for $`N=11`$. This
+  last number is out of 2,075,276.
+- About two thirds open with one more free length. Some need three, even next to
+  the star at 0. An example is the star for $`N=8`$ without the edges at 1
+  and 7. However, a lock with at most two edges missing 0 opens for every $`N`$,
+  by the [theorem on four misplaced
+  edges](near-stars.md#four-misplaced-star-edges).
+- A transfer need not reduce $`d+e`$. For $`N=6`$ there are 10 locks that
+  neither open with one more length nor have a transfer to such a lock with a
+  smaller $`d+e`$.
 
 **Increasing the number of spokes at 0.** Count the lengths $`j\ge2`$ with
 $`p_j=0`$. Call a class of trees *closed* if no move that keeps this
@@ -649,6 +739,933 @@ make $`z`$ a leaf. Length $`j`$ attaches $`h`$ or $`y`$ only to $`z`$, and
 length $`2j`$ attaches them only to each other. A fourth leaf whose length fits
 at $`h`$ can break this pattern.
 
+### Opening a lock with two singleton ends
+
+Take a lock with the ends $`\{x\},\{y\}`$, missing $`d<e`$, where
+$`x,y\notin\{0,N\}`$. Let $`T`$ be its third tree, which contains all other
+labels. In one completion $`x`$ hangs by $`d`$ and $`y`$ by $`e`$, and in the
+other $`x`$ hangs by $`e`$ and $`y`$ by $`d`$. We write these as
+$`(x{:}d,\ y{:}e)`$ and $`(x{:}e,\ y{:}d)`$. In this section a *neighbor* of a
+label at distance $`\ell`$ is any label of $`[0,N]`$ at this distance, whether
+or not an edge joins them. As before, $`x`$ *takes* $`\ell`$ if it has one. So
+$`x,y`$ take $`d`$ and $`e`$, and $`\lvert x-y\rvert\ne d,e`$.
+
+Slides of edges of $`T`$ that avoid $`x`$ and $`y`$ are possible in both
+completions alike. They replace $`T`$ by another tree on the same labels and do
+not change whether the lock opens. We call them slides *inside* $`T`$.
+
+#### A third leaf
+
+**Third leaf lemma.** *Let $`b`$ be a leaf of $`T`$ on a length $`k`$ that
+$`x`$ and $`y`$ take. Suppose that $`b`$ has a neighbor at distance $`d`$ other
+than $`x,y`$, and that $`x`$ and $`y`$ have neighbors at distance $`e`$ other
+than $`b`$. Then the lock opens if all locks with two singleton ends missing
+$`\{k,d\}`$ or $`\{k,e\}`$ do. The same holds if we interchange $`d`$ and
+$`e`$ in the hypothesis.*
+
+**Proof.** We have $`b\notin\{0,N\}`$, since such a leaf would be on length
+$`N`$, which $`x`$ does not take. Use the steps
+
+```math
+(x{:}d,\ y{:}e,\ b{:}k)\to(x{:}k,\ y{:}e,\ b{:}d)
+ \to(x{:}e,\ y{:}k,\ b{:}d)\to(x{:}e,\ y{:}d,\ b{:}k).
+```
+
+Each step exchanges two lengths between two of the labels $`x,y,b`$, while the
+third one keeps its edge. By hypothesis we can choose this edge so that it leads
+to the tree $`T-b`$. So both sides of each step complete the same forest, whose
+other trees are two singletons. The first and the last step are for
+$`\{k,d\}`$, the second for $`\{k,e\}`$. If such a forest is not a lock, slides
+of its two lengths suffice. The last claim follows by running the steps with
+$`d,e`$ interchanged from the second completion to the first.
+
+We call the label $`b`$ *usable* if it satisfies one of the two hypotheses on
+neighbors at distances $`d`$ and $`e`$. Now let $`k<d`$. Then $`x,y`$ take
+$`k`$, and both locks needed have a smaller missing length than $`d`$. So we can
+**induct on** $`d`$, as long as slides inside $`T`$ lead to a usable leaf on a
+length below $`d`$. This would end at the locks missing length 1.
+
+**Few labels are not usable.** *If $`2d\le N+1`$, at most four labels other than
+$`x,y`$ are not usable.* The conditions are linear in $`N,x,y,d,e`$ and the
+label. The [solver](#checking-the-third-leaf) shows for all $`N`$ that five such
+labels do not exist. Four are possible, and without the condition on $`d`$ also
+five.
+
+**Consequence.** *Among the locks with two singleton ends whose completions lie
+in different components take one with $`d`$ minimal. Then no tree reached by
+slides inside $`T`$ has a usable leaf on a length below $`d`$. So if
+$`2d\le N+1`$, each of these trees has at most four leaves on lengths below
+$`d`$.*
+
+**Short leaf claim (open).** *If $`d\ge3`$, slides inside $`T`$ lead to a usable
+leaf on a length below $`d`$, or to a tree for which one more free length opens
+the lock.*
+
+This claim would leave only the locks missing 1 or 2. It [holds for all
+locks](#checking-the-third-leaf) with $`N\le12`$ and for 43 million random ones
+with $`N\le60`$. Most of them have a usable leaf already in $`T`$. The second
+case is needed, but it is very rare and first occurs at $`N=12`$.
+
+For $`d=2`$ the leaf has to be on the unit edge, and there are exceptions. For
+$`N=10`$ these are one class of trees $`T`$ and its reflection. One of its trees
+has the edges $`\{7,8\},\{5,8\},\{4,8\},\{0,6\},\{3,10\}`$ and
+$`\{0,8\},\{0,9\},\{0,10\}`$, with $`x=1`$, $`y=2`$ and $`e=5`$. There are no
+exceptions if the edge we free need not hold a leaf.
+
+**Smaller length claim (open).** *Let $`d\ge2`$. Slides inside $`T`$ lead to a
+tree with an edge of some length $`k`$ such that slides of $`d,e,k`$ open the
+lock, if we may also use the locks with two singleton ends that miss a length
+below $`d`$.*
+
+This follows from the short leaf claim for $`d\ge3`$. The [evidence is
+stronger](#checking-locks-missing-length-1). It holds for all locks with
+$`N\le12`$ and for 23 million random ones with $`N\le60`$, and over 95 percent
+of these need no slide inside $`T`$. For $`d=2`$ this means that we free the
+unit edge, or an edge for which the lock opens directly. If we free the unit
+edge and two more, we seem to need [no slides inside
+$`T`$ first](#only-swaps-with-the-unit-edge) and only locks missing 1.
+
+#### A branch or a smaller distance
+
+We can replace the leaf $`b`$ by a branch of any size.
+
+**Branch lemma.** *Let an edge of $`T`$ of length $`k`$ split it into $`A`$ and
+$`B`$, and suppose that some pair between $`A`$ and $`B`$ has length $`d`$.
+Suppose also that $`x`$ has a neighbor at distance $`k`$ in one of $`A,B`$ and a
+neighbor at distance $`d`$ in the other, and that the same is true for $`y`$.
+Then the lock opens if all locks with two singleton ends missing $`\{k,e\}`$ do.
+The same holds with $`d`$ and $`e`$ interchanged.*
+
+**Proof.** From $`(x{:}d,\ y{:}e)`$ slide the edges of lengths $`d`$ and then
+$`k`$ to the two given positions at $`x`$. Now $`x`$ links $`A`$ and $`B`$.
+Slide length $`d`$ to the pair between $`A`$ and $`B`$. This gives
+$`(x{:}k,\ y{:}e)`$ with $`A`$ and $`B`$ joined by $`d`$. Exchange the lengths
+$`k,e`$ of $`x,y`$. Then undo the three slides with $`y`$ in place of $`x`$.
+
+Here only the one lock in the middle has to open. For $`k<d`$ this is again a
+step of the induction, but the conditions on $`x`$ and $`y`$ are more
+restrictive. There may be a common statement, since a branch of three or more
+labels helps in almost every case. Suppose that $`k<d`$, that all lengths in the
+branch are greater than $`d`$, and that $`x,y`$ and all its labels take all the
+free lengths. The [checker](#checking-the-third-leaf) moves
+just these edges, by slides and by swaps that involve length $`k`$. With one or
+two labels it often fails to open the lock. With three it failed in only 8 of
+160,264 cases with $`12\le N\le14`$, and with four in none of 263,576.
+
+The next lemma decreases the distance between $`x`$ and $`y`$ instead of
+$`d`$. So it also applies to locks missing length 1.
+
+**Distance lemma.** *Let $`b`$ be a leaf of $`T`$ on length $`k`$ that lies
+strictly between $`x`$ and $`y`$ and takes $`d`$ and $`e`$. Suppose that $`x`$
+has a neighbor at distance $`k`$ other than $`b,y`$, and that $`y`$ has
+neighbors other than $`b`$ at both distances $`d`$ and $`e`$. Then the lock
+opens if all locks with two singleton ends at a smaller distance do.*
+
+**Proof.** As before, each step of
+
+```math
+(x{:}d,\ y{:}e,\ b{:}k)\to(x{:}k,\ y{:}e,\ b{:}d)
+ \to(x{:}k,\ y{:}d,\ b{:}e)\to(x{:}e,\ y{:}d,\ b{:}k)
+```
+
+completes one forest. The singletons are $`\{x\},\{b\}`$ in the first and last
+step and $`\{y\},\{b\}`$ in the second.
+
+#### Opening directly
+
+Now free one more length $`k`$. Deleting its edge splits $`T`$ into $`A`$ and
+$`B`$. Whether slides of lengths $`d,e,k`$ open the lock depends only on which
+of $`A,B,\{x\},\{y\}`$ are joined by each of the three lengths. So this is a
+finite question.
+
+**Theorem.** *Let $`k\ne\lvert x-y\rvert`$. Slides of the lengths $`d,e,k`$ open
+the lock exactly if one of the following holds, up to interchanging $`x,y`$ or
+$`A,B`$.*
+
+1. *Both distances $`d`$ and $`e`$ lead from $`x`$ to neighbors in $`A`$. One of
+   them leads from $`y`$ to $`A`$ and the other to $`B`$. Also $`x`$ has a
+   neighbor at distance $`k`$ in $`B`$.*
+2. *Each of $`x`$ and $`y`$ has a neighbor at distance $`d`$ in one of $`A,B`$
+   and a neighbor at distance $`e`$ in the other. Also $`x`$ has neighbors at
+   distance $`k`$ in both $`A`$ and $`B`$.*
+
+**Proof.** In case 1 suppose that $`e`$ joins $`y`$ to $`B`$. Start with $`x`$
+hanging from $`A`$ and $`y`$ from $`B`$. Slide $`k`$ to join $`x`$ to $`B`$,
+then $`d`$ to join $`y`$ to $`A`$, then $`e`$ to join $`x`$ to $`A`$, and
+finally $`k`$ back. If $`d`$ joins $`y`$ to $`B`$, interchange $`d`$ and $`e`$
+and read this backwards. In case 2 let $`x`$ hang from $`A`$ by $`d`$, up to
+interchanging $`A,B`$. Slide $`k`$ to join $`x`$ to $`B`$, then $`d`$ to the
+position at $`y`$, then $`k`$ to join $`x`$ to $`A`$, then $`e`$ to join $`x`$
+to $`B`$, and finally $`k`$ back. The [checker](#checking-the-third-leaf) goes
+through all sets of joins and finds that nothing else opens the lock.
+
+In both cases $`d`$ and $`e`$ need not join $`A`$ to $`B`$. If
+$`k=\lvert x-y\rvert`$ there are seven more minimal ways to open the lock, which
+the checker lists. The simplest one is that $`x,y`$ both have neighbors in
+$`A`$ at distance $`d`$ and in $`B`$ at distance $`e`$.
+
+**Slides inside $`T`$ first.** About two thirds of the locks open in this way at
+once. If we first allow slides inside $`T`$, nearly all do, for example
+19,127,098 of 19,137,484 for $`N=12`$. But they do not always suffice.
+
+**Extreme leaves.** At a least failure of the sliding conjecture, all trees in
+which 0 or $`N`$ is a leaf lie in one component, by
+[induction](staircases.md#token-maps). So a lock has both completions in the
+same component if slides inside $`T`$ make 0 a leaf, and $`x,y`$ have neighbors
+other than 0 at both distances $`d`$ and $`e`$. The same holds for $`N`$. This
+applies to about 40 percent of the classes of trees $`T`$. Most of these also
+open directly.
+
+**The smallest hard locks.** For $`N=6`$ there are 82 locks, and 16 of them do
+not open directly even after slides inside $`T`$. Up to reflection they form
+three classes.
+
+| $`x,y`$ | $`d,e`$ | Edges of one tree $`T`$ | Usable leaf on length 1 |
+| :--- | :--- | :--- | :--- |
+| 1, 4 | 1, 2 | $`\{3,6\},\{2,6\},\{0,5\},\{0,6\}`$ | |
+| 1, 2 | 2, 4 | $`\{4,5\},\{3,6\},\{0,5\},\{0,6\}`$ | 4 |
+| 1, 5 | 2, 5 | $`\{2,3\},\{3,6\},\{0,4\},\{0,6\}`$ | 2 |
+
+The first one contains the [test case](locks.md#locks-involving-the-unit-edge)
+for locks, which is one slide away from this tree. The last class and its
+reflection are the four locks that are not connected by a chain of transfers
+through locks with two singleton ends. The third leaf lemma still applies to
+them, since it may use several locks at once.
+
+#### Locks missing length 1
+
+Let $`d=1`$ and write $`g=\lvert x-y\rvert`$, so $`g\ge2`$ and $`g\ne e`$. Here
+we cannot decrease $`d`$. Instead we increase $`e`$, or keep $`e`$ and decrease
+$`g`$. Neither of the next two lemmas uses any other kind of lock.
+
+**First lemma.** *Let an edge of $`T`$ of length $`k>e`$ split it into $`A`$ and
+$`B`$, and let $`pq`$ be a pair of length $`e`$ between $`A`$ and $`B`$. Suppose
+that each of $`x,y`$ has a neighbor at distance $`e`$ in one of $`A,B`$ and a
+neighbor at distance $`k`$ in the other. Then the lock opens if the lock with
+the same ends missing $`1,k`$ does whose third tree has $`pq`$ instead of the
+edge of length $`k`$.*
+
+This is the [branch lemma](#a-branch-or-a-smaller-distance) with $`d`$ and $`e`$
+interchanged. Its proof uses just this one lock.
+
+**Second lemma.** *Let $`g\ge3`$, and let $`b`$ be a leaf of $`T`$ on a length
+$`k>e`$ that lies strictly between $`x`$ and $`y`$. Suppose that $`x`$ and $`y`$
+have neighbors in $`T-b`$ at both distances $`e`$ and $`k`$, and that $`b`$ has
+one at distance $`e`$. Then the lock opens if all locks with two singleton ends
+do that miss $`1,k`$, or miss $`1,e`$ and have a smaller gap than $`g`$.*
+
+**Proof.** All three labels also have a neighbor in $`T-b`$ at distance 1. For
+$`x<y`$ these are $`x-1`$, $`y+1`$ and one of $`b\pm1`$, since $`g\ge3`$. Hang
+$`x,y,b`$ from $`T-b`$ and go the long way round:
+
+```math
+\begin{aligned}
+(x{:}1,\ y{:}e,\ b{:}k)&\to(x{:}k,\ y{:}e,\ b{:}1)
+  \to(x{:}k,\ y{:}1,\ b{:}e)\to(x{:}1,\ y{:}k,\ b{:}e)\\[2pt] 
+ &\to(x{:}e,\ y{:}k,\ b{:}1)\to(x{:}e,\ y{:}1,\ b{:}k).
+\end{aligned}
+```
+
+Each step exchanges two lengths between two labels. The first, third and fifth
+step exchange 1 and $`k`$. The second and fourth exchange 1 and $`e`$, between
+$`y,b`$ and between $`x,b`$, which are closer together than $`x,y`$. As in the
+third leaf lemma, slides suffice if the common forest is not a lock.
+
+The [distance lemma](#a-branch-or-a-smaller-distance) takes a shorter way with
+fewer conditions, but it also needs a lock missing $`e,k`$. For $`d=1`$ that
+lock has a larger $`d`$.
+
+**The gap as a free length.** If the lock is bad, then so is some lock missing
+$`1,g`$, by the [gap theorem](lock-ends.md#the-gap-between-two-singleton-ends).
+So $`e_g`$ is the first edge to free. This is what happens in the [first
+example](#opening-directly) for $`N=6`$, where $`g=3`$.
+
+#### Which order works?
+
+We have two ways to make progress, and they can undo each other. For $`d\ge2`$
+we decrease $`d`$, but the distance of the singletons can grow. For $`d=1`$ we
+can always decrease the distance for $`N\le11`$, but then $`d`$ can grow. So
+these two facts do not combine to an induction. The distance alone does not
+suffice either. It cannot drop below 1, where $`d\ge2`$, and for $`N=10`$ there
+are 28 classes with $`d\ge2`$ for which it cannot decrease.
+
+Instead order all locks with two singleton ends first by **increasing** $`d`$,
+then by **decreasing** $`e`$, then by increasing distance
+$`\lvert x-y\rvert`$. To *reduce* a lock to earlier ones means to open it by
+slides inside $`T`$ followed by slides of $`d,e`$ and one more length $`k`$, if
+we assume that all earlier locks with two singleton ends open. If every lock
+reduces to earlier ones, all of them open by induction along this order.
+
+**Order claim (false).** *For $`N\ge25`$ every lock with two singleton ends
+reduces to earlier ones.*
+
+Take $`N=52`$ and the [lock missing 1 and
+27](counterexample.md#consequences-for-locks) that isolates 25 and 27.
+It has completions inside and outside the constructed component.
+Every earlier lock preserves membership in that component, even if
+we allow all its assignments as moves. The claim fails for $`d=1`$.
+
+The part for $`d\ge2`$ is the [smaller length claim](#a-third-leaf).
+For $`d=1`$ there are exceptions at small orders. The first ones
+are at $`N=10`$, such as $`x=1,y=9,e=9`$, where no larger $`e`$ is
+possible. The largest exception in the earlier tests was at
+$`N=23`$. All 2.3 million random locks
+with $`d=1`$ and $`22\le N\le60`$ [reduce to earlier
+ones](#checking-locks-missing-length-1). So do 2.0 million more with
+$`\lvert x-y\rvert=2`$, the distance in most of the exceptions. Random trees are
+far from the star at 0, where the exception for $`N=23`$ lies. So we also tested
+1.3 million locks with $`24\le N\le50`$ on trees close to the two stars. All of
+them reduce.
+
+**The least bad lock.** *Suppose that bad locks with two singleton ends exist
+and take one that comes first in this order. If $`d=1`$, no tree reached by
+slides inside $`T`$ satisfies the hypotheses of either of the two lemmas above.
+If $`d\ge2`$, no such tree has a usable leaf on a length below $`d`$.*
+
+The order depends only on $`x,y,d,e`$. Some order of this kind works for all
+$`N\le12`$. Call a choice of $`x,y,d,e`$ easy if every class of trees $`T`$
+contains one that opens directly. For $`7\le N\le11`$ all other locks reduce to
+easy ones, and for $`N=12`$ all but ten choices do, which then reduce to these.
+
+#### What is left of these locks
+
+- *Locks missing 1.* The two lemmas above and the
+  [direct opening theorem](#opening-directly) give sufficient
+  conditions. Some locks of this kind never open.
+- *Locks with $`d\ge2`$.* The [next section](#only-swaps-with-the-unit-edge)
+  replaces the smaller length claim by a stronger one that leads to
+  length 1 in one step.
+  Freeing only the unit edge is not always enough, even after slides inside
+  $`T`$. An example is $`N=9`$, $`x=1,y=3`$, $`d=3,e=4`$ and the tree with the
+  edges $`\{7,8\},\{4,6\},\{0,5\},\{0,6\},\{2,9\},\{0,8\},\{0,9\}`$.
+
+One might hope to use only locks missing 1 with a **larger** end.
+The [failure of the forest claim](lock-ends.md#forests-missing-length-1)
+shows the limitation of this approach. A marking can separate components
+while agreeing across all such locks. The [exchange
+theorem](#exchanging-a-leaf-with-a-branch) uses swaps across locks
+with two singleton ends.
+
+### Only swaps with the unit edge
+
+A *unit swap* is a [leaf swap](#swapping-two-leaves) between the unit edge and
+another length. So it uses a lock with two singleton ends that misses 1. The
+sliding conjecture splits into two claims about such swaps.
+
+- **Claim A (open).** *Slides and unit swaps connect all gracefully labeled
+  trees on $`[0,N]`$.*
+- **Claim B (false).** *Slides can make every unit swap. So every lock that
+  misses 1 and has two singleton ends opens.*
+
+Together they say that $`\mathcal S_N`$ is connected. Claim A concerns
+connectivity with additional moves and is still meaningful on its own.
+
+- *Claim B* fails for the [swap of lengths 1 and
+  2](counterexample.md#consequences-for-locks) at leaves 25 and 51.
+  It would follow from the [order claim](#which-order-works) for
+  $`d=1`$, which also fails.
+- *Claim A* does not involve locks with $`d\ge2`$. Slides connect the forests
+  that miss [only length 1](locks.md#locks-involving-the-unit-edge). So claim A
+  holds exactly if slides and unit swaps open every lock that misses 1 and has
+  an end with at least two labels. The [next section](#a-tree-with-a-hole) has a
+  more direct approach, without locks.
+
+For claim A we can therefore omit the locks with two singleton ends
+and $`d\ge2`$. The rest of this section is about a stronger claim,
+which also opens the locks with $`d\ge2`$.
+
+**Unit swap claim (open).** *Take a forest with three trees that misses the
+lengths $`d<e`$. If $`d=1`$, suppose that at most one of the trees is a single
+label. Then slides and unit swaps join all its completions, moving only the
+edges of lengths $`1,d,e`$ and of at most three other lengths.*
+
+This implies claim A, already by its case $`d=1`$. It fixes all but at most six
+edges of a tree.
+
+[All locks](#checking-swaps-with-the-unit-edge) with $`N\le11`$ satisfy it, with
+just two other lengths. So do 22.7 million random ones with $`N\le40`$, most of
+them on trees close to a star or with labels of large degree. Only 11 of these
+need three other lengths, and none of those has $`d\ge2`$ and two singleton
+ends.
+
+**Few slides alone do not suffice.** In random trees with $`N\ge17`$, slides of
+$`d,e`$ and three more lengths always opened the lock. This fails near the star.
+For $`N=24`$ take the star at 0 with $`\{3,6\}`$ instead of $`\{0,3\}`$, and
+delete the edges of lengths 1 and 22. No three more lengths suffice to open this
+lock by slides.
+
+#### Exchanging through a cut
+
+A branch and a leaf can exchange their lengths if the rest of the tree has a
+suitable edge. We say that a set of labels *has a neighbor* at a distance if one
+of its labels does.
+
+**Exchange lemma.** *Let a gracefully labeled tree consist of a subtree
+$`H`$, a leaf $`z`$ that hangs from $`H`$ by length $`\ell\ge2`$, and a branch
+$`W`$ that hangs from $`H`$ by the unit edge. In each of the following cases,
+slides lead to a tree in which $`z`$ is a leaf on the unit edge, $`W`$ hangs
+from $`H`$ by length $`\ell`$, and the other edges are the same.*
+
+1. *$`z`$ has a neighbor at distance 1 in $`W`$, and $`W`$ has one at distance
+   $`\ell`$ in $`H`$.*
+2. *$`z`$ has a neighbor at distance $`\ell`$ in $`W`$ and one at distance 1 in
+   $`H`$, and $`W`$ has one at distance $`\ell`$ in $`H`$. Here $`z`$ may also
+   hang from $`W`$ at the start.*
+3. *An edge of $`H`$, of length $`j`$, splits it into $`P`$ and $`Q`$. The label
+   $`z`$ has neighbors at distances 1 and $`\ell`$ in different parts. And
+   $`W`$ has neighbors at distances 1 and $`\ell`$ in one part, and at distance
+   $`j`$ in the other.*
+
+**Proof.** In case 1 slide the unit edge to join $`W`$ and $`z`$, and then
+length $`\ell`$ to join $`W`$ and $`H`$. Here $`z`$ ends up hanging from $`W`$.
+In case 2 slide length $`\ell`$ to join $`W`$ and $`z`$ unless it already does,
+then the unit edge to join $`z`$ and $`H`$, and then length $`\ell`$ to join
+$`W`$ and $`H`$.
+
+In case 3 let $`W`$ have its neighbors at distances 1 and $`\ell`$ in $`P`$, and
+hang $`W`$ from $`P`$. Suppose first that $`z`$ has a neighbor at distance
+$`\ell`$ in $`Q`$ and one at distance 1 in $`P`$. Hang $`z`$ from $`Q`$. Now
+slide $`j`$ to join $`W`$ and $`Q`$, then 1 to join $`z`$ and $`P`$, then
+$`\ell`$ to join $`W`$ and $`P`$, and finally $`j`$ back. Otherwise hang $`z`$
+from $`P`$. Slide $`j`$ to join $`W`$ and $`Q`$, then 1 to join $`z`$ and
+$`Q`$, then $`\ell`$ to join $`W`$ and $`P`$, and finally $`j`$ back. The parts
+always form a path before the last slide, so each slide is legal.
+
+The [checker](#checking-swaps-with-the-unit-edge) replays all these slides on
+random trees.
+
+#### Which unit leaves open the lock
+
+Take a lock with the ends $`\{x\},\{y\}`$ missing $`2\le d<e`$, and its third
+tree $`T`$, as in the [last section](#opening-a-lock-with-two-singleton-ends).
+Let $`b`$ be a leaf of $`T`$ on the unit edge. We may use unit swaps, so a
+[usable](#a-third-leaf) leaf $`b`$ opens the lock. Here we also settle most of
+the others. Write $`\ell,\ell'`$ for the lengths $`d,e`$ in either order, and
+put $`H=T-b`$.
+
+**Pair lemma.** *Suppose that $`\lvert b-x\rvert=\ell\ne\lvert b-y\rvert`$. Let
+$`W=\{b,x\}`$, joined by the edge of length $`\ell`$. If the exchange lemma
+applies to $`W`$ on the unit edge and the leaf $`y`$ on length $`\ell'`$, then
+slides and one unit swap open the lock.*
+
+**Proof.** Start with $`(x{:}\ell,\ y{:}\ell')`$, where $`x`$ hangs from
+$`b`$. After the exchange $`y`$ is on the unit edge and $`W`$ on length
+$`\ell'`$. Now $`x`$ takes $`\ell'`$, and its neighbor at this distance is
+neither $`b`$ nor $`y`$. So slides let $`W`$ hang from $`H`$ by $`x`$, and
+$`y`$ from a label other than $`b`$. Then $`b`$ is a leaf on length $`\ell`$.
+Swap it with $`y`$. Since $`y`$ has no neighbor at distance $`\ell`$ in
+$`\{b,x\}`$, both can hang from $`H`$ afterwards. This is
+$`(x{:}\ell',\ y{:}\ell)`$ with the original tree $`T`$. If
+$`\lvert b-y\rvert=1`$, slides make this swap. Join $`b,y`$ by the unit edge,
+move $`\ell`$ to $`y`$ and then 1 to $`b`$.
+
+**Middle lemma.** *If $`\lvert b-x\rvert=\lvert b-y\rvert=\ell`$ and $`b`$ takes
+$`\ell'`$, then slides and one unit swap open the lock.*
+
+**Proof.** Start with $`(x{:}\ell',\ y{:}\ell)`$, where $`y`$ hangs from $`b`$.
+Slide 1 to hang $`y`$ from $`H`$, then $`\ell`$ to join $`b`$ and $`x`$, then
+$`\ell'`$ to hang $`b`$ from $`H`$. Now $`x`$ is a leaf on $`\ell`$ below
+$`b`$, and $`y`$ is a leaf on the unit edge. Swap them, and make the three
+slides backwards with $`x,y`$ interchanged.
+
+**Theorem.** *Suppose that all unit swaps are possible. If $`b`$ is a leaf of
+$`T`$ on the unit edge, then slides and unit swaps of the lengths $`1,d,e`$ open
+the lock, except possibly in the following cases, up to interchanging
+$`x,y`$.*
+
+1. *$`b`$ takes neither $`d`$ nor $`e`$.*
+2. *$`x`$ and $`y`$ are both at distance $`d`$ from $`b`$, and $`b`$ does not
+   take $`e`$.*
+3. *$`b`$ and $`x`$ are each other's only neighbors at distance $`e`$.*
+4. *$`x`$ is the only neighbor of $`b`$ at distance $`d`$. Also $`b`$ is the
+   only neighbor of $`x`$ at distance $`d`$, or $`b`$ does not take $`e`$.*
+
+*In cases 3 and 4 also $`\lvert b-y\rvert\notin\{1,d,e\}`$ and
+$`\lvert x-y\rvert\ne1`$.*
+
+**Proof.** If neither $`x`$ nor $`y`$ is at distance $`d`$ or $`e`$ from
+$`b`$, then $`b`$ is usable as soon as it takes one of these lengths. If both
+are at the same distance $`\ell`$, use the middle lemma. Only case 2 is left,
+since $`b`$ takes $`d`$ if it takes $`e`$.
+
+Otherwise let $`\lvert b-x\rvert=\ell\ne\lvert b-y\rvert`$ and use the pair
+lemma. The label $`x`$ has a neighbor at distance $`\ell'`$ in $`H`$, so $`W`$
+does. If $`\lvert b-y\rvert=\ell'`$, the second case of the exchange lemma
+applies. Indeed one of $`y\pm1`$ is in $`H`$. If $`y`$ is next to $`b`$ or
+$`x`$, the first case applies.
+
+So suppose that $`\lvert b-y\rvert\notin\{1,d,e\}`$ and
+$`\lvert x-y\rvert\ne1`$, and that $`b`$ is not usable. For $`\ell=e`$ the
+label $`b`$ takes $`d`$ as well. The hypotheses on $`y`$ hold, and so do those
+on distance $`d`$. The first version fails only if $`b`$ is the only neighbor of
+$`x`$ at distance $`e`$, and the second only if $`x`$ is the only one of
+$`b`$. This is case 3. For $`\ell=d`$ the first version fails only if $`x`$ is
+the only neighbor of $`b`$ at distance $`d`$. The second one fails only if
+$`b`$ does not take $`e`$, or is the only neighbor of $`x`$ at distance $`d`$.
+This is case 4.
+
+For $`N\le24`$ the [checker](#checking-swaps-with-the-unit-edge) confirms this.
+It also finds that these moves never suffice in the four exceptional cases. The
+exceptional labels are not usable, so there are [at most four](#a-third-leaf) of
+them if $`2d\le N+1`$.
+
+**Corollary.** *Let $`3e\le N`$, or let $`e\le x,y\le N-e`$. If $`T`$ has a unit
+leaf and all unit swaps are possible, the lock opens.* In both cases
+$`2e\le N`$, so every label takes $`d`$ and $`e`$. In cases 3 and 4 then $`b`$
+and $`x`$ are each other's only neighbors at a distance $`\ell\le e`$. So the
+smaller one is below $`\ell`$ and the larger one above $`N-\ell`$, which gives
+$`N<3\ell`$. Also $`x`$ has only one neighbor at distance $`\ell`$, which the
+second condition excludes.
+
+#### What is left of the unit swap claim
+
+- *Two singleton ends and $`d\ge2`$.* Slides inside $`T`$ always lead to a unit
+  leaf for $`N\le11`$, but not always to one as in the theorem. The exceptions
+  are 4, 8 and 26 classes for $`N=9,10,11`$, out of 395, 903 and 2,027. They all
+  open if we also free other edges.
+- *The exceptional cases 3 and 4.* Here $`W=\{b,x\}`$ is a pair, and we need the
+  third case of the exchange lemma. So we want an edge on the path in $`H`$ from
+  a neighbor of $`y`$ at distance 1 to one at distance $`\ell'`$. It should
+  separate a neighbor of $`W`$ at the distance $`j`$ from those at the distances
+  1 and $`\ell'`$. One such edge need not exist, which is why the claim allows
+  more lengths.
+- *No unit leaf.* The [proof for whole trees](#the-residue-class) has to be
+  adapted to the two missing labels $`x,y`$. But there is more freedom now,
+  since a branch $`B`$ on the unit edge can take the place of $`b`$.
+- *Larger ends.* The exchange lemma does not use that the ends are small. One
+  could look for a proof of the claim that treats all shapes of locks alike.
+
+### A tree with a hole
+
+Here is an approach to claim A of the [last
+section](#only-swaps-with-the-unit-edge). Take a tree with a unit leaf $`h`$ and
+delete this leaf. What remains is a tree on $`[0,N]\setminus\{h\}`$ with one
+edge of each length $`2,\ldots,N`$. We call it a *hole tree* with the *hole*
+$`h`$. Here $`1\le h\le N-1`$. There are two kinds of moves.
+
+- A *slide* replaces an edge by another one of the same length.
+- A *hole move* takes a leaf $`y`$ on an edge of some length $`k`$. It removes
+  $`y`$ and joins $`h`$ to another label by an edge of length $`k`$. Now $`y`$
+  is the hole.
+
+Both come from slides and unit swaps of the full tree. During a slide the leaf
+$`h`$ keeps its unit edge. For a hole move, first slide the unit edge at $`h`$
+to a neighbor other than $`y`$. Now $`h`$ and $`y`$ are leaves on the lengths 1
+and $`k`$, and a unit swap exchanges these. It puts $`y`$ next to a neighbor
+other than $`h`$.
+
+A *star edge* is an edge $`\{0,c\}`$ with $`c\ge2`$. Only one hole tree has star
+edges alone. We call it the star, and its hole is 1. In a hole tree $`H`$ let
+$`e_c=\{x_c,x_c+c\}`$ be the edge of length $`c`$, and write $`F_c`$ for the
+part of $`H-e_c`$ that misses 0.
+
+Every tree reaches a [unit leaf](#reaching-a-leaf-on-the-unit-edge) by slides.
+So claim A holds for $`N`$ if the moves lead from every hole tree to the star.
+Unlike the [singleton reduction](#reduction-to-a-single-leaf) this needs no
+induction on $`N`$. We describe two ways to measure the progress.
+
+- The [descent claim](#descending-one-edge-at-a-time) lowers the edges, the
+  longest ones first. Here we know more, and there are [explicit
+  moves](#what-is-left-of-claim-a) for every tree in our tests.
+- The [gain claim](#good-leaves) adds star edges and never gives one up.
+
+#### Descending one edge at a time
+
+Compare hole trees by $`(x_N,x_{N-1},\ldots,x_2)`$ in lexicographic order. So
+the longest edge in which two trees differ decides, and the tree where it is
+lower comes first. The star comes before all other trees.
+
+**Descent claim (open).** *From every hole tree other than the star, slides and
+unit swaps lead to an earlier one.*
+
+This implies claim A for the same $`N`$, since there are only finitely many hole
+trees. Short star edges may get lost on the way.
+
+A move changes only one edge. So we call a hole tree *stuck* if no single move
+lowers an edge. In all [tests](#checking-trees-with-a-hole) two moves lead from
+a stuck tree to an earlier one.
+
+Let $`H`$ be a hole tree other than the star, with the hole $`h`$. Let $`m`$ be
+the longest length without a star edge. All labels above $`m`$ are joined to 0,
+so $`h\le m`$.
+
+**Lemma on stuck trees.** *Let $`H`$ be stuck.*
+
+1. *If $`0\le x<x_c`$ and $`x,x+c\ne h`$, then $`x`$ and $`x+c`$ are both in
+   $`F_c`$ or both outside.*
+2. *The end of $`e_m`$ in $`F_m`$ is $`x_m`$, and
+   $`F_m\subseteq[x_m,m-1]`$.*
+3. *If $`h=m`$ and $`r`$ is the end of $`e_c`$ in $`F_c`$, then
+   $`r-1\notin F_c`$.*
+
+If part 1 fails, we can slide $`e_c`$ down to $`\{x,x+c\}`$.
+
+For part 2 note that $`x_m\ge1`$, so the upper end of $`e_m`$ is joined to 0,
+like all labels above $`m`$. They are not in $`F_m`$. Neither is $`m`$, by part
+1 for $`x=0`$ if $`h\ne m`$. So for $`0<x<x_m`$ the label $`x+m`$ is not in
+$`F_m`$, and by part 1 neither is $`x`$.
+
+In part 3 suppose first that $`c>m`$. Then $`r=c`$, and $`c-1`$ is the hole or
+joined to 0. So let $`c\le m`$, which gives $`F_c\subseteq[1,m-1]`$. Suppose
+that $`r-1\in F_c`$, and let $`e_l=\{r,s\}`$ be the first edge on the path from
+$`r`$ to $`r-1`$. Then $`r-1\in F_l`$. The labels $`r,s`$ lie in $`[1,m-1]`$,
+so we can use part 1 for the pair $`\{r-1,s-1\}`$. It gives $`s-1\in F_l`$.
+But $`s`$ is the end of $`e_l`$ in $`F_l`$, and $`F_l`$ is a proper subset of
+$`F_c`$. So we can repeat this forever, which is impossible.
+
+Thus if the hole is $`m`$, each branch $`F_c`$ of a stuck tree could also hang
+on the unit edge $`\{r-1,r\}`$.
+
+#### Chains of branches
+
+Let $`h\ge2`$. Then $`e_h`$ is not a star edge, as $`h`$ is not a label of
+$`H`$. If we can hang $`h`$ at a label of $`F_h`$, we get the star edge
+$`\{0,h\}`$ by a slide of $`e_h`$. More generally, suppose that $`h`$ hangs in
+the branch $`F_{\lvert h-y\rvert}`$ for some $`y\in F_h`$ outside this branch.
+Then first slide the edge of length $`\lvert h-y\rvert`$ to $`\{y,h\}`$.
+
+To repeat this, write $`Q(y)=F_{\lvert h-y\rvert}`$ for a label $`y\ne h\pm1`$.
+So $`Q(0)=F_h`$. A *chain* consists of labels $`0=y_0,y_1,\ldots,y_n`$ with
+$`n\ge0`$ and
+
+- $`y_i\in Q(y_{i-1})`$ and $`y_i<2h`$ for $`1\le i\le n`$, where
+- the branches $`Q(y_0),\ldots,Q(y_{n-1})`$ are pairwise disjoint.
+
+**Hopping lemma.** *Let $`h`$ be a leaf at $`y_n`$ in a full tree $`T`$, and
+let $`y_0,\ldots,y_n`$ be a chain in $`T-h`$. Then we can slide the edges of the
+lengths $`\lvert h-y_i\rvert`$ to $`\{y_i,h\}`$ for
+$`i=n-1,n-2,\ldots,0`$, in this order.* The last one is $`\{0,h\}`$.
+
+Suppose that this is done for all indices above $`i`$. Let $`X`$ be the set of
+labels of $`T-h`$ outside $`Q(y_i),\ldots,Q(y_{n-1})`$. These branches are
+disjoint, so $`X`$ is connected, and no edge inside $`X`$ has moved. It contains
+$`y_i`$, which is 0 or in $`Q(y_{i-1})`$. Now $`h`$ is joined to
+$`y_{i+1},\ldots,y_n`$, so $`h`$ and the branches
+$`Q(y_i),\ldots,Q(y_{n-1})`$ form a connected set as well. Only the edge of
+length $`\lvert h-y_i\rvert`$ joins the two sets, so its slide is legal.
+
+**Chain theorem.** *Let $`y_0,\ldots,y_n`$ be a chain in $`H`$. In these cases
+slides and unit swaps lead to an earlier hole tree with the star edge
+$`\{0,h\}`$.*
+
+1. *$`Q(y_n)`$ is a single label $`v\notin\{y_1,\ldots,y_n\}`$.*
+2. *$`h=m`$ and $`y_n=m-1`$.*
+3. *$`h=m`$ and $`n\le3`$, and $`Q=Q(y_n)`$ contains $`Q(y_{n-1})`$ as a proper
+   subset. Also a unit pair joins a label $`x\in Q`$, outside all $`Q(y_i)`$
+   with $`i<n`$, to a label $`x'`$ of $`H`$ outside $`Q`$.*
+
+*If $`H`$ is stuck, then there always is such a unit pair in case 3.*
+
+*Case 1.* Put the unit edge of $`h`$ at a neighbor other than $`v`$. Then
+exchange the edges of the leaves $`h`$ and $`v`$, by a unit swap. Now $`h`$
+hangs at $`y_n`$, and $`v`$ hangs on the unit edge at a neighbor other than
+$`h`$. Apart from $`h`$ only the leaf $`v`$ has moved. It is not one of the
+$`y_i`$, and no $`Q(y_i)`$ with $`i<n`$ is $`\{v\}`$, as it contains
+$`y_{i+1}`$. So we still have a chain, and the hopping lemma applies. Afterwards
+$`v`$ is still a unit leaf, and we make it the hole. Besides $`e_h`$ only edges
+shorter than $`h`$ have changed.
+
+*Case 2.* Slide the unit edge to $`\{m-1,m\}`$ and use the hopping lemma.
+
+*Case 3.* Note that $`y_n\in Q(y_{n-1})\subset Q`$. Put the unit edge at
+$`\{m,m+1\}`$, where $`m+1`$ is joined to 0. Slide the edge of length
+$`m-y_n`$ to $`\{y_n,m\}`$, and then the unit edge to $`\{x,x'\}`$. Now
+$`m`$ is a leaf at $`y_n`$, and $`Q`$ hangs on the unit edge.
+
+The branch $`F_m=Q(0)`$ hangs at a label above $`m`$, which is joined to 0. So
+$`Q`$ does not contain it. Neither does any $`Q(y_i)`$ with $`i<n`$ contain
+$`Q`$, as these branches are disjoint. Hence $`Q(0)`$ is disjoint from $`Q`$,
+and $`n\ge2`$.
+
+Suppose first that no $`Q(y_i)`$ with $`i<n`$ contains $`x'`$. Those inside
+$`Q`$ do not contain $`x`$. So all of them are unchanged, and we still have a
+chain. Otherwise one $`Q(y_i)`$ contains $`x'`$. It is disjoint from $`Q`$, so
+$`i\le n-2\le1`$. This branch has grown by $`Q`$ and contains $`y_n`$ now. So
+$`y_0,\ldots,y_i,y_n`$ is a chain, also for $`i=1`$, since $`Q(0)`$ is disjoint
+from both $`Q(y_1)`$ and $`Q`$. In both cases use the hopping lemma.
+
+If $`H`$ is stuck, take $`x=r`$ and $`x'=r-1`$ for the end $`r`$ of the edge of
+length $`m-y_n`$ in $`Q`$. By the lemma on stuck trees $`r-1\notin Q`$, and
+$`r`$ is in no smaller branch inside $`Q`$.
+
+*End of the cases 2 and 3.* We have all star edges of length at least $`m`$. But
+the unit edge need not have a leaf. The following lemma gives one, and we make
+it the hole. This tree is earlier than $`H`$, where $`x_m>0`$.
+
+**Lemma on long star edges.** *Let $`2\le m\le N`$. If a tree contains
+$`\{0,c\}`$ for all $`c\ge m`$, then the slides of the [unit leaf
+theorem](#reaching-a-leaf-on-the-unit-edge) keep these edges.*
+
+The side $`B`$ of the unit cut that misses 0 contains no label above $`m-1`$.
+The [first step](#the-residue-class) moves only $`e_1`$ and edges inside
+$`B`$. The [three-slide exchange](#a-three-slide-exchange) also moves one edge
+at a neighbor $`w=b\pm1`$ of some $`b\in B`$. If it was one of our star edges,
+we would have $`w=0`$ or $`w\ge m`$. So $`b`$ would be the smallest or largest
+label of $`B`$, and $`w`$ the neighbor outside $`[\min B,\max B]`$. But
+there $`B`$ is a full residue class with
+$`\lvert B\rvert\ge2`$, whose period $`p`$ exceeds $`\min B`$ and
+$`N-\max B`$. Hence $`\min B<N/2<\max B`$, and $`w`$ was chosen on the side of
+$`b`$ towards the center.
+
+**Corollary.** *Let $`H`$ be stuck with the hole $`m`$. Suppose that no chain is
+as in the theorem. Then some chain has $`n\ge3`$, and its $`Q(y_n)`$ contains a
+branch $`Q(y_i)`$ with $`1\le i<n`$ as a proper subset.*
+
+Let $`W`$ be the set of all labels $`y_i`$ with $`i\ge1`$ in all chains. Then
+$`m-1\notin W`$. Map each $`y\in W\cup\{0\}`$ to the end of the edge of length
+$`m-y`$ in $`Q(y)`$. This map is injective, so not all images can lie in
+$`W`$. Choose $`y`$ with $`Q(y)\not\subseteq W`$. We have $`Q(0)\subseteq W`$ by
+definition, so $`y`$ is the last label $`y_n`$ of a chain with $`n\ge1`$. If
+$`Q(y)`$ was disjoint from all earlier branches, each of its labels would extend
+the chain. So it meets some $`Q(y_i)`$ with $`i<n`$. It is not contained in
+$`Q(y_i)\subseteq W`$, so it contains $`Q(y_i)`$ as a proper subset. Here
+$`i\ge1`$, since $`Q(0)=F_m`$ lies in no such branch. If $`n\le2`$, then
+$`i=n-1`$, which is case 3.
+
+For example, $`H`$ cannot be an exception if all labels without a star edge are
+in $`F_m`$. Put $`b=\min F_m`$ and suppose that $`\lvert F_m\rvert\ge2`$. Labels
+of $`F_m`$ differ by at most $`m-1-b`$. So the edge of length $`m-b`$ is not
+inside $`F_m`$, and it can only be a star edge with $`Q(b)=\{m-b\}`$. Then
+$`0,b`$ is a chain as in case 1.
+
+#### Short sequences
+
+If the hole is $`m`$, then nested branches do no harm for short sequences.
+
+**Theorem.** *Let $`H`$ be stuck with the hole $`m`$. Let
+$`0=y_0,\ldots,y_n=m-1`$ be a shortest sequence of labels with
+$`y_{i+1}\in Q(y_i)`$. If $`n\le3`$, then slides lead to an earlier tree with
+the star edge $`\{0,m\}`$.*
+
+Such a sequence always exists. To see this, take the full tree with the unit
+edge $`\{m,m+1\}`$. Its long star edges form a staircase with the free labels
+$`[1,m]`$. So this is a sequence as for [pulling $`m`$
+home](staircases.md#pulling-an-end-label-home), and $`\{m\}`$ is the last
+branch.
+
+Cut the edges of the lengths $`m-y_0,\ldots,m-y_n`$, and let $`P_k`$ be the
+[piece](staircases.md#how-the-pieces-hang-together) of $`y_k`$. The last piece
+is $`\{m\}`$, and nothing hangs on it. So $`P_1`$ and $`P_n`$ hang on $`P_0`$.
+If all pieces do, then we have a chain, and the pulling theorem gives
+$`\{0,m\}`$.
+
+Otherwise $`n=3`$, and $`P_2`$ hangs on $`P_3`$. Let $`r`$ be the end of the
+edge of length $`m-y_2`$ in $`Q(y_2)=P_2\cup P_3`$. So $`r\in P_3`$. By the
+lemma on stuck trees $`r-1`$ is in $`P_0`$ or $`P_1`$. Make these slides.
+
+1. Length $`m-y_2`$ goes to $`\{y_2,m\}`$. It joined $`P_3`$ to $`P_0`$, and
+   now $`m`$ joins $`P_2`$ to $`P_0`$.
+2. Length 1 goes to $`\{r-1,r\}`$. It joined $`m`$ and $`P_2,P_3`$ to
+   $`P_0`$.
+3. Length $`m-y_1`$ goes to $`\{y_1,m\}`$. It joined $`P_2`$ to $`P_3`$. Now
+   $`P_2`$ and $`m`$ are on one side, and the other pieces on the other one.
+4. Length $`m`$ goes to $`\{0,m\}`$. It joined $`P_1`$ to $`P_0`$. Now
+   $`P_1`$, $`P_2`$ and $`m`$ are on one side, and $`P_0`$ is on the other one.
+
+In both cases the lemma on long star edges gives a unit leaf, which we make the
+hole.
+
+So if neither theorem settles a stuck tree with the hole $`m`$, then
+$`n\ge4`$ here, and some $`P_k`$ hangs on a $`P_j`$ with $`2\le k<j\le n`$.
+
+#### Other ways to descend
+
+Let $`H`$ be stuck with any hole $`h`$. Here are three more ways to reach an
+earlier tree.
+
+**Pulling $`m`$ home.** *Put the unit edge at $`\{h-1,h\}`$ or $`\{h,h+1\}`$.
+If the label $`m`$ has a [chain](staircases.md#pulling-an-end-label-home) in
+this full tree, then slides lead to an earlier tree with $`\{0,m\}`$.*
+
+The pulling theorem gives $`\{0,m\}`$ and keeps the longer star edges. By the
+lemma on long star edges we can return to a unit leaf. For example, take
+$`N=9`$, the hole 4, the edges $`\{2,5\},\{1,5\},\{1,6\},\{3,9\}`$ and the
+star edges of the lengths 2, 7, 8 and 9. This is the smallest stuck tree with
+$`h<m`$, and case 1 of the chain theorem does not apply. But $`3\in F_6`$, and
+length 3 is on the path from 6 to 0. So we can slide $`\{2,5\}`$ to
+$`\{3,6\}`$ and then $`\{3,9\}`$ to $`\{0,6\}`$.
+
+**Lowering another edge.** Chains can also lower an edge $`e_j`$ other than
+$`e_h`$, if $`h`$ can take the length $`j`$ at a label $`p=h\pm j`$ with
+$`\min(h,p)<x_j`$. For $`y\ne h\pm1`$ let $`Q_p(y)`$ be the part of
+$`H-e_{\lvert h-y\rvert}`$ missing $`p`$. Suppose that
+$`p=y_0,y_1,\ldots,y_n`$ satisfy these conditions.
+
+- $`y_i\in Q_p(y_{i-1})`$ and $`2\le\lvert h-y_i\rvert<j`$ for
+  $`1\le i\le n`$.
+- The branches $`Q_p(y_0),\ldots,Q_p(y_{n-1})`$ are pairwise disjoint.
+- $`Q_p(y_n)`$ is a single label $`v\notin\{y_1,\ldots,y_n\}`$.
+
+*Then slides and unit swaps lead to an earlier tree with $`e_j=\{h,p\}`$ and
+the hole $`v`$.* The proof is that of case 1 of the chain theorem, with $`p`$ in
+the role of 0. Only $`e_j`$ and shorter edges change. Case 1 itself is
+$`p=0`$ and $`j=h`$.
+
+**Making $`m`$ the hole.** Let $`h<m`$. Suppose that $`m`$ is a leaf on an edge
+of some length $`i`$, and that $`h\pm i`$ is a label other than $`m`$ for one of
+the signs. Then a hole move puts $`h`$ on length $`i`$ and makes $`m`$ the hole.
+Here $`i<m`$, since the longer edges are star edges and $`m`$ is not an end of
+$`e_m`$ by the lemma on stuck trees. So this moves no edge of length $`m`$ or
+more. If the new tree has a chain as in the chain theorem or for pulling $`m`$
+home, then we get $`\{0,m\}`$ and an earlier tree than $`H`$.
+
+#### What is left of claim A
+
+In the [tests](#checking-trees-with-a-hole) every stuck tree has a chain as in
+the chain theorem, or one of the three other ways works, sometimes after one
+more slide of a length below $`m`$. That slide was needed for 102 of 2.7 million
+stuck trees in random descents, and for none with $`N\le12`$. What is missing is
+a proof that there always is such a way. We can use the following freedom.
+
+- *Shorter lengths are free.* It is enough to gain $`\{0,m\}`$ while keeping
+  the longer star edges. So we may move all edges shorter than $`m`$ first, and
+  need not start at a stuck tree.
+- *Only long edges matter.* Once all star edges longer than
+  $`\lceil N/2\rceil`$ are present, slides lead to the star, by the result for
+  [long outer intervals](staircases.md#staircases-and-token-classes). So we may
+  assume that $`m>\lceil N/2\rceil`$.
+- *The hole $`m`$.* All stuck trees with the hole $`m`$ that we met have a chain
+  as in the chain theorem, with $`n\le3`$. By the results above only trees with
+  nested branches are open, and only for $`n\ge3`$ in the corollary and
+  $`n\ge4`$ for short sequences.
+- *Other holes.* Here the chains for $`m`$ need no unit leaf and no swap. Their
+  only obstacle is again a branch that contains an earlier one.
+
+If we can always reach a chain for $`m`$ or 1 by slides, as in the [pulling
+claim](staircases.md#what-is-left-of-the-staircase-induction), then we need
+neither claim A nor claim B.
+
+The case 1 chains and the chains for the hole $`m`$ can be missing in trees that
+are not stuck, though this is rare. An example with the hole $`m`$ has
+$`N=14`$, the hole 10, the edges
+$`\{3,5\},\{4,7\},\{1,5\},\{3,8\},\{2,8\},\{2,9\},\{6,14\},\{4,14\}`$ and the
+star edges of the lengths 9 and 11 to 14.
+
+#### Good leaves
+
+Now we look for a route that keeps all star edges.
+
+**Gain claim (open).** *From every hole tree other than the star, moves that
+keep all star edges lead to a hole tree with more star edges.*
+
+This also implies claim A for the same $`N`$. In all
+[tests](#checking-trees-with-a-hole) at most three moves were needed. They
+include all hole trees with $`N\le12`$.
+
+**Direct gains.** Suppose that $`e_c`$ is not a star edge. In two cases one move
+gives the star edge $`\{0,c\}`$.
+
+- If $`c\ne h`$ and $`c\in F_c`$, slide $`e_c`$ to $`\{0,c\}`$.
+- If $`c=h`$ and $`F_h`$ is a single label $`y`$, a hole move removes $`y`$ and
+  puts $`h`$ on the edge $`\{0,h\}`$.
+
+Contract the star edges. So the *root* consists of 0 and all $`c\ge2`$ for which
+$`e_c=\{0,c\}`$. Call the other labels of $`H`$ *free*. Each free label $`y`$
+has a parent, and we write $`\sigma(y)`$ for the length of the edge to it. The
+free labels are 1 and all $`c\ge2`$ without a star edge, except for $`h`$. So
+$`\sigma`$ is a bijection from the free labels to the lengths without a star
+edge, and all these lengths except $`h`$ are themselves free labels.
+
+A free leaf $`w`$ is *good* if $`\sigma(w)\ne h`$ and the label $`\sigma(w)`$
+has at most one child.
+
+**Counting lemma.** *Suppose that $`H`$ is not the star and has no direct gain.
+Then there are at least as many good leaves as the root has children, and the
+root has at least two.*
+
+Let $`r`$ be the number of children of the root, and let $`D`$ be the set of
+free labels with at least two children. Each free label is a child of exactly
+one other label or of the root. So the number of free leaves is $`r`$ plus the
+sum of the number of children minus one, over all free labels with children.
+This is at least $`r+|D|`$. At most $`|D|`$ of these leaves $`w`$ have
+$`\sigma(w)\in D`$, since $`\sigma`$ is injective. None has $`\sigma(w)=h`$,
+since then $`F_h=\{w\}`$ would give a direct gain. All others are good.
+
+Now suppose that the root has only one child $`y`$, and put $`c=\sigma(y)`$.
+Then $`F_c`$ contains all free labels. If $`c\ne h`$, it contains the label
+$`c`$, a direct gain. So $`c=h`$, and the edges of all other lengths without a
+star edge join two free labels. If there are such lengths, let $`\ell`$ be the
+largest one. The upper end of its edge is a free label larger than $`\ell`$.
+But this is also such a length, a contradiction. Hence $`F_h`$ has just one
+label, again a direct gain.
+
+#### Gaining at a good leaf
+
+Let $`w`$ be a good leaf. Put $`v=\sigma(w)`$ and $`j=\sigma(v)`$. We want to
+make $`v`$ the hole while only $`w`$ lies below the edge of length $`v`$. If
+$`v`$ has a child, call it $`c`$ and put $`k=\sigma(c)`$. Write $`Z=F_k`$ for
+the labels below $`v`$, and $`A`$ for the labels of $`H`$ outside
+$`Z\cup\{v\}`$.
+
+**Lemma.** *In each of these cases we gain the star edge $`\{0,v\}`$ and keep
+the others.*
+
+1. *The label $`v`$ is a leaf, and $`\lvert v-w\rvert=j`$.*
+2. *The label $`v`$ is a leaf, and we can make it the hole by hole moves that
+   keep all star edges and do not change the edges at $`w`$.*
+3. *There is a child $`c`$, and a pair of length $`j`$ that contains $`w`$ joins
+   $`A`$ to $`Z`$.*
+4. *There is a child $`c`$, and a pair of length $`j`$ or $`k`$ without $`w`$
+   joins $`A`$ to $`Z`$. After sliding the edge of this length there, $`v`$ is a
+   leaf as in case 2.*
+
+In case 1 slide $`e_j`$ to $`\{v,w\}`$. Then $`v\in F_v`$, a direct gain. In
+case 2 we get $`F_v=\{w\}`$ for the hole $`v`$, also a direct gain. In case 3
+slide $`e_j`$ to the given pair. Before this, $`e_v`$ was the only edge at
+$`w`$. Now the path from 0 to $`v`$ enters $`w`$ by one of its two edges and
+leaves by the other, so it contains $`e_v`$. Again $`v\in F_v`$. In case 4 both
+slides are legal, since $`e_j`$ joins $`A`$ to $`Z\cup\{v\}`$ and $`e_k`$ joins
+$`Z`$ to $`A\cup\{v\}`$. Afterwards $`v`$ has lost one of its two edges, and
+$`w`$ is still a leaf on length $`v`$.
+
+One hole move is enough in case 2 if $`h`$ has a partner at the distance
+$`\sigma(v)`$ other than $`v`$ and $`w`$.
+
+**The fourth corner.** Let $`\pi`$ be the parent of $`v`$ and put
+$`q=\pi+c-v`$. So $`q`$ has distance $`j`$ from $`c`$ and distance $`k`$ from
+$`\pi`$. *There is a pair as in case 3 or 4 unless $`q\notin[0,N]`$, or
+$`q=h`$, or $`q=w\in Z`$.* Otherwise $`q`$ is a label of $`H`$. It is not
+$`v`$, since $`j\ne k`$. If $`q\in A`$, take the pair $`\{q,c\}`$ of length
+$`j`$. If $`q\in Z`$, take the pair $`\{\pi,q\}`$ of length $`k`$.
+
+If $`q`$ lies outside $`[0,N]`$, then $`\pi`$ and $`c`$ are on the same side of
+$`v`$, and $`q=v\pm(j+k)`$. So this exception needs long edges at $`v`$.
+
+#### Gaining by two slides
+
+**Lemma.** *Let $`c\ne h`$ be a free label without a direct gain. Let $`e_k`$
+with $`k\ne c`$ be an edge that is not a star edge, on the path from 0 to
+$`c`$. We can slide it so that $`c\in F_c`$ if a pair of length $`k`$ joins*
+
+- *$`F_c`$ to $`F_k`$, where these are disjoint, or*
+- *$`F_c`$ to a label of $`H`$ outside $`F_k`$, where $`F_c\subset F_k`$.*
+
+Without $`e_c,e_k`$ the tree has three parts. One contains 0, one contains
+$`c`$, and the third is $`F_c`$. In the first case $`e_c`$ and $`e_k`$ join the
+other two parts to that of 0. In the second case they join them to that of
+$`c`$. In both cases we slide $`e_k`$ so that they join the other two parts to
+$`F_c`$. Then the path from 0 to $`c`$ contains $`e_c`$.
+
+#### What is left of the gain claim
+
+These steps almost always suffice. For $`N=12`$ they fail for just one of the
+2,623,177 hole trees. In [random tests](#checking-trees-with-a-hole) they failed
+for 523 of 15.9 million trees, all with $`N\le30`$. Even then another route
+gives a star edge in at most three moves. For a proof we have to show that not
+all good leaves are blocked at once, or find a gain in this case.
+
+- *The hole may not reach $`v`$.* It takes every length up to $`N/2`$, so only
+  long edges can prevent this.
+- *The fourth corner may be missing.* Then use other pairs of length $`j`$ or
+  $`k`$. If there are none, translations by $`j`$ and by $`k`$ preserve $`Z`$,
+  except at $`v,w,h`$. Without these exceptions, two such periods with
+  $`j+k\le N`$ would make $`Z`$ a union of residue classes modulo their greatest
+  common divisor. This is impossible, as $`\pi\in A`$ and $`c\in Z`$ are
+  congruent.
+- *Several good leaves.* The lemma uses them one at a time. But the root has at
+  least two children, so there are always at least two. We can also exchange
+  good leaves by hole moves.
+
 ### The next spoke at 0
 
 This is a plan for the question above that adds the spokes at 0 one by one, from
@@ -685,59 +1702,82 @@ Let $`k<M`$ be the length at $`M`$. Then $`x+k\le s+M-1<N`$. If $`x+k\ne M`$,
 swap $`x`$ and $`M`$, using the edges $`\{0,M\}`$ and $`\{x,x+k\}`$. If
 $`x+k=M`$, slide the edge of length $`k`$ to $`\{x,M\}`$. Now $`M\in S`$.
 
-**Second lemma.** *If $`M`$ is a leaf on the unit edge and $`\lvert S\rvert=2`$,
-at most seven moves lead to $`\{0,M\}`$.*
+**Exchange step.** *Let $`M\notin S`$ be a leaf on length $`k`$ and let
+$`w\in S`$ be a leaf of the tree on length $`i`$. For either sign, if
+$`c=w\pm k`$ is a label in $`[0,N]`$ other than $`M`$, at most two moves hang
+$`w`$ from $`c`$ and make $`M`$ a leaf on length $`i`$ instead.*
 
-Let $`S=\{x,u\}`$ with $`x<u`$ and put $`j=u-x`$. Then $`j\ge2`$ since the unit
-edge is at $`M`$. We may assume that the edge of length $`M`$ is at $`x`$.
-Otherwise $`x<u\le s`$ and we can slide it there. We may also assume
-$`M\notin S`$.
+If $`M+i\le N`$ or $`M-i\ne w`$, swap $`w`$ and $`M`$, using $`\{M,M+i\}`$ or
+$`\{M-i,M\}`$. Otherwise slide the edge of length $`i`$ to $`\{w,M\}`$ and then
+the edge of length $`k`$ to $`\{w,c\}`$.
 
-First let $`M-j\ne u`$. Then swap $`M`$ and $`u`$ by the edges $`\{M-j,M\}`$ and
-$`\{u-1,u\}`$. Here $`M-j\ne x`$ since $`u\ne M`$, and $`u-1\ne x`$. So both
-edges lead out of $`S`$ and the first lemma applies.
+If $`M`$ now hangs from a label of $`S`$, it is in $`S`$ and we are done.
+Otherwise, if $`c\notin S`$, the branch $`S`$ has lost exactly the label $`w`$.
 
-Now let $`M-j=u`$, and let $`A`$ be the tree without its two leaves $`u,M`$. It
-has all lengths except 1 and $`j`$. The labels $`u+1`$ and $`M+1`$ are in $`A`$
-and at distance $`j`$. Let $`e_g`$ be the first edge on the path in $`A`$ from
-$`u+1`$ to $`M+1`$. Since $`1<u+1<M`$ it is not one of the fixed spokes. It is
-not the edge of length $`M`$ either, as $`x`$ is a leaf of $`A`$. Deleting
-$`e_g`$ splits $`A`$ into $`X\supseteq R\cup\{x\}`$ and $`Y\ni u+1`$. The label
-$`M-g`$ is in $`A`$ since $`g\ne j`$.
+**Star lemma.** *Let $`M`$ be a leaf on the unit edge. Suppose that
+$`\lvert S\rvert\ge2`$ and that $`S`$ is a star with center $`x`$, the end of
+the edge of length $`M`$. Then at most $`2\lvert S\rvert-1`$ moves lead to
+$`\{0,M\}`$.*
 
-- For $`M-g\in X`$ slide the edges of lengths $`j,1,g,j`$, in this order, to
-  $`\{u,M\}`$, $`\{u,u+1\}`$, $`\{M-g,M\}`$ and $`\{u+1,M+1\}`$. The first two
-  slides hang the path $`u+1,u,M`$ from $`Y`$. The third joins its end $`M`$ to
-  $`X`$, and the last replaces the edge between $`u`$ and $`M`$. Now $`Y`$ hangs
-  from $`R`$ and $`M`$ is a leaf at $`M-g`$. If $`M-g=x`$ then $`M\in S`$.
-  Otherwise $`S=\{x\}`$ and the first lemma applies.
-- For $`M-g\in Y`$ slide the unit edge to $`\{M,M+1\}`$ if necessary, then
-  $`e_g`$ to $`\{M-g,M\}`$ and the unit edge to $`\{u,u+1\}`$. After the second
-  slide $`Y`$ hangs from $`M`$. The third hangs both from $`u`$, so
-  $`M\in S`$.
+If $`M-1\in S`$ slide the unit edge there. Otherwise take the leaves
+$`u_1,\ldots,u_r`$ of $`S`$ by increasing lengths $`i_1<\cdots<i_r`$ and put
+$`i_0=1`$. Use the exchange step for $`u_1,u_2,\ldots`$ in this order, until
+$`M\in S`$. At $`u_j`$ the label $`M`$ is on length $`i_{j-1}<i_j`$. Choose
+$`c`$ between $`x`$ and $`u_j`$. Then $`c<M`$, and $`c\notin S`$ since the
+leaves closer to $`x`$ have already left $`S`$. At the end $`S=\{x\}`$ and $`M`$
+is on length $`i_r`$. Now swap $`x`$ and $`M`$ by $`\{x,u_r\}`$ and $`\{0,M\}`$.
 
-**Larger branches.** The same moves remove one leaf $`u`$ of the tree from a
-larger $`S`$ when $`M`$ is a leaf on the unit edge. Let $`j`$ be the length at
-$`u`$ and suppose that $`S\setminus\{u\}`$ meets $`[1,s]`$. If $`M-j\ne u`$ and
-$`u-1`$ or $`u+1`$ is outside $`S\cup\{M\}`$, or if $`M-j=u`$ and
-$`u+1\notin S`$, then we can reach a tree with $`M\in S`$ or replace $`S`$ by
-$`S\setminus\{u\}`$ and keep $`M`$ a leaf. In the second case the path from
-$`u+1`$ to $`M+1`$ avoids $`S`$, since $`S`$ is joined to the rest only at
-$`R`$. So $`Y`$ misses $`S`$ and the argument above applies.
+**Path lemma.** *Let $`M`$ be a leaf on the unit edge and let $`S`$ be a path
+with the end $`x`$ on the edge of length $`M`$. Then at most
+$`3\lvert S\rvert-1`$ moves lead to $`\{0,M\}`$.*
 
-**What remains.** A removal can leave $`M`$ on a longer edge, and then the
-second lemma no longer applies. There are two gaps.
+Again we may assume $`M-1\notin S`$. Let the path be $`x=a_0,a_1,\ldots,a_r`$
+and let $`\ell_c`$ be the length of $`\{a_{c-1},a_c\}`$. We turn the path around
+from its far end. For $`c=r,r-1,\ldots,1`$ we give $`a_c`$ the length at $`M`$
+and give $`\ell_c`$ to $`M`$. Before this step $`M`$ is a leaf on
+$`\ell_{c+1}`$, and the path $`H=\{a_{c+1},\ldots,a_r\}`$ hangs by the unit edge
+from $`a_0,\ldots,a_c`$ or from a label outside $`S`$. For $`c=r`$ instead $`M`$
+is on the unit edge and $`H`$ is empty.
+
+- If $`H`$ hangs from $`a_c`$, move it away first. The labels $`\min H-1`$ and
+  $`\max H+1`$ are both in $`[0,N]`$, so one of them is not $`a_c`$. Slide the
+  unit edge there. If this label is $`M`$, slide the edge of length
+  $`\ell_{c+1}`$ back to $`\{a_c,a_{c+1}\}`$. Then $`M\in S`$ and we are done.
+- Now $`a_c`$ is a leaf. Use the exchange step for it, with the contact
+  $`a_{c+1}`$, or for $`c=r`$ with one of $`a_r\pm1`$ other than $`M`$. Stop if
+  $`M\in S`$. Otherwise $`a_c`$ has joined $`H`$ and $`M`$ is on $`\ell_c`$.
+
+After $`c=1`$ move $`H`$ away from $`x`$ in the same way if necessary. Then
+$`x`$ is a leaf. Swap $`x`$ and $`M`$ by $`\{x,a_1\}`$ and $`\{0,M\}`$.
+
+**Other branches.** Let $`M`$ be a leaf on a length $`k`$, and let length $`k`$
+join $`S`$ to a label outside $`S\cup\{M\}`$. This always holds for $`k=1`$. The
+[exchange theorem](#exchanging-a-leaf-with-a-branch) reaches $`\{0,M\}`$ if
+$`k`$ and all lengths in $`S`$ are at most $`\lceil N/2\rceil`$, or if $`k=1`$
+and $`\lvert S\rvert\le7`$. The proofs swap leaves on two longer lengths, so
+they need more than swaps with the unit edge.
+
+**Swaps with the unit edge only.** *Let $`S=\{x\}`$, let $`M`$ be a leaf on
+length $`k\ge2`$ and $`b`$ a leaf on the unit edge. If $`b-k`$ or $`b+k`$ is in
+$`[0,N]\setminus\{x,M\}`$, two swaps with the unit edge lead to $`\{0,M\}`$ as
+well.* First swap $`b`$ and $`M`$, giving $`\{M,M+1\}`$. Then swap $`x`$ and
+$`M`$ by $`\{x-1,x\}`$ and $`\{0,M\}`$.
+
+**What remains.** A removal can leave $`M`$ on a longer edge. There are two
+gaps.
 
 1. *Bring $`M`$ onto the unit edge without enlarging $`S`$, or shrink $`S`$ with
    $`M`$ on a longer edge.* One hard case is a leaf $`M`$ on a length $`k`$ and
    a unit leaf $`b`$ with $`N-k<b<k`$. No edge of length $`k`$ fits at $`b`$, so
    these two cannot be swapped.
-2. *Shrink $`S`$ when $`M`$ is on the unit edge and $`\lvert S\rvert\ge3`$.*
-   Here almost nothing is left. Consider only three kinds of moves, which exist
-   whatever the rest of the tree looks like. Slide a part of $`S`$ to a label
-   outside $`S`$, join $`M`$ to $`S`$ by a slide or a swap, or swap two leaves
-   of $`S`$ so that one leaves it. The [checker](#checking-the-next-spoke) finds
-   that the trees on $`S`$ allowing none of these are very rare.
+2. *Shrink $`S`$ when $`M`$ is on the unit edge, $`\lvert S\rvert\ge8`$ and some
+   length in $`S`$ is greater than $`\lceil N/2\rceil`$.*
+   This is a case of the [exchange claim](#exchanging-a-leaf-with-a-branch)
+   below. Consider only three kinds of moves, which exist whatever the rest of
+   the tree looks like. Slide a part of $`S`$ to a label outside $`S`$, join
+   $`M`$ to $`S`$ by a slide or a swap, or swap two leaves of $`S`$ so that one
+   leaves it. The [checker](#checking-the-next-spoke) finds that the trees on
+   $`S`$ allowing none of these are very rare.
 
 | $`M`$ | $`s`$ | Trees on $`S`$, $`\lvert S\rvert\ge2`$ | None of the moves, $`\lvert S\rvert=2`$ | $`\lvert S\rvert\ge3`$ |
 | ---: | ---: | ---: | ---: | ---: |
@@ -749,8 +1789,8 @@ second lemma no longer applies. There are two gaps.
 | 13 | 1 | 6,525,244 | 5 | 20 |
 | 13 | 3 | 7,326,225 | 9 | 5 |
 
-The second lemma settles those with $`\lvert S\rvert=2`$. The others consist
-mostly of long edges, such as the path $`\{1,9\},\{3,9\}`$ for $`M=11`$.
+They consist mostly of long edges, such as the path $`\{1,9\},\{3,9\}`$ for
+$`M=11`$.
 
 **Evidence for the claim.** It holds for all $`M,s\le8`$, always within three
 moves, and within four if only swaps involving the unit edge are allowed. In
@@ -758,6 +1798,380 @@ random trees with $`M\le40`$ we lowered the pair
 $`(\lvert S\rvert,\lvert U\rvert)`$ in lexicographic order until one of the
 lemmas applied. Among 26.3 million steps, 220 needed two moves and all others
 needed one. A proof could try to show that this pair can always be lowered.
+
+### Exchanging a leaf with a branch
+
+The second gap is one case of a question about [locks][unit-locks] that also
+covers most of the [singleton reduction](#reduction-to-a-single-leaf). Take a
+tree and let $`W`$ be the side missing 0 and $`N`$ of the cut at the edge of
+length $`d`$. Let $`x\in W`$ be its end there. Let $`m\notin W\cup\{0,N\}`$ be a
+leaf on another length $`k`$. We say that a label $`y`$ *takes* length $`e`$ if
+$`y-e`$ or $`y+e`$ is in $`[0,N]`$, so if $`e\le\max(y,N-y)`$.
+
+**Exchange claim (open).** *Suppose that $`m`$ takes $`d`$ and all lengths in
+$`W`$, that $`k`$ is less than all lengths in $`W`$, and that some $`f\in W`$
+has a neighbor $`o=f\pm k`$ in $`[0,N]`$ outside $`W\cup\{m\}`$. Then slides and
+leaf swaps lead to a tree in which $`m`$ is a leaf on length $`d`$. They only
+move the edges in $`W`$ and those of lengths $`k`$ and $`d`$.*
+
+For $`k=1`$ the last two conditions always hold, since one of $`\min W-1`$ and
+$`\max W+1`$ is not $`m`$.
+
+**Theorem.** *Keep the hypotheses of the claim, but let $`k`$ also be greater
+than lengths in $`W`$. The conclusion holds in each of these cases.*
+
+1. *Every label of $`W\cup\{m\}`$ takes $`k`$ and all lengths in $`W`$.*
+2. *$`k`$ is less than the lengths at all leaves of $`W`$ other than $`x`$. If
+   two labels of $`W\cup\{m\}`$ differ by $`k`$ or by a length in $`W`$, they
+   are joined by an edge in $`W`$.*
+3. *$`k=1`$ and $`\lvert W\rvert\le7`$.*
+
+Case 1 applies whenever $`k`$ and all lengths in $`W`$ are at most
+$`\lceil N/2\rceil`$, for branches of any size. The length $`d`$ may be longer.
+Cases 1 and 3 use a computer for a finite step. The proofs are below.
+
+**Consequences.** Suppose that all locks with two singleton ends open, so that
+swaps amount to slides. Call an edge *long* if its length is greater than
+$`\lceil N/2\rceil`$.
+
+- *Next spoke.* Take $`m=d=M`$ and $`W=S`$. The label $`M`$ takes every length
+  up to $`M`$.
+- *Locks of the second kind.* Take $`k=1`$ and $`m=1`$, which takes every length
+  below $`N`$. If a best forest of the [singleton
+  reduction](#reduction-to-a-single-leaf) had $`B=\{1\}`$, the exchange would
+  give $`\{1,d+1\}`$ without moving a correct edge. Then 1 would be joined to 0
+  without the unit edge. This contradicts the preference for $`1\notin B`$. So
+  by case 1 the other end contains a long edge, and the claim would exclude
+  these locks altogether.
+- *Locks of the first kind.* Take $`k=1`$ and $`m=d`$. The exchange would give
+  $`\{0,d\}`$ and improve the score. So by case 1 the other end contains a long
+  edge. With the claim it would contain a length above $`\max(d,N-d)`$.
+
+So by induction on $`N`$, slides connect all trees if two kinds of locks open:
+those with **two singleton ends**, and those of the two kinds above whose other
+end contains a **long edge**.
+
+**Two limits.** For $`N=8`$ let $`m=d=4`$ be on the unit edge, and let the edges
+$`\{1,5\}`$ and $`\{1,6\}`$ form the rest of the lock. So $`W=\{1,6\}`$ has
+length 5, which 4 does not take. No moves of these three edges give $`\{0,4\}`$.
+This happens in whole trees, so such a lock of the first kind can only open by
+moving other edges.
+
+Swaps with the unit edge alone do not suffice either. For $`N=7`$ let $`m=5`$ be
+on the unit edge and let $`W=\{1,3\}`$ hang by $`\{1,6\}`$. Slides and swaps
+with the unit edge never make 5 a leaf on length 5. The full claim needs swaps
+of leaves on two longer lengths. So the locks with two singleton ends may miss
+any two lengths, not just 1 and another. But swaps with the unit edge [seem to
+suffice](#only-swaps-with-the-unit-edge) if a few other edges may move as well.
+
+#### Moves for an exchange
+
+Let $`S`$ be a part of $`W`$ connected by a tree $`T`$ of edges in $`W`$.
+Suppose that $`S`$ hangs by length $`D`$ from a label outside $`S\cup\{m\}`$ and
+that $`m`$ is a leaf on length $`K`$. For a length $`e`$ let $`C_e`$ be the set
+of labels in $`S`$ with a neighbor at distance $`e`$ outside $`S\cup\{m\}`$. We
+always assume that $`C_K`$ and $`C_D`$ are nonempty and that $`m`$ takes $`K,D`$
+and all lengths in $`T`$.
+
+A *clean exchange* $`(S,K\to D)`$ makes $`m`$ a leaf on length $`D`$, keeps
+$`T`$ and hangs $`S`$ by length $`K`$ from a label outside $`S\cup\{m\}`$. We
+may choose where $`S`$ hangs before and after it, since $`S`$ can slide to any
+label of $`C_D`$ or $`C_K`$. There are four rules.
+
+1. *Three slides.* Suppose one of the lengths $`K,D`$ joins $`m`$ to a label of
+   $`S`$ and the other joins it to a label outside $`S`$. Slide $`K`$ and then
+   $`D`$ to these positions, so that $`m`$ carries both edges. Finally slide
+   $`K`$ to a contact of $`S`$ outside $`S\cup\{m\}`$.
+2. *One label.* Let $`S=\{x\}`$. If $`m`$ has a neighbor at distance $`D`$ other
+   than $`x`$, swap $`x`$ and $`m`$. Otherwise slide $`D`$ to $`\{x,m\}`$ and
+   then $`K`$ away from $`m`$ to $`x`$.
+3. *Splitting.* Let an edge of $`T`$ of length $`\ell`$ split $`S`$ into $`A`$
+   and $`B`$.
+   - (a) If $`C_K`$ meets $`B`$ and $`C_D`$ meets $`A`$, let $`S`$ hang at
+     $`A`$. Exchange $`(B,K\to\ell)`$, then $`(A,\ell\to D)`$. For the second
+     one, $`A`$ has a contact of length $`\ell`$ with $`B`$, which has left.
+     Slide $`\ell`$ back.
+   - (b) If $`C_\ell`$ meets $`B`$, while $`C_K`$ and $`C_D`$ meet $`A`$, let
+     $`B`$ leave by length $`\ell`$. Exchange $`(A,K\to D)`$ and slide $`\ell`$
+     back.
+4. *Swinging.* Let $`A`$ and $`B`$ be as in rule 3. Suppose that $`A`$ contains
+   labels $`f\in C_K\cap C_D`$ and $`z\in C_\ell`$ with $`z\ne f`$, and that
+   both $`K`$ and $`D`$ join $`B`$ to $`A`$. Now $`B`$ can hang from $`A`$ by
+   any of $`\ell,K,D`$, and $`S`$ can hang by any of them too. Make five
+   exchanges.
+   - $`(B,K\to\ell)`$, so that $`B`$ hangs from $`A`$ by $`K`$.
+   - $`(S,\ell\to D)`$, so that $`S`$ hangs at $`z`$ by $`\ell`$.
+   - $`(B,D\to K)`$, so that $`B`$ hangs from $`A`$ by $`D`$.
+   - $`(S,K\to\ell)`$, so that $`S`$ hangs at $`f`$ by $`K`$.
+   - $`(B,\ell\to D)`$, so that $`B`$ hangs from $`A`$ by $`\ell`$ again.
+
+   In the second and fourth, apply rule 3(a) to the current tree on $`S`$ at an
+   edge on the path in $`A`$ from $`z`$ to $`f`$.
+
+Every exchange used by rules 3 and 4 concerns a smaller set. So they fit into an
+induction on $`\lvert S\rvert`$.
+
+#### Lengths that every label takes
+
+**Clean exchange theorem.** *If every label of $`S\cup\{m\}`$ takes $`K,D`$ and
+all lengths in $`T`$, there is a clean exchange $`(S,K\to D)`$.*
+
+The hypothesis passes to all exchanges in the rules. So take a smallest
+counterexample, to which no rule applies. Then $`\lvert S\rvert\ge2`$. By rule
+3(a) we have $`C_K=C_D=\{f\}`$ for some $`f`$. Put $`V=S\setminus\{f\}`$. All
+neighbors of $`V`$ at distances $`K`$ and $`D`$ are in $`S\cup\{m\}`$. By rule 1
+the neighbors of $`m`$ at these distances are all outside $`S`$ or all in $`S`$.
+Put $`P=V`$ in the first case and $`P=V\cup\{m\}`$ in the second. In both cases
+all neighbors of $`P`$ at distances $`K`$ and $`D`$ are in $`P\cup\{f\}`$.
+
+*Residue classes.* Let $`h=\gcd(K,D)`$. *Then $`P`$ is a union of full residue
+classes modulo $`h`$ in $`[0,N]`$, none of them containing $`f`$.* Let $`G`$ be
+the graph on $`[0,N]`$ joining labels at distance $`K`$ or $`D`$. If
+$`K+D\le N+1`$, the members of a class among any $`K+D`$ consecutive labels form
+a cycle of $`G`$, by steps $`+K`$ and $`-D`$. It has at least three labels, so
+the whole class is 2-connected in $`G`$. If $`K+D>N+1`$, consider the same
+cycles on $`[0,K+D-1]`$ and delete the labels above $`N`$. If this breaks the
+cycle of some $`w\in P`$, walk from $`w`$ along it to an end, in a direction
+avoiding $`f`$. The last label is in $`P`$ but does not take both $`K`$ and
+$`D`$, a contradiction. So in each case the class of $`w`$ stays connected
+without $`f`$, and $`P`$ contains all its labels other than $`f`$. Since $`f`$
+has a neighbor at distance $`K`$ outside $`P`$, it is not in this class.
+
+Let $`h'`$ be the least divisor of $`h`$ such that $`P`$ is a union of full
+classes modulo $`h'`$. A class of $`q`$ labels takes length $`eh'`$ only if
+$`e\le q/2`$. This holds for the two multiples $`K,D`$ of $`h'`$, so every class
+in $`P`$ has $`q\ge4`$ labels, and $`N\ge3h'+2`$. Let $`q`$ be the least class
+size. Apart from $`K,D`$ there are at most $`\lfloor q/2\rfloor-2`$ multiples of
+$`h'`$ among the lengths in $`T`$. Call the other edges of $`T`$ *cross edges*.
+All edges at $`f`$ are cross edges.
+
+*Contacts of cross edges.* *If $`\ell`$ is the length of a cross edge,
+$`C_\ell`$ contains a label other than $`f`$.* Since $`h'`$ is least, there are
+classes $`Y_1,Y_2`$ modulo $`h'`$ outside $`P`$ such that $`Y_1+\ell`$ and
+$`Y_2-\ell`$ are classes of $`P`$. Put $`A_1=Y_1\cap[0,N-\ell]`$ and
+$`A_2=Y_2\cap[\ell,N]`$. If the statement fails, each $`y\in A_1`$ is $`f`$ or
+$`m`$, or $`y+\ell=m`$. Similarly each $`y\in A_2`$ is $`f`$ or $`m`$, or
+$`y-\ell=m`$. No label of $`P`$ lies strictly between $`N-\ell`$ and $`\ell`$.
+So $`2\ell-N\le h'`$ and $`N-\ell\ge(N-h')/2\ge h'+1`$. Hence $`A_1`$ contains
+the least label of $`Y_1`$, and $`A_2`$ the greatest of $`Y_2`$.
+
+- Suppose $`A_1=\{f\}`$. Then $`f<h'`$ and $`N-\ell<f+h'`$, so $`f+\ell`$ is the
+  greatest label of a class of $`P`$. Thus $`f+\ell\ge3h'+1`$ and
+  $`\ell\ge2h'+2`$. But $`f+\ell-h'\in P`$ takes $`\ell`$ only upwards, so
+  $`f+2\ell-h'\le N<f+\ell+h'`$ and $`\ell<2h'`$, a contradiction. By reflection
+  $`A_2\ne\{f\}`$.
+- Suppose $`m\notin P`$. Then $`A_1`$ and $`A_2`$ are subsets of $`\{f,m\}`$
+  containing $`m`$, so $`Y_1=Y_2`$. This class has at least three labels. Its
+  least and greatest labels are in $`\{f,m\}`$, and $`A_1`$, $`A_2`$ are
+  intervals of the class at its two ends. So $`A_1=A_2=\{m\}`$, which is absurd.
+- Suppose $`m\in P`$. Then $`m-\ell\in A_1`$ and $`m+\ell\in A_2`$. If
+  $`A_1=\{m-\ell\}`$, we get $`m>N-h'`$ and hence $`\ell<h'`$. Then
+  $`[0,N-\ell]`$ contains two labels of $`Y_1`$, a contradiction. So $`f`$ is in
+  $`A_1`$ and likewise in $`A_2`$. Both $`m-\ell`$ and $`m+\ell`$ differ from
+  $`f`$ by $`h'`$, so $`\ell=h'`$, a contradiction.
+
+*Counting.* For an edge of $`T`$ let $`B`$ be its side without $`f`$. By rules
+3(b) and 4, for every cross edge one of the lengths $`K,D`$ does not join $`B`$
+to $`S\setminus B`$. We call $`B`$ closed for this length. Delete all cross
+edges and call the remaining trees *clusters*. One of them is $`\{f\}`$. Each of
+the others lies in one class modulo $`h'`$.
+
+- Let $`\rho`$ be a class of $`P`$ modulo $`h`$ with $`m\notin\rho`$. Suppose
+  that $`\{s\}`$ is a cluster with $`s\in\rho`$. Let $`B_s`$ be the branch of
+  $`T`$ at $`s`$, and $`B_1,B_2,\ldots`$ the branches below it. Say $`B_s`$ is
+  closed for $`K`$. Let $`X\subset\rho`$ consist of the labels of $`\rho`$ in
+  those $`B_i`$ that are not closed for $`K`$. It contains the neighbors of
+  $`s`$ at distance $`K`$. All neighbors of $`X`$ in $`G`$ are in
+  $`X\cup\{s\}`$, so $`X=\rho\setminus\{s\}`$ as $`\rho`$ is 2-connected. But
+  these $`B_i`$ are closed for $`D`$, and $`s`$ has a neighbor in $`\rho`$ at
+  distance $`D`$, a contradiction.
+- So every cluster meeting $`\rho`$ has at least two labels. If $`P`$ has a
+  class modulo $`h'`$ without $`m`$, its clusters contain at least $`q/2`$ edges
+  of $`T`$ whose lengths are multiples of $`h'`$. This is too many.
+- The remaining case is that $`P`$ is a single class modulo $`h'`$ with
+  $`m\in P`$. Let $`\{f,w\}`$ be an edge of $`T`$ of length $`\ell`$. Neighbors
+  of $`P`$ at distance $`\ell`$ are outside $`P`$. By rule 3(b) its side $`B`$
+  contains only labels whose neighbors at distance $`\ell`$ are all $`f`$. These
+  are among $`w`$ and $`2f-w`$. Thus $`2w-f\notin[0,N]`$, and the same holds for
+  $`2f-w`$ in place of $`w`$ if it is in $`B`$. So no label of $`V`$ is in
+  $`J=[f/2,(N+f)/2]`$. As $`N/2>h'`$ this interval meets $`P`$, so it contains
+  $`m`$ and no other label of $`P`$. So $`N/2<2h'`$. Hence $`q=4`$,
+  $`\{K,D\}=\{h',2h'\}`$ and $`T`$ is a star with center $`f`$. Let $`a`$ be the
+  least label of $`P`$. If $`m=a`$, then $`(N+f)/2<a+h'`$ contradicts
+  $`N>a+3h'`$ and $`a<h'`$. So by reflection $`m=a+h'`$. Now $`N+f<2a+4h'`$
+  gives $`f<a+h'`$. Then $`m`$ does not take the length $`a+3h'-f`$ of the edge
+  from $`f`$ to $`a+3h'`$, a contradiction.
+
+**Arbitrary $`d`$.** *If every label of $`S\cup\{m\}`$ takes $`K`$ and all
+lengths in $`T`$, and $`m`$ takes $`D`$, then slides and swaps make $`m`$ a leaf
+on length $`D`$.* This is case 1 of the theorem. Now the edges in $`S`$ may
+change. The rules become simpler. In rule 3(a) the exchange of $`B`$ is still
+clean, by the last theorem. In rule 3(b) it is enough that $`C_\ell`$ meets
+$`B`$ and $`C_K,C_D`$ meet $`A`$. Rule 4 becomes the following.
+
+- *Half swing.* Suppose that $`C_D\ni g`$ and $`C_\ell\ni z`$ for two labels
+  $`g\ne z`$ of $`A`$, and that $`K`$ joins $`B`$ to $`A`$. Exchange
+  $`(B,K\to\ell)`$, so that $`B`$ hangs from $`A`$ by $`K`$. Then use rule 3(a)
+  for $`\ell\to D`$ at an edge on the path from $`z`$ to $`g`$.
+
+Again suppose that no rule applies. Define $`g`$ by $`C_K=C_D=\{g\}`$, put
+$`V=S\setminus\{g\}`$ and define $`P`$ as before. *Then $`P`$ is a union of full
+classes modulo $`K`$, none containing $`g`$.* For $`K+D\le N+1`$ this follows as
+before. Otherwise suppose that $`K`$ joins $`g`$ to a label of $`P`$, say to
+$`g-K`$. Then $`g+K\le N`$ is outside $`S\cup\{m\}`$. Let $`u=g\pm D`$ be
+outside $`S\cup\{m\}`$. If $`u\ge K`$, then $`u-K`$ is a neighbor of $`g-K`$ at
+distance $`D`$, so it is in $`P`$, and then its neighbor $`u`$ is in
+$`P\cup\{g\}`$, a contradiction. So $`u<K\le g`$ and $`u=g-D`$. Hence
+$`K+D\le(N-g)+g=N`$, a contradiction.
+
+For an edge of $`T`$ let $`B`$ be its side without $`g`$. Call the edge closed
+if $`K`$ does not join $`B`$ to $`S\setminus B`$. If it is not closed,
+$`C_\ell\subset\{g\}`$ by rule 3(b) and the half swing. Let $`\Lambda`$ consist
+of $`K`$ and the lengths of the edges that are not closed. So for
+$`e\in\Lambda`$ all neighbors of $`V`$ at distance $`e`$ are in
+$`V\cup\{g,m\}`$. Delete the closed edges and let $`c`$ be the number of
+remaining trees without $`g`$. Each of these *clusters* is closed for $`K`$, and
+$`\lvert\Lambda\rvert-1=\lvert V\rvert-c`$.
+
+Let $`L=\max\Lambda`$, $`a=\min V`$ and $`b=\max V`$. No label taking $`L`$ is
+both less than $`L`$ and greater than $`N-L`$. We bound the number of labels in
+$`[0,L)`$ and in $`(N-L,N]`$ from below by means of $`a`$ and $`a+e`$, and of
+$`b`$ and $`b-e`$, for $`e\in\Lambda\setminus\{L\}`$.
+
+*The case $`m\notin P`$.* Every cluster has at least three labels, since it
+contains a full class and no edge has length $`K`$. So
+$`\lvert\Lambda\rvert-1\ge\frac23\lvert V\rvert`$. We show
+$`\lvert V\rvert\ge2\lvert\Lambda\rvert-2`$, which is a contradiction.
+
+- Let $`\{g,w\}`$ be an edge of $`T`$ of length $`\ell`$. If $`g+K\le N`$, then
+  $`w+K>N`$. Otherwise $`w+K\in V`$ has the neighbor $`g+K`$ at distance
+  $`\ell`$, and rule 3(b) or the half swing applies. Similarly $`g-K\ge0`$
+  implies $`w-K<0`$. Since $`w`$ takes $`K`$, only one of these happens, say
+  $`g<K`$ and $`g+K\le N`$.
+- Let $`z\in V`$ and $`e\in\Lambda`$. If $`z\pm e=g`$, then $`z+K>N`$, since
+  otherwise $`z+K\in V`$ has the neighbor $`g+K`$. So $`z-e=g`$. In the same way
+  $`z\pm e=m`$ implies either $`z-e=m<K`$ and $`z>N-K`$, or $`z+e=m>N-K`$ and
+  $`z<K`$.
+- We have $`a<K`$ and $`b>N-K`$. So $`a-e<0`$ and $`a+e\in V\cup\{m\}`$ for all
+  $`e\in\Lambda`$. If $`L\le a+e\in V`$ with $`e\ne L`$, then
+  $`a+e-L\in\{g,m\}`$. Similarly $`b+e>N`$, and $`b-e\in V\cup\{g,m\}`$. If
+  $`N-L\ge b-e\in V`$, then $`b-e+L=m`$.
+- So we lose at most the following labels. For $`g`$ these are $`a+e=g+L`$ and
+  $`b-e'=g`$. Both together would give $`g+L\le b=g+e'<g+L`$. For $`m<K`$ they
+  are $`a+e=m+L`$ and $`b-e'=m`$, which exclude each other in the same way. For
+  $`m>N-K`$ they are $`a+e=m`$ and $`b-e'+L=m`$. Both together would give
+  $`a+L>m>b`$, but $`a+L\in V\cup\{m\}`$. So we lose at most two labels.
+
+*The case $`m\in P`$.* Here we only bound $`\lvert P\rvert`$. At least two
+labels of a single class modulo $`K`$ cannot form a cluster. Its edges would
+have lengths $`eK`$ with $`e\ge2`$, and too few of them fit or are taken. So a
+cluster is one label $`m\pm K`$ or contains a full class and another label. In
+the second case it has at least four labels, unless it contains a label whose
+only neighbor at distance $`K`$ is $`m`$. There are at most two such labels. So
+$`c\le(\lvert V\rvert+6)/4`$ and
+$`\lvert\Lambda\rvert-1\ge\frac34\lvert V\rvert-\frac32`$.
+
+- Let $`P`$ contain at least two classes modulo $`K`$. Then again $`a<K`$ and
+  $`b>N-K`$. If $`a-e\ge0`$, then $`e<K`$ and $`a+e<a+K\le N`$. So always
+  $`a+e\in P\cup\{g\}`$, and similarly for $`b-e`$. We count labels of $`P`$.
+  The label $`g`$ causes at most one loss at each end. The label $`m`$ causes a
+  loss at both ends only for $`a+e=m\ge L`$ and $`b-e'=m\le N-L`$, but then
+  $`m\in P`$ is in neither interval. If $`m<a`$, it causes a loss at each end
+  but is itself a new label in $`[0,L)`$, and similarly for $`m>b`$. So we lose
+  at most three labels in total and $`\lvert P\rvert\ge2\lvert\Lambda\rvert-3`$.
+  Together with the previous bound this gives $`\lvert V\rvert\le10`$.
+- Let $`P`$ be a single class of $`q\ge4`$ labels. If some $`e\in\Lambda`$ is
+  not a multiple of $`K`$, all labels of $`V`$ have distance $`e`$ from $`g`$,
+  but $`\lvert V\rvert\ge3`$. So $`\lvert\Lambda\rvert\le q/2`$, which gives
+  $`q\le5`$.
+
+So $`\lvert P\rvert\le11`$. The sizes of the classes, which differ by at most
+one, and the place of $`m`$ leave 164 patterns. For each of them the conditions
+on $`N,K,D,g`$, the classes and the lengths in $`\Lambda`$ are linear. The
+[solver](#checking-the-exchange-claim) shows that they contradict each other for
+all $`N`$.
+
+#### Leaves that are not blocked
+
+Here is the proof of case 2, which allows long edges. It gives a clean exchange
+with at most $`2\lvert W\rvert`$ moves. The case $`\lvert W\rvert=1`$ is rule 2.
+
+Root the tree on $`W`$ at $`x`$ and write $`e_v`$ for the length of the edge
+from $`v`$ to its parent. Take the leaf $`v_0\ne x`$ with the least $`e_{v_0}`$.
+Let $`v_0,\ldots,v_s`$ be the longest path towards $`x`$ in which each
+$`v_{i+1}`$ is the parent of $`v_i`$, has no other child and is not $`x`$.
+Choose $`i`$ with the least $`e_{v_i}`$.
+
+Let $`v_0,\ldots,v_i`$ leave $`W`$ in this order. Each leaves by a swap with
+$`m`$, which passes its length on to $`m`$. First $`v_0`$ moves to the label at
+distance $`k`$ on the side of its parent. It lies strictly between the two since
+$`k<e_{v_0}`$, and it is outside $`W\cup\{m\}`$ by hypothesis. Then $`v_{j+1}`$
+hangs from $`v_j`$ by their old edge. The neighbors of $`m`$ are outside $`W`$
+by hypothesis.
+
+Now $`m`$ is on length $`e_{v_i}\le e_{v_0}`$. This is less than the length at
+every leaf that remains. Only the parent of $`v_i`$ can be a new leaf. Then it
+is $`v_{i+1}`$, whose length is greater by the choice of $`i`$. So we can repeat
+this until only $`x`$ is left, with its contact to the last label that left.
+Exchange $`x`$ and $`m`$ by rule 2. Finally slide the edges in $`W`$ back, the
+last one first.
+
+#### Small branches
+
+For case 3 we use the rules with two additions. They change the edges in $`S`$.
+
+- *Leaf pairs.* Let $`u,v`$ be leaves of $`T`$ on lengths $`i,j`$ with
+  $`u\in C_j`$ and $`v\in C_i`$. Suppose that $`C_D`$ meets
+  $`A=S\setminus\{u,v\}`$ and that $`m`$ has a neighbor at distance $`K`$ other
+  than $`u,v`$. Swap $`u`$ and $`v`$, so that both leave. Continue with $`A`$ if
+  it has a contact of length $`K`$.
+- *Inner moves.* Let $`w`$ be a leaf of $`T`$ on length $`i`$. Let an edge of
+  length $`\ell`$ split $`S\setminus\{w\}`$ into $`A`$ and $`B`$. Suppose that
+  $`K`$ joins $`w`$ to $`B`$, that $`w\in C_\ell`$ and that $`C_D`$ meets $`A`$.
+  Hang $`w`$ from $`B`$ by $`K`$, which puts $`m`$ on length $`i`$. Slide
+  $`\ell`$ to the contact at $`w`$, so that $`B\cup\{w\}`$ leaves. Continue with
+  $`(A,i\to D)`$ if $`A`$ has a contact of length $`i`$.
+
+A *pattern* is a tree on $`\lvert W\rvert`$ vertices with a direction for each
+edge, which tells which end is larger. For one pattern the labels, $`N`$, $`m`$
+and $`d`$ are integer variables, and the statement that the recursion by these
+rules fails is a combination of linear inequalities. The
+[solver](#checking-the-exchange-claim) shows that it has no solution. In a few
+patterns there are solutions. For each one a search finds other moves. These
+moves work under linear conditions, which we exclude before asking again. This
+ends after finitely many steps.
+
+| $`\lvert W\rvert`$ | Patterns | Patterns that need a search |
+| ---: | ---: | ---: |
+| 2 | 1 | 0 |
+| 3 | 2 | 0 |
+| 4 | 5 | 0 |
+| 5 | 15 | 0 |
+| 6 | 49 | 4 |
+| 7 | 180 | 9 |
+
+For $`\lvert W\rvert\le4`$ rules 1–3 suffice, so there is a clean exchange.
+
+#### What is left of the exchange claim
+
+For $`k=1`$ the claim is open only if $`\lvert W\rvert\ge8`$, some label of
+$`W`$ does not take some length in $`W`$, and the hypothesis of case 2 fails. So
+$`W`$ contains a long edge, and two labels of $`W\cup\{m\}`$ differ by 1 or by a
+length in $`W`$ without being joined. We know no counterexample.
+
+- Long edges only fit at labels near the ends. Let $`\ell`$ be the longest
+  length in $`W`$. Every label of $`W`$ in the open interval from $`N-\ell`$ to
+  $`\ell`$ fails to take it. A proof could first let such labels leave $`W`$, or
+  remove the long edges one by one.
+- The rules do not always suffice then, already for $`\lvert W\rvert=6`$. In the
+  missing cases a label that has left on the unit edge comes back in a later
+  swap.
+- For $`k\ge2`$ a clean exchange need not exist, even in whole trees. Let
+  $`N=13`$, $`m=d=11`$ and $`k=5`$. Let $`W`$ have the edges $`\{2,9\}`$,
+  $`\{4,12\}`$, $`\{2,12\}`$ and hang by $`\{2,13\}`$. For $`k=1`$ the
+  [checker](#checking-the-exchange-claim) always found one.
+
+[unit-locks]: locks.md#locks-involving-the-unit-edge
 
 ## Moving the unit edge past the middle
 
@@ -1939,6 +3353,427 @@ clang++ -std=c++20 -O3 scripts/graceful-sliding/check_leaf_swaps.cpp \
 /tmp/leaf_swaps random 14 24 60 2 5 45
 ```
 
+### Checking locks with two singleton ends
+
+The [lock counter][twosingle] lists all locks with two singleton ends missing
+any two lengths $`d<e`$. With `count` it finds how many other lengths have to
+move to open each of them.
+
+| $`N`$ | Locks | One other length | Two | More than two |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 12 | 12 | 0 | 0 |
+| 6 | 82 | 56 | 26 | 0 |
+| 7 | 546 | 374 | 172 | 0 |
+| 8 | 3,832 | 2,556 | 1,230 | 46 |
+| 9 | 29,304 | 19,278 | 9,482 | 544 |
+| 10 | 235,504 | 154,698 | 78,138 | 2,668 |
+
+With `chains` it builds all [transfers](locks.md#transferring-a-lock) between
+locks missing any two lengths. The next table shows how many of the same locks
+have a chain to one that opens with one more length. With `two` only locks with
+two singleton ends may occur in a chain. The last column counts the locks that
+neither open with one more length nor have a transfer to such a lock with a
+smaller $`d+e`$.
+
+| $`N`$ | Locks | Any chain | Chain with `two` | No smaller $`d+e`$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 12 | 12 | 12 | 0 |
+| 6 | 82 | 82 | 78 | 10 |
+| 7 | 546 | 546 | 546 | 66 |
+| 8 | 3,832 | 3,832 | 3,832 | 614 |
+| 9 | 29,304 | 29,304 | 29,304 | 5,106 |
+| 10 | 235,504 | 235,504 | 235,472 | 44,270 |
+| 11 | 2,075,276 | 2,075,276 | 2,075,156 | 406,690 |
+
+All locks with larger ends have a chain as well, such as the 1,324,190 ones with
+$`N=11`$.
+
+```sh
+clang++ -std=c++20 -O3 scripts/graceful-sliding/check_two_singletons.cpp \
+    -o /tmp/two_singletons
+/tmp/two_singletons count 8 10
+/tmp/two_singletons count 10
+/tmp/two_singletons chains 11
+/tmp/two_singletons chains 11 two
+```
+
+### Checking the third leaf
+
+The [third leaf checker][thirdleaf] considers all [locks with two singleton
+ends](#opening-a-lock-with-two-singleton-ends). With `classes` it finds all
+third trees $`T`$ and their classes under slides inside $`T`$. The first table
+shows how many locks [open directly](#opening-directly), at once or after such
+slides. The next columns count the classes in which some tree opens directly or
+has an extreme leaf that the completions can avoid.
+
+| $`N`$ | Locks | At once | After slides | Classes | Direct | Extreme leaf | Either |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 82 | 56 | 66 | 29 | 23 | 15 | 23 |
+| 7 | 546 | 374 | 522 | 101 | 89 | 46 | 89 |
+| 8 | 3,832 | 2,556 | 3,760 | 262 | 236 | 145 | 246 |
+| 9 | 29,304 | 19,278 | 28,842 | 719 | 625 | 338 | 647 |
+| 10 | 235,504 | 154,698 | 234,256 | 1,689 | 1,486 | 815 | 1,541 |
+| 11 | 2,075,276 | 1,359,188 | 2,071,826 | 3,823 | 3,317 | 1,555 | 3,435 |
+| 12 | 19,137,484 | 12,502,518 | 19,127,098 | 8,475 | 7,343 | 3,218 | 7,611 |
+
+The next table counts the classes containing a tree with a [usable
+leaf](#a-third-leaf) on a length below $`d`$. The columns "Other" count classes
+without one that open directly or have a suitable extreme leaf. For $`d\ge3`$
+both of these open directly.
+
+| $`N`$ | $`d\ge3`$ | Short leaf | Other | $`d=2`$ | Short leaf | Other | None | $`d=1`$ | Other | None |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 5 | 5 | 0 | 12 | 12 | 0 | 0 | 12 | 10 | 2 |
+| 7 | 28 | 28 | 0 | 34 | 32 | 2 | 0 | 39 | 33 | 6 |
+| 8 | 71 | 71 | 0 | 82 | 78 | 4 | 0 | 109 | 101 | 8 |
+| 9 | 190 | 190 | 0 | 205 | 189 | 16 | 0 | 324 | 286 | 38 |
+| 10 | 462 | 462 | 0 | 441 | 415 | 24 | 2 | 786 | 712 | 74 |
+| 11 | 1,087 | 1,087 | 0 | 940 | 888 | 50 | 2 | 1,796 | 1,626 | 170 |
+| 12 | 2,482 | 2,480 | 2 | 2,126 | 2,024 | 98 | 4 | 3,867 | 3,499 | 368 |
+
+In the classes with $`d=2`$ counted under "None", other sequences of slides and
+swaps with a unit leaf of $`T`$ open the lock. They move only the edges at
+$`x`$, $`y`$ and this leaf.
+
+With `random` the program counts the slides inside $`T`$ before there is a
+usable short leaf. It gives up after 20,000 trees and then tests whether one of
+them opens directly.
+
+| $`N`$ | $`d`$ | Locks | No slide | One | Two | More | Opens directly | Neither |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 12–16 | 2 | 1,478,363 | 1,182,365 | 196,972 | 64,482 | 34,018 | 491 | 35 |
+| 17–60 | 2 | 306,439 | 272,654 | 25,344 | 6,308 | 1,826 | 307 | 0 |
+| 12–16 | 3 | 21,172,899 | 19,933,757 | 1,109,212 | 120,101 | 9,815 | 14 | 0 |
+| 17–60 | 3 | 4,542,159 | 4,441,870 | 93,503 | 6,304 | 480 | 2 | 0 |
+| 12–20 | 4–18 | 16,643,912 | 16,484,361 | 152,999 | 6,203 | 348 | 1 | 0 |
+| 21–60 | 4–58 | 1,132,949 | 1,131,527 | 1,274 | 124 | 11 | 13 | 0 |
+
+The number of samples depends on the machine. Exceptions for $`d=2`$ were only
+found for $`N\le16`$.
+
+With `branch` the leaf is replaced by a [branch of a given
+size](#a-branch-or-a-smaller-distance). All other labels are merged into one
+vertex.
+
+| $`N`$ | One label | Failed | Two labels | Failed | Three labels | Failed | Four labels | Failed |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 12 | 15,446 | 2,628 | 12,461 | 3,287 | 15,090 | 0 | | |
+| 13 | 28,844 | 4,556 | | | 43,568 | 4 | 66,658 | 0 |
+| 14 | 49,063 | 7,536 | | | 101,606 | 4 | 196,918 | 0 |
+
+With one label it never fails if this label is usable, as the lemma says. All
+failures with three labels have $`k=d-1`$.
+
+With `patterns` the program goes through all sets of joins for three free
+lengths and prints the minimal ones that open a lock.
+
+```sh
+clang++ -std=c++20 -O3 scripts/graceful-sliding/check_third_leaf.cpp \
+    -o /tmp/third_leaf
+/tmp/third_leaf patterns
+/tmp/third_leaf classes 6 10
+/tmp/third_leaf classes 11 10
+/tmp/third_leaf classes 12
+/tmp/third_leaf random 1 12 16 2 2 60
+/tmp/third_leaf random 2 17 60 2 2 60
+/tmp/third_leaf random 3 12 16 3 3 60
+/tmp/third_leaf random 4 17 60 3 3 60
+/tmp/third_leaf random 5 12 20 4 18 60
+/tmp/third_leaf random 6 21 60 4 58 60
+/tmp/third_leaf branch 14 3 4
+/tmp/third_leaf branch 14 4
+```
+
+A [solver script][prove-third] proves for all $`N`$ that at most four labels are
+not usable if $`2d\le N+1`$.
+
+```sh
+uv run scripts/graceful-sliding/prove_third_leaf.py
+```
+
+### Checking locks missing length 1
+
+The [unit lock checker][unitlocks] uses the same trees $`T`$ and classes as the
+third leaf checker. With `orders` it counts the classes that do not reduce to
+locks with two singleton ends which come earlier in a given order. The columns
+"Direct" count those that do not open directly. The next ones allow a larger
+$`e`$ with $`d=1`$, the same with ties broken by a smaller distance
+$`\lvert x-y\rvert`$, and a smaller distance with any $`d`$. The last column
+allows a smaller $`d`$.
+
+| $`N`$ | $`d=1`$ | Direct | Larger $`e`$ | Ties | Distance | $`d\ge2`$ | Direct | Smaller $`d`$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 12 | 2 | 0 | 0 | 0 | 17 | 4 | 0 |
+| 7 | 39 | 6 | 0 | 0 | 0 | 62 | 6 | 0 |
+| 8 | 109 | 12 | 0 | 0 | 0 | 153 | 14 | 0 |
+| 9 | 324 | 50 | 0 | 0 | 0 | 395 | 44 | 0 |
+| 10 | 786 | 107 | 24 | 12 | 0 | 903 | 96 | 0 |
+| 11 | 1,796 | 224 | 18 | 10 | 0 | 2,027 | 282 | 0 |
+| 12 | 3,867 | 486 | 68 | 26 | 2 | 4,608 | 646 | 0 |
+
+With `randorder` it does this for random locks and counts the slides inside
+$`T`$ that are needed first. The rows for a larger $`e`$ break ties by distance,
+which is the order of the [claim](#which-order-works).
+
+| Order | $`N`$ | $`d`$ | Locks | No slide | One | Two | More | Not reduced |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Larger $`e`$ | 12–21 | 1 | 3,508,535 | 3,169,542 | 314,320 | 22,868 | 1,693 | 112 |
+| Larger $`e`$ | 22–60 | 1 | 2,357,818 | 2,154,939 | 196,121 | 6,619 | 139 | 0 |
+| Larger $`e`$, $`\lvert x-y\rvert=2`$ | 22–60 | 1 | 2,022,961 | 1,713,882 | 295,355 | 13,319 | 405 | 0 |
+| Larger $`e`$, close to a star | 24–50 | 1 | 1,292,775 | 929,940 | 270,593 | 82,671 | 9,571 | 0 |
+| Distance | 12–16 | 1 | 11,177,125 | 10,914,225 | 250,586 | 11,403 | 860 | 51 |
+| Distance | 17–60 | 1 | 1,191,806 | 1,167,878 | 23,378 | 536 | 14 | 0 |
+| Smaller $`d`$ | 12–40 | 2 | 13,572,784 | 13,021,270 | 534,745 | 16,606 | 163 | 0 |
+| Smaller $`d`$ | 12–60 | 3–58 | 10,246,568 | 10,228,679 | 17,846 | 43 | 0 | 0 |
+
+The number of samples depends on the machine. For every lock that is not reduced
+we searched the whole class of $`T`$. These classes are small. Close to a star
+there is one more exception with $`N=23`$. It has $`x=19,y=21`$, $`e=4`$, and
+its class has 4,608 trees.
+
+With `rounds` the program groups the locks by $`x,y,d,e`$. In each round it
+opens the groups in which every class reduces to groups opened before. In the
+first round these are the groups that always open directly.
+
+| $`N`$ | Groups | First round | Second | Third | Left |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 22 | 17 | 4 | 1 | 0 |
+| 7 | 61 | 51 | 10 | 0 | 0 |
+| 8 | 127 | 105 | 22 | 0 | 0 |
+| 9 | 249 | 191 | 58 | 0 | 0 |
+| 10 | 425 | 308 | 117 | 0 | 0 |
+| 11 | 702 | 462 | 240 | 0 | 0 |
+| 12 | 1,069 | 643 | 416 | 10 | 0 |
+
+With `lemmas` and `randlemmas` it checks the two
+[lemmas](#locks-missing-length-1) and those in [another
+file](lock-ends.md#cuts-of-the-third-tree-that-cannot-occur) on each tree $`T`$
+and each length $`k`$ that satisfy the hypotheses. It searches for a way to open
+the lock by slides of $`1,e,k`$, using only the locks that the lemma names. This
+succeeds for all 362,536 locks with $`d=1`$ and $`N=11`$, all smaller ones, and
+4.4 million random ones with $`N\le60`$. The remaining modes belong to the
+[other file](lock-ends.md#checking-locks-with-two-singleton-ends).
+
+```sh
+clang++ -std=c++20 -O3 scripts/graceful-sliding/check_unit_locks.cpp \
+    -o /tmp/unit_locks
+/tmp/unit_locks orders 11
+/tmp/unit_locks orders 12 1 1
+/tmp/unit_locks orders 12 2 11
+/tmp/unit_locks randorder 5 34 12 21 1 1 50
+/tmp/unit_locks randorder 5 31 22 24 1 1 50
+/tmp/unit_locks randorder 5 32 25 40 1 1 50
+/tmp/unit_locks randorder 5 33 41 60 1 1 50
+/tmp/unit_locks randorder 5 41 22 24 1 1 50 2
+/tmp/unit_locks randorder 5 42 25 28 1 1 50 2
+/tmp/unit_locks randorder 5 43 29 60 1 1 50 2
+/tmp/unit_locks randorder 5 51 22 30 1 1 50 0 1
+/tmp/unit_locks randorder 5 61 31 50 1 1 50 0 1
+/tmp/unit_locks randorder 5 62 31 50 1 1 50 0 2
+/tmp/unit_locks randorder 5 72 24 26 1 1 55 2 1
+/tmp/unit_locks randorder 5 73 27 30 1 1 55 2 1
+/tmp/unit_locks randorder 5 74 31 40 1 1 55 2 1
+/tmp/unit_locks randorder 5 75 24 26 1 1 55 2 2
+/tmp/unit_locks randorder 5 76 27 34 1 1 55 2 2
+/tmp/unit_locks randorder 5 77 24 30 1 1 55 0 1
+/tmp/unit_locks randorder 5 78 24 30 1 1 55 0 1
+/tmp/unit_locks randorder 1 6 12 16 1 1 50
+/tmp/unit_locks randorder 1 5 17 60 1 1 50
+/tmp/unit_locks randorder 2 1 12 16 2 2 50
+/tmp/unit_locks randorder 2 2 17 40 2 2 50
+/tmp/unit_locks randorder 2 3 12 30 3 28 50
+/tmp/unit_locks randorder 2 4 31 60 2 58 50
+/tmp/unit_locks rounds 11
+/tmp/unit_locks lemmas 11
+/tmp/unit_locks randlemmas 1 12 20 50
+/tmp/unit_locks randlemmas 2 21 60 50
+```
+
+### Checking swaps with the unit edge
+
+The [unit swap checker][unitswaps] tests the [unit swap
+claim](#only-swaps-with-the-unit-edge). It contracts the parts of the tree that
+stay fixed and explores all slides and unit swaps of the free lengths. With
+`all` it takes every tree and every $`d<e`$. Here are the locks for
+$`N=10`$ and $`N=11`$. The last three columns count those that do not open if we
+free only $`1,d,e`$, or also one or two other lengths.
+
+| $`N`$ | $`d`$ | Singleton ends | Locks | Only $`1,d,e`$ | One more | Two more |
+| ---: | :--- | ---: | ---: | ---: | ---: | ---: |
+| 10 | 1 | 0 | 260 | 260 | 0 | 0 |
+| 10 | 1 | 1 | 13,730 | 13,730 | 30 | 0 |
+| 10 | $`\ge2`$ | 0 | 11,526 | 6,958 | 0 | 0 |
+| 10 | $`\ge2`$ | 1 | 113,282 | 36,832 | 40 | 0 |
+| 10 | $`\ge2`$ | 2 | 189,386 | 33,840 | 24 | 0 |
+| 11 | 1 | 0 | 3,690 | 3,690 | 14 | 0 |
+| 11 | 1 | 1 | 121,926 | 121,926 | 298 | 0 |
+| 11 | $`\ge2`$ | 0 | 125,178 | 79,068 | 76 | 0 |
+| 11 | $`\ge2`$ | 1 | 1,073,396 | 406,818 | 848 | 0 |
+| 11 | $`\ge2`$ | 2 | 1,712,740 | 345,172 | 180 | 0 |
+
+For $`N\le9`$ one more length always suffices. With `random` it takes random
+trees, and with a bias from 1 to 4 trees close to a star, or with labels of
+large degree. The next table adds up all five kinds of trees.
+
+| $`N`$ | $`d`$ | Singleton ends | Locks | One more | Two more | Three more |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| 11–20 | 1 | 0 | 107,139 | 9,712 | 0 | 0 |
+| 11–20 | 1 | 1 | 3,984,238 | 20,829 | 0 | 0 |
+| 11–20 | $`\ge2`$ | 0 | 503,163 | 5,970 | 0 | 0 |
+| 11–20 | $`\ge2`$ | 1 | 3,937,624 | 17,827 | 0 | 0 |
+| 11–20 | $`\ge2`$ | 2 | 5,777,410 | 1,172 | 0 | 0 |
+| 21–40 | 1 | 0 | 67,673 | 7,557 | 4 | 0 |
+| 21–40 | 1 | 1 | 2,488,032 | 36,179 | 0 | 0 |
+| 21–40 | $`\ge2`$ | 0 | 472,085 | 26,309 | 2 | 0 |
+| 21–40 | $`\ge2`$ | 1 | 2,370,477 | 43,662 | 5 | 0 |
+| 21–40 | $`\ge2`$ | 2 | 2,980,712 | 1,454 | 0 | 0 |
+
+The number of samples depends on the machine.
+
+- `climb` changes a tree step by step to lower the number of pairs of other
+  lengths that open the lock. In 192 runs with $`10\le N\le24`$ at least four
+  pairs were always left.
+- `slides` allows no swaps. Three more lengths opened all 445,743 locks on
+  random trees with $`17\le N\le40`$. Close to the star at 0 they failed for 525
+  of 60,112.
+- `leaves` confirms the [theorem on unit
+  leaves](#which-unit-leaves-open-the-lock), including the exceptional cases,
+  for all 1,983,587 choices of $`N,x,y,d,e,b`$ with $`N\le24`$.
+- `classes` lists the third trees with $`d\ge2`$ and counts the classes with no
+  unit leaf as in the theorem.
+- `exchange` replays the slides of the [exchange
+  lemma](#exchanging-through-a-cut) for 7.2 million exchanges on random trees.
+
+```sh
+clang++ -std=c++20 -O3 scripts/graceful-sliding/check_unit_swaps.cpp \
+    -o /tmp/unit_swaps
+/tmp/unit_swaps all 10
+# all N MOD REST takes one tree in MOD, here for REST from 0 to 3
+/tmp/unit_swaps all 11 4 0
+# for each bias from 0 to 4, with the seeds 10 to 14 and 20 to 24
+/tmp/unit_swaps random 10 11 20 45 0
+/tmp/unit_swaps random 20 21 40 55 0
+/tmp/unit_swaps climb 41 10 13 50
+/tmp/unit_swaps climb 42 14 18 50
+/tmp/unit_swaps climb 43 19 24 50
+/tmp/unit_swaps slides 31 17 40 45 0
+/tmp/unit_swaps slides 32 17 40 45 1
+/tmp/unit_swaps leaves 6 24
+/tmp/unit_swaps classes 11
+/tmp/unit_swaps exchange 1 6 14 40
+/tmp/unit_swaps exchange 2 15 50 40
+```
+
+### Checking trees with a hole
+
+The [hole checker][unitholes] tests the [gain claim](#good-leaves). For
+every tree other than the star it looks for a direct gain, then for a gain at a
+good leaf, then for a gain by two slides. It replays what it finds and tests
+every tree on the way, also that each hole move comes from a slide and a unit
+swap of the full tree. It checks the counting lemma and the remark on the fourth
+corner as well. Then it searches for the least number of moves that gain a star
+edge. Here are all hole trees.
+
+| $`N`$ | Trees | Direct gain | Good leaf | Two slides | None of these | Most moves |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 7 | 259 | 220 | 38 | 0 | 1 | 3 |
+| 8 | 1,349 | 1,198 | 150 | 0 | 1 | 2 |
+| 9 | 7,569 | 6,639 | 927 | 2 | 1 | 3 |
+| 10 | 48,733 | 44,104 | 4,622 | 5 | 2 | 3 |
+| 11 | 340,061 | 306,654 | 33,384 | 16 | 7 | 3 |
+| 12 | 2,623,177 | 2,407,116 | 216,022 | 38 | 1 | 3 |
+
+For $`N=12`$ two moves suffice except for 105 trees. Random trees have many
+leaves, and then good leaves are easy to find. So `paths` changes the trees step
+by step to have few leaves, few star edges and no direct gain. It counts only
+trees without a direct gain. With `random` a bias of 50, 80 or 93 percent
+prefers star edges, and the table adds up all kinds.
+
+| Mode | $`N`$ | Trees | Direct gain | Good leaf | Two slides | None of these | Most moves |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| random | 12–30 | 9,078,073 | 7,802,478 | 1,275,502 | 26 | 67 | 3 |
+| random | 30–60 | 2,585,180 | 2,293,085 | 292,095 | 0 | 0 | 3 |
+| paths | 10–14 | 3,473,557 | – | 3,455,274 | 17,827 | 456 | 3 |
+| paths | 15–20 | 516,760 | – | 516,760 | 0 | 0 | 2 |
+| paths | 21–32 | 144,969 | – | 144,969 | 0 | 0 | 2 |
+| paths | 33–50 | 55,757 | – | 55,757 | 0 | 0 | 2 |
+
+The other three modes test the [descent claim](#descending-one-edge-at-a-time).
+For every stuck tree they check the lemma on stuck trees, look for a shortest
+[chain](#chains-of-branches) as in the chain theorem, and look for two moves
+that lead to an earlier tree. Without such a chain they try the [other
+ways](#other-ways-to-descend), and finally a slide of a length below $`m`$ after
+which we can pull $`m`$ home. For the hole $`m`$ they also make the slides for a
+[short sequence](#short-sequences) if $`n\le3`$. All chains are replayed in the
+full tree, including the slides back to a unit leaf.
+
+- `stuck` lists all hole trees.
+- `descend` goes down to the star from random trees. It uses single moves as
+  long as possible, and two moves at a stuck tree. All 833,574 descents arrived.
+- `hard` changes trees step by step to have few moves that lower an edge, and no
+  chain or only long ones. Its option `SMALL` prefers holes other than $`m`$.
+
+Here are the stuck trees with the hole $`m`$, by the length $`n`$ of a shortest
+chain as in the chain theorem. They all have one.
+
+| Mode | $`N`$ | Stuck trees | $`h=m`$ | $`n=1`$ | $`n=2`$ | $`n=3`$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| stuck | up to 6 | 0 | 0 | 0 | 0 | 0 |
+| stuck | 7 | 2 | 2 | 2 | 0 | 0 |
+| stuck | 8 | 8 | 8 | 8 | 0 | 0 |
+| stuck | 9 | 24 | 23 | 23 | 0 | 0 |
+| stuck | 10 | 80 | 77 | 73 | 4 | 0 |
+| stuck | 11 | 300 | 283 | 271 | 12 | 0 |
+| stuck | 12 | 1,152 | 1,093 | 1,032 | 61 | 0 |
+| descend | 10–60 | 2,706,564 | 2,533,381 | 2,481,665 | 51,609 | 107 |
+| hard | 10–60 | 40,903 | 37,413 | 35,959 | 1,453 | 1 |
+
+And here are the other stuck trees, by the first way that works. Every tree is
+settled, and two moves always lead to an earlier tree as well.
+
+| Mode | $`N`$ | $`h<m`$ | Case 1 | Pull $`m`$ | Lower | Hole $`m`$ | Slide first |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| stuck | 9 | 1 | 0 | 1 | 0 | 0 | 0 |
+| stuck | 10 | 3 | 0 | 3 | 0 | 0 | 0 |
+| stuck | 11 | 17 | 4 | 11 | 1 | 1 | 0 |
+| stuck | 12 | 59 | 31 | 23 | 1 | 4 | 0 |
+| descend | 10–60 | 173,183 | 165,519 | 5,608 | 480 | 1,474 | 102 |
+| hard | 10–60 | 3,490 | 1,906 | 1,438 | 37 | 94 | 15 |
+
+The modes `stuck` and `hard` also look for chains in all other trees with the
+hole $`m`$. They exist for all 215,462 such trees with $`7\le N\le12`$, and for
+all but two of the 2.1 million trees in `hard`. Those two are the same tree, the
+[example with 15 vertices](#what-is-left-of-claim-a) above.
+
+The number of samples depends on the machine, and `paths` and `hard` can meet
+the same tree more than once.
+
+```sh
+clang++ -std=c++20 -O3 scripts/graceful-sliding/check_unit_holes.cpp \
+    -o /tmp/unit_holes
+/tmp/unit_holes stuck 12
+/tmp/unit_holes descend 1 10 30 50
+/tmp/unit_holes descend 2 30 60 50
+/tmp/unit_holes descend 3 10 60 50 80
+/tmp/unit_holes hard 1 10 16 50
+/tmp/unit_holes hard 2 17 30 50
+/tmp/unit_holes hard 3 31 60 50
+/tmp/unit_holes hard 4 10 20 50 1
+/tmp/unit_holes hard 5 21 50 50 1
+/tmp/unit_holes all 12
+# with the biases 0, 50, 80, 93 and two ranges
+/tmp/unit_holes random 150 12 30 45 50
+/tmp/unit_holes random 250 30 60 45 50
+# two seeds for each of the four ranges
+/tmp/unit_holes paths 1 10 14 45
+/tmp/unit_holes paths 11 10 14 45
+/tmp/unit_holes paths 2 15 20 45
+/tmp/unit_holes paths 3 21 32 45
+/tmp/unit_holes paths 4 33 50 45
+```
+
+[unitholes]: ../../scripts/graceful-sliding/check_unit_holes.cpp
+
 ### Checking the next spoke
 
 The [spoke checker][topspoke] works with the trees containing all spokes
@@ -1948,9 +3783,11 @@ five modes.
 - `claim` finds the distance of every tree to one with $`\{0,M\}`$, using all
   swaps or only those involving the unit edge. All $`M,s\le8`$ pass with both
   kinds of swaps. With all swaps $`(M,s)=(9,1),(9,3),(10,1)`$ pass as well.
-- `lemmas` carries out the moves in the proofs of the two lemmas on every tree
-  to which they apply and checks each move. `random` does this for random trees
-  with $`M\le60`$. About 18 million trees passed, using at most six moves.
+- `lemmas` starts from every tree with $`M`$ a leaf and $`\lvert S\rvert=1`$, or
+  with $`M`$ a unit leaf and $`\lvert S\rvert=2`$, and checks each move to
+  $`\{0,M\}`$. For $`\lvert S\rvert=2`$ it follows a longer proof, by a path
+  argument. `random` does this for random trees with $`M\le60`$. About 18
+  million trees passed, using at most six moves.
 - `descend` lowers $`(\lvert S\rvert,\lvert U\rvert)`$ from random trees by up
   to three moves at a time. None of 29.8 million trees got stuck.
 - `branches` lists the trees on $`S`$ allowing none of the three kinds of moves,
@@ -1974,10 +3811,126 @@ clang++ -std=c++20 -O3 scripts/graceful-sliding/check_top_spoke.cpp \
 /tmp/top_spoke branches 12 1
 ```
 
+### Checking the exchange claim
+
+The [exchange checker][exchange] merges all labels outside $`W\cup\{m\}`$ into
+one vertex and moves only the edges in $`W`$ and those of lengths $`k`$ and
+$`d`$. It checks each move of the constructive proofs.
+
+- `paths` and `stars` run the proofs of the two [lemmas](#the-next-spoke-at-0)
+  on every path or star $`S`$. They passed for all $`(M,s)`$ in the commands
+  below. `randpaths` did so on 7.1 million random paths with $`M\le60`$. The
+  largest numbers of moves were exactly $`3\lvert S\rvert-1`$ for paths and
+  $`2\lvert S\rvert-1`$ for stars with $`\lvert S\rvert\ge2`$.
+- `unit` checks the two swaps with the unit edge.
+- `short` runs the induction for [lengths that every label
+  takes](#lengths-that-every-label-takes), for every $`k`$ and $`d`$. Swinging
+  is rarely needed. So in every other case the program tries it before rule
+  3(b). `randshort` takes half of its branches from residue classes modulo
+  $`k`$, where it occurs more often.
+- `generic` runs the proof for [leaves that are not
+  blocked](#leaves-that-are-not-blocked). It never used more than
+  $`2\lvert W\rvert`$ moves.
+- `split` takes $`k`$ less than all lengths in $`W`$ and applies rules 1–3, then
+  also leaf pairs, and then also inner moves. The last table shows what this
+  leaves open.
+- `search` looks for the exchange by breadth-first search. It succeeded for all
+  $`W`$ with $`N\le9`$ in at most four moves, and for $`k=1`$ also with
+  $`N=10`$. It never failed on 1.1 million random branches with
+  $`\lvert W\rvert\le7`$ and $`N\le45`$, using at most five moves.
+- `unitsearch` allows only swaps with the unit edge and takes $`k=1`$. It fails
+  for 8 of 546 branches with $`N=7`$ and for 32 of 2,566 with $`N=8`$. Of these
+  8 and 22 occur in whole trees.
+- `clean` looks for clean exchanges. They always exist for $`N\le9`$. In random
+  tests they failed for about one branch in 25,000, always with $`k\ge2`$.
+- `first` takes $`k=1`$ and $`m=d`$, where $`m`$ does **not** take some length
+  in $`W`$. It fails for 10, 16 and 44 branches with $`N=8,9,10`$, out of 139,
+  1,318 and 9,381. Of these 4, 6 and 16 occur in whole trees.
+
+| `short`, `generic` | $`k`$ | Branches $`W`$ | Rule 3(b) | Rule 4 |
+| :--- | :--- | ---: | ---: | ---: |
+| `short`, all with $`N=8`$ | any | 10,048 | 21 | 25 |
+| `short`, all with $`N=9`$ | any | 54,452 | 37 | 50 |
+| `short`, random, $`N\le60`$, $`\lvert W\rvert\le10`$ | any | 25,410,899 | 681,361 | 680,486 |
+| `generic`, all with $`N=9`$ | any | 2,660 | | |
+| `generic`, random, $`20\le N\le60`$, $`\lvert W\rvert\le8`$ | any | 9,731,091 | | |
+
+| Range of `split` | $`k`$ | Branches $`W`$ | Leaf pairs | Inner moves | Open |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| all with $`N=9`$ | any | 22,900 | 0 | 0 | 0 |
+| all with $`N=10`$ | 1 | 92,632 | 0 | 0 | 0 |
+| random, $`N\le60`$, $`\lvert W\rvert\le7`$ | 1 | 17,654,289 | 0 | 0 | 0 |
+| random, $`N\le60`$, $`\lvert W\rvert\le7`$ | any | 13,894,797 | 293 | 282 | 73 |
+
+The number of random samples depends on the machine.
+
+```sh
+clang++ -std=c++20 -O3 scripts/graceful-sliding/check_exchange.cpp \
+    -o /tmp/exchange
+/tmp/exchange paths 14 1
+/tmp/exchange paths 14 6
+/tmp/exchange paths 12 12
+/tmp/exchange randpaths 1 6 30 15
+/tmp/exchange randpaths 2 30 60 15
+/tmp/exchange stars 18 8
+/tmp/exchange stars 22 3
+/tmp/exchange unit 12 7
+/tmp/exchange short 8
+/tmp/exchange short 9
+/tmp/exchange randshort 1 8 16 6 40
+/tmp/exchange randshort 2 12 60 9 40
+/tmp/exchange randshort 3 11 30 10 40
+/tmp/exchange generic 9
+/tmp/exchange randgeneric 31 20 60 8 40
+/tmp/exchange split 9
+/tmp/exchange split 10 1
+/tmp/exchange randsplit 21 8 60 7 40 1
+/tmp/exchange randsplit 22 8 60 7 40
+/tmp/exchange search 9
+/tmp/exchange search 10 1
+/tmp/exchange randsearch 11 8 20 5 50 1
+/tmp/exchange randsearch 15 8 20 5 50
+/tmp/exchange randsearch 17 20 45 5 50
+/tmp/exchange clean 9
+/tmp/exchange randclean 18 12 40 5 50
+/tmp/exchange unitsearch 8
+/tmp/exchange examples
+/tmp/exchange first 10
+```
+
+The [solver][prove-exchange] uses z3 for the steps of the proofs that hold for
+all $`N`$ at once. It has the following modes.
+
+- A number proves case 3 of the theorem for branches of this size. All patterns
+  with up to seven labels are proved. With `clean` it only uses rules 1–3. This
+  proves all patterns with up to four labels and 14 of 15 with five. Each
+  sequence of moves found by the search is replayed on the tree in which all
+  labels outside $`W\cup\{m\}`$ are merged.
+- `classes` refutes the 164 patterns left in the proof for [arbitrary $`d`$
+  above](#lengths-that-every-label-takes).
+- `controls` checks that the formulas are not contradictory for a trivial
+  reason. Each weaker variant must leave some pattern open. These are rules 1–3
+  with five labels, $`k\ge2`$, and one length fewer in `classes`.
+
+```sh
+uv run scripts/graceful-sliding/prove_exchange.py 6
+uv run scripts/graceful-sliding/prove_exchange.py 7
+uv run scripts/graceful-sliding/prove_exchange.py 4 clean
+uv run scripts/graceful-sliding/prove_exchange.py classes
+uv run scripts/graceful-sliding/prove_exchange.py controls
+```
+
+[exchange]: ../../scripts/graceful-sliding/check_exchange.cpp
 [layers]: ../../scripts/graceful-sliding/check_fixed_leaf.cpp
 [leaf]: ../../scripts/graceful-sliding/check_unit_leaf.py
 [leafswaps]: ../../scripts/graceful-sliding/check_leaf_swaps.cpp
+[prove-exchange]: ../../scripts/graceful-sliding/prove_exchange.py
+[prove-third]: ../../scripts/graceful-sliding/prove_third_leaf.py
 [punctured]: ../../scripts/graceful-sliding/check_punctured.py
 [ref]: references.md
 [second]: ../../scripts/graceful-sliding/check_second_leaf.py
+[thirdleaf]: ../../scripts/graceful-sliding/check_third_leaf.cpp
 [topspoke]: ../../scripts/graceful-sliding/check_top_spoke.cpp
+[twosingle]: ../../scripts/graceful-sliding/check_two_singletons.cpp
+[unitswaps]: ../../scripts/graceful-sliding/check_unit_swaps.cpp
+[unitlocks]: ../../scripts/graceful-sliding/check_unit_locks.cpp

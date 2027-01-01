@@ -40,7 +40,10 @@ In a class of 32 trees, a temporary increase from nine spokes to ten is
 necessary and sufficient to reach an extreme leaf. Under the same rule we can
 always reach a [unit leaf](#a-unit-leaf-without-extra-spokes) or a smaller
 count, in $`O(N)`$ slides. This is a starting point for [swaps of two
-leaves](unit-edge.md#swapping-two-leaves).
+leaves](unit-edge.md#swapping-two-leaves). In the [component on
+53 vertices](counterexample.md#other-obstructions) both extremes
+have degree greater than 1 and all their incident edges are fixed
+even with unrestricted slides.
 
 **Builds on** the [residue class reduction](unit-edge.md#the-residue-class),
 the [translation trace](extremal-trees.md#the-translation-trace) and [double
