@@ -1,0 +1,305 @@
+{
+  "hits": [],
+  "all": [
+    {
+      "label": "p6_dot_D2v_11x10",
+      "period": 6,
+      "w": 11,
+      "h": 10,
+      "sym": "D2_v",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 20.03
+    },
+    {
+      "label": "p6_dot_C1_10x9",
+      "period": 6,
+      "w": 10,
+      "h": 9,
+      "sym": "C1",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 20.03
+    },
+    {
+      "label": "p6_dom_D2v_12x10",
+      "period": 6,
+      "w": 12,
+      "h": 10,
+      "sym": "D2_v",
+      "spark_type": "domino",
+      "status": "TIMEOUT",
+      "dt": 20.03
+    },
+    {
+      "label": "p6_dom_D2v_14x11",
+      "period": 6,
+      "w": 14,
+      "h": 11,
+      "sym": "D2_v",
+      "spark_type": "domino",
+      "status": "TIMEOUT",
+      "dt": 20.04
+    },
+    {
+      "label": "p7_dot_D2v_11x10",
+      "period": 7,
+      "w": 11,
+      "h": 10,
+      "sym": "D2_v",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 25.04
+    },
+    {
+      "label": "p7_dot_D2v_13x11",
+      "period": 7,
+      "w": 13,
+      "h": 11,
+      "sym": "D2_v",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 25.05
+    },
+    {
+      "label": "p7_dom_D2v_12x10",
+      "period": 7,
+      "w": 12,
+      "h": 10,
+      "sym": "D2_v",
+      "spark_type": "domino",
+      "status": "TIMEOUT",
+      "dt": 25.05
+    },
+    {
+      "label": "p7_dot_D2v_15x12",
+      "period": 7,
+      "w": 15,
+      "h": 12,
+      "sym": "D2_v",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 25.05
+    },
+    {
+      "label": "p7_dom_D2v_14x11",
+      "period": 7,
+      "w": 14,
+      "h": 11,
+      "sym": "D2_v",
+      "spark_type": "domino",
+      "status": "TIMEOUT",
+      "dt": 25.06
+    },
+    {
+      "label": "p7_dom_D2v_16x12",
+      "period": 7,
+      "w": 16,
+      "h": 12,
+      "sym": "D2_v",
+      "spark_type": "domino",
+      "status": "TIMEOUT",
+      "dt": 25.08
+    },
+    {
+      "label": "p7_dot_C1_10x10",
+      "period": 7,
+      "w": 10,
+      "h": 10,
+      "sym": "C1",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 25.03
+    },
+    {
+      "label": "p18_dot_hfv_13x11",
+      "period": 18,
+      "w": 13,
+      "h": 11,
+      "sym": "half_flip_v",
+      "spark_type": "dot",
+      "status": "UNSAT",
+      "dt": 0.0
+    },
+    {
+      "label": "p18_dom_hfv_14x11",
+      "period": 18,
+      "w": 14,
+      "h": 11,
+      "sym": "half_flip_v",
+      "spark_type": "domino",
+      "status": "UNSAT",
+      "dt": 0.0
+    },
+    {
+      "label": "p7_dot_C1_11x11",
+      "period": 7,
+      "w": 11,
+      "h": 11,
+      "sym": "C1",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 25.03
+    },
+    {
+      "label": "p9_dot_D2v_11x11",
+      "period": 9,
+      "w": 11,
+      "h": 11,
+      "sym": "D2_v",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 25.06
+    },
+    {
+      "label": "p9_dot_D2v_13x12",
+      "period": 9,
+      "w": 13,
+      "h": 12,
+      "sym": "D2_v",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 25.06
+    },
+    {
+      "label": "p9_dom_D2v_12x11",
+      "period": 9,
+      "w": 12,
+      "h": 11,
+      "sym": "D2_v",
+      "spark_type": "domino",
+      "status": "TIMEOUT",
+      "dt": 25.06
+    },
+    {
+      "label": "p9_dot_D2v_11x14",
+      "period": 9,
+      "w": 11,
+      "h": 14,
+      "sym": "D2_v",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 25.06
+    },
+    {
+      "label": "p9_dom_D2v_14x12",
+      "period": 9,
+      "w": 14,
+      "h": 12,
+      "sym": "D2_v",
+      "spark_type": "domino",
+      "status": "TIMEOUT",
+      "dt": 25.08
+    },
+    {
+      "label": "p9_dot_D2v_15x13",
+      "period": 9,
+      "w": 15,
+      "h": 13,
+      "sym": "D2_v",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 25.08
+    },
+    {
+      "label": "p9_dom_D2v_16x13",
+      "period": 9,
+      "w": 16,
+      "h": 13,
+      "sym": "D2_v",
+      "spark_type": "domino",
+      "status": "TIMEOUT",
+      "dt": 25.08
+    },
+    {
+      "label": "p9_dom_D2v_12x14",
+      "period": 9,
+      "w": 12,
+      "h": 14,
+      "sym": "D2_v",
+      "spark_type": "domino",
+      "status": "TIMEOUT",
+      "dt": 25.07
+    },
+    {
+      "label": "p18_none_D4_13x13",
+      "period": 18,
+      "w": 13,
+      "h": 13,
+      "sym": "D4",
+      "spark_type": "none",
+      "status": "TIMEOUT",
+      "dt": 25.1
+    },
+    {
+      "label": "p17_dot_D2v_13x11",
+      "period": 17,
+      "w": 13,
+      "h": 11,
+      "sym": "D2_v",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 25.07
+    },
+    {
+      "label": "p17_none_D4_15x13",
+      "period": 17,
+      "w": 15,
+      "h": 13,
+      "sym": "D4",
+      "spark_type": "none",
+      "status": "TIMEOUT",
+      "dt": 25.12
+    },
+    {
+      "label": "p18_none_D4_15x13",
+      "period": 18,
+      "w": 15,
+      "h": 13,
+      "sym": "D4",
+      "spark_type": "none",
+      "status": "TIMEOUT",
+      "dt": 25.16
+    },
+    {
+      "label": "p21_dot_D2v_13x12",
+      "period": 21,
+      "w": 13,
+      "h": 12,
+      "sym": "D2_v",
+      "spark_type": "dot",
+      "status": "TIMEOUT",
+      "dt": 25.13
+    },
+    {
+      "label": "p19_none_D4_15x15",
+      "period": 19,
+      "w": 15,
+      "h": 15,
+      "sym": "D4",
+      "spark_type": "none",
+      "status": "TIMEOUT",
+      "dt": 25.18
+    },
+    {
+      "label": "p21_none_D4_15x15",
+      "period": 21,
+      "w": 15,
+      "h": 15,
+      "sym": "D4",
+      "spark_type": "none",
+      "status": "TIMEOUT",
+      "dt": 25.2
+    },
+    {
+      "label": "p23_none_D4_15x15",
+      "period": 23,
+      "w": 15,
+      "h": 15,
+      "sym": "D4",
+      "spark_type": "none",
+      "status": "TIMEOUT",
+      "dt": 25.22
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# COLLISION SELF-TEST-EaterQBS true_p=30 dpop=5
+x = 38, y = 9, rule = B3/S23
+2o22bo$bo22b2o$bobo9bo5b2o4b2o$2b2o9bobo3b2o4b3o$14bobo2b2o4b2o$14bo2bo6b2o8b2o$14bobo7bo9bobo$13bobo20bo$13bo22b2o!
+
+# COLLISION SELF-TEST-EaterQBS true_p=30 dpop=5
+x = 38, y = 11, rule = B3/S23
+36b2o$36bo$2o22bo9bobo$bo22b2o8b2o$bobo9bo5b2o4b2o$2b2o9bobo3b2o4b3o$14bobo2b2o4b2o$14bo2bo6b2o$14bobo7bo$13bobo$13bo!
+
+# COLLISION Intact+Intact_cat_xp22_178cwggg2y2oo4kozy235433y28111w62sg true_p=22 dpop=5
+x = 45, y = 21, rule = B3/S23
+18b2o$19bo$19bobo13b3o$20b2o3bo8bo3bo$24bob2o6bo4bo$23bo4bo6b2obo$24bo3bo8bo3b2o$25b3o13bobo$43bo$43b2o$$2o$bo7bo$bobo14b2o$2b2o12b2o2bo$6b3o7b2ob2o$6b2ob2o7b3o$6bo2b2o12b2o$7b2o14bobo$17bo7bo$25b2o!
+
+# COLLISION Intact+Intact_cat_xp22_178cwggg2y2oo4kozy235433y28111w62sg true_p=22 dpop=5
+x = 45, y = 21, rule = B3/S23
+18b2o$19bo7bo$19bobo14b2o$20b2o12b2o2bo$24b3o7b2ob2o$24b2ob2o7b3o$24bo2b2o12b2o$25b2o14bobo$35bo7bo$43b2o$$2o$bo$bobo13b3o$2b2o3bo8bo3bo$6bob2o6bo4bo$5bo4bo6b2obo$6bo3bo8bo3b2o$7b3o13bobo$25bo$25b2o!
+
+# COLLISION Intact+Intact_cat_xp22_178cwggg2y2oo4kozy235433y28111w62sg true_p=22 dpop=5
+x = 45, y = 21, rule = B3/S23
+18b2o7bo$19bo8bo2bo$19bobo4bo4bo4b2o$20b2o13bo2bo$25bo8b2ob2o$24b2ob2o8bo$24bo2bo13b2o$25b2o4bo4bo4bobo$31bo2bo8bo$35bo7b2o$$2o$bo7bo$bobo14b2o$2b2o12b2o2bo$6b3o7b2ob2o$6b2ob2o7b3o$6bo2b2o12b2o$7b2o14bobo$17bo7bo$25b2o!
+
+# COLLISION Intact+Intact_cat_xp22_178cwggg2y2oo4kozy235433y28111w62sg true_p=22 dpop=5
+x = 45, y = 21, rule = B3/S23
+18b2o$19bo7bo$19bobo14b2o$20b2o12b2o2bo$24b3o7b2ob2o$24b2ob2o7b3o$24bo2b2o12b2o$25b2o14bobo$35bo7bo$43b2o$$2o7bo$bo8bo2bo$bobo4bo4bo4b2o$2b2o13bo2bo$7bo8b2ob2o$6b2ob2o8bo$6bo2bo13b2o$7b2o4bo4bo4bobo$13bo2bo8bo$17bo7b2o!
+

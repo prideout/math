@@ -1,0 +1,338 @@
+{
+  "hits": [
+    {
+      "label": "p5_dom_D2v_12x9",
+      "period": 5,
+      "status": "SAT",
+      "dt": 0.11,
+      "verified": true,
+      "bbox": "10x8",
+      "pop": 20,
+      "prot": 4,
+      "rotor": 26,
+      "rle": "x = 10, y = 8, rule = B3/S23\n4b2o$2bo4bo$2bo4bo$2bo4bo$3bo2bo$bobo2bobo$obo4bobo$bo6bo!",
+      "cells": [
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          7
+        ]
+      ]
+    }
+  ],
+  "results": [
+    {
+      "label": "p6_dot_D2v_11x10_r5x5",
+      "period": 6,
+      "status": "UNSAT",
+      "dt": 0.09
+    },
+    {
+      "label": "p6_dom_D2v_12x10_r6x5",
+      "period": 6,
+      "status": "UNSAT",
+      "dt": 0.1
+    },
+    {
+      "label": "p5_dom_D2v_12x9",
+      "period": 5,
+      "status": "SAT",
+      "dt": 0.11,
+      "verified": true,
+      "bbox": "10x8",
+      "pop": 20,
+      "prot": 4,
+      "rotor": 26,
+      "rle": "x = 10, y = 8, rule = B3/S23\n4b2o$2bo4bo$2bo4bo$2bo4bo$3bo2bo$bobo2bobo$obo4bobo$bo6bo!",
+      "cells": [
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          7
+        ]
+      ]
+    },
+    {
+      "label": "p5_dot_D2v_11x9",
+      "period": 5,
+      "status": "UNSAT",
+      "dt": 0.16
+    },
+    {
+      "label": "p7_dot_D2v_11x10_r5x5",
+      "period": 7,
+      "status": "UNSAT",
+      "dt": 0.21
+    },
+    {
+      "label": "p7_dom_D2v_12x10_r6x5",
+      "period": 7,
+      "status": "UNSAT",
+      "dt": 0.13
+    },
+    {
+      "label": "p6_dot_D2v_13x11_r7x6",
+      "period": 6,
+      "status": "UNSAT",
+      "dt": 0.91
+    },
+    {
+      "label": "p6_dom_D2v_14x11_r8x6",
+      "period": 6,
+      "status": "UNSAT",
+      "dt": 0.93
+    },
+    {
+      "label": "p9_dot_D2v_11x11_r5x6",
+      "period": 9,
+      "status": "UNSAT",
+      "dt": 0.8
+    },
+    {
+      "label": "p7_dot_D2v_13x11_r7x6",
+      "period": 7,
+      "status": "UNSAT",
+      "dt": 2.27
+    },
+    {
+      "label": "p7_dom_C1_12x10_r6x5",
+      "period": 7,
+      "status": "UNSAT",
+      "dt": 2.24
+    },
+    {
+      "label": "p7_dom_D2v_14x11_r8x6",
+      "period": 7,
+      "status": "UNSAT",
+      "dt": 2.41
+    },
+    {
+      "label": "p7_dot_D2v_15x12_r7x6",
+      "period": 7,
+      "status": "UNSAT",
+      "dt": 2.72
+    },
+    {
+      "label": "p9_dom_D2v_12x11_r6x6",
+      "period": 9,
+      "status": "UNSAT",
+      "dt": 0.73
+    },
+    {
+      "label": "p7_dom_D2v_16x12_r8x6",
+      "period": 7,
+      "status": "UNSAT",
+      "dt": 3.12
+    },
+    {
+      "label": "p6_dot_C1_11x10_r5x5",
+      "period": 6,
+      "status": "UNSAT",
+      "dt": 3.47
+    },
+    {
+      "label": "p9_dot_D2v_13x14_r5x8",
+      "period": 9,
+      "status": "UNSAT",
+      "dt": 0.88
+    },
+    {
+      "label": "p9_dom_D2v_14x14_r6x8",
+      "period": 9,
+      "status": "UNSAT",
+      "dt": 0.83
+    },
+    {
+      "label": "p8_dot_D2v_13x11_r7x6",
+      "period": 8,
+      "status": "UNSAT",
+      "dt": 5.76
+    },
+    {
+      "label": "p8_dom_D2v_14x11_r8x6",
+      "period": 8,
+      "status": "UNSAT",
+      "dt": 5.88
+    },
+    {
+      "label": "p7_dot_C1_11x10_r5x5",
+      "period": 7,
+      "status": "UNSAT",
+      "dt": 12.01
+    },
+    {
+      "label": "p9_dot_D2v_13x11_r7x6",
+      "period": 9,
+      "status": "UNSAT",
+      "dt": 11.43
+    },
+    {
+      "label": "p9_dom_D2v_14x11_r8x6",
+      "period": 9,
+      "status": "UNSAT",
+      "dt": 13.39
+    },
+    {
+      "label": "p9_dom_D2v_16x12_r8x6",
+      "period": 9,
+      "status": "UNSAT",
+      "dt": 14.67
+    },
+    {
+      "label": "p9_dot_D2v_15x12_r7x6",
+      "period": 9,
+      "status": "UNSAT",
+      "dt": 16.67
+    }
+  ]
+}

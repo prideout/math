@@ -1,0 +1,181 @@
+{
+  "hits": [],
+  "results": [
+    {
+      "label": "patch_(p18)_117P18_p18_ph0",
+      "period": 18,
+      "status": "UNSAT",
+      "dt": 0.11
+    },
+    {
+      "label": "patch_(p18)_117P18_p18_ph4",
+      "period": 18,
+      "status": "UNSAT",
+      "dt": 0.13
+    },
+    {
+      "label": "patch_(p18)_117P18_p18_ph9",
+      "period": 18,
+      "status": "UNSAT",
+      "dt": 0.11
+    },
+    {
+      "label": "patch_(p18)_117P18_p18_ph13",
+      "period": 18,
+      "status": "UNSAT",
+      "dt": 0.09
+    },
+    {
+      "label": "patch_(p19)_cribbage_p19_ph0",
+      "period": 19,
+      "status": "UNSAT",
+      "dt": 0.12
+    },
+    {
+      "label": "patch_(p19)_cribbage_p19_ph4",
+      "period": 19,
+      "status": "UNSAT",
+      "dt": 0.11
+    },
+    {
+      "label": "patch_(p19)_cribbage_p19_ph9",
+      "period": 19,
+      "status": "UNSAT",
+      "dt": 0.11
+    },
+    {
+      "label": "patch_(p19)_cribbage_p19_ph14",
+      "period": 19,
+      "status": "UNSAT",
+      "dt": 0.12
+    },
+    {
+      "label": "patch_cat_xp21_g8gw3jz01_p21_ph0",
+      "period": 21,
+      "status": "UNSAT",
+      "dt": 0.12
+    },
+    {
+      "label": "patch_cat_xp21_g8gw3jz01_p21_ph5",
+      "period": 21,
+      "status": "UNSAT",
+      "dt": 0.13
+    },
+    {
+      "label": "patch_cat_xp21_g8gw3jz01_p21_ph10",
+      "period": 21,
+      "status": "UNSAT",
+      "dt": 0.13
+    },
+    {
+      "label": "patch_cat_xp21_g8gw3jz01_p21_ph15",
+      "period": 21,
+      "status": "UNSAT",
+      "dt": 0.13
+    },
+    {
+      "label": "patch_cat_xp22_178cwggg2_p22_ph5",
+      "period": 22,
+      "status": "UNSAT",
+      "dt": 0.1
+    },
+    {
+      "label": "patch_cat_xp22_178cwggg2_p22_ph0",
+      "period": 22,
+      "status": "UNSAT",
+      "dt": 0.13
+    },
+    {
+      "label": "patch_cat_xp22_178cwggg2_p22_ph11",
+      "period": 22,
+      "status": "UNSAT",
+      "dt": 0.13
+    },
+    {
+      "label": "patch_cat_xp22_178cwggg2_p22_ph16",
+      "period": 22,
+      "status": "UNSAT",
+      "dt": 0.13
+    },
+    {
+      "label": "patch_(p23)_David_Hilber_p23_ph0",
+      "period": 23,
+      "status": "UNSAT",
+      "dt": 0.14
+    },
+    {
+      "label": "patch_(p23)_David_Hilber_p23_ph5",
+      "period": 23,
+      "status": "UNSAT",
+      "dt": 0.14
+    },
+    {
+      "label": "patch_(p23)_David_Hilber_p23_ph11",
+      "period": 23,
+      "status": "UNSAT",
+      "dt": 0.14
+    },
+    {
+      "label": "patch_(p23)_David_Hilber_p23_ph17",
+      "period": 23,
+      "status": "UNSAT",
+      "dt": 0.15
+    },
+    {
+      "label": "direct_p14_13x13",
+      "period": 14,
+      "box": "13x13",
+      "status": "TIMEOUT",
+      "dt": 20.1
+    },
+    {
+      "label": "direct_p16_13x13",
+      "period": 16,
+      "box": "13x13",
+      "status": "TIMEOUT",
+      "dt": 20.12
+    },
+    {
+      "label": "direct_p15_13x13",
+      "period": 15,
+      "box": "13x13",
+      "status": "TIMEOUT",
+      "dt": 20.12
+    },
+    {
+      "label": "direct_p19_13x13",
+      "period": 19,
+      "box": "13x13",
+      "status": "TIMEOUT",
+      "dt": 25.11
+    },
+    {
+      "label": "direct_p17_13x13",
+      "period": 17,
+      "box": "13x13",
+      "status": "TIMEOUT",
+      "dt": 25.12
+    },
+    {
+      "label": "direct_p18_13x13",
+      "period": 18,
+      "box": "13x13",
+      "status": "TIMEOUT",
+      "dt": 25.13
+    },
+    {
+      "label": "direct_p23_13x13",
+      "period": 23,
+      "box": "13x13",
+      "status": "TIMEOUT",
+      "dt": 25.18
+    },
+    {
+      "label": "direct_p21_13x13",
+      "period": 21,
+      "box": "13x13",
+      "status": "TIMEOUT",
+      "dt": 25.18
+    }
+  ]
+}
