@@ -51,8 +51,9 @@ other labelings of trees. The main points are:
    $`0, \ldots, m`$ and $`5m/6 - o(m)`$ distinct lengths
    ([Theorem 8](#every-tree-comes-close-to-the-barrier)). The proof is new and
    needs an independent check.
-5. On trees with at most 16 vertices, one extra label is always enough to put
-   $`0`$ at [any chosen vertex](#zero-at-a-chosen-vertex).
+5. On trees of diameter at most five, or with at most 16 vertices, one
+   extra label is always enough to put $`0`$ at [any chosen
+   vertex](#zero-at-a-chosen-vertex).
 6. Two copies of $`K_4`$ joined by an edge answer another question of Van
    Bussel [in the negative](#repeated-vertex-labels).
 7. Every tree is also conjectured to have a
@@ -72,10 +73,62 @@ other labelings of trees. The main points are:
    in several regimes.
 10. For the original conjecture, try [inserting leaves in a graceful
     order](graceful-gaps.md). We reduce the problem to certain leaves near
-    the ends of diameters and handle Van Bussel's whole proposed family of
-    exceptions to 0-rotatability. With the old labels fixed, [restoring
-    leaves at prescribed parents](graceful-leaf-extensions.md) has a linear
-    time test for two parents and is NP-complete in general.
+    the ends of diameters and prove insertion at every vertex of every
+    tree on Van Bussel's list of exceptions to 0-rotatability. We can
+    [attach a path with leaves](graceful-caterpillars.md) at any vertex
+    of a tree of diameter at most five or of any tree on that list.
+    We [determine exactly](graceful-rotations.md) which vertices can
+    receive 0 throughout the list. On a [double broom with centers
+    at least three edges apart](graceful-double-brooms.md), every
+    vertex can receive 0. A [walk on a grid](graceful-center-walks.md)
+    handles [two mixed centers](graceful-diameter-five.md).
+    Together the [mixed](graceful-mixed-centers.md) and
+    [pure](graceful-pure-centers.md) cases give the classification
+    of 0-rotatability through diameter five.
+    Two grid walks put 0 at the center of a class of
+    [complete trees of diameter six](graceful-diameter-six.md).
+    We can [allow any odd number of grandchildren][balanced]
+    at a center of degree at least three in a complete tree,
+    using [binary row reduction](graceful-even-centers.md)
+    for large even degrees and [short tables](graceful-small-centers.md)
+    for degrees three and four. A
+    [two-pass construction](graceful-early-leaves.md) allows
+    earlier leaves in some groups with odd numbers of members.
+    We can [stop early](graceful-one-group.md) and [use either
+    end](graceful-two-groups.md) to cover all groups having
+    [odd active sizes](graceful-odd-active.md) in this setting.
+    Skolem and Langford sequences help with [even active
+    sizes](graceful-even-active.md), including zero. Either
+    result permits arbitrary [groups with no active
+    members](graceful-inactive-groups.md). We can also mix
+    both parities of positive active sizes if the active members
+    in groups of odd active size all have even child counts.
+    The proof handles [uniform marks](graceful-unmarked.md)
+    and [mixed pairs](graceful-mixed-pairs.md) separately.
+    On a general graceful tree, two
+    exact criteria for alternating extensions tell us when we can
+    [restore a path ending in leaves](graceful-brooms.md) and when
+    we can also [give its last parent 0](graceful-terminal-zero.md).
+    With the old labels fixed,
+    [restoring leaves at prescribed parents](graceful-leaf-extensions.md)
+    has a linear time test for two parents and is NP-complete in general.
+    [Combinatorial Nullstellensatz](graceful-nullstellensatz.md) gives
+    sharp list bounds. A [single gap](graceful-mixed-gaps.md) can also
+    accommodate several parents and still allow another insertion.
+    With [one leaf per parent](graceful-distinct-parents.md) we
+    have a sum test and a [classification of the next
+    cuts](graceful-consecutive-parents.md) for consecutive groups.
+    For three parents we use [dimers](graceful-dimers.md) or
+    [ladders](graceful-ladders.md) according to their directions.
+    An [entropy argument](graceful-entropy.md) bounds the number
+    of completions for prescribed counts. See [polynomial
+    methods](graceful-polynomial-methods.md) for the obstacle to
+    carrying this result over to the full tree. For [a group of
+    stars](graceful-star-groups.md) in a gap of threshold $`k\ge2`$,
+    $`9(k-1)`$ extra leaves at the root suffice regardless of the
+    sizes and number of stars. By [moving whole
+    branches](graceful-branch-transfer.md) we can insert some
+    trees of unbounded height without any extra leaves.
 
 Peng and Wu [31] have an earlier and weaker form of the barrier in point 3, with
 $`25m/24`$. We have not found points 2, 4, 6 and 8, the constant $`7/6`$, or
@@ -888,10 +941,65 @@ with a common end is 0-rotatable.
 
 For a different way to extend the tree, we can give up the requirement
 of label 0 and ask to insert the leaf somewhere in a graceful order.
-[Every leaf of every member](graceful-gaps.md#two-stars-and-a-path) of
-$`\mathcal D'`$ admits such an insertion, as does the center when there
-is no path. For the Graceful Tree Conjecture it would suffice to prove
-it for leaves of eccentricity at least the diameter minus one in other trees.
+[Every vertex of every member](graceful-gaps.md#two-stars-and-a-path)
+of $`\mathcal D'`$ admits such an insertion. Consequently we have it for
+all trees through diameter five, and Van Bussel's conjecture would give it
+for all trees. For the Graceful Tree Conjecture it would suffice to prove
+it for leaves of eccentricity at least the diameter minus one in other
+trees.
+
+For **every** member of $`\mathcal D'`$ the [only vertices that fail
+to receive 0](graceful-rotations.md) are the free end and its images
+under automorphisms. One ingredient is a construction putting the
+largest edge at a chosen place along a path. Another is the
+[penultimate vertex theorem](graceful-caterpillars.md), which lets
+us continue past the first side leaf. For arbitrary cores
+[the path construction](graceful-gap-paths.md) gives bounds on how
+close to 0 an attachment label needs to be. In an alternating
+extension each extra leaf at the end can [nearly triple the
+allowable length](graceful-terminal-zero.md) for a fixed rank
+measured from the outside.
+
+The same lists of ranks let us [fill a cut with a broom][db].
+In particular if two stars are joined by a path of at least three
+edges between their centers, every vertex can receive 0. The
+two-edge case is exactly the center problem above.
+
+The [diameter-five extension](graceful-pure-centers.md) puts
+0 at either end of the central edge. Deleting an arm then gives
+Van Bussel's conjecture through diameter five. The only failure
+at diameter five is at the end of a path of length three attached
+at the center of a tree in $`\mathcal D`$. We first handle
+[a mixed center](graceful-mixed-centers.md) and then the case
+when the arms at each center all have the same parity.
+
+For a [complete tree of diameter six](graceful-diameter-six.md)
+with odd central degree, group the vertices at distance two by
+their parents. If the number of even groups is divisible by four,
+the center can receive 0. The proof uses two grid walks and a
+polynomial identity to extend a finite set of certificates.
+By [another argument][balanced] the center can receive 0 when
+its degree is at least three and the number of grandchildren is
+odd. For [even degree](graceful-even-centers.md) a calculation
+over $`\mathbb F_2`$ controls the required parity. For
+[three or four groups](graceful-small-centers.md) we can place
+a few leaves before finishing the preceding level.
+
+The [four-residue test](graceful-slot-residues.md) characterizes
+simultaneous repeatable placements at a fixed ordered list of
+parents with positive counts. It gives a [construction at arbitrary
+height](graceful-levels.md) for trees with all leaves at the same
+depth, odd sizes of the nonleaf levels and conditions on the sibling
+groups. For the [last level](graceful-slot-terminal.md) a single
+parity condition is necessary and sufficient. A last count of one
+can always [move past up to two zeros](graceful-penultimate.md)
+to achieve the required parity. With [odd branching
+above the last two levels](graceful-odd-levels.md) the number of
+leaves at each final parent can be any positive integer.
+
+[balanced]: graceful-balanced-six.md
+[db]: graceful-double-brooms.md
+
 The next proposition keeps label 0 and gives up one unit of range.
 
 **Proposition 4.** *For a tree in $`\mathcal{D}'`$ with $`m`$ edges, the free
@@ -920,6 +1028,17 @@ Now lengthen the path by one edge $`vw`$, where $`w`$ is the old free end. Take
 the labeling $`f`$ with range $`N`$ and $`f(w) = 0`$. Label $`v`$ by $`0`$, and
 every other vertex by $`N + 1 - f`$. The new edge has length $`N + 1`$, and the
 other lengths do not change. $`\square`$
+
+**Corollary.** *In every tree of diameter at most five and every
+member of $`\mathcal D'`$, we can give any chosen vertex label 0 in
+a range-relaxed labeling of range at most $`m+1`$.*
+
+By [16, Theorem 2.57] and the [diameter-five result][pure5],
+it suffices to consider $`\mathcal D'`$. Use the [classification
+of the failures](graceful-rotations.md) and apply Proposition 4
+to the free end, up to symmetry. $`\square`$
+
+[pure5]: graceful-pure-centers.md
 
 **By computer,** Van Bussel's conjecture holds for all trees with at most 16
 vertices, and the free end of the path is the only vertex that fails. With
@@ -1368,7 +1487,9 @@ graphs with cycles, a piece can be attached to both.
    diameter](graceful-gaps.md#a-reduction-to-leaves). Look for an order
    chosen for the attachment vertex. Testing only the orders in one
    [slide component](graceful-gaps.md#gaps-in-the-six-slide-components)
-   can miss even the possibility of extending a diameter.
+   can miss even the possibility of extending a diameter. When the
+   new parent is next to a branch, try [inserting the whole
+   star](graceful-stars.md) together with its siblings.
 
 ## Reproducing the checks
 

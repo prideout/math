@@ -7,7 +7,7 @@ from runpy import run_path
 
 
 def cut_data(edges):
-    """Yield g, m+1 minus the crossing count, descent count and sum, positions."""
+    """Yield gap, m+1 minus coverage, descent count and sum, positions."""
     m = len(edges)
     pos = [None] * (m + 1)
     cover, bad, index = ([0] * (m + 3) for _ in range(3))
@@ -141,7 +141,8 @@ def check_insert(edges, root, gap):
     assert (root, gap, k) in working_gaps(edges)
     for t in (1, 3, m + 2):
         enlarged = insert(edges, root, gap, t)
-        assert sorted(abs(i - j) for i, j in enlarged) == list(range(1, m + t + 1))
+        lengths = sorted(abs(i - j) for i, j in enlarged)
+        assert lengths == list(range(1, m + t + 1))
     return k
 
 
@@ -174,7 +175,43 @@ def check_small_gaps():
                         splits.add((i + 1, g, min(added)))
             assert leaves == set(working_gaps(edges))
             assert splits == set(subdivisions(edges))
-    print("Leaf and subdivision tests agree with direct checks through six vertices")
+    print("Both linear tests agree with direct checks through six vertices")
+
+
+def check_attachment(edges, x, g, k, central, pairs):
+    """Attach stars of the stated sizes in one gap, in either orientation."""
+    r = len(pairs)
+    assert 0 <= r < k
+    count = central + 2 * sum(pairs)
+    t = k + r + count
+    M = 2 * k + count - 1
+    # Assign children in consecutive rows using nonzero residues mod 2l+1.
+    parents = list(range(k + count, k + t))
+    new = [(0, p) for p in parents]
+    nxt = k
+    for j in range(max(pairs, default=0)):
+        width = 2 * sum(d > j for d in pairs)
+        for i in range(1, width + 1):
+            p = M + i - (2 * i) % (width + 1)
+            new.append((p, nxt))
+            nxt += 1
+    new.extend((M, y) for y in range(nxt, nxt + central))
+    sizes = [sum(a == p for a, _ in new) for p in parents]
+    expected = [central, *pairs, *pairs] + [0] * (k - 1 - r)
+    assert sorted(sizes) == sorted(expected)
+    assert sorted(v for _, v in new) == list(range(k, k + t))
+
+    def shift(v):
+        return v + (v >= g) * t
+
+    def place(v):
+        return shift(x) + (v if x < g else -v)
+
+    final = [(shift(u), shift(v)) for u, v in edges]
+    final.extend((place(u), place(v)) for u, v in new)
+    n = len(edges) + t
+    assert {v for e in final for v in e} == set(range(n + 1))
+    assert sorted(abs(u - v) for u, v in final) == list(range(1, n + 1))
 
 
 def check_construction():
@@ -182,12 +219,14 @@ def check_construction():
         edges, root, gap = two_stars(max(a, b), min(a, b), h)
         k = check_insert(edges, root, gap)
         assert h < 3 or k <= 3
+        for r in range(k):
+            check_attachment(edges, root, gap, k, 3, list(range(2, r + 2)))
         if h == 2 and a == 1:
             continue  # the arm at A is itself a two-edge path
         edges, _, _ = two_stars(a - 1, b, h, tip=False)
         m = a + b + h + 2
         check_insert(edges + [(0, m)], m, 0)
-    print("Two stars and a path: all cases of the construction checked")
+    print("Leaf and star attachments checked on two stars with a path")
 
 
 def distances(adj, x):
@@ -202,9 +241,11 @@ def distances(adj, x):
 
 
 def check_components():
-    path = Path(__file__).parents[1] / "graceful-sliding" / "check_counterexample.py"
+    scripts = Path(__file__).parents[1]
+    path = scripts / "graceful-sliding" / "check_counterexample.py"
     table = run_path(str(path))["LENGTH"]
-    example = {20: 34, 21: 41, 23: 12, 25: 24, 26: 18, 28: 34, 29: 36, 30: 14, 32: 17}
+    example = {20: 34, 21: 41, 23: 12, 25: 24, 26: 18,
+               28: 34, 29: 36, 30: 14, 32: 17}
     found = False
     for row in [(22, 24, 25, 15), (25, 22, 24, 15), (22, 15, 24, 25)]:
         count = 0
@@ -231,7 +272,9 @@ def check_components():
                         d = distances(adj, x)
                         y = max(d, key=d.get)
                         assert d[y] < max(distances(adj, y).values())
-                if row[0:2] == (22, 24) and all(parents[x-1] == example[x] for x in example):
+                if row[:2] == (22, 24) and all(
+                    parents[x - 1] == y for x, y in example.items()
+                ):
                     assert (13, 27, 14) in gaps
                     assert max(distances(adj, 13).values()) == 7
                     assert max(distances(adj, 23).values()) == 8
@@ -239,7 +282,7 @@ def check_components():
                     found = True
         assert count == 1024
     assert found
-    print("Three components and reflections: no subdivision or diameter extension")
+    print("No subdivision or diameter extension in the six components")
 
 
 if __name__ == "__main__":

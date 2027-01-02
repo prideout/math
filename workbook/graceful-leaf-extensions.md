@@ -40,6 +40,28 @@ one interval of missing labels gives an NP-complete problem. These
 conclusions concern a **fixed** labeling of the core. For the Graceful
 Tree Conjecture we can choose that labeling.
 
+For **three parents**, fix the side on which each parent takes
+all its new leaves. With the same direction throughout we can
+[round fractional assignments][dimer] and [bound the number][ent]
+of completions. The rounding proof also covers certain sets of
+four parents. With two parents taking leaves in one direction
+and the third parent in the other, a [ladder test][ladder]
+uses only sorting, forced edges and two sums.
+
+For many parents we can still give exact tests in special cases.
+With [one leaf per parent][fourcol] in one gap, and nonnegative
+offsets, there is just one exception to the sum and parity test.
+For [consecutive parents][cons] we classify the cuts that can
+then take another insertion. [Interpolation][cn] handles prescribed
+lists and sometimes forces the last missing length. A [cycle
+construction][many] works in a single gap with enough leaves at
+one parent. For [six possible parents][six] around that gap even
+the small counts are understood. When many parents use [one
+direction](graceful-padding.md) or [both](graceful-two-anchors.md)
+we also have bounds for large counts depending on the span of the
+offsets. For a [comparison of polynomial methods][poly] the
+distinction between the fixed core and a whole tree is important.
+
 ## Keeping the length at each leaf
 
 Fix a bijection $`d:U\to D`$. Each leaf $`x`$ can choose either parent
@@ -164,6 +186,10 @@ There are $`r=\max(0,t-|u|)`$ places whose reflections are in range.
 Thus any count up to $`r`$ works if $`r`$ is odd, and only the even
 counts up to $`r`$ work if it is even.
 
+With more parents the pairs can become longer cycles. There are
+different tests for [offsets on one side][steps] and for [keeping a
+second gap][second] during the insertion.
+
 ## One spare choice
 
 There is also a useful test for a *partial* extension. Suppose there are
@@ -183,6 +209,12 @@ These are sufficient conditions. The extra choice really can be needed,
 as for the edge $`0,3`$ with the two lists $`\{1,2\}`$. The lemma
 sharpens the [distinct endpoints argument][lists] by using a second
 coefficient in the exceptional case.
+
+With all list sizes at least $`t`$, [an exact obstruction][cn] comes
+from the first moment of the same polynomial. Failure requires two
+odd groups, one parent in each, with identical lists of size $`t`$
+closed under reflection about the midpoint of those parents. There
+is also a [two-sided version][two] when lists straddle their parents.
 
 *Proof.* Over the rationals put $`L_i=s_i(X_i-p_i)`$ and use
 
@@ -379,7 +411,19 @@ those data at every step.
 [gap]: graceful-gaps.md#which-gaps-work
 [stairs]: graceful-sliding/staircases.md#staircases-and-token-classes
 [lists]: graceful-sliding/invariants.md#choosing-distinct-endpoints-and-lengths
+[cn]: graceful-nullstellensatz.md#the-only-obstruction
+[dimer]: graceful-dimers.md
+[poly]: graceful-polynomial-methods.md
+[ent]: graceful-entropy.md
+[ladder]: graceful-ladders.md
+[fourcol]: graceful-distinct-parents.md
+[cons]: graceful-consecutive-parents.md
+[two]: graceful-nullstellensatz.md#lists-on-both-sides
+[steps]: graceful-nullstellensatz.md#filling-an-interval
+[many]: graceful-mixed-gaps.md#when-only-completion-is-required
+[second]: graceful-mixed-gaps.md#leaving-a-gap-for-a-specified-vertex
+[six]: graceful-six-parents.md#both-sides-of-a-gap
 [yu]: https://doi.org/10.1023/B:JOSH.0000036858.59787.c2
-[ijcai]: https://ijcai.org/proceedings/2011/21
+[ijcai]: https://ijcai.org/proceedings/2011/0021.pdf#page=2
 [hww]: https://doi.org/10.1016/j.orl.2008.05.004
 [hww8]: https://cedric.cnam.fr/~bentzc/INITREC/Files/CP7.pdf#page=6
