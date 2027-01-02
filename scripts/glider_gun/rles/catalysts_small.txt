@@ -1,0 +1,4 @@
+s4_1 2o$2o!
+s5_1 2o$obo$bo!
+s6_2 2o$obo$b2o!
+s7_3 2o$o$b3o$3bo!

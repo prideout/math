@@ -12,7 +12,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 OUT_DIR = pathlib.Path("scripts/glider_gun/rles")
-HEADERS = {"User-Agent": "prideout-math-research/1.0"}
+HEADERS = {"User-Agent": "glider-gun-research/1.0"}
 
 SYMMETRIES = [
     "C1",

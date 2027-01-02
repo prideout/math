@@ -1,0 +1,11 @@
+s4_1 2o$2o!
+s5_1 2o$obo$bo!
+s6_2 2o$obo$b2o!
+s6_4 bo$obo$obo$bo!
+s7_3 2o$o$b3o$3bo!
+s7_4 b2o$o2bo$obo$bo!
+s8_5 obo$2obo$3bo$3b2o!
+s9_8 o$3o$3bo$2bo$bo$b2o!
+s10_2 2o$2o$$4o$o2bo!
+s10_12 2o$o$b3o$4bo$3bobo$4bo!
+eater2 3bob2o$b3ob2o$o$b3ob2o$3bobo$3bobo$4bo!

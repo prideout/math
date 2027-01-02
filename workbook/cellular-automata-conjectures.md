@@ -155,13 +155,12 @@ $`p \ge 14`$. For *true-period* guns, Herschel-conduit and Snark-loop
 constructions cover all sufficiently large periods ($`p \ge 61`$ via
 Buckingham's Herschel loops, and down into the $`40`$s via modern reflectors),
 and breakthroughs in 2024–2025 produced the first true-period $`14`$, $`15`$,
-and $`16`$ glider guns using B-heptomino hasslers and native sparkers. Small
-intermediate periods—especially primes such as $`17`$, $`19`$, and $`23`$ as
-well as tight composite periods like $`18`$ and $`21`$—remain the main frontier
-because every component of a prime-period gun must be either stable (period
-$`1`$) or oscillate at period $`p`$ itself. See the dedicated attack workbook
+and $`16`$ glider guns using B-heptomino hasslers and native sparkers. As of
+the September 2026 LifeWiki census, **only six true periods remain open** in
+all of Conway's Game of Life: $`\{17, 19, 23, 26, 29, 31\}`$ (five primes plus
+$`26 = 2 \cdot 13`$). See the dedicated attack workbook
 [glider-gun-omniperiodicity.md](glider-gun-omniperiodicity.md) for our active
-work on this problem.
+C++, SAT, and orchestrated Opus 5.6 campaign on these six periods.
 
 ### 4. Limiting density of random Game of Life
 
@@ -448,8 +447,9 @@ concrete next milestones:
 2. [02-strictly-volatile.md](cellular-automata/02-strictly-volatile.md) —
    Symmetry-constrained statorless SAT campaign targeting $`p = 7`$.
 3. [glider-gun-omniperiodicity.md](glider-gun-omniperiodicity.md) — Exact
-   $`p \ge 14`$ bound, C++ conduit/hassler searches, and catalyst-restricted
-   local-window SAT.
+   $`p \ge 14`$ bound, 3-round Opus 5.6 campaign (`>6B` C++ evaluations &
+   `half_width=2` SAT) targeting the 6 remaining open periods
+   $`\{17, 19, 23, 26, 29, 31\}`$.
 4. [04-random-life-density.md](cellular-automata/04-random-life-density.md) —
    Exact $`\rho_p(t)`$ polynomials, rigorous $`\limsup`$ density bounds, and
    sparse-soup / torus scaling.

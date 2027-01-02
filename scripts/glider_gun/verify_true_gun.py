@@ -85,7 +85,7 @@ def classify_escaping_gliders(
 def verify_true_gun(
     rle: str,
     period: int,
-    warmup_periods: int = 4,
+    warmup_periods: int = 10,
     check_periods: int = 8,
 ) -> dict[str, object]:
     """Strictly verify whether `rle` is a true-period `period` glider gun."""

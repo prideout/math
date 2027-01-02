@@ -80,7 +80,7 @@ DIRECT_PNAMES = [
     "queenbeeshuttle",
 ]
 
-HEADERS = {"User-Agent": "prideout-math-glider-gun-research/1.0 (https://conwaylife.com)"}
+HEADERS = {"User-Agent": "glider-gun-research/1.0"}
 
 
 def fetch_text(url: str, timeout: float = 15.0) -> str | None:

@@ -9,6 +9,7 @@
 - [Sparker-perturbation and symmetric hassler searches](#sparker-perturbation-and-symmetric-hassler-searches)
 - [Curated hassler conversion and spark synthesis](#curated-hassler-conversion-and-spark-synthesis)
 - [Bounded-box CDCL SAT search](#bounded-box-cdcl-sat-search)
+- [Opus 5.6 3-round campaign on the 6 open periods](#opus-56-3-round-campaign-on-the-6-open-periods)
 - [Next milestones](#next-milestones)
 - [Reproducing the checks](#reproducing-the-checks)
 - [References](#references)
@@ -40,10 +41,11 @@ Status as of December 2026:
   hasslers paired with native sparkers [[2]][ref]) and the first true-period
   $`14`$ gun (March 2025 [[3]][ref]), while ordinary oscillator omniperiodicity
   for all $`p \ge 1`$ was completed in 2023 [[4]][ref].
-- **Remaining frontier:** Low intermediate periods in $`17 \le p \le 42`$—in
-  particular primes such as $`17`$, $`19`$, and $`23`$ (where every oscillating
-  subcomponent must have period $`1`$ or $`p`$) and tight composite periods such
-  as $`18`$ and $`21`$.
+- **Remaining frontier (as of Jan 2027):** According to the LifeWiki Gun
+  census (30 Sep 2026), **only six true periods remain open** in all of
+  Conway's Game of Life: $`\{17, 19, 23, 26, 29, 31\}`$ (five primes plus
+  $`26 = 2 \cdot 13`$; periods such as $`18, 21, 37, 41`$ already have
+  published true-period guns).
 
 This workbook records our first-principles computational attack on the problem
 using a multi-threaded $`64 \times 64`$ bitboard Life engine
@@ -522,27 +524,98 @@ $`774\text{–}1908`$ dynamic plus $`29\text{–}92`$ static variables. This yie
 a $`>200\times`$ speedup over the unconstrained `14 x 14` runs: all $`10`$
 clash-free instances across `117P18`, `cat_xp18`, `Cribbage` ($`p = 19`$), and
 two `cat_xp21` hasslers solved to exact `UNSAT` in $`0.11\text{–}0.13\text{ s}`$
-each (zero timeouts), confirming that narrow-channel pure still-life catalyst
-patches do not suffice at those anchor/phase pairs and opening the door to
-exhaustive all-phase, all-catalyst, wider-channel (`half_width = 2`) sweeps.
+each (zero timeouts). **Important correction (Round 2):** testing $`30`$
+control windows cropped from real guns revealed that `channel_half_width = 1`
+is over-constrained (all $`30`$ real-gun controls also returned `UNSAT`), so
+these narrow-channel bounds are discarded in favor of the `channel_half_width = 2`
+campaign below.
+
+## Opus 5.6 3-round campaign on the 6 open periods
+
+Across three orchestrated Claude Opus 5.6 rounds (`248` turns total, session
+`a71a3faf-cf37-4c72-bca6-b348c725bef6`), backed by an independent unbounded-board
+gatekeeper (`scripts/glider_gun/verify_true_gun.py`, default
+`warmup_periods = 10`) and a `~1,200`-oscillator pool extracted from Golly's
+pattern collection (`rles/golly_pool.txt`), we mounted an exhaustive multi-billion
+evaluation campaign exclusively targeting the **six open periods
+$`\{17, 19, 23, 26, 29, 31\}`$**.
+
+**1. Conduits and `R2HG` cleanup (`conduit_dfs.cpp`, `loop_assembler.cpp`).**
+- **`R2HG` 2-catalyst cleanup (negative):** `71.6M` two-catalyst placements
+  using `627` oriented still lifes (all up to `11` cells plus larger standard
+  catalysts) found `0` cleanups—every placement that removes the spare block
+  also destroys the Herschel.
+- **Depth-3 conduit expansion:** Discovered `16,158` ash-free conduits, `487`
+  of them glider-emitting—including new families `H -> B + G` ($`t = 37`$,
+  $`r = 34`$), `H -> I + G` ($`t = 37`$, $`r = 32`$), and `R -> B + G`—but in
+  `56.6M` chain extensions only the known $`p = 30`$ Queen Bee loop closed.
+
+**2. Hidden-gun false-positive audit (`hidden_guns.cpp`, `track_a_guns.json`).**
+- Round 1 initially yielded `21` verified true-period guns at already-known
+  periods (`p = 21, 24, 32, 40`). Stripping them in Round 3 revealed a subtle
+  false-discovery trap: all `21` came from six Golly oscillators (`#550` at
+  p21, `#727/#1249` at p24, `#596/#816` at p32, `#1433` at p40) that are
+  already guns with an internal still life eating the glider, and the partner
+  merely knocked out the eater.
+- Auditing all six open periods for hidden guns (`50,065` removals of up to
+  `3` parts across the Golly pool + exposed variants, plus `152,331` removals
+  of up to `2` parts across Round 2 catalyst variants) confirmed **`0` hidden
+  guns**. All removed-catalyst collision engines were re-validated on `10`
+  verified true two-body $`p = 30`$ guns (`7` requiring an added still life).
+
+**3. Geometric exposure diagnosis (`exposure.py`, `rles/exposed_variants.txt`).**
+Measuring how far each oscillator's moving rotor reaches past its still cells
+in all $`8`$ directions across the Golly pool pinpoints why $`p = 17, 19, 23`$
+resist spark collisions:
+
+| Period | Golly oscillators | Furthest rotor reach | New exposed catalyst variants |
+| :-: | :-: | :-: | :-: |
+| $`17, 19, 23`$ | $`5,\; 2,\; 8`$ | **`0` for all `15`** | `0` |
+| $`26`$ | $`9`$ | $`2`$ | `17` |
+| $`29`$ | $`11`$ | $`1`$ | `23` |
+| $`31`$ | $`7`$ | $`5`$ | `15` |
+
+**4. Exhaustive collision, SAT, and hassler-hunt bounds (`0` guns at `{17, 19, 23, 26, 29, 31}`).**
+- **Intact + exposed-variant pairs (`pair_catalyst_guns.cpp`):** Complete for
+  intact pairs + `1` still life (up to `2` at p23) across `23, 26, 29, 31`;
+  complete for **two still lifes** on all surviving exposed-variant pairs at
+  **`p = 31`** (`85,962` distinct pairs, `138.8M` placements) and **`p = 26`**
+  (`89,088` distinct pairs including `p2`/`p13` partners, `410.5M` placements).
+- **Removed-catalyst pairs (`open_pair_guns.cpp`):** Complete with `0` extra
+  still lifes at `17, 19, 23, 26, 31` (`40%` at `29`); single open hasslers
+  with up to `3` still lifes complete at `17, 19, 23`. With the corrected
+  contact filter and **`1` added still life**, partial scrambled-order sweeps
+  covered **`31.6%` of `p = 26`** (`550,832` pairs, `1.02B` placements,
+  resumable at index `83,529,728`) and **`12.8%` of `p = 31`** (`353,027`
+  pairs, `1.18B` placements, resumable at index `15,416,320`).
+- **Outward `half_width = 2` SAT (`sat_outward.py`, free glider phase, `12 s`
+  limit):** Proved `UNSAT` on `793 / 869` `10 x 10` windows and
+  `2,389 / 3,830` `12 x 12` windows across `{17, 19, 23, 26, 29, 31}` (plus
+  `533` `p2`-assisted and `109` `p13`-assisted `12 x 12` windows at `p = 26`).
+- **From-scratch protruding sparker SAT (`sat_ring_odd.py`, `sat_redress.py`):**
+  Proved `UNSAT` across all `14` box shapes up to `14 x 11` at `p = 13, 17, 19`
+  (plus `13 x 12` at `p = 13, 17`).
+- **Symmetric hassler hunt (`sym_hassler_hunt.cpp`):** Exhausted `24` active
+  seeds $`\times`$ `4` small still lifes up to `12`-cell offset across mirror,
+  `C2`, `D2`, and `C4` symmetries (`438M` `2/4`-catalyst placements + `2.70B`
+  `4`-catalyst `C2`/mirror placements = **`3.14B` placements**). Found
+  oscillators at `p = 8, 9, 10, 14, 15, 18, 30, 36, 46`, and **`0`** at
+  `17, 19, 23`.
 
 ## Next milestones
 
-The SAT and bitboard campaigns together point to two concrete next steps:
-
-1. **Catalyst-restricted Local-Window SAT + multi-minute `p = 7, 9` Stator-Ring
-   sparkers.** Restrict the outward patch of `sat_hassler_patch.py` to
-   period-1 still-life cells outside a narrow reaction channel (cutting
-   $`\sim 3000`$ variables down to $`\sim 250`$ decision variables, enabling
-   unlimited-depth welded-catalyst synthesis on `117P18`, `Cribbage`,
-   `cat_xp21`, and `David Hilbert`), and extend Stator-Ring SAT on `p = 7, 9` to
-   `15 x 13` / `17 x 13` boxes (and asymmetric `C1` / half-period `D2`
-   symmetries) with longer budgets or `kissat` cube-and-conquer.
-2. **`128 x 128` steady-state hassler search & Depth-3/4 conduits around
-   `R2HG`.** Enforce steady-state catalyst-activity filtering in the symmetric
-   hassler hunters (eliminating pentadecathlon-ash false positives) and search
-   Depth-3/4 conduits around our 20-cell-travel `R2HG` conduit (`r = 24`) to
-   clear or consume its single spare block.
+1. **Finish removed-catalyst + `1` still life at `p = 26` and `p = 31`**
+   (`open_pair_guns.cpp`, resuming from indices `83,529,728` and `15,416,320`—
+   `~0.5 h` left at `p = 26` and `~1.7 h` at `p = 31`), after which two-body
+   collisions of known `p = 26, 31` hasslers with small still lifes are fully
+   exhausted.
+2. **Break the `0`-reach barrier at `p = 17, 19, 23`** by widening
+   `sym_hassler_hunt.cpp` to larger catalysts (`eater2`, `snake`, `tub with
+   tail`) and asymmetric two-seed starts (since small still lifes with single
+   symmetric seeds are now exhausted through `12`-cell offset).
+3. **Downstream `R2HG` block-consuming Herschel conduit** (still untested;
+   note that `rles/golly_pool.txt` is kept local and gitignored for Apache-2.0
+   vs. GPL license hygiene).
 
 ## Reproducing the checks
 

@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 lean/.lake/
 build/
+scripts/glider_gun/rles/golly_pool.txt
