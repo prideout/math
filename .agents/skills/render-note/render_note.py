@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.11"
-# dependencies = []
+# dependencies = ["pyyaml"]
 # ///
 """Render a note to HTML with GitHub's Markdown renderer and open it.
 
@@ -25,6 +25,10 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from front_matter import read_note  # noqa: E402
+
 NOTES_DIR = ROOT / "notes"
 OUT_DIR = Path(tempfile.gettempdir()) / "prideout-math"
 
@@ -82,7 +86,7 @@ def find_note(query: str | None) -> Path:
     """Resolve a path, note number, or filename fragment to one Markdown file."""
     if query and Path(query).is_file():
         return Path(query).resolve()
-    notes = sorted(n for n in NOTES_DIR.glob("*/*.md") if n.name != "abstract.md")
+    notes = sorted(NOTES_DIR.glob("*/*.md"))
     if not query:
         matches, problem = [], "No note given."
     else:
@@ -209,15 +213,31 @@ def resolve_links(body: str, note: Path) -> str:
     return re.sub(r'<a\b([^>]*?\shref=")([^"]*)("[^>]*>)', link, body)
 
 
+def metadata_table(metadata: dict) -> str:
+    """The table that GitHub shows for the metadata block, which its API does not render.
+
+    The values are plain text, not Markdown, except that GitHub typesets the math in them.
+    """
+    rows = ""
+    for key, value in metadata.items():
+        text = str(value).lower() if isinstance(value, bool) else str(value)
+        cell = re.sub(
+            r"\$[^$]+\$", r'<span class="js-inline-math">\g<0></span>', html.escape(text, quote=False)
+        )
+        rows += f"<tr><th>{key}</th><td>{cell}</td></tr>\n"
+    return f"<table>\n<tbody>\n{rows}</tbody>\n</table>\n" if rows else ""
+
+
 def render(note: Path) -> str:
-    body = github_html(mark_hard_breaks(note.read_text(encoding="utf-8")))
+    metadata, markdown = read_note(note)
+    body = github_html(mark_hard_breaks(markdown))
     body = add_heading_ids(fix_math(fix_line_breaks(body)))
     body = resolve_links(body, note)
     heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", body, flags=re.DOTALL)
     title = plain_text(heading[1]) if heading else note.stem
     mermaid = MERMAID if "highlight-source-mermaid" in body else ""
     page = PAGE.replace("{{title}}", html.escape(title))
-    return page.replace("{{mermaid}}", mermaid).replace("{{body}}", body)
+    return page.replace("{{mermaid}}", mermaid).replace("{{body}}", metadata_table(metadata) + body)
 
 
 def main() -> None:

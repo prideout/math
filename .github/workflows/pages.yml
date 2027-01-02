@@ -5,9 +5,9 @@ on:
     branches: [main]
     paths:
       - README.md
-      - notes/*/abstract.md
-      - notes/*/metadata.toml
+      - notes/*/*.md
       - scripts/build_pages.py
+      - scripts/front_matter.py
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -32,10 +32,14 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
       - name: Build site
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
-        run: python3 scripts/build_pages.py --out _site
+        run: uv run scripts/build_pages.py --out _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.11"
-# dependencies = []
+# dependencies = ["pyyaml"]
 # ///
 """Typeset a note as a PDF with pandoc and LaTeX, and open it.
 
@@ -21,15 +21,14 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import tomllib
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
 SKILL_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SKILL_DIR.parent / "render-note"))
 
-from render_note import ROOT, find_note  # noqa: E402
+from render_note import ROOT, find_note, read_note  # noqa: E402
 
 BUILD_DIR = ROOT / "build"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -113,25 +112,6 @@ def github_url(path: Path) -> str | None:
     return f"{repo}/blob/HEAD/{quote(str(path.relative_to(ROOT)))}"
 
 
-def read_metadata(note: Path) -> dict:
-    """The settings in the metadata.toml next to a note. The file and each setting are optional."""
-    path = note.with_name("metadata.toml")
-    if note.name == "abstract.md" or not path.is_file():
-        return {}
-    try:
-        settings = tomllib.loads(path.read_text(encoding="utf-8"))
-    except tomllib.TOMLDecodeError as error:
-        sys.exit(f"{path}: {error}")
-    types = {"date": date, "paper": bool, "unlisted": bool}
-    for key, value in settings.items():
-        if type(value) is not types.get(key):
-            sys.exit(
-                f"{path}: `{key}` is not a setting like `date = 2026-01-31`, "
-                "`paper = true`, or `unlisted = true`."
-            )
-    return settings
-
-
 def words(inlines: list[dict]) -> str:
     """The plain text of some inline elements, as far as captions need it."""
     return "".join(i["c"] if i["t"] == "Str" else " " for i in inlines)
@@ -146,20 +126,20 @@ class Document:
         self.figures: dict[Path, str] = {}  # The label of each figure, by its file.
         self.image_count = 0
         self.code = ""
-        self.ast = self.parse(note)
+        self.metadata, markdown = read_note(note)
+        self.ast = self.parse(markdown)
         self.ast["blocks"] = self.blocks(self.sections(self.ast["blocks"]))
         self.inlines(self.ast["blocks"])
-        abstract = note.with_name("abstract.md")
-        if abstract.is_file() and abstract != note:
+        if abstract := self.metadata.get("abstract"):
             blocks = self.parse(abstract)["blocks"]
             self.inlines(blocks)
             self.ast["meta"]["abstract"] = {"t": "MetaBlocks", "c": blocks}
 
     @staticmethod
-    def parse(path: Path) -> dict:
+    def parse(markdown: str) -> dict:
         # The title is the only level 1 heading, so the sections move up by one level.
-        command = ["pandoc", "--from=gfm+smart", "--to=json", "--shift-heading-level-by=-1", path]
-        return json.loads(run(command, package="pandoc"))
+        command = ["pandoc", "--from=gfm+smart", "--to=json", "--shift-heading-level-by=-1"]
+        return json.loads(run(command, package="pandoc", input=markdown))
 
     def latex(self) -> str:
         symbols = sorted({ord(c) for c in self.code if ord(c) > 126})
@@ -486,13 +466,12 @@ def check_log(log: str) -> None:
 
 def typeset(note: Path) -> list[Path]:
     """Write the PDF of a note to the build folder, and to paper.pdf if its metadata says so."""
-    metadata = read_metadata(note)
     environment = dict(os.environ)
     with tempfile.TemporaryDirectory() as folder:
         work_dir = Path(folder)
         source = work_dir / "note.tex"
         document = Document(note, work_dir)
-        if day := metadata.get("date"):
+        if day := document.metadata.get("date"):
             text = f"{day:%B} {day.day}, {day.year}"
             document.ast["meta"]["date"] = {"t": "MetaInlines", "c": [{"t": "Str", "c": text}]}
             # Also use this date inside the file, so that the same note gives the same PDF.
@@ -505,7 +484,7 @@ def typeset(note: Path) -> list[Path]:
         )
         check_log((work_dir / "note.log").read_text(encoding="utf-8", errors="replace"))
         paths = [BUILD_DIR / note.parent.name / f"{note.stem}.pdf"]
-        if metadata.get("paper"):
+        if document.metadata.get("pdf"):
             paths.append(note.with_name("paper.pdf"))
         for path in paths:
             path.parent.mkdir(parents=True, exist_ok=True)

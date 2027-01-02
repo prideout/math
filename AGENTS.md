@@ -2,31 +2,9 @@ This repo is a collection of math notes (theorems, conjectures, and proofs)
 written in Markdown that is wrapped to 80 columns and renders nicely with the
 GitHub Markdown Renderer. It also has accompanying scripts and Lean code.
 
-Top level structure of the rep:
-
-    README.md
-    AGENTS.md
-    /notes
-    /workbook
-    /scripts
-    /lean
-    /references
-    /.agents/skills
-
-For example:
-
-    /notes/0002/abstract.md
-    /notes/0002/1-2-3-theorem.md
-    /notes/0003/abstract.md
-    /notes/0003/list-1-2-3-conjecture.md
-    /notes/0003/figure1.svg
-    /notes/0003/figure2.svg
-    /notes/0003/metadata.toml
-    /notes/0003/paper.pdf
-
 The README.md at the root has a table of the listed notes (omitting any marked
-`unlisted = true` in `metadata.toml`). Each note's title is plain text,
-followed by an `[[md]](…)` link to its md file (not to its `abstract.md`).
+`unlisted: true`). Each note's title is plain text, followed by an `[[md]](…)`
+link to its md file.
 
 In general when writing code, it is acceptable to assume it is only invoked on
 macOS (no need for cross platform considerations). However all Python scripts
@@ -46,29 +24,39 @@ Notes should be independent of each other. Each one should define the terms it
 uses and make sense on its own, without linking to other notes, relying on their
 results, or mentioning their place in the collection (e.g. "the next note").
 
-Next to each note, there should be an `abstract.md` with an abstract in the
-style of a typical academic paper: a single paragraph of at most about 200
-words, with no title, headings, links, figures, or numbered citations. It should
-make sense without the note, say what is proved and what is only surveyed, and
-name the main ideas of a proof. Keep it in sync when the results of the note
-change.
+Each note starts with a Hugo-style YAML metadata block, above its title. It has
+no comments:
 
-A few notes also have a `metadata.toml`, with settings for the note and for
-the PDF that the `pdf-note` skill makes. Only add it, or change it, if the user
-asks. All settings are optional:
+```yaml
+---
+date: 2026-01-31
+pdf: true
+abstract: >-
+  One paragraph, indented by two spaces.
+---
+```
 
-- `date = 2026-01-31` is the date shown in the PDF. It is pinned: it does not
+Every note has an `abstract`, in the style of a typical academic paper: a single
+paragraph of at most about 200 words, with no headings, links, figures, or
+numbered citations. It should make sense without the note, say what is proved
+and what is only surveyed, and name the main ideas of a proof. Keep it in sync
+when the results of the note change.
+
+The other keys are optional settings, for the note and for the PDF that the
+`pdf-note` skill makes. Only add them, or change them, if the user asks:
+
+- `date: 2026-01-31` is the date shown in the PDF. It is pinned: it does not
   change when the note does.
-- `paper = true` means that the PDF is checked in as `paper.pdf`, next to the
+- `pdf: true` means that the PDF is checked in as `paper.pdf`, next to the
   note. Run the `pdf-note` skill again after changing such a note, so that the
   PDF stays in sync. Other notes have no PDF in the repo, except for note 0015.
-- `unlisted = true` means that the note is omitted from `README.md` and the
+- `unlisted: true` means that the note is omitted from `README.md` and the
   index HTML (while remaining in `notes/`).
 
 The `paper.pdf` of note 0015 has only figures and captions, with one page per
 polygon. Make it with `uv run scripts/0015/make_pdf.py`, not with the `pdf-note`
 skill, and run that again after changing its figures. Do not give this note
-`paper = true`, since the skill would then overwrite the PDF.
+`pdf: true`, since the skill would then overwrite the PDF.
 
 Each note should first have an introduction section that makes the precise
 top-level mathematical statement, then perhaps restates it less formally.
@@ -114,6 +102,21 @@ table that says what each file in `workbook/graceful-sliding/` covers. Read it
 first, then only the file of your topic, and follow its rules on where to put
 new work.
 
+# Research
+
+Agents asked to do research should check latest results in various fields of
+math to see if anything can help. For graph theory research (etc), do not limit
+searches to combinatorics, because many graph theory problems can be framed in
+terms of a polynomial. Some example sites in which to do searches:
+
+https://github.com/anthropics/crypto-notes
+https://github.com/openai/math
+https://github.com/1337isnot1337/solved-conjectures
+https://aixiv.online/
+https://arxiv.org/
+https://zenodo.org/
+https://hexagonmath.org/
+
 # Markdown math
 
 GitHub renders `$…$`, `` $`…`$ ``, `$$…$$` and ```` ```math ```` blocks, but it
@@ -135,6 +138,8 @@ What goes wrong:
 
 How to write math:
 
+- The metadata block of a note is not parsed as Markdown, so write its math as
+  plain `$…$`. GitHub would show the backticks of `` $`…`$ `` there.
 - Inline: `` $`…`$ `` works everywhere except at the very end of a link's text
   or of `*…*` emphasis; reword so that some text or punctuation follows it
   there. Plain `$…$` is fine only when Markdown leaves the formula alone: no
@@ -162,7 +167,9 @@ How to write math:
   line run long rather than break inside a formula.
 
 To check a file, render it with GitHub's renderer and read the TeX inside each
-`<math-renderer>` element: `gh api markdown -f mode=gfm -F text=@FILE`.
+`<math-renderer>` element: `gh api markdown -f mode=gfm -F text=@FILE`. That
+API does not know about metadata blocks, so check a note's block with the
+`render-note` skill.
 
 # Lean
 

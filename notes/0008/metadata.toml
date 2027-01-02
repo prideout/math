@@ -1,4 +1,0 @@
-# Settings for this note. They are described in AGENTS.md.
-date = 2026-12-19 # Pinned: keep it when the note changes.
-paper = true # Check in the PDF as paper.pdf.
-unlisted = true # Omit from README.md and the index HTML.

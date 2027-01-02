@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.11"
-# dependencies = []
+# dependencies = ["pyyaml"]
 # ///
 """Build or preview the GitHub Pages index from README.md.
 
@@ -18,12 +18,13 @@ import os
 import re
 import subprocess
 import sys
-import tomllib
 import urllib.parse
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
+
+from front_matter import read_note
 
 ROOT = Path(__file__).resolve().parents[1]
 README_PATH = ROOT / "README.md"
@@ -610,7 +611,7 @@ def site_base_url(repo_url: str, override: str | None = None) -> str:
 
 
 def last_modified_date() -> str:
-    """Latest commit date touching README.md or any abstract, falling back to today."""
+    """Latest commit date touching README.md or any note, falling back to today."""
     result = subprocess.run(
         ["git", "-C", str(ROOT), "log", "-1", "--format=%cs", "--", "README.md", "notes"],
         capture_output=True,
@@ -831,30 +832,12 @@ def parse_note_cell(cell: str, repo_url: str, branch: str) -> tuple[str, str | N
 
 
 def read_note_extras(rel_path: str | None) -> tuple[str | None, str | None, bool]:
-    """Read (abstract_md, date_published, unlisted) from sibling files next to a note."""
-    if not rel_path:
+    """Read (abstract_md, date_published, unlisted) from the metadata block of a note."""
+    if not rel_path or not (ROOT / rel_path).is_file():
         return None, None, False
-    note_dir = (ROOT / rel_path).parent
-    abstract_md: str | None = None
-    abstract_path = note_dir / "abstract.md"
-    if abstract_path.is_file():
-        abstract_md = " ".join(
-            line.strip() for line in abstract_path.read_text(encoding="utf-8").splitlines() if line.strip()
-        )
-
-    date_published: str | None = None
-    unlisted = False
-    meta_path = note_dir / "metadata.toml"
-    if meta_path.is_file():
-        meta = tomllib.loads(meta_path.read_text(encoding="utf-8"))
-        raw_date = meta.get("date")
-        if isinstance(raw_date, date):
-            date_published = raw_date.isoformat()
-        elif isinstance(raw_date, str):
-            date_published = raw_date
-        unlisted = bool(meta.get("unlisted", False))
-
-    return abstract_md, date_published, unlisted
+    metadata, _ = read_note(ROOT / rel_path)
+    day = metadata.get("date")
+    return metadata.get("abstract"), day.isoformat() if day else None, metadata.get("unlisted", False)
 
 
 def parse_readme(readme_text: str, repo_url: str, branch: str) -> tuple[str, list[NoteRow], list[str]]:

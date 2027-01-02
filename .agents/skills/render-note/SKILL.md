@@ -28,6 +28,10 @@ run `gh auth login`.
 
 ## What is and isn't GitHub's
 
+GitHub's API does not read the metadata block at the top of a note, so the script
+draws the table that github.com shows for it. The values in that table are plain
+text apart from math, which has to be written as `$…$`.
+
 The HTML comes from GitHub, so Markdown that mangles TeX shows up here just as it
 does on github.com. The page around it is an approximation: the TeX is typeset by
 stock MathJax, which may accept macros that GitHub blocks, and the styles and
